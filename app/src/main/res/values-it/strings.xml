@@ -531,6 +531,7 @@
     <string name="mods_desc_label">Descrizione / Note</string>
     <string name="mods_date_label">Data installazione</string>
     <string name="mods_cost_label">Costo (Opzionale)</string>
+    <string name="mods_part_number_label">Codice ricambio</string>
     <string name="mods_url_label">Link prodotto / URL (Opzionale)</string>
     <string name="mods_save_btn">Salva modifica</string>
     <string name="mods_delete_btn">Elimina modifica</string>

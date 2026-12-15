@@ -1208,7 +1208,12 @@ suspend fun generatePdf(
             canvas.drawText(mod.date.toDisplayDate(), marginLeft + 8f, yPos + 10f, valueNormalPaint)
             canvas.drawText(fit(mod.title, valueBoldPaint, 154f), marginLeft + 70f, yPos + 10f, valueBoldPaint)
             canvas.drawText(fit(str(mod.category.labelRes), valueNormalPaint, 86f), marginLeft + 230f, yPos + 10f, valueNormalPaint)
-            canvas.drawText(fit(mod.description, valueNormalPaint, 164f), marginLeft + 320f, yPos + 10f, valueNormalPaint)
+            // The part number (if any) leads the description column, like the server's report.
+            val modDetails = listOfNotNull(
+                mod.partNumber.trim().takeIf { it.isNotEmpty() }?.let { "#$it" },
+                mod.description.replace('\n', ' ').takeIf { it.isNotBlank() },
+            ).joinToString(" · ")
+            canvas.drawText(fit(modDetails, valueNormalPaint, 164f), marginLeft + 320f, yPos + 10f, valueNormalPaint)
             val costStr = formatMoney(mod.cost, currencySymbol)
             canvas.drawText(costStr, marginRight - 48f, yPos + 10f, valueBoldPaint)
 

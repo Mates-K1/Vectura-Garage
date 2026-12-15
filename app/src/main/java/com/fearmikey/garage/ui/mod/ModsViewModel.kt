@@ -40,6 +40,7 @@ data class ModsUiState(
     val date: Long = System.currentTimeMillis(),
     val cost: String = "",
     val productUrl: String = "",
+    val partNumber: String = "",
     val photos: List<ModPhotoItem> = emptyList(),
     val isSaving: Boolean = false,
     val currencySymbol: String = "$",
@@ -85,6 +86,7 @@ class ModsViewModel @Inject constructor(
             date = sheet.date,
             cost = sheet.cost,
             productUrl = sheet.productUrl,
+            partNumber = sheet.partNumber,
             photos = sheet.photos,
             isSaving = sheet.isSaving,
             currencySymbol = currency.symbol,
@@ -128,6 +130,7 @@ class ModsViewModel @Inject constructor(
             date = mod.date,
             cost = if (mod.cost > 0) "%.2f".format(mod.cost) else "",
             productUrl = mod.productUrl,
+            partNumber = mod.partNumber,
             photos = loadedPhotos,
             originalImageFilenames = mod.imageUris,
         )
@@ -160,6 +163,10 @@ class ModsViewModel @Inject constructor(
 
     fun onProductUrlChanged(productUrl: String) {
         _sheetState.update { it.copy(productUrl = productUrl) }
+    }
+
+    fun onPartNumberChanged(partNumber: String) {
+        _sheetState.update { it.copy(partNumber = partNumber) }
     }
 
     fun onImagesPicked(uris: List<Uri>) {
@@ -241,6 +248,7 @@ class ModsViewModel @Inject constructor(
                 date = sheet.date,
                 cost = sheet.cost.parseToDoubleOrNull() ?: 0.0,
                 productUrl = sheet.productUrl.trim(),
+                partNumber = sheet.partNumber.trim(),
                 lubeLoggerId = sheet.editingLubeLoggerId,
                 lubeLoggerSyncHash = sheet.editingLubeLoggerSyncHash,
             )
@@ -279,6 +287,7 @@ class ModsViewModel @Inject constructor(
         val date: Long = System.currentTimeMillis(),
         val cost: String = "",
         val productUrl: String = "",
+        val partNumber: String = "",
         val photos: List<ModPhotoItem> = emptyList(),
         val originalImageFilenames: List<String> = emptyList(),
         val isSaving: Boolean = false,

@@ -527,6 +527,7 @@
     <string name="mods_desc_label">描述 / 备注</string>
     <string name="mods_date_label">安装日期</string>
     <string name="mods_cost_label">费用（可选）</string>
+    <string name="mods_part_number_label">零件号</string>
     <string name="mods_url_label">商品链接 / URL（可选）</string>
     <string name="mods_save_btn">保存改装</string>
     <string name="mods_delete_btn">删除改装</string>

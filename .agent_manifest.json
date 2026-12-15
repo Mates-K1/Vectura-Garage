@@ -205,7 +205,7 @@
       ]
     },
     "modifications": {
-      "description": "Tracking aftermarket modifications, upgrades, costs, and parts installed per vehicle.",
+      "description": "Tracking aftermarket modifications, upgrades, costs, and parts installed per vehicle. Part numbers (DB v47, MIGRATION_46_47, Vectura-Garage-Server#45): ModificationRecord.partNumber (NOT NULL default '', like SupplyRecord.partNumber) is edited in the add/edit sheet's Part # field (mods_part_number_label), shown as '#<part>' on grid and list cards and as a copyable row in the detail sheet, and leads the description column of the seller report's mods table. LubeLogger upgrades have no part number field, so it syncs both ways in the 'Garage Part Number' extra field (sent only when set; a never-synced mod keeps its own when the server has none; ModificationRecord.syncFingerprint appends '|part:<value>' only when set, so stored hashes stay valid). Backups carry it in garage.db; Garage Server syncs it as a generic field (server feature 'modPartNumber').",
       "entities": [
         "app/src/main/java/com/fearmikey/garage/data/local/entity/ModificationRecord.kt",
         "app/src/main/java/com/fearmikey/garage/data/local/entity/ModificationCategory.kt"

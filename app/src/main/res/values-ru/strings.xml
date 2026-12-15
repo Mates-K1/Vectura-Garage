@@ -533,6 +533,7 @@
     <string name="mods_desc_label">Описание / Заметки</string>
     <string name="mods_date_label">Дата установки</string>
     <string name="mods_cost_label">Стоимость (Необязательно)</string>
+    <string name="mods_part_number_label">Номер детали</string>
     <string name="mods_url_label">Ссылка на товар / URL (Необязательно)</string>
     <string name="mods_save_btn">Сохранить доработку</string>
     <string name="mods_delete_btn">Удалить доработку</string>
