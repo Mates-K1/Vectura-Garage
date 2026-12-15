@@ -3,7 +3,7 @@
     <string name="app_name">Vectura Garage</string>
     <!-- sync-backup-fixes -->
     <string name="backup_import_confirm_title">Alle Daten ersetzen?</string>
-    <string name="backup_import_confirm_message">Alles, was sich gerade in Vectura Garage befindet (Fahrzeuge, Einträge, Erinnerungen und Fotos), wird durch dieses Backup ersetzt. Das lässt sich nicht rückgängig machen. Exportiere also zuerst ein Backup, wenn du deine aktuellen Daten behalten möchtest.</string>
+    <string name="backup_import_confirm_message">Alles, was sich gerade in Vectura Garage befindet (Fahrzeuge, Einträge, Erinnerungen und Fotos), wird durch dieses Backup ersetzt. Das lässt sich nicht rückgängig machen. Exportieren Sie also zuerst ein Backup, wenn Sie Ihre aktuellen Daten behalten möchten.</string>
     <string name="backup_import_confirm_replace">Ersetzen</string>
 
     <!-- Language -->

@@ -43,6 +43,11 @@
     <string name="settings_report_issue">Report an Issue</string>
     <string name="settings_share_feedback">Share Feedback</string>
     <string name="settings_favorites_intro" formatted="false">Tools and parts recommended by the developer (FearMikey). Purchasing through these Amazon affiliate links helps support the project at no extra cost to you. Usually these links earn FearMikey 2–5% of your Amazon purchase. Thank you!</string>
+    <string name="favorites_cat_hand_tools">Hand Tools</string>
+    <string name="favorites_cat_power_tools">Power Tools</string>
+    <string name="favorites_cat_chemicals_fluids">Chemicals &amp; Fluids</string>
+    <string name="favorites_cat_electrical">Electrical</string>
+    <string name="favorites_cat_off_road">Off-Road &amp; Accessories</string>
 
     <!-- Settings: shared dialogs -->
     <string name="settings_default_vehicle_first">First vehicle added (default)</string>

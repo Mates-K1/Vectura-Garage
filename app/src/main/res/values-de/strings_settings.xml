@@ -45,6 +45,11 @@
     <string name="settings_report_issue">Problem melden</string>
     <string name="settings_share_feedback">Feedback geben</string>
     <string name="settings_favorites_intro" formatted="false">Werkzeuge und Teile, die der Entwickler (FearMikey) empfiehlt. Käufe über diese Amazon-Affiliate-Links unterstützen das Projekt ohne Mehrkosten für Sie. Üblicherweise erhält FearMikey 2–5 % Ihres Amazon-Einkaufs. Danke!</string>
+    <string name="favorites_cat_hand_tools">Handwerkzeuge</string>
+    <string name="favorites_cat_power_tools">Elektrowerkzeuge</string>
+    <string name="favorites_cat_chemicals_fluids">Chemikalien &amp; Flüssigkeiten</string>
+    <string name="favorites_cat_electrical">Elektrik</string>
+    <string name="favorites_cat_off_road">Offroad &amp; Zubehör</string>
 
     <string name="settings_default_vehicle_first">Zuerst hinzugefügtes Fahrzeug (Standard)</string>
     <string name="units_metric">Metrisch</string>

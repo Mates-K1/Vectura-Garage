@@ -230,6 +230,8 @@ class CostOfOwnershipViewModel @Inject constructor(
                         id = record.id,
                         date = record.date,
                         title = record.taskName?.ifBlank { null } ?: record.description.ifBlank { category.displayName },
+                        // No task name or description: show the localized category name instead of the English one.
+                        titleRes = category.labelRes.takeIf { record.taskName.isNullOrBlank() && record.description.isBlank() },
                         cost = record.cost,
                         mileage = record.mileage,
                         detail = record.description.takeIf { (it.isNotBlank()) && (it != record.taskName) },
@@ -317,6 +319,7 @@ class CostOfOwnershipViewModel @Inject constructor(
                     id = record.id,
                     date = record.date,
                     title = record.title.ifBlank { record.category.displayName },
+                    titleRes = record.category.labelRes.takeIf { record.title.isBlank() },
                     cost = record.cost,
                     mileage = 0.0,
                     detail = record.description.takeIf { it.isNotBlank() },

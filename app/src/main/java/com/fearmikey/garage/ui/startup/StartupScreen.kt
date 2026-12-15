@@ -98,6 +98,7 @@ import com.fearmikey.garage.ui.util.rememberSafeUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -116,6 +117,7 @@ import com.fearmikey.garage.notification.POST_NOTIFICATIONS_PERMISSION
 import com.fearmikey.garage.ui.theme.supportsDynamicColor
 import com.fearmikey.garage.ui.util.AppCurrency
 import com.fearmikey.garage.ui.util.AppLanguage
+import com.fearmikey.garage.ui.util.label
 import com.fearmikey.garage.ui.vehicle.VehicleTab
 
 /**
@@ -768,10 +770,12 @@ private fun AppearanceStep(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = palette.displayName,
+                                        text = palette.label(),
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                        maxLines = 1,
+                                        // Translated names ("Wyścigowa czerwień", "Полуночный фиолетовый") need two lines.
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
                                     )
                                 }
                             }

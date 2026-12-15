@@ -43,6 +43,11 @@
     <string name="settings_report_issue">مسئلہ رپورٹ کریں</string>
     <string name="settings_share_feedback">رائے دیں</string>
     <string name="settings_favorites_intro" formatted="false">ڈویلپر (FearMikey) کے تجویز کردہ اوزار اور پرزے۔ ان Amazon ایفیلیئٹ لنکس کے ذریعے خریداری آپ پر کسی اضافی لاگت کے بغیر منصوبے کی مدد کرتی ہے۔ عموماً ان لنکس سے FearMikey کو آپ کی Amazon خریداری کا 2–5% ملتا ہے۔ شکریہ!</string>
+    <string name="favorites_cat_hand_tools">دستی اوزار</string>
+    <string name="favorites_cat_power_tools">برقی اوزار</string>
+    <string name="favorites_cat_chemicals_fluids">کیمیکلز اور فلوئڈز</string>
+    <string name="favorites_cat_electrical">برقی سامان</string>
+    <string name="favorites_cat_off_road">آف روڈ اور لوازمات</string>
 
     <!-- Settings: shared dialogs -->
     <string name="settings_default_vehicle_first">پہلی شامل کردہ گاڑی (ڈیفالٹ)</string>

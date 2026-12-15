@@ -42,6 +42,11 @@
     <string name="settings_report_issue">报告问题</string>
     <string name="settings_share_feedback">分享反馈</string>
     <string name="settings_favorites_intro" formatted="false">开发者 (FearMikey) 推荐的工具和配件。通过这些亚马逊联盟链接购买可以支持本项目，且不会让您额外花费。通常 FearMikey 可从您的亚马逊订单中获得 2–5% 的佣金。谢谢！</string>
+    <string name="favorites_cat_hand_tools">手动工具</string>
+    <string name="favorites_cat_power_tools">电动工具</string>
+    <string name="favorites_cat_chemicals_fluids">化学品与油液</string>
+    <string name="favorites_cat_electrical">电气</string>
+    <string name="favorites_cat_off_road">越野与配件</string>
 
     <!-- Settings: shared dialogs -->
     <string name="settings_default_vehicle_first">第一辆添加的车辆（默认）</string>

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.fearmikey.garage.data.fuel.ChargingEfficiencyEntry
 import com.fearmikey.garage.data.fuel.FuelEconomyCalculator
 import com.fearmikey.garage.data.fuel.FuelEconomyEntry
+import com.fearmikey.garage.data.local.entity.ChargerSpeed
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelRecord
 import com.fearmikey.garage.ui.components.TrendChart
@@ -40,6 +41,7 @@ import com.fearmikey.garage.ui.components.TrendHeadline
 import com.fearmikey.garage.ui.theme.GarageTheme
 import com.fearmikey.garage.ui.util.SampleData
 import com.fearmikey.garage.ui.util.UnitSystem
+import com.fearmikey.garage.ui.util.label
 
 @Composable
 private fun FuelTrendMetric.label(unitSystem: UnitSystem): String = when (this) {
@@ -98,8 +100,11 @@ internal fun ChargingTrendCard(
 ) {
     var metric by rememberSaveable { mutableStateOf(ChargingTrendMetric.EFFICIENCY) }
     var range by rememberSaveable { mutableStateOf(TrendRange.LAST_10) }
-    val series = remember(metric, range, entries, records, unitSystem, currencySymbol) {
-        buildChargingTrend(metric, range, entries, records, unitSystem, currencySymbol)
+    val chargerLabels = ChargerSpeed.entries.associateWith { it.label() }
+    val series = remember(metric, range, entries, records, unitSystem, currencySymbol, chargerLabels) {
+        buildChargingTrend(metric, range, entries, records, unitSystem, currencySymbol) { speed ->
+            chargerLabels[speed] ?: speed.displayName
+        }
     }
     val recordsById = remember(records) { records.associateBy { it.id } }
 
