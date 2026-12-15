@@ -283,7 +283,7 @@
     <string name="obd_timeline_unchanged">Изменений с последнего сканирования не обнаружено.</string>
     <string name="obd_timeline_vin_mismatch">Не сохранено, так как VIN не совпадает с этим автомобилем.</string>
     <string name="obd_live_data_title">Данные в реальном времени</string>
-    <string name="obd_live">Live</string>
+    <string name="obd_live">Онлайн</string>
     <string name="obd_waiting_for_data">Ожидание данных…</string>
     <string name="obd_stop_live_data">Остановить поток данных</string>
     <string name="obd_start_live_data">Запустить поток данных</string>

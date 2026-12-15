@@ -7,6 +7,7 @@ import com.fearmikey.garage.R
 import com.fearmikey.garage.data.fuel.ChargingEfficiencyEntry
 import com.fearmikey.garage.data.fuel.FuelEconomyEntry
 import com.fearmikey.garage.data.fuel.TrendStats
+import com.fearmikey.garage.data.local.entity.ChargerSpeed
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelRecord
 import com.fearmikey.garage.ui.components.TrendPoint
@@ -217,6 +218,8 @@ fun buildChargingTrend(
     unitSystem: UnitSystem,
     currency: String,
     now: Long = System.currentTimeMillis(),
+    /** Localized charger speed name for point details (the UI passes the string resource). */
+    chargerLabel: (ChargerSpeed) -> String = { it.displayName },
 ): TrendSeries = when (metric) {
     ChargingTrendMetric.EFFICIENCY -> {
         val byId = entries.associateBy { it.record.id }
@@ -282,7 +285,7 @@ fun buildChargingTrend(
                 id = r.id,
                 date = r.date,
                 value = r.totalCost / r.kwhAdded,
-                detail = "${money(currency, r.totalCost)} · %.1f kWh · ${r.chargerSpeed.displayName}".format(r.kwhAdded),
+                detail = "${money(currency, r.totalCost)} · %.1f kWh · ${chargerLabel(r.chargerSpeed)}".format(r.kwhAdded),
             )
         }
         finalizeSeries(

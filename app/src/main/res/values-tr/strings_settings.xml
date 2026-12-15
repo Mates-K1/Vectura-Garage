@@ -45,6 +45,11 @@
     <string name="settings_report_issue">Sorun bildir</string>
     <string name="settings_share_feedback">Geri bildirim paylaş</string>
     <string name="settings_favorites_intro" formatted="false">Geliştiricinin (FearMikey) önerdiği aletler ve parçalar. Bu Amazon ortaklık bağlantıları üzerinden alışveriş yapmak, size ek maliyet olmadan projeyi destekler. Bu bağlantılar genellikle FearMikey\'ye alışverişinizin %2–5\'ini kazandırır. Teşekkürler!</string>
+    <string name="favorites_cat_hand_tools">El aletleri</string>
+    <string name="favorites_cat_power_tools">Elektrikli aletler</string>
+    <string name="favorites_cat_chemicals_fluids">Kimyasallar ve sıvılar</string>
+    <string name="favorites_cat_electrical">Elektrik</string>
+    <string name="favorites_cat_off_road">Arazi ve aksesuarlar</string>
 
     <string name="settings_default_vehicle_first">İlk eklenen araç (varsayılan)</string>
     <string name="units_metric">Metrik</string>

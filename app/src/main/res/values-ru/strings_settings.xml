@@ -47,6 +47,11 @@
     <string name="settings_report_issue">Сообщить о проблеме</string>
     <string name="settings_share_feedback">Оставить отзыв</string>
     <string name="settings_favorites_intro" formatted="false">Инструменты и запчасти, которые рекомендует разработчик (FearMikey). Покупки по этим партнёрским ссылкам Amazon поддерживают проект без доплаты с вашей стороны. Обычно FearMikey получает 2–5% от суммы покупки. Спасибо!</string>
+    <string name="favorites_cat_hand_tools">Ручной инструмент</string>
+    <string name="favorites_cat_power_tools">Электроинструмент</string>
+    <string name="favorites_cat_chemicals_fluids">Автохимия и жидкости</string>
+    <string name="favorites_cat_electrical">Электрика</string>
+    <string name="favorites_cat_off_road">Бездорожье и аксессуары</string>
 
     <string name="settings_default_vehicle_first">Первый добавленный автомобиль (по умолчанию)</string>
     <string name="units_metric">Метрическая</string>

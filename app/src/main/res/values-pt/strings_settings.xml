@@ -46,6 +46,11 @@
     <string name="settings_report_issue">Relatar um problema</string>
     <string name="settings_share_feedback">Enviar feedback</string>
     <string name="settings_favorites_intro" formatted="false">Ferramentas e peças recomendadas pelo desenvolvedor (FearMikey). Comprar por estes links de afiliado da Amazon apoia o projeto sem custo extra para você. Normalmente esses links rendem a FearMikey de 2 a 5% da sua compra. Obrigado!</string>
+    <string name="favorites_cat_hand_tools">Ferramentas manuais</string>
+    <string name="favorites_cat_power_tools">Ferramentas elétricas</string>
+    <string name="favorites_cat_chemicals_fluids">Produtos químicos e fluidos</string>
+    <string name="favorites_cat_electrical">Elétrica</string>
+    <string name="favorites_cat_off_road">Off-road e acessórios</string>
 
     <string name="settings_default_vehicle_first">Primeiro veículo adicionado (padrão)</string>
     <string name="units_metric">Métrico</string>

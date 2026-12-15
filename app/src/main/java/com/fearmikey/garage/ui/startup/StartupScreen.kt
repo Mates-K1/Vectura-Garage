@@ -116,6 +116,7 @@ import com.fearmikey.garage.notification.POST_NOTIFICATIONS_PERMISSION
 import com.fearmikey.garage.ui.theme.supportsDynamicColor
 import com.fearmikey.garage.ui.util.AppCurrency
 import com.fearmikey.garage.ui.util.AppLanguage
+import com.fearmikey.garage.ui.util.label
 import com.fearmikey.garage.ui.vehicle.VehicleTab
 
 /**
@@ -768,7 +769,7 @@ private fun AppearanceStep(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = palette.displayName,
+                                        text = palette.label(),
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                         maxLines = 1,

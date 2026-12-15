@@ -47,6 +47,11 @@
     <string name="settings_report_issue">Zgłoś problem</string>
     <string name="settings_share_feedback">Podziel się opinią</string>
     <string name="settings_favorites_intro" formatted="false">Narzędzia i części polecane przez twórcę (FearMikey). Zakupy przez te linki partnerskie Amazon wspierają projekt bez dodatkowych kosztów dla Ciebie. Zwykle FearMikey otrzymuje 2–5% wartości zakupu. Dziękuję!</string>
+    <string name="favorites_cat_hand_tools">Narzędzia ręczne</string>
+    <string name="favorites_cat_power_tools">Elektronarzędzia</string>
+    <string name="favorites_cat_chemicals_fluids">Chemia i płyny</string>
+    <string name="favorites_cat_electrical">Elektryka</string>
+    <string name="favorites_cat_off_road">Off-road i akcesoria</string>
 
     <string name="settings_default_vehicle_first">Pierwszy dodany pojazd (domyślnie)</string>
     <string name="units_metric">Metryczne</string>

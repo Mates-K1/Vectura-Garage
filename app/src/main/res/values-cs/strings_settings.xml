@@ -45,6 +45,11 @@
     <string name="settings_report_issue">Nahlásit problém</string>
     <string name="settings_share_feedback">Sdílet zpětnou vazbu</string>
     <string name="settings_favorites_intro" formatted="false">Nářadí a díly doporučené vývojářem (FearMikey). Nákupy přes tyto partnerské odkazy Amazon podporují projekt bez jakýchkoli dalších nákladů pro vás. FearMikey z nich obvykle získá 2–5 % z hodnoty vašeho nákupu na Amazonu. Děkuji!</string>
+    <string name="favorites_cat_hand_tools">Ruční nářadí</string>
+    <string name="favorites_cat_power_tools">Elektrické nářadí</string>
+    <string name="favorites_cat_chemicals_fluids">Chemie a kapaliny</string>
+    <string name="favorites_cat_electrical">Elektroinstalace</string>
+    <string name="favorites_cat_off_road">Off-road a příslušenství</string>
 
     <!-- Settings: shared dialogs -->
     <string name="settings_default_vehicle_first">První přidané vozidlo (výchozí)</string>

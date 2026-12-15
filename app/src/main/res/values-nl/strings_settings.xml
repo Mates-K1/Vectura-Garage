@@ -45,6 +45,11 @@
     <string name="settings_report_issue">Probleem melden</string>
     <string name="settings_share_feedback">Feedback delen</string>
     <string name="settings_favorites_intro" formatted="false">Gereedschap en onderdelen aanbevolen door de ontwikkelaar (FearMikey). Aankopen via deze Amazon-affiliatelinks steunen het project zonder extra kosten voor jou. Meestal levert dit FearMikey 2–5% van je aankoop op. Bedankt!</string>
+    <string name="favorites_cat_hand_tools">Handgereedschap</string>
+    <string name="favorites_cat_power_tools">Elektrisch gereedschap</string>
+    <string name="favorites_cat_chemicals_fluids">Chemicaliën en vloeistoffen</string>
+    <string name="favorites_cat_electrical">Elektra</string>
+    <string name="favorites_cat_off_road">Offroad en accessoires</string>
 
     <string name="settings_default_vehicle_first">Eerst toegevoegde voertuig (standaard)</string>
     <string name="units_metric">Metrisch</string>
