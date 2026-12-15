@@ -530,6 +530,7 @@
     <string name="mods_desc_label">Descrição / Observações</string>
     <string name="mods_date_label">Data de instalação</string>
     <string name="mods_cost_label">Custo (Opcional)</string>
+    <string name="mods_part_number_label">Nº da peça</string>
     <string name="mods_url_label">Link do produto / URL (Opcional)</string>
     <string name="mods_save_btn">Salvar modificação</string>
     <string name="mods_delete_btn">Excluir modificação</string>

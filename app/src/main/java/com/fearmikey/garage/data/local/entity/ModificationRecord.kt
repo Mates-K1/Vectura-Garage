@@ -36,6 +36,9 @@ data class ModificationRecord(
     val cost: Double = 0.0,
     @ColumnInfo(defaultValue = "")
     val productUrl: String = "",
+    /** Manufacturer/vendor part number, like [SupplyRecord.partNumber] (issue Vectura-Garage-Server#45). */
+    @ColumnInfo(defaultValue = "")
+    val partNumber: String = "",
     val imageUri2: String? = null,
     val imageUri3: String? = null,
     val imageUri4: String? = null,

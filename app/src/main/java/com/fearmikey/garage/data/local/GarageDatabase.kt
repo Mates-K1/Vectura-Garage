@@ -51,7 +51,7 @@ const val GARAGE_DATABASE_NAME = "garage.db"
  * The current Room schema version, kept as a standalone constant so it can be
  * compared against a backup's on-disk schema version before restoring it.
  */
-const val GARAGE_DATABASE_VERSION = 46
+const val GARAGE_DATABASE_VERSION = 47
 
 @DeleteTable.Entries(value = [DeleteTable(tableName = "reminders")])
 class DeleteRemindersTableSpec : AutoMigrationSpec
@@ -142,6 +142,7 @@ class DeleteRemindersTableSpec : AutoMigrationSpec
         // 43 -> 44 is manual (MIGRATION_43_44): data only, one-time re-file of OTHER records by description.
         // 44 -> 45 is manual (MIGRATION_44_45): fuel_records.missedFuelUp (missed fill-up flag).
         // 45 -> 46 is manual (MIGRATION_45_46): fuel_records.notes (plain text, default '').
+        // 46 -> 47 is manual (MIGRATION_46_47): modification_records.partNumber (default '').
     ],
 )
 @TypeConverters(Converters::class)

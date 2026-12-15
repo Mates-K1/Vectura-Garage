@@ -527,6 +527,7 @@
     <string name="mods_desc_label">Açıklama / Notlar</string>
     <string name="mods_date_label">Montaj Tarihi</string>
     <string name="mods_cost_label">Maliyet (İsteğe bağlı)</string>
+    <string name="mods_part_number_label">Parça no</string>
     <string name="mods_url_label">Ürün Bağlantısı / URL (İsteğe bağlı)</string>
     <string name="mods_save_btn">Modifikasyonu Kaydet</string>
     <string name="mods_delete_btn">Modifikasyonu Sil</string>

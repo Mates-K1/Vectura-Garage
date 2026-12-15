@@ -533,6 +533,7 @@
     <string name="mods_desc_label">Opis / Uwagi</string>
     <string name="mods_date_label">Data montażu</string>
     <string name="mods_cost_label">Koszt (Opcjonalnie)</string>
+    <string name="mods_part_number_label">Nr części</string>
     <string name="mods_url_label">Link do produktu / URL (Opcjonalnie)</string>
     <string name="mods_save_btn">Zapisz modyfikację</string>
     <string name="mods_delete_btn">Usuń modyfikację</string>

@@ -60,6 +60,7 @@ import androidx.compose.material.icons.filled.Handyman
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
@@ -146,6 +147,7 @@ fun ModsScreen(
         onDateChanged = viewModel::onDateChanged,
         onCostChanged = viewModel::onCostChanged,
         onProductUrlChanged = viewModel::onProductUrlChanged,
+        onPartNumberChanged = viewModel::onPartNumberChanged,
         onImagesPicked = viewModel::onImagesPicked,
         onReplaceImagePicked = viewModel::onReplaceImagePicked,
         onRemovePhoto = viewModel::onRemovePhoto,
@@ -171,6 +173,7 @@ private fun ModsContent(
     onDateChanged: (Long) -> Unit,
     onCostChanged: (String) -> Unit,
     onProductUrlChanged: (String) -> Unit,
+    onPartNumberChanged: (String) -> Unit,
     onImagesPicked: (List<Uri>) -> Unit,
     onReplaceImagePicked: (Int, Uri) -> Unit,
     onRemovePhoto: (Int) -> Unit,
@@ -285,6 +288,7 @@ private fun ModsContent(
             onDateChanged = onDateChanged,
             onCostChanged = onCostChanged,
             onProductUrlChanged = onProductUrlChanged,
+            onPartNumberChanged = onPartNumberChanged,
             onImagesPicked = onImagesPicked,
             onReplaceImagePicked = onReplaceImagePicked,
             onRemovePhoto = onRemovePhoto,
@@ -454,6 +458,16 @@ private fun ModGridCard(
                     color = MaterialTheme.colorScheme.outline,
                 )
 
+                if (mod.partNumber.isNotBlank()) {
+                    Text(
+                        text = "#${mod.partNumber}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+
                 Spacer(modifier = Modifier.height(6.dp))
 
                 AssistChip(
@@ -594,6 +608,13 @@ private fun ModCard(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.outline,
                             )
+                            if (mod.partNumber.isNotBlank()) {
+                                Text(
+                                    text = "#${mod.partNumber}",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
 
@@ -651,6 +672,7 @@ private fun AddEditModSheet(
     onDateChanged: (Long) -> Unit,
     onCostChanged: (String) -> Unit,
     onProductUrlChanged: (String) -> Unit,
+    onPartNumberChanged: (String) -> Unit,
     onImagesPicked: (List<Uri>) -> Unit,
     onReplaceImagePicked: (Int, Uri) -> Unit,
     onRemovePhoto: (Int) -> Unit,
@@ -946,6 +968,15 @@ private fun AddEditModSheet(
             )
 
             OutlinedTextField(
+                value = uiState.partNumber,
+                onValueChange = onPartNumberChanged,
+                label = { Text(stringResource(R.string.mods_part_number_label)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters),
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            OutlinedTextField(
                 value = uiState.productUrl,
                 onValueChange = onProductUrlChanged,
                 label = { Text(stringResource(R.string.mods_url_label)) },
@@ -1077,6 +1108,7 @@ private fun ViewModSheet(
     val costLabel = stringResource(R.string.common_cost)
     val dateLabel = stringResource(R.string.mods_date_label)
     val linkLabel = stringResource(R.string.mods_product_link)
+    val partNumberLabel = stringResource(R.string.mods_part_number_label)
     val descriptionLabel = stringResource(R.string.mods_desc_label)
 
     val imageFiles = remember(mod.imageUris) {
@@ -1227,6 +1259,26 @@ private fun ViewModSheet(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+
+            if (mod.partNumber.isNotBlank()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.clickable { copyToClipboard(partNumberLabel, mod.partNumber) },
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Tag,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.outline,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Text(
+                        text = "$partNumberLabel: ${mod.partNumber}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
 
             if (mod.productUrl.isNotBlank()) {
@@ -1392,6 +1444,7 @@ private fun ModsScreenPreview() {
             onDateChanged = {},
             onCostChanged = {},
             onProductUrlChanged = {},
+            onPartNumberChanged = {},
             onImagesPicked = {},
             onReplaceImagePicked = { _, _ -> },
             onRemovePhoto = {},

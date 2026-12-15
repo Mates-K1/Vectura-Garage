@@ -530,6 +530,7 @@
     <string name="mods_desc_label">تفصیل / نوٹس</string>
     <string name="mods_date_label">تنصیب کی تاریخ</string>
     <string name="mods_cost_label">لاگت (اختیاری)</string>
+    <string name="mods_part_number_label">پارٹ نمبر</string>
     <string name="mods_url_label">پروڈکٹ لنک / URL (اختیاری)</string>
     <string name="mods_save_btn">ترمیم محفوظ کریں</string>
     <string name="mods_delete_btn">ترمیم حذف کریں</string>

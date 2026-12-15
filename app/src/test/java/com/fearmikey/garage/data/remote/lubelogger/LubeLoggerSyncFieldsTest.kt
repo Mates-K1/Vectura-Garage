@@ -247,6 +247,51 @@ class LubeLoggerSyncFieldsTest {
         assertEquals("https://example.com/new", legacy.copy(files = listOf(attachment, link)).toModificationRecord(1)!!.productUrl)
     }
 
+    @Test
+    fun `upgrade part number round-trips in its own extra field`() {
+        val server = LubeLoggerUpgradeRecordDto(
+            id = 4, date = "2025-03-01", description = "Exhaust", extraFields = listOf(userField),
+        )
+        val mod = ModificationRecord(
+            vehicleId = 1, title = "Exhaust", category = ModificationCategory.EXHAUST, description = "",
+            date = day, partNumber = " 140842 ", lubeLoggerId = 4,
+        )
+
+        val dto = mod.toLubeLoggerUpgradeDto(42, remote = server)
+        assertEquals(listOf("Shop", "Garage Category", "Garage Part Number"), dto.extraFields!!.map { it.name })
+        assertEquals("140842", dto.extraFields!!.last().value)
+
+        val pulled = dto.toModificationRecord(1)!!
+        assertEquals("140842", pulled.partNumber)
+        assertEquals(mod.syncFingerprint(), pulled.syncFingerprint())
+
+        // Clearing it in Garage removes the field on the next push.
+        val cleared = mod.copy(partNumber = "").toLubeLoggerUpgradeDto(42, remote = dto)
+        assertEquals(listOf("Shop", "Garage Category"), cleared.extraFields!!.map { it.name })
+    }
+
+    @Test
+    fun `upgrade without a part number keeps its old sync hash`() {
+        val mod = ModificationRecord(
+            vehicleId = 1, title = "Exhaust", category = ModificationCategory.EXHAUST, description = "",
+            date = day, cost = 900.0, productUrl = "https://example.com/borla",
+        )
+        assertEquals("2025-03-01|Exhaust||900.00|EXHAUST|https://example.com/borla", mod.syncFingerprint())
+        assertEquals("${mod.syncFingerprint()}|part:PN-1", mod.copy(partNumber = "PN-1").syncFingerprint())
+    }
+
+    @Test
+    fun `never-synced mod keeps its part number when the server record has none`() {
+        val server = LubeLoggerUpgradeRecordDto(id = 4, date = "2025-03-01", description = "Exhaust")
+        val local = ModificationRecord(
+            vehicleId = 1, title = "Exhaust", category = ModificationCategory.EXHAUST, description = "",
+            date = day, partNumber = "PN-1",
+        )
+        assertEquals("PN-1", server.toModificationRecord(1, existing = local)!!.partNumber)
+        // Once linked, the server's state wins: no field means the part number was cleared there.
+        assertEquals("", server.toModificationRecord(1, existing = local.copy(lubeLoggerId = 4))!!.partNumber)
+    }
+
     // --- Notes ------------------------------------------------------------------------------
 
     @Test

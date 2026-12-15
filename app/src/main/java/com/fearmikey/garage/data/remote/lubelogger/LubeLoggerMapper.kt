@@ -74,11 +74,13 @@ private const val FIELD_CHARGING_LOCATION = "Garage Charging Location"
 /** Estimated range at 100% charge, in the server's distance unit. */
 private const val FIELD_RANGE_AT_FULL = "Garage Range at 100%"
 private const val FIELD_PRODUCT_URL = "Garage Product URL"
+/** LubeLogger upgrades have no part number field (supplies do), so mods carry theirs in this one. */
+private const val FIELD_PART_NUMBER = "Garage Part Number"
 
 private val MAINTENANCE_FIELDS = listOf(FIELD_CATEGORY, FIELD_TASK, FIELD_DEFERRED, FIELD_DEFER_DISTANCE, FIELD_DEFER_MONTHS)
 private val FUEL_FIELDS = listOf(FIELD_FUEL_GRADE)
 private val CHARGING_FIELDS = listOf(FIELD_CHARGER, FIELD_CHARGING_LOCATION, FIELD_RANGE_AT_FULL)
-private val UPGRADE_FIELDS = listOf(FIELD_CATEGORY, FIELD_PRODUCT_URL)
+private val UPGRADE_FIELDS = listOf(FIELD_CATEGORY, FIELD_PRODUCT_URL, FIELD_PART_NUMBER)
 
 private fun garageField(name: String, value: String) = LubeLoggerExtraFieldDto(name = name, value = value)
 
@@ -533,7 +535,11 @@ fun ModificationRecord.toLubeLoggerUpgradeDto(
     // The category field is always sent: it also marks the record as using title/notes. The
     // product link is sent as a LubeLogger link (see withProductLink); the "Garage Product URL"
     // field older versions used stays in UPGRADE_FIELDS so this push removes it.
-    val garageFields = listOf(garageField(FIELD_CATEGORY, category.name))
+    // The part number field is sent only when set; listing it in UPGRADE_FIELDS removes it once cleared.
+    val garageFields = listOfNotNull(
+        garageField(FIELD_CATEGORY, category.name),
+        partNumber.trim().takeIf { it.isNotEmpty() }?.let { garageField(FIELD_PART_NUMBER, it) },
+    )
 
     return LubeLoggerUpgradeRecordDto(
         vehicleId = lubeLoggerVehicleId,
@@ -587,6 +593,9 @@ fun LubeLoggerUpgradeRecordDto.toModificationRecord(localVehicleId: Long, existi
         // A link added in LubeLogger wins over the extra field older Garage versions pushed.
         productUrl = files.firstLinkUrl() ?: extraFields.fieldValue(FIELD_PRODUCT_URL)
             ?: unsyncedLink(existing?.lubeLoggerId, existing?.productUrl),
+        // A never-synced mod keeps its own part number when the server record has none.
+        partNumber = extraFields.fieldValue(FIELD_PART_NUMBER)
+            ?: existing?.partNumber?.takeIf { existing.lubeLoggerId == null }.orEmpty(),
     )
 }
 
@@ -826,8 +835,14 @@ fun MaintenanceRecord.syncFingerprint(lubeLoggerUnitSystem: String = "imperial")
 
 fun ModificationRecord.syncFingerprint(): String {
     val base = "${formatDate(date)}|${title.trim()}|${description.trim()}|${"%.2f".format(Locale.US, cost)}"
-    if (category == ModificationCategory.OTHER && productUrl.isBlank()) return base
-    return "$base|${category.name}|${productUrl.trim()}"
+    val withFields = if (category == ModificationCategory.OTHER && productUrl.isBlank()) {
+        base
+    } else {
+        "$base|${category.name}|${productUrl.trim()}"
+    }
+    // Part numbers synced later (Vectura-Garage-Server#45): only appended when set, so older hashes stay valid.
+    val part = partNumber.trim()
+    return if (part.isEmpty()) withFields else "$withFields|part:$part"
 }
 
 fun SupplyRecord.syncFingerprint(): String {

@@ -527,6 +527,7 @@
     <string name="mods_desc_label">Beschreibung / Notizen</string>
     <string name="mods_date_label">Einbaudatum</string>
     <string name="mods_cost_label">Kosten (Optional)</string>
+    <string name="mods_part_number_label">Teilenummer</string>
     <string name="mods_url_label">Produktlink / URL (Optional)</string>
     <string name="mods_save_btn">Umbau speichern</string>
     <string name="mods_delete_btn">Umbau löschen</string>

@@ -527,6 +527,7 @@
     <string name="mods_desc_label">Beschrijving / Opmerkingen</string>
     <string name="mods_date_label">Montagedatum</string>
     <string name="mods_cost_label">Kosten (Optioneel)</string>
+    <string name="mods_part_number_label">Onderdeelnummer</string>
     <string name="mods_url_label">Productlink / URL (Optioneel)</string>
     <string name="mods_save_btn">Aanpassing opslaan</string>
     <string name="mods_delete_btn">Aanpassing verwijderen</string>

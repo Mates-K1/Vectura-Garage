@@ -536,6 +536,7 @@
     <string name="mods_desc_label">Popis / poznámky</string>
     <string name="mods_date_label">Datum instalace</string>
     <string name="mods_cost_label">Cena (nepovinné)</string>
+    <string name="mods_part_number_label">Číslo dílu</string>
     <string name="mods_url_label">Odkaz na produkt / URL (nepovinné)</string>
     <string name="mods_save_btn">Uložit úpravu</string>
     <string name="mods_delete_btn">Smazat úpravu</string>
