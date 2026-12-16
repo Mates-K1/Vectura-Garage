@@ -55,6 +55,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -426,7 +427,7 @@ private fun EditSpecsSheet(
 
 /**
  * Grouped quick-add chips for common custom specs (issue #116): e-scooter/e-bike/motorcycle details
- * the standard fields don't cover. Presets already added (same label) are hidden.
+ * the standard fields don't cover. Presets already added (same label, in any app language) are hidden.
  */
 @Composable
 private fun SpecPresetSuggestions(
@@ -435,8 +436,11 @@ private fun SpecPresetSuggestions(
     onAdd: (String) -> Unit,
 ) {
     var expanded by rememberSaveable { mutableStateOf(expandedByDefault) }
+    val context = LocalContext.current
+    val translations = remember(context) { SpecPresets.translations(context) }
     val groups = SpecPresets.groups.map { group ->
-        stringResource(group.titleRes) to SpecPresets.missing(group.labelRes.map { stringResource(it) }, existing)
+        val presets = group.labelRes.map { SpecPresets.Preset(stringResource(it), translations[it].orEmpty()) }
+        stringResource(group.titleRes) to SpecPresets.missingPresets(presets, existing)
     }.filter { it.second.isNotEmpty() }
     if (groups.isEmpty()) return
 
