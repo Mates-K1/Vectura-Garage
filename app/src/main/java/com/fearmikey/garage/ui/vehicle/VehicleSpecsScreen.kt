@@ -1,7 +1,13 @@
 package com.fearmikey.garage.ui.vehicle
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -70,6 +76,7 @@ fun VehicleSpecsScreen(
     val specs by viewModel.specs.collectAsStateWithLifecycle()
     val unitSystem by viewModel.unitSystem.collectAsStateWithLifecycle()
     val isMotorcycle by viewModel.isMotorcycle.collectAsStateWithLifecycle()
+    val isElectric by viewModel.isElectric.collectAsStateWithLifecycle()
     var showEditor by rememberSaveable { mutableStateOf(false) }
 
     VehicleSpecsContent(
@@ -84,6 +91,7 @@ fun VehicleSpecsScreen(
             initial = specs ?: VehicleSpecs(vehicleId = viewModel.vehicleId),
             unitSystem = unitSystem,
             isMotorcycle = isMotorcycle,
+            isElectric = isElectric,
             onDismiss = { showEditor = false },
             onSave = {
                 viewModel.saveSpecs(it)
@@ -288,6 +296,7 @@ private fun EditSpecsSheet(
     initial: VehicleSpecs,
     unitSystem: UnitSystem,
     isMotorcycle: Boolean,
+    isElectric: Boolean,
     onDismiss: () -> Unit,
     onSave: (VehicleSpecs) -> Unit,
 ) {
@@ -395,6 +404,12 @@ private fun EditSpecsSheet(
                 Text(stringResource(R.string.specs_add_custom), modifier = Modifier.padding(start = 8.dp))
             }
 
+            SpecPresetSuggestions(
+                existing = draft.customSpecs,
+                expandedByDefault = SpecPresets.expandedByDefault(isMotorcycle, isElectric),
+                onAdd = { label -> draft = draft.copy(customSpecs = SpecPresets.add(draft.customSpecs, label)) },
+            )
+
             Spacer(Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -404,6 +419,58 @@ private fun EditSpecsSheet(
                 Button(onClick = {
                     onSave(draft.copy(displacementL = draft.displacementL?.let { SpecUnits.displacementFromInput(it, isMotorcycle) }))
                 }) { Text(stringResource(R.string.specs_save)) }
+            }
+        }
+    }
+}
+
+/**
+ * Grouped quick-add chips for common custom specs (issue #116): e-scooter/e-bike/motorcycle details
+ * the standard fields don't cover. Presets already added (same label) are hidden.
+ */
+@Composable
+private fun SpecPresetSuggestions(
+    existing: List<CustomSpec>,
+    expandedByDefault: Boolean,
+    onAdd: (String) -> Unit,
+) {
+    var expanded by rememberSaveable { mutableStateOf(expandedByDefault) }
+    val groups = SpecPresets.groups.map { group ->
+        stringResource(group.titleRes) to SpecPresets.missing(group.labelRes.map { stringResource(it) }, existing)
+    }.filter { it.second.isNotEmpty() }
+    if (groups.isEmpty()) return
+
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(R.string.spec_presets_title),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f),
+        )
+        TextButton(onClick = { expanded = !expanded }) {
+            Text(stringResource(if (expanded) R.string.spec_presets_hide else R.string.spec_presets_show))
+        }
+    }
+    if (!expanded) return
+    Text(
+        stringResource(R.string.spec_presets_hint),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    groups.forEach { (title, labels) ->
+        Text(title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            labels.forEach { label ->
+                val addDescription = stringResource(R.string.spec_preset_add, label)
+                AssistChip(
+                    onClick = { onAdd(label) },
+                    label = { Text(label) },
+                    leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) },
+                    modifier = Modifier.semantics { contentDescription = addDescription },
+                )
             }
         }
     }

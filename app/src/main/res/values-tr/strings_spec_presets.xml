@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Specs editor quick-add presets (issue #116). Stored rows keep the label text shown when added. -->
+    <string name="spec_presets_title">Hızlı ekle</string>
+    <string name="spec_presets_hint">Bir öneriye dokunarak onu özel özellik olarak ekleyin, ardından değeri girin.</string>
+    <string name="spec_presets_show">Önerileri göster</string>
+    <string name="spec_presets_hide">Önerileri gizle</string>
+    <string name="spec_preset_add">%1$s ekle</string>
+    <string name="spec_preset_group_motor">Motor ve aktarma</string>
+    <string name="spec_preset_group_wheels">Lastikler, frenler ve süspansiyon</string>
+    <string name="spec_preset_group_battery">Batarya</string>
+    <string name="spec_preset_group_other">Diğer</string>
+    <string name="spec_preset_motor_count">Motor sayısı</string>
+    <string name="spec_preset_nominal_power">Nominal güç (W)</string>
+    <string name="spec_preset_peak_power">Tepe güç (W)</string>
+    <string name="spec_preset_top_speed">Azami hız</string>
+    <string name="spec_preset_motor_serial">Motor seri numarası</string>
+    <string name="spec_preset_controller_serial">Kontrolcü seri numarası</string>
+    <string name="spec_preset_display_serial">Ekran seri numarası</string>
+    <string name="spec_preset_tire_type">Lastik tipi</string>
+    <string name="spec_preset_tire_size">Lastik ölçüsü</string>
+    <string name="spec_preset_brake_type">Fren tipi</string>
+    <string name="spec_preset_brake_count">Fren sayısı</string>
+    <string name="spec_preset_suspension_type">Süspansiyon tipi</string>
+    <string name="spec_preset_suspension_size">Süspansiyon ölçüsü</string>
+    <string name="spec_preset_nominal_voltage">Nominal gerilim (V)</string>
+    <string name="spec_preset_max_voltage">Azami gerilim (V)</string>
+    <string name="spec_preset_capacity">Kapasite (Ah)</string>
+    <string name="spec_preset_charge_time">Şarj süresi</string>
+    <string name="spec_preset_range">Menzil</string>
+    <string name="spec_preset_dimensions">Boyutlar</string>
+    <string name="spec_preset_recommended_load">Önerilen yük</string>
+    <string name="spec_preset_max_load">Azami yük</string>
+    <string name="spec_preset_water_resistance">Suya dayanıklılık (IP sınıfı)</string>
+</resources>

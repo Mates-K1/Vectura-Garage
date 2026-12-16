@@ -12,6 +12,7 @@ import com.fearmikey.garage.ui.util.UnitSystem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -35,6 +36,11 @@ class VehicleSpecsViewModel @Inject constructor(
     val isMotorcycle: StateFlow<Boolean> = vehicleRepository.getVehicleById(vehicleId)
         .map { it?.isMotorcycle == true }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    /** EVs (and motorcycles) open the Specs editor with the quick-add presets expanded (issue #116). */
+    val isElectric: StateFlow<Boolean> = combine(vehicleRepository.getVehicleById(vehicleId), specs) { vehicle, specs ->
+        specs?.isEvOrPhev() == true || vehicle?.isPureEv(specs) == true
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     /** Persists user-edited specs; blank fields are stored as null so they stay hidden. */
     fun saveSpecs(edited: VehicleSpecs) {
