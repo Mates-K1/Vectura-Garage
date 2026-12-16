@@ -1,3 +1,23 @@
+## [1.7.0] - 2026-12-16
+
+### Added
+
+* **Notes on Fill-Ups:** Fill-ups have an optional Notes field in the add/edit sheet, shown (up to 3 lines) in the fuel list. Notes sync both ways with LubeLogger's gas record notes and with Vectura Garage Server, are in backups, and are read from Spritmonitor, Fuelly and Fuelio imports (generic CSV files get a Notes column) (#103, DB v45 → v46).
+* **Part Numbers on Mods:** Modifications have a Part # field like supplies. It shows on the mod cards and the detail sheet (copyable), leads the description in the seller report's mods table, syncs with Vectura Garage Server and with LubeLogger (in a "Garage Part Number" extra field), and is in backups (DB v46 → v47).
+* **Quick-Add Specs:** The Specs editor has a Quick add section with common specs grouped by motor & drivetrain; tires, brakes & suspension; battery; and other. Tap one to add it as a custom spec row with a translated label, then fill in the value. Specs you already have are hidden, even if you added them in another app language. It's open by default for motorcycles and EVs, behind a toggle for other vehicles (#116).
+
+### Fixed
+
+* **Odometer Readings Out of Order:** Maintenance, fill-up and charging forms, and the Timeline odometer dialog, now warn when a reading doesn't fit the timeline by date (higher than a later-dated record, or lower than an earlier one) and ask "Save anyway" before saving. Backdated entries that fit, same-day readings and unchanged edits aren't flagged (#118). <!-- whatsnew: headline -->
+* **Mileage Reimbursement Rate Not Saved:** Changing the mileage reimbursement rate in Settings now sticks (#104).
+* **Default Tabs from Setup Not Saved:** The vehicle tabs chosen in the setup guide are now kept as the default for new vehicles (#107).
+* **Custom Schedule Rules Shown Twice:** A custom or edited rule that has a card on the Schedule tab is no longer listed again under "Your custom rules". The card shows a Custom badge and the rule's interval, with Reset to default for an edited built-in rule (#102).
+* **Translated Task Names When Editing a Rule:** The Schedule rule editor shows task names and notes in your language instead of switching back to English, and saving them unchanged keeps schedule matching and LubeLogger sync working (#110).
+* **Remaining Untranslated Text:** Onboarding palette names (which now wrap instead of being cut off), the charger speed in charging trend details, untitled Cost of Ownership entries and the Developer Favorites category headers are translated in every language, and a few German and Russian strings were corrected (#111).
+* **Cents in Money Fields:** Editing a service record or fill-up shows its cost with two decimals in your language (25.00, 52,80 in German) instead of 25.0.
+* **Log Now / Ignore Buttons:** On Schedule cards, when the translated buttons don't fit next to the status chip (Polish, German), they move below it instead of wrapping their text.
+* **Fuel Grades from Imports:** Fill-ups whose grade was stored as a name such as "Premium" (CSV imports, other tools) now open with that grade selected and its translated label, instead of "Other" with the word in the custom field.
+
 ## [1.6.1] - 2026-12-13
 
 ### Added

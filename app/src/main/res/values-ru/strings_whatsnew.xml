@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Версия %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Более ранние обновления (%1$s) — в разделе «%2$s».</string>
+    <!-- whatsnew:begin 1.7.0 -->
+    <string name="whats_new_170_notes_title">Заметки к заправкам</string>
+    <string name="whats_new_170_notes_desc">Добавляйте заметку к любой заправке. Заметки видны в списке топлива и синхронизируются с LubeLogger.</string>
+    <string name="whats_new_170_part_title">Номера деталей у доработок</string>
+    <string name="whats_new_170_part_desc">У доработок есть поле «Номер детали», которое видно на карточках и в отчёте для продажи.</string>
+    <string name="whats_new_170_quickadd_title">Быстрое добавление характеристик</string>
+    <string name="whats_new_170_quickadd_desc">Добавляйте типичные характеристики, например размер шин, одним нажатием в редакторе.</string>
+    <string name="whats_new_170_odometer_title">Проверка порядка пробега</string>
+    <string name="whats_new_170_odometer_desc">Показание, которое по дате не вписывается в хронологию, теперь требует подтверждения перед сохранением.</string>
+    <!-- whatsnew:end 1.7.0 -->
     <!-- whatsnew:begin 1.6.1 -->
     <string name="whats_new_161_scan_title">Подключение по QR-коду</string>
     <string name="whats_new_161_scan_desc">Настройте синхронизацию с Vectura Garage Server, отсканировав QR-код, который показывает ваш сервер.</string>

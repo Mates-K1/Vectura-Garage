@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">版本 %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">更早的更新（%1$s）请见“%2$s”。</string>
+    <!-- whatsnew:begin 1.7.0 -->
+    <string name="whats_new_170_notes_title">加油记录备注</string>
+    <string name="whats_new_170_notes_desc">可为任意加油记录添加备注。备注显示在燃油列表中，并与 LubeLogger 同步。</string>
+    <string name="whats_new_170_part_title">改装零件号</string>
+    <string name="whats_new_170_part_desc">改装项目新增零件号字段，显示在卡片和出售报告中。</string>
+    <string name="whats_new_170_quickadd_title">快速添加规格</string>
+    <string name="whats_new_170_quickadd_desc">在规格编辑器中一键添加轮胎尺寸等常用规格。</string>
+    <string name="whats_new_170_odometer_title">里程顺序检查</string>
+    <string name="whats_new_170_odometer_desc">按日期与时间线不符的里程读数，现在保存前会请求确认。</string>
+    <!-- whatsnew:end 1.7.0 -->
     <!-- whatsnew:begin 1.6.1 -->
     <string name="whats_new_161_scan_title">扫码连接</string>
     <string name="whats_new_161_scan_desc">扫描服务器显示的二维码，即可设置与 Vectura Garage Server 的同步。</string>

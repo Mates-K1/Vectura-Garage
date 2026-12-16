@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Verze %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Starší aktualizace (%1$s) najdete pod „%2$s“.</string>
+    <!-- whatsnew:begin 1.7.0 -->
+    <string name="whats_new_170_notes_title">Poznámky k tankování</string>
+    <string name="whats_new_170_notes_desc">Ke každému tankování můžete přidat poznámku. Zobrazí se v seznamu paliva a synchronizuje se s LubeLoggerem.</string>
+    <string name="whats_new_170_part_title">Čísla dílů u úprav</string>
+    <string name="whats_new_170_part_desc">Úpravy mají pole Číslo dílu, zobrazené na jejich kartách a v prodejní zprávě.</string>
+    <string name="whats_new_170_quickadd_title">Rychlé přidání specifikací</string>
+    <string name="whats_new_170_quickadd_desc">V editoru specifikací přidáte běžné údaje, jako je rozměr pneumatik, jedním klepnutím.</string>
+    <string name="whats_new_170_odometer_title">Kontrola pořadí tachometru</string>
+    <string name="whats_new_170_odometer_desc">Stav, který podle data nezapadá do časové osy, se nyní před uložením potvrzuje.</string>
+    <!-- whatsnew:end 1.7.0 -->
     <!-- whatsnew:begin 1.6.1 -->
     <string name="whats_new_161_scan_title">Připojení naskenováním</string>
     <string name="whats_new_161_scan_desc">Nastavte synchronizaci s Vectura Garage Server naskenováním QR kódu, který zobrazí váš server.</string>

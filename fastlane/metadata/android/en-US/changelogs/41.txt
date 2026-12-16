@@ -1,0 +1,6 @@
+• Notes on fill-ups (sync with LubeLogger, read from imports)
+• Part numbers on mods
+• Quick-add common specs in the Specs editor
+• Warning when an odometer reading is out of order by date
+• Fixed: mileage reimbursement rate and setup tab choices not saved
+• Fixed: custom schedule rules shown twice, untranslated text, cents in cost fields, imported fuel grades

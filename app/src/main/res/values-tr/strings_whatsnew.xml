@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Sürüm %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Önceki güncellemeler (%1$s) “%2$s” altında.</string>
+    <!-- whatsnew:begin 1.7.0 -->
+    <string name="whats_new_170_notes_title">Yakıt alımlarına notlar</string>
+    <string name="whats_new_170_notes_desc">Her yakıt alımına not ekleyin. Notlar yakıt listesinde görünür ve LubeLogger ile eşitlenir.</string>
+    <string name="whats_new_170_part_title">Modlarda parça numarası</string>
+    <string name="whats_new_170_part_desc">Modların artık kartlarında ve satış raporunda görünen bir Parça no alanı var.</string>
+    <string name="whats_new_170_quickadd_title">Hızlı özellik ekleme</string>
+    <string name="whats_new_170_quickadd_desc">Lastik ölçüsü gibi yaygın özellikleri özellik düzenleyicide tek dokunuşla ekleyin.</string>
+    <string name="whats_new_170_odometer_title">Kilometre sırası kontrolü</string>
+    <string name="whats_new_170_odometer_desc">Tarihe göre zaman çizelgesine uymayan bir okuma artık kaydedilmeden önce onay ister.</string>
+    <!-- whatsnew:end 1.7.0 -->
     <!-- whatsnew:begin 1.6.1 -->
     <string name="whats_new_161_scan_title">Tarayarak bağlanın</string>
     <string name="whats_new_161_scan_desc">Sunucunuzun gösterdiği QR kodunu tarayarak Vectura Garage Server eşitlemesini kurun.</string>

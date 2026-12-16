@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Version %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Earlier updates (%1$s) are under “%2$s”.</string>
+    <!-- whatsnew:begin 1.7.0 -->
+    <string name="whats_new_170_notes_title">Notes on fill-ups</string>
+    <string name="whats_new_170_notes_desc">Add a note to any fill-up. Notes show in the fuel list and sync with LubeLogger.</string>
+    <string name="whats_new_170_part_title">Part numbers on mods</string>
+    <string name="whats_new_170_part_desc">Mods have a Part # field, shown on their cards and in the seller report.</string>
+    <string name="whats_new_170_quickadd_title">Quick-add specs</string>
+    <string name="whats_new_170_quickadd_desc">Add common specs such as tire size with one tap in the Specs editor.</string>
+    <string name="whats_new_170_odometer_title">Odometer order check</string>
+    <string name="whats_new_170_odometer_desc">A reading that doesn\'t fit the timeline by date now asks before it is saved.</string>
+    <!-- whatsnew:end 1.7.0 -->
     <!-- whatsnew:begin 1.6.1 -->
     <string name="whats_new_161_scan_title">Scan to connect</string>
     <string name="whats_new_161_scan_desc">Set up Vectura Garage Server sync by scanning the QR code your server shows.</string>
