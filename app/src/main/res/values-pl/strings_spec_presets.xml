@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Specs editor quick-add presets (issue #116). Stored rows keep the label text shown when added. -->
+    <string name="spec_presets_title">Szybkie dodawanie</string>
+    <string name="spec_presets_hint">Dotknij sugestii, aby dodać ją jako własną pozycję, a potem wpisz wartość.</string>
+    <string name="spec_presets_show">Pokaż sugestie</string>
+    <string name="spec_presets_hide">Ukryj sugestie</string>
+    <string name="spec_preset_add">Dodaj %1$s</string>
+    <string name="spec_preset_group_motor">Silnik i napęd</string>
+    <string name="spec_preset_group_wheels">Opony, hamulce i zawieszenie</string>
+    <string name="spec_preset_group_battery">Akumulator</string>
+    <string name="spec_preset_group_other">Inne</string>
+    <string name="spec_preset_motor_count">Liczba silników</string>
+    <string name="spec_preset_nominal_power">Moc znamionowa (W)</string>
+    <string name="spec_preset_peak_power">Moc szczytowa (W)</string>
+    <string name="spec_preset_top_speed">Prędkość maksymalna</string>
+    <string name="spec_preset_motor_serial">Numer seryjny silnika</string>
+    <string name="spec_preset_controller_serial">Numer seryjny sterownika</string>
+    <string name="spec_preset_display_serial">Numer seryjny wyświetlacza</string>
+    <string name="spec_preset_tire_type">Typ opon</string>
+    <string name="spec_preset_tire_size">Rozmiar opon</string>
+    <string name="spec_preset_brake_type">Typ hamulców</string>
+    <string name="spec_preset_brake_count">Liczba hamulców</string>
+    <string name="spec_preset_suspension_type">Typ zawieszenia</string>
+    <string name="spec_preset_suspension_size">Rozmiar zawieszenia</string>
+    <string name="spec_preset_nominal_voltage">Napięcie znamionowe (V)</string>
+    <string name="spec_preset_max_voltage">Napięcie maksymalne (V)</string>
+    <string name="spec_preset_capacity">Pojemność (Ah)</string>
+    <string name="spec_preset_charge_time">Czas ładowania</string>
+    <string name="spec_preset_range">Zasięg</string>
+    <string name="spec_preset_dimensions">Wymiary</string>
+    <string name="spec_preset_recommended_load">Zalecane obciążenie</string>
+    <string name="spec_preset_max_load">Maksymalne obciążenie</string>
+    <string name="spec_preset_water_resistance">Wodoodporność (stopień IP)</string>
+</resources>

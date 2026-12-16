@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Specs editor quick-add presets (issue #116). Stored rows keep the label text shown when added. -->
+    <string name="spec_presets_title">Añadir rápido</string>
+    <string name="spec_presets_hint">Toca una sugerencia para añadirla como especificación personalizada y luego rellena el valor.</string>
+    <string name="spec_presets_show">Mostrar sugerencias</string>
+    <string name="spec_presets_hide">Ocultar sugerencias</string>
+    <string name="spec_preset_add">Añadir %1$s</string>
+    <string name="spec_preset_group_motor">Motor y transmisión</string>
+    <string name="spec_preset_group_wheels">Neumáticos, frenos y suspensión</string>
+    <string name="spec_preset_group_battery">Batería</string>
+    <string name="spec_preset_group_other">Otros</string>
+    <string name="spec_preset_motor_count">Número de motores</string>
+    <string name="spec_preset_nominal_power">Potencia nominal (W)</string>
+    <string name="spec_preset_peak_power">Potencia máxima (W)</string>
+    <string name="spec_preset_top_speed">Velocidad máxima</string>
+    <string name="spec_preset_motor_serial">Número de serie del motor</string>
+    <string name="spec_preset_controller_serial">Número de serie del controlador</string>
+    <string name="spec_preset_display_serial">Número de serie de la pantalla</string>
+    <string name="spec_preset_tire_type">Tipo de neumático</string>
+    <string name="spec_preset_tire_size">Tamaño del neumático</string>
+    <string name="spec_preset_brake_type">Tipo de freno</string>
+    <string name="spec_preset_brake_count">Número de frenos</string>
+    <string name="spec_preset_suspension_type">Tipo de suspensión</string>
+    <string name="spec_preset_suspension_size">Tamaño de la suspensión</string>
+    <string name="spec_preset_nominal_voltage">Tensión nominal (V)</string>
+    <string name="spec_preset_max_voltage">Tensión máxima (V)</string>
+    <string name="spec_preset_capacity">Capacidad (Ah)</string>
+    <string name="spec_preset_charge_time">Tiempo de carga</string>
+    <string name="spec_preset_range">Autonomía</string>
+    <string name="spec_preset_dimensions">Dimensiones</string>
+    <string name="spec_preset_recommended_load">Carga recomendada</string>
+    <string name="spec_preset_max_load">Carga máxima</string>
+    <string name="spec_preset_water_resistance">Resistencia al agua (clasificación IP)</string>
+</resources>

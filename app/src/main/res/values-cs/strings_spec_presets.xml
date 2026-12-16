@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Specs editor quick-add presets (issue #116). Stored rows keep the label text shown when added. -->
+    <string name="spec_presets_title">Rychlé přidání</string>
+    <string name="spec_presets_hint">Klepnutím na návrh jej přidáte jako vlastní parametr, pak vyplňte hodnotu.</string>
+    <string name="spec_presets_show">Zobrazit návrhy</string>
+    <string name="spec_presets_hide">Skrýt návrhy</string>
+    <string name="spec_preset_add">Přidat %1$s</string>
+    <string name="spec_preset_group_motor">Motor a pohon</string>
+    <string name="spec_preset_group_wheels">Pneumatiky, brzdy a odpružení</string>
+    <string name="spec_preset_group_battery">Baterie</string>
+    <string name="spec_preset_group_other">Ostatní</string>
+    <string name="spec_preset_motor_count">Počet motorů</string>
+    <string name="spec_preset_nominal_power">Jmenovitý výkon (W)</string>
+    <string name="spec_preset_peak_power">Špičkový výkon (W)</string>
+    <string name="spec_preset_top_speed">Maximální rychlost</string>
+    <string name="spec_preset_motor_serial">Sériové číslo motoru</string>
+    <string name="spec_preset_controller_serial">Sériové číslo řídicí jednotky</string>
+    <string name="spec_preset_display_serial">Sériové číslo displeje</string>
+    <string name="spec_preset_tire_type">Typ pneumatik</string>
+    <string name="spec_preset_tire_size">Rozměr pneumatik</string>
+    <string name="spec_preset_brake_type">Typ brzd</string>
+    <string name="spec_preset_brake_count">Počet brzd</string>
+    <string name="spec_preset_suspension_type">Typ odpružení</string>
+    <string name="spec_preset_suspension_size">Rozměr odpružení</string>
+    <string name="spec_preset_nominal_voltage">Jmenovité napětí (V)</string>
+    <string name="spec_preset_max_voltage">Maximální napětí (V)</string>
+    <string name="spec_preset_capacity">Kapacita (Ah)</string>
+    <string name="spec_preset_charge_time">Doba nabíjení</string>
+    <string name="spec_preset_range">Dojezd</string>
+    <string name="spec_preset_dimensions">Rozměry</string>
+    <string name="spec_preset_recommended_load">Doporučená nosnost</string>
+    <string name="spec_preset_max_load">Maximální nosnost</string>
+    <string name="spec_preset_water_resistance">Voděodolnost (krytí IP)</string>
+</resources>

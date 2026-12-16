@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Specs editor quick-add presets (issue #116). Stored rows keep the label text shown when added. -->
+    <string name="spec_presets_title">快速添加</string>
+    <string name="spec_presets_hint">点按建议即可将其添加为自定义规格，然后填写数值。</string>
+    <string name="spec_presets_show">显示建议</string>
+    <string name="spec_presets_hide">隐藏建议</string>
+    <string name="spec_preset_add">添加%1$s</string>
+    <string name="spec_preset_group_motor">电机与传动</string>
+    <string name="spec_preset_group_wheels">轮胎、刹车与悬挂</string>
+    <string name="spec_preset_group_battery">电池</string>
+    <string name="spec_preset_group_other">其他</string>
+    <string name="spec_preset_motor_count">电机数量</string>
+    <string name="spec_preset_nominal_power">额定功率 (W)</string>
+    <string name="spec_preset_peak_power">峰值功率 (W)</string>
+    <string name="spec_preset_top_speed">最高速度</string>
+    <string name="spec_preset_motor_serial">电机序列号</string>
+    <string name="spec_preset_controller_serial">控制器序列号</string>
+    <string name="spec_preset_display_serial">仪表序列号</string>
+    <string name="spec_preset_tire_type">轮胎类型</string>
+    <string name="spec_preset_tire_size">轮胎尺寸</string>
+    <string name="spec_preset_brake_type">刹车类型</string>
+    <string name="spec_preset_brake_count">刹车数量</string>
+    <string name="spec_preset_suspension_type">悬挂类型</string>
+    <string name="spec_preset_suspension_size">悬挂尺寸</string>
+    <string name="spec_preset_nominal_voltage">额定电压 (V)</string>
+    <string name="spec_preset_max_voltage">最高电压 (V)</string>
+    <string name="spec_preset_capacity">容量 (Ah)</string>
+    <string name="spec_preset_charge_time">充电时间</string>
+    <string name="spec_preset_range">续航里程</string>
+    <string name="spec_preset_dimensions">尺寸</string>
+    <string name="spec_preset_recommended_load">推荐载重</string>
+    <string name="spec_preset_max_load">最大载重</string>
+    <string name="spec_preset_water_resistance">防水等级 (IP)</string>
+</resources>

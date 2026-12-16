@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Specs editor quick-add presets (issue #116). Stored rows keep the label text shown when added. -->
+    <string name="spec_presets_title">فوری اضافہ</string>
+    <string name="spec_presets_hint">کسی تجویز پر ٹیپ کر کے اسے اپنی خصوصیت کے طور پر شامل کریں، پھر قدر درج کریں۔</string>
+    <string name="spec_presets_show">تجاویز دکھائیں</string>
+    <string name="spec_presets_hide">تجاویز چھپائیں</string>
+    <string name="spec_preset_add">%1$s شامل کریں</string>
+    <string name="spec_preset_group_motor">موٹر اور ڈرائیو ٹرین</string>
+    <string name="spec_preset_group_wheels">ٹائر، بریک اور سسپنشن</string>
+    <string name="spec_preset_group_battery">بیٹری</string>
+    <string name="spec_preset_group_other">دیگر</string>
+    <string name="spec_preset_motor_count">موٹروں کی تعداد</string>
+    <string name="spec_preset_nominal_power">معمول کی طاقت (W)</string>
+    <string name="spec_preset_peak_power">زیادہ سے زیادہ طاقت (W)</string>
+    <string name="spec_preset_top_speed">زیادہ سے زیادہ رفتار</string>
+    <string name="spec_preset_motor_serial">موٹر کا سیریل نمبر</string>
+    <string name="spec_preset_controller_serial">کنٹرولر کا سیریل نمبر</string>
+    <string name="spec_preset_display_serial">ڈسپلے کا سیریل نمبر</string>
+    <string name="spec_preset_tire_type">ٹائر کی قسم</string>
+    <string name="spec_preset_tire_size">ٹائر کا سائز</string>
+    <string name="spec_preset_brake_type">بریک کی قسم</string>
+    <string name="spec_preset_brake_count">بریکوں کی تعداد</string>
+    <string name="spec_preset_suspension_type">سسپنشن کی قسم</string>
+    <string name="spec_preset_suspension_size">سسپنشن کا سائز</string>
+    <string name="spec_preset_nominal_voltage">معمول کا وولٹیج (V)</string>
+    <string name="spec_preset_max_voltage">زیادہ سے زیادہ وولٹیج (V)</string>
+    <string name="spec_preset_capacity">گنجائش (Ah)</string>
+    <string name="spec_preset_charge_time">چارج ہونے کا وقت</string>
+    <string name="spec_preset_range">رینج</string>
+    <string name="spec_preset_dimensions">پیمائش</string>
+    <string name="spec_preset_recommended_load">تجویز کردہ بوجھ</string>
+    <string name="spec_preset_max_load">زیادہ سے زیادہ بوجھ</string>
+    <string name="spec_preset_water_resistance">پانی سے تحفظ (IP درجہ)</string>
+</resources>

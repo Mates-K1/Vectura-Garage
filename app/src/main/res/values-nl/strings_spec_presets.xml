@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Specs editor quick-add presets (issue #116). Stored rows keep the label text shown when added. -->
+    <string name="spec_presets_title">Snel toevoegen</string>
+    <string name="spec_presets_hint">Tik op een suggestie om die als eigen specificatie toe te voegen en vul daarna de waarde in.</string>
+    <string name="spec_presets_show">Suggesties tonen</string>
+    <string name="spec_presets_hide">Suggesties verbergen</string>
+    <string name="spec_preset_add">%1$s toevoegen</string>
+    <string name="spec_preset_group_motor">Motor en aandrijving</string>
+    <string name="spec_preset_group_wheels">Banden, remmen en vering</string>
+    <string name="spec_preset_group_battery">Accu</string>
+    <string name="spec_preset_group_other">Overig</string>
+    <string name="spec_preset_motor_count">Aantal motoren</string>
+    <string name="spec_preset_nominal_power">Nominaal vermogen (W)</string>
+    <string name="spec_preset_peak_power">Piekvermogen (W)</string>
+    <string name="spec_preset_top_speed">Topsnelheid</string>
+    <string name="spec_preset_motor_serial">Serienummer motor</string>
+    <string name="spec_preset_controller_serial">Serienummer controller</string>
+    <string name="spec_preset_display_serial">Serienummer display</string>
+    <string name="spec_preset_tire_type">Bandtype</string>
+    <string name="spec_preset_tire_size">Bandmaat</string>
+    <string name="spec_preset_brake_type">Remtype</string>
+    <string name="spec_preset_brake_count">Aantal remmen</string>
+    <string name="spec_preset_suspension_type">Veringtype</string>
+    <string name="spec_preset_suspension_size">Veringmaat</string>
+    <string name="spec_preset_nominal_voltage">Nominale spanning (V)</string>
+    <string name="spec_preset_max_voltage">Maximale spanning (V)</string>
+    <string name="spec_preset_capacity">Capaciteit (Ah)</string>
+    <string name="spec_preset_charge_time">Laadtijd</string>
+    <string name="spec_preset_range">Actieradius</string>
+    <string name="spec_preset_dimensions">Afmetingen</string>
+    <string name="spec_preset_recommended_load">Aanbevolen belasting</string>
+    <string name="spec_preset_max_load">Maximale belasting</string>
+    <string name="spec_preset_water_resistance">Waterbestendigheid (IP-klasse)</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Specs editor quick-add presets (issue #116). Stored rows keep the label text shown when added. -->
+    <string name="spec_presets_title">Quick add</string>
+    <string name="spec_presets_hint">Tap a suggestion to add it as a custom spec, then fill in the value.</string>
+    <string name="spec_presets_show">Show suggestions</string>
+    <string name="spec_presets_hide">Hide suggestions</string>
+    <string name="spec_preset_add">Add %1$s</string>
+    <string name="spec_preset_group_motor">Motor &amp; drivetrain</string>
+    <string name="spec_preset_group_wheels">Tires, brakes &amp; suspension</string>
+    <string name="spec_preset_group_battery">Battery</string>
+    <string name="spec_preset_group_other">Other</string>
+    <string name="spec_preset_motor_count">Motor count</string>
+    <string name="spec_preset_nominal_power">Nominal power (W)</string>
+    <string name="spec_preset_peak_power">Peak power (W)</string>
+    <string name="spec_preset_top_speed">Top speed</string>
+    <string name="spec_preset_motor_serial">Motor serial number</string>
+    <string name="spec_preset_controller_serial">Controller serial number</string>
+    <string name="spec_preset_display_serial">Display serial number</string>
+    <string name="spec_preset_tire_type">Tire type</string>
+    <string name="spec_preset_tire_size">Tire size</string>
+    <string name="spec_preset_brake_type">Brake type</string>
+    <string name="spec_preset_brake_count">Brake count</string>
+    <string name="spec_preset_suspension_type">Suspension type</string>
+    <string name="spec_preset_suspension_size">Suspension size</string>
+    <string name="spec_preset_nominal_voltage">Nominal voltage (V)</string>
+    <string name="spec_preset_max_voltage">Max voltage (V)</string>
+    <string name="spec_preset_capacity">Capacity (Ah)</string>
+    <string name="spec_preset_charge_time">Charge time</string>
+    <string name="spec_preset_range">Range</string>
+    <string name="spec_preset_dimensions">Dimensions</string>
+    <string name="spec_preset_recommended_load">Recommended load</string>
+    <string name="spec_preset_max_load">Max load</string>
+    <string name="spec_preset_water_resistance">Water resistance (IP rating)</string>
+</resources>

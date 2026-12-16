@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Specs editor quick-add presets (issue #116). Stored rows keep the label text shown when added. -->
+    <string name="spec_presets_title">Schnell hinzufügen</string>
+    <string name="spec_presets_hint">Tippe auf einen Vorschlag, um ihn als eigenen Eintrag hinzuzufügen, und trage dann den Wert ein.</string>
+    <string name="spec_presets_show">Vorschläge anzeigen</string>
+    <string name="spec_presets_hide">Vorschläge ausblenden</string>
+    <string name="spec_preset_add">%1$s hinzufügen</string>
+    <string name="spec_preset_group_motor">Motor &amp; Antrieb</string>
+    <string name="spec_preset_group_wheels">Reifen, Bremsen &amp; Federung</string>
+    <string name="spec_preset_group_battery">Akku</string>
+    <string name="spec_preset_group_other">Sonstiges</string>
+    <string name="spec_preset_motor_count">Anzahl Motoren</string>
+    <string name="spec_preset_nominal_power">Nennleistung (W)</string>
+    <string name="spec_preset_peak_power">Spitzenleistung (W)</string>
+    <string name="spec_preset_top_speed">Höchstgeschwindigkeit</string>
+    <string name="spec_preset_motor_serial">Seriennummer Motor</string>
+    <string name="spec_preset_controller_serial">Seriennummer Controller</string>
+    <string name="spec_preset_display_serial">Seriennummer Display</string>
+    <string name="spec_preset_tire_type">Reifentyp</string>
+    <string name="spec_preset_tire_size">Reifengröße</string>
+    <string name="spec_preset_brake_type">Bremstyp</string>
+    <string name="spec_preset_brake_count">Anzahl Bremsen</string>
+    <string name="spec_preset_suspension_type">Federungstyp</string>
+    <string name="spec_preset_suspension_size">Federungsgröße</string>
+    <string name="spec_preset_nominal_voltage">Nennspannung (V)</string>
+    <string name="spec_preset_max_voltage">Maximalspannung (V)</string>
+    <string name="spec_preset_capacity">Kapazität (Ah)</string>
+    <string name="spec_preset_charge_time">Ladezeit</string>
+    <string name="spec_preset_range">Reichweite</string>
+    <string name="spec_preset_dimensions">Abmessungen</string>
+    <string name="spec_preset_recommended_load">Empfohlene Zuladung</string>
+    <string name="spec_preset_max_load">Maximale Zuladung</string>
+    <string name="spec_preset_water_resistance">Wasserschutz (IP-Schutzart)</string>
+</resources>

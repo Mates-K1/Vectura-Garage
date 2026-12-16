@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Specs editor quick-add presets (issue #116). Stored rows keep the label text shown when added. -->
+    <string name="spec_presets_title">Быстрое добавление</string>
+    <string name="spec_presets_hint">Нажмите на подсказку, чтобы добавить её как свою характеристику, затем укажите значение.</string>
+    <string name="spec_presets_show">Показать подсказки</string>
+    <string name="spec_presets_hide">Скрыть подсказки</string>
+    <string name="spec_preset_add">Добавить: %1$s</string>
+    <string name="spec_preset_group_motor">Мотор и трансмиссия</string>
+    <string name="spec_preset_group_wheels">Шины, тормоза и подвеска</string>
+    <string name="spec_preset_group_battery">Батарея</string>
+    <string name="spec_preset_group_other">Прочее</string>
+    <string name="spec_preset_motor_count">Количество моторов</string>
+    <string name="spec_preset_nominal_power">Номинальная мощность (Вт)</string>
+    <string name="spec_preset_peak_power">Пиковая мощность (Вт)</string>
+    <string name="spec_preset_top_speed">Максимальная скорость</string>
+    <string name="spec_preset_motor_serial">Серийный номер мотора</string>
+    <string name="spec_preset_controller_serial">Серийный номер контроллера</string>
+    <string name="spec_preset_display_serial">Серийный номер дисплея</string>
+    <string name="spec_preset_tire_type">Тип шин</string>
+    <string name="spec_preset_tire_size">Размер шин</string>
+    <string name="spec_preset_brake_type">Тип тормозов</string>
+    <string name="spec_preset_brake_count">Количество тормозов</string>
+    <string name="spec_preset_suspension_type">Тип подвески</string>
+    <string name="spec_preset_suspension_size">Размер подвески</string>
+    <string name="spec_preset_nominal_voltage">Номинальное напряжение (В)</string>
+    <string name="spec_preset_max_voltage">Максимальное напряжение (В)</string>
+    <string name="spec_preset_capacity">Ёмкость (А·ч)</string>
+    <string name="spec_preset_charge_time">Время зарядки</string>
+    <string name="spec_preset_range">Запас хода</string>
+    <string name="spec_preset_dimensions">Габариты</string>
+    <string name="spec_preset_recommended_load">Рекомендуемая нагрузка</string>
+    <string name="spec_preset_max_load">Максимальная нагрузка</string>
+    <string name="spec_preset_water_resistance">Влагозащита (класс IP)</string>
+</resources>
