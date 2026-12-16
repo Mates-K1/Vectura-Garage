@@ -39,4 +39,15 @@ class FuelEvDetectionAndGradeTest {
         assertNull(FuelGrade.fromStored("98 RON"))
         assertNull(FuelGrade.fromStored(null))
     }
+
+    @Test
+    fun `fuel grade presets also match display names in any case`() {
+        assertEquals(FuelGrade.PREMIUM, FuelGrade.fromStored("Premium"))
+        assertEquals(FuelGrade.PREMIUM, FuelGrade.fromStored(" premium "))
+        assertEquals(FuelGrade.MIDGRADE, FuelGrade.fromStored("Mid-grade"))
+        assertEquals(FuelGrade.MIDGRADE, FuelGrade.fromStored("midgrade"))
+        assertEquals(FuelGrade.E85, FuelGrade.fromStored("e85"))
+        assertNull(FuelGrade.fromStored(""))
+        assertNull(FuelGrade.fromStored("Premium 98"))
+    }
 }
