@@ -87,7 +87,15 @@ enum class FuelGrade(val displayName: String) {
     ;
 
     companion object {
-        /** The preset for a stored [FuelRecord.fuelGrade] value, or null for custom text / no grade. */
-        fun fromStored(value: String?): FuelGrade? = entries.firstOrNull { it.name == value }
+        /**
+         * The preset for a stored [FuelRecord.fuelGrade] value, or null for custom text / no grade.
+         * Besides the stable [name] ("PREMIUM") it accepts the English display name or name in any
+         * letter case ("Premium", "premium", "Mid-grade"), as CSV imports and other tools write them.
+         */
+        fun fromStored(value: String?): FuelGrade? {
+            val v = value?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+            return entries.firstOrNull { it.name == v }
+                ?: entries.firstOrNull { it.name.equals(v, ignoreCase = true) || it.displayName.equals(v, ignoreCase = true) }
+        }
     }
 }

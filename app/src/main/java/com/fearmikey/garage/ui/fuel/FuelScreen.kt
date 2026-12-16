@@ -1739,6 +1739,9 @@ internal fun AddEditFuelRecordSheet(
                         lubeLoggerSyncHash = initial?.lubeLoggerSyncHash,
                         fuelGrade = when {
                             isCustomGrade -> customGrade.trim().takeIf { it.isNotEmpty() }
+                            // An unchanged grade keeps its stored text ("Premium" from an import), so
+                            // saving without changes doesn't mark the fill-up as changed for sync.
+                            selectedGrade != null && selectedGrade == FuelGrade.fromStored(startGrade) -> startGrade
                             else -> selectedGrade?.name
                         },
                         notes = notes.trim(),
