@@ -63,6 +63,17 @@ fun formatDecimal(
 }
 
 /**
+ * Editable text for a stored money amount in a form field: two decimals in the app language, like
+ * the volume field ("25.00", "52,80" in German) instead of "25.0". A value with more precision keeps
+ * it ("25.125"), so saving unchanged doesn't round it; "" for null.
+ */
+fun Double?.toMoneyInputText(locale: Locale = Locale.getDefault()): String {
+    if (this == null) return ""
+    val cents = String.format(locale, "%.2f", this)
+    return if (cents.parseToDoubleOrNull() == this) cents else toString()
+}
+
+/**
  * Parses a string to a [Double] accepting both dot ('.') and comma (',') as decimal separators,
  * as well as handling strings with mixed separators (thousands vs decimal).
  */
@@ -186,6 +197,3 @@ class ThousandsSeparatorVisualTransformation : VisualTransformation {
         return TransformedText(AnnotatedString(formattedText), offsetMapping)
     }
 }
-
-
-
