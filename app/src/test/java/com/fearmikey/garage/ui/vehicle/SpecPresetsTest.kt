@@ -29,6 +29,24 @@ class SpecPresetsTest {
     }
 
     @Test
+    fun missingPresets_hidesPresetAddedInAnotherLanguage() {
+        // Added as "Tire size" in English, then the app switched to German.
+        val existing = listOf(CustomSpec("Tire size", "225/40R18"))
+        val presets = listOf(
+            SpecPresets.Preset("Reifengröße", setOf("Tire size", "Reifengröße", "Rozmiar opon")),
+            SpecPresets.Preset("Reifentyp", setOf("Tire type", "Reifentyp")),
+        )
+        assertEquals(listOf("Reifentyp"), SpecPresets.missingPresets(presets, existing))
+    }
+
+    @Test
+    fun missingPresets_matchesCurrentLabelWithoutAliases() {
+        val existing = listOf(CustomSpec(" top SPEED ", ""))
+        val presets = listOf(SpecPresets.Preset("Top speed"), SpecPresets.Preset("Range"))
+        assertEquals(listOf("Range"), SpecPresets.missingPresets(presets, existing))
+    }
+
+    @Test
     fun groups_coverEveryRequestedPresetWithoutDuplicates() {
         assertEquals(4, SpecPresets.groups.size)
         val all = SpecPresets.groups.flatMap { it.labelRes }
