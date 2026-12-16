@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Wersja %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Wcześniejsze aktualizacje (%1$s) są w „%2$s”.</string>
+    <!-- whatsnew:begin 1.7.0 -->
+    <string name="whats_new_170_notes_title">Notatki przy tankowaniach</string>
+    <string name="whats_new_170_notes_desc">Dodaj notatkę do dowolnego tankowania. Notatki widać na liście paliwa i synchronizują się z LubeLoggerem.</string>
+    <string name="whats_new_170_part_title">Numery części przy modyfikacjach</string>
+    <string name="whats_new_170_part_desc">Modyfikacje mają pole Nr części, widoczne na ich kartach i w raporcie sprzedażowym.</string>
+    <string name="whats_new_170_quickadd_title">Szybkie dodawanie specyfikacji</string>
+    <string name="whats_new_170_quickadd_desc">Dodaj popularne dane, np. rozmiar opon, jednym dotknięciem w edytorze specyfikacji.</string>
+    <string name="whats_new_170_odometer_title">Kontrola kolejności przebiegu</string>
+    <string name="whats_new_170_odometer_desc">Odczyt, który według daty nie pasuje do osi czasu, wymaga teraz potwierdzenia przed zapisem.</string>
+    <!-- whatsnew:end 1.7.0 -->
     <!-- whatsnew:begin 1.6.1 -->
     <string name="whats_new_161_scan_title">Połącz przez skanowanie</string>
     <string name="whats_new_161_scan_desc">Skonfiguruj synchronizację z Vectura Garage Server, skanując kod QR wyświetlany przez twój serwer.</string>

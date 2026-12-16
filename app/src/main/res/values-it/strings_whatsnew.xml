@@ -11,6 +11,16 @@
     <string name="whats_new_version_header">Versione %1$s</string>
     <!-- %1$s: comma-separated older version names not listed; %2$s: the "See all changes" button label. -->
     <string name="whats_new_earlier_versions">Gli aggiornamenti precedenti (%1$s) sono in «%2$s».</string>
+    <!-- whatsnew:begin 1.7.0 -->
+    <string name="whats_new_170_notes_title">Note sui rifornimenti</string>
+    <string name="whats_new_170_notes_desc">Aggiungi una nota a qualsiasi rifornimento. Le note compaiono nell\'elenco carburante e si sincronizzano con LubeLogger.</string>
+    <string name="whats_new_170_part_title">Codici ricambio sulle mod</string>
+    <string name="whats_new_170_part_desc">Le mod hanno un campo Codice ricambio, mostrato sulle schede e nel rapporto di vendita.</string>
+    <string name="whats_new_170_quickadd_title">Aggiunta rapida specifiche</string>
+    <string name="whats_new_170_quickadd_desc">Aggiungi con un tocco specifiche comuni, come la misura degli pneumatici, nell\'editor.</string>
+    <string name="whats_new_170_odometer_title">Controllo ordine contachilometri</string>
+    <string name="whats_new_170_odometer_desc">Una lettura che per data non rientra nella cronologia ora chiede conferma prima del salvataggio.</string>
+    <!-- whatsnew:end 1.7.0 -->
     <!-- whatsnew:begin 1.6.1 -->
     <string name="whats_new_161_scan_title">Scansiona per collegare</string>
     <string name="whats_new_161_scan_desc">Configura la sincronizzazione con Vectura Garage Server scansionando il codice QR mostrato dal tuo server.</string>
