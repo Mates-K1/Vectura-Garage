@@ -51,6 +51,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
 import com.fearmikey.garage.R
 import com.fearmikey.garage.ui.util.label
@@ -391,24 +392,23 @@ private fun MaintenanceSuggestionRow(
                 Text(scheduleNote(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
 
-            Row(
+            StatusAndActions(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                StatusChip(status = suggestion.status)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = onIgnore) {
-                        Text(stringResource(R.string.sugg_ignore), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                status = { StatusChip(status = suggestion.status) },
+                actions = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = onIgnore) {
+                            Text(stringResource(R.string.sugg_ignore), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                        }
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Button(onClick = onLogNow) {
+                            Text(stringResource(R.string.sugg_log_now), maxLines = 1)
+                        }
                     }
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Button(onClick = onLogNow) {
-                        Text(stringResource(R.string.sugg_log_now))
-                    }
-                }
-            }
+                },
+            )
         }
     }
 }
@@ -677,5 +677,38 @@ private fun MaintenanceSuggestionsScreenPreview() {
             onEditRule = {},
             onDeleteCustomRule = {},
         )
+    }
+}
+
+/**
+ * Status on the left and actions on the right of one line. When a long translation ("Zapisz teraz",
+ * "Jetzt erfassen") doesn't fit next to the status, the actions move below it, still right-aligned,
+ * instead of wrapping or cutting the button text.
+ */
+@Composable
+private fun StatusAndActions(
+    status: @Composable () -> Unit,
+    actions: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Layout(contents = listOf(status, actions), modifier = modifier) { (statusM, actionsM), constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val s = statusM.first().measure(loose)
+        val a = actionsM.first().measure(loose)
+        val gap = 8.dp.roundToPx()
+        val width = constraints.maxWidth
+        if (s.width + gap + a.width <= width) {
+            val height = maxOf(s.height, a.height)
+            layout(width, height) {
+                s.place(0, (height - s.height) / 2)
+                a.place(width - a.width, (height - a.height) / 2)
+            }
+        } else {
+            val height = s.height + gap / 2 + a.height
+            layout(width, height) {
+                s.place(0, 0)
+                a.place(width - a.width, s.height + gap / 2)
+            }
+        }
     }
 }

@@ -138,4 +138,22 @@ class NumberFormattingTest {
         assertEquals(4, sevenDigitResult.offsetMapping.transformedToOriginal(6))
         assertEquals(7, sevenDigitResult.offsetMapping.transformedToOriginal(9))
     }
+
+    @Test
+    fun toMoneyInputText_showsCentsAndKeepsExtraPrecision() {
+        val us = java.util.Locale.US
+        assertEquals("25.00", 25.0.toMoneyInputText(us))
+        assertEquals("35.70", 35.7.toMoneyInputText(us))
+        assertEquals("0.00", 0.0.toMoneyInputText(us))
+        assertEquals("1234.56", 1234.56.toMoneyInputText(us))
+        assertEquals("25.125", 25.125.toMoneyInputText(us))
+        assertEquals("", (null as Double?).toMoneyInputText(us))
+        assertEquals("52,80", 52.8.toMoneyInputText(java.util.Locale.GERMANY))
+        // Round-trips through the form parser to the same value, so saving unchanged changes nothing.
+        listOf(us, java.util.Locale.GERMANY, java.util.Locale.FRANCE).forEach { locale ->
+            listOf(25.0, 35.7, 0.1 + 0.2, 25.125, 1234.56).forEach {
+                assertEquals(it, it.toMoneyInputText(locale).parseToDoubleOrNull()!!, 0.0)
+            }
+        }
+    }
 }

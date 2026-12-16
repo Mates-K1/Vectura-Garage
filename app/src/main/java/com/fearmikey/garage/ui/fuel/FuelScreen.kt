@@ -120,6 +120,7 @@ import com.fearmikey.garage.ui.util.saveIfChanged
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.fromUtcDatePickerMillis
 import com.fearmikey.garage.ui.util.parseToDoubleOrNull
+import com.fearmikey.garage.ui.util.toMoneyInputText
 import com.fearmikey.garage.ui.util.parseToIntOrNull
 import com.fearmikey.garage.ui.util.sanitizeMileageInput
 import com.fearmikey.garage.ui.util.toDisplayDate
@@ -710,7 +711,7 @@ internal fun AddEditChargingRecordSheet(
     var vendorName by remember { mutableStateOf(initial?.vendor.orEmpty()) }
     var percentStart by remember { mutableStateOf(initial?.batteryPercentStart?.toString() ?: "20") }
     var percentEnd by remember { mutableStateOf(initial?.batteryPercentEnd?.toString() ?: "80") }
-    var totalCost by remember { mutableStateOf(initial?.totalCost?.toString().orEmpty()) }
+    var totalCost by remember { mutableStateOf(initial?.totalCost.toMoneyInputText()) }
     // Optional helper: typing a price per kWh fills in the total cost (price x kWh), and typing
     // a total updates the price. Only totalCost is stored.
     var pricePerKwh by remember {
@@ -1384,7 +1385,7 @@ internal fun AddEditFuelRecordSheet(
             initial?.let { UnitConverter.volumeInputText(it.gallons, unitSystem) }.orEmpty()
         )
     }
-    var totalCost by remember { mutableStateOf(initial?.totalCost?.toString().orEmpty()) }
+    var totalCost by remember { mutableStateOf(initial?.totalCost.toMoneyInputText()) }
     var isFullTank by remember { mutableStateOf(initial?.isFullTank ?: true) }
     var missedFuelUp by remember { mutableStateOf(initial?.missedFuelUp ?: false) }
     var notes by remember { mutableStateOf(initial?.notes.orEmpty()) }

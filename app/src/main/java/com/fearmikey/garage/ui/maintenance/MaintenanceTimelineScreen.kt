@@ -98,6 +98,7 @@ import com.fearmikey.garage.ui.util.formatTaskName
 import com.fearmikey.garage.ui.util.isUnchangedEdit
 import com.fearmikey.garage.ui.util.localizedTaskName
 import com.fearmikey.garage.ui.util.parseToDoubleOrNull
+import com.fearmikey.garage.ui.util.toMoneyInputText
 import com.fearmikey.garage.ui.util.parseToIntOrNull
 import com.fearmikey.garage.ui.util.sanitizeMileageInput
 import com.fearmikey.garage.ui.util.fromUtcDatePickerMillis
@@ -389,7 +390,7 @@ internal fun AddEditMaintenanceRecordSheet(
             }
         )
     }
-    var cost by remember { mutableStateOf(initial?.cost?.toString().orEmpty()) }
+    var cost by remember { mutableStateOf(initial?.cost.toMoneyInputText()) }
     var category by remember {
         // Records logged before a built-in task moved out of OTHER (e.g. air filters -> FILTERS)
         // are upgraded to the task's current category so its task picker/deferral options match.
