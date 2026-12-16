@@ -454,6 +454,11 @@
     <string name="odo_lower_hint">Niedriger als der letzte Stand (%1$s)</string>
     <string name="odo_lower_title">Niedriger als der letzte Stand</string>
     <string name="odo_lower_message">%1$s ist niedriger als der letzte Stand von %2$s. Trotzdem speichern?</string>
+    <string name="odo_order_title">Kilometerstand nicht in Reihenfolge</string>
+    <string name="odo_earlier_higher_hint">Niedriger als %1$s vom %2$s</string>
+    <string name="odo_later_lower_hint">Höher als %1$s vom %2$s</string>
+    <string name="odo_earlier_higher_message">%1$s ist niedriger als der früher eingetragene Stand von %2$s (%3$s). Trotzdem speichern?</string>
+    <string name="odo_later_lower_message">%1$s ist höher als der später eingetragene Stand von %2$s (%3$s). Trotzdem speichern?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

@@ -93,6 +93,8 @@ fun MaintenanceSuggestionsScreen(
     val customRules by viewModel.customRules.collectAsStateWithLifecycle()
     val ignoredRules by viewModel.ignoredRules.collectAsStateWithLifecycle()
     val latestMileage by viewModel.latestMileage.collectAsStateWithLifecycle()
+    val odometerReadings by viewModel.odometerReadings.collectAsStateWithLifecycle()
+    val initialMileage by viewModel.initialMileage.collectAsStateWithLifecycle()
     val unitSystem by viewModel.unitSystem.collectAsStateWithLifecycle()
     val vehicleType by viewModel.vehicleType.collectAsStateWithLifecycle()
     var logSheetRule by remember { mutableStateOf<MaintenanceRule?>(null) }
@@ -122,6 +124,8 @@ fun MaintenanceSuggestionsScreen(
             unitSystem = unitSystem,
             vehicleType = vehicleType,
             latestMileage = latestMileage,
+            odometerReadings = odometerReadings,
+            initialMileage = initialMileage,
             receiptFileProvider = viewModel::receiptFileFor,
             onDismiss = { logSheetRule = null },
             onSave = { record, pickedFiles, removedAttachments ->

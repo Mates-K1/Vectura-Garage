@@ -9,10 +9,13 @@ import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.VehicleType
+import com.fearmikey.garage.data.repository.ChargingRepository
+import com.fearmikey.garage.data.repository.FuelRepository
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.ui.components.OdometerReadings
+import com.fearmikey.garage.ui.fuel.OdometerReading
 import com.fearmikey.garage.notification.WorkScheduler
 import com.fearmikey.garage.ui.navigation.Destinations
 import com.fearmikey.garage.ui.util.UnitSystem
@@ -38,6 +41,8 @@ class MaintenanceTimelineViewModel @Inject constructor(
     private val maintenanceRepository: MaintenanceRepository,
     vehicleRepository: VehicleRepository,
     preferencesRepository: PreferencesRepository,
+    fuelRepository: FuelRepository,
+    chargingRepository: ChargingRepository,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
@@ -84,6 +89,19 @@ class MaintenanceTimelineViewModel @Inject constructor(
         maintenanceRepository.getLatestMileageForVehicle(vehicleId),
         vehicleRepository.getVehicleById(vehicleId),
     ) { latest, vehicle -> OdometerReadings.knownMileage(latest, vehicle?.initialMileage) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Every dated odometer reading (maintenance, fuel, charging) for the forms' order check (issue #118). */
+    val odometerReadings: StateFlow<List<OdometerReading>> = combine(
+        maintenanceRepository.getRecordsForVehicle(vehicleId),
+        fuelRepository.getRecordsForVehicle(vehicleId),
+        chargingRepository.getRecordsForVehicle(vehicleId),
+    ) { maintenance, fuel, charging -> OdometerReading.fromRecords(maintenance, fuel, charging) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** The vehicle's initial mileage, checked only while nothing dated has been logged. */
+    val initialMileage: StateFlow<Double?> = vehicleRepository.getVehicleById(vehicleId)
+        .map { it?.initialMileage }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun receiptFileFor(filename: String): File? = maintenanceRepository.imageFileFor(filename)

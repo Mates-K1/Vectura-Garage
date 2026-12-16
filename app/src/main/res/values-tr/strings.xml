@@ -454,6 +454,11 @@
     <string name="odo_lower_hint">Son okumadan düşük (%1$s)</string>
     <string name="odo_lower_title">Son okumadan düşük</string>
     <string name="odo_lower_message">%1$s, son okuma olan %2$s değerinden düşük. Yine de kaydedilsin mi?</string>
+    <string name="odo_order_title">Kilometre sırası tutarsız</string>
+    <string name="odo_earlier_higher_hint">%2$s tarihli %1$s değerinden düşük</string>
+    <string name="odo_later_lower_hint">%2$s tarihli %1$s değerinden yüksek</string>
+    <string name="odo_earlier_higher_message">%1$s, daha önce %3$s tarihinde kaydedilen %2$s değerinden düşük. Yine de kaydedilsin mi?</string>
+    <string name="odo_later_lower_message">%1$s, daha sonra %3$s tarihinde kaydedilen %2$s değerinden yüksek. Yine de kaydedilsin mi?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

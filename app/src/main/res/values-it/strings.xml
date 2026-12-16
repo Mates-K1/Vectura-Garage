@@ -458,6 +458,11 @@
     <string name="odo_lower_hint">Inferiore all\'ultima lettura (%1$s)</string>
     <string name="odo_lower_title">Inferiore all\'ultima lettura</string>
     <string name="odo_lower_message">%1$s è inferiore all\'ultima lettura di %2$s. Salvare comunque?</string>
+    <string name="odo_order_title">Contachilometri fuori ordine</string>
+    <string name="odo_earlier_higher_hint">Inferiore a %1$s registrato il %2$s</string>
+    <string name="odo_later_lower_hint">Superiore a %1$s registrato il %2$s</string>
+    <string name="odo_earlier_higher_message">%1$s è inferiore ai %2$s registrati prima, il %3$s. Salvare comunque?</string>
+    <string name="odo_later_lower_message">%1$s è superiore ai %2$s registrati dopo, il %3$s. Salvare comunque?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

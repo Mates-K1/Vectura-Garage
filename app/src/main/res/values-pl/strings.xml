@@ -460,6 +460,11 @@
     <string name="odo_lower_hint">Niższy niż ostatni odczyt (%1$s)</string>
     <string name="odo_lower_title">Niższy niż ostatni odczyt</string>
     <string name="odo_lower_message">%1$s to mniej niż ostatni odczyt %2$s. Zapisać mimo to?</string>
+    <string name="odo_order_title">Przebieg nie po kolei</string>
+    <string name="odo_earlier_higher_hint">Mniej niż %1$s zapisane %2$s</string>
+    <string name="odo_later_lower_hint">Więcej niż %1$s zapisane %2$s</string>
+    <string name="odo_earlier_higher_message">%1$s to mniej niż %2$s zapisane wcześniej, %3$s. Zapisać mimo to?</string>
+    <string name="odo_later_lower_message">%1$s to więcej niż %2$s zapisane później, %3$s. Zapisać mimo to?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

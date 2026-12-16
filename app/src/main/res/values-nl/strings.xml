@@ -454,6 +454,11 @@
     <string name="odo_lower_hint">Lager dan de laatste stand (%1$s)</string>
     <string name="odo_lower_title">Lager dan de laatste stand</string>
     <string name="odo_lower_message">%1$s is lager dan de laatste stand van %2$s. Toch opslaan?</string>
+    <string name="odo_order_title">Kilometerstand niet op volgorde</string>
+    <string name="odo_earlier_higher_hint">Lager dan %1$s op %2$s</string>
+    <string name="odo_later_lower_hint">Hoger dan %1$s op %2$s</string>
+    <string name="odo_earlier_higher_message">%1$s is lager dan de eerder ingevoerde %2$s op %3$s. Toch opslaan?</string>
+    <string name="odo_later_lower_message">%1$s is hoger dan de later ingevoerde %2$s op %3$s. Toch opslaan?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

@@ -95,6 +95,9 @@ import com.fearmikey.garage.data.local.entity.FuelGrade
 import com.fearmikey.garage.data.local.entity.FuelRecord
 import com.fearmikey.garage.ui.components.EmptyState
 import com.fearmikey.garage.ui.components.TrendChart
+import com.fearmikey.garage.ui.components.OdometerConflictDialog
+import com.fearmikey.garage.ui.components.OdometerConflictHint
+import com.fearmikey.garage.ui.components.OdometerReadings
 import com.fearmikey.garage.ui.components.TrendFooter
 import com.fearmikey.garage.ui.components.TrendPoint
 import com.fearmikey.garage.ui.components.verticalScrollbar
@@ -168,6 +171,7 @@ fun FuelScreen(
                 unitSystem = uiState.unitSystem,
                 currencySymbol = uiState.currencySymbol,
                 odometerReadings = uiState.odometerReadings,
+                initialMileage = uiState.initialMileage,
                 tripDistanceMode = uiState.fuelTripDistanceMode,
                 onTripDistanceModeChange = viewModel::setFuelTripDistanceMode,
                 onDismiss = { editingFuelRecord = null },
@@ -185,6 +189,8 @@ fun FuelScreen(
                 initial = record,
                 unitSystem = uiState.unitSystem,
                 currencySymbol = uiState.currencySymbol,
+                odometerReadings = uiState.odometerReadings,
+                initialMileage = uiState.initialMileage,
                 onDismiss = { editingChargingRecord = null },
                 onSave = { updated ->
                     viewModel.saveChargingRecord(updated)
@@ -201,6 +207,7 @@ fun FuelScreen(
             unitSystem = uiState.unitSystem,
             currencySymbol = uiState.currencySymbol,
             odometerReadings = uiState.odometerReadings,
+            initialMileage = uiState.initialMileage,
             tripDistanceMode = uiState.fuelTripDistanceMode,
             onTripDistanceModeChange = viewModel::setFuelTripDistanceMode,
             onDismiss = { showAddFuelSheet = false },
@@ -217,6 +224,8 @@ fun FuelScreen(
             defaultPricePerKwh = ChargingCalculator.lastHomePricePerKwh(uiState.chargingRecords),
             unitSystem = uiState.unitSystem,
             currencySymbol = uiState.currencySymbol,
+            odometerReadings = uiState.odometerReadings,
+            initialMileage = uiState.initialMileage,
             onDismiss = { showAddChargingSheet = false },
             onSave = { record ->
                 viewModel.saveChargingRecord(record)
@@ -684,6 +693,10 @@ internal fun AddEditChargingRecordSheet(
     currencySymbol: String = "$",
     /** Price per kWh pre-filled for a new charge (ignored when editing [initial]). */
     defaultPricePerKwh: Double? = null,
+    /** The vehicle's dated odometer readings, to warn about an out-of-order entry (issue #118). */
+    odometerReadings: List<OdometerReading> = emptyList(),
+    /** The vehicle's initial mileage, checked only while nothing dated has been logged. */
+    initialMileage: Double? = null,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var mileage by remember {
@@ -723,6 +736,21 @@ internal fun AddEditChargingRecordSheet(
     val canSave = (mileage.parseToIntOrNull() != null) &&
         (kwhValue != null) && (kwhValue > 0.0) &&
         (totalCostValue != null)
+
+    // Out-of-order odometer check (issue #118): warn, but let the user save anyway.
+    val canonicalInput = mileage.parseToIntOrNull()
+        ?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, initial?.mileage) }
+    val odometerConflict = canonicalInput?.let { miles ->
+        OdometerReadings.findConflict(
+            newMiles = miles,
+            date = date,
+            readings = odometerReadings,
+            editing = initial?.takeIf { it.id != 0L }
+                ?.let { OdometerReading(it.date, it.mileage, chargingRecordId = it.id) },
+            initialMileage = initialMileage,
+        )
+    }
+    var showConflictConfirm by remember { mutableStateOf(false) }
 
     if (showDatePicker) {
         val datePickerState = rememberDatePickerState(
@@ -913,6 +941,9 @@ internal fun AddEditChargingRecordSheet(
                     keyboardType = KeyboardType.Decimal,
                     imeAction = ImeAction.Next,
                 ),
+                supportingText = odometerConflict?.let { conflict ->
+                    { OdometerConflictHint(conflict, unitSystem) }
+                },
                 modifier = Modifier.fillMaxWidth(),
             )
 
@@ -955,41 +986,56 @@ internal fun AddEditChargingRecordSheet(
                 }
             }
 
-            Button(
-                onClick = {
-                    val inputMileage = mileage.parseToIntOrNull() ?: 0
-                    // Unchanged fields keep their stored values (no unit-rounding drift).
-                    val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, initial?.mileage)
-                    val canonicalKwh = kwhValue ?: 0.0
-                    val finalTotalCost = totalCostValue ?: 0.0
-                    val inputEstRange = estRange100.parseToIntOrNull()
-                    val canonicalEstRange = inputEstRange?.let {
-                        UnitConverter.canonicalWholeMilesFromInput(it, unitSystem, initial?.estimatedRangeAt100)
-                    }
+            val saveRecord = {
+                val inputMileage = mileage.parseToIntOrNull() ?: 0
+                // Unchanged fields keep their stored values (no unit-rounding drift).
+                val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, initial?.mileage)
+                val canonicalKwh = kwhValue ?: 0.0
+                val finalTotalCost = totalCostValue ?: 0.0
+                val inputEstRange = estRange100.parseToIntOrNull()
+                val canonicalEstRange = inputEstRange?.let {
+                    UnitConverter.canonicalWholeMilesFromInput(it, unitSystem, initial?.estimatedRangeAt100)
+                }
 
-                    saveIfChanged(
-                        initial = initial?.takeIf { it.id != 0L },
-                        normalize = { it.copy(uuid = "", updatedAt = 0L) },
-                        onSave = onSave,
-                        onUnchanged = onDismiss,
-                        edited = ChargingRecord(
-                            id = initial?.id ?: 0,
-                            vehicleId = initial?.vehicleId ?: 0,
-                            date = date,
-                            mileage = canonicalMileage,
-                            kwhAdded = canonicalKwh,
-                            chargerSpeed = chargerSpeed,
-                            batteryPercentStart = percentStart.parseToIntOrNull() ?: 20,
-                            batteryPercentEnd = percentEnd.parseToIntOrNull() ?: 80,
-                            totalCost = finalTotalCost,
-                            vendor = vendorName,
-                            vendorType = vendorType,
-                            estimatedRangeAt100 = canonicalEstRange,
-                            lubeLoggerId = initial?.lubeLoggerId,
-                            lubeLoggerSyncHash = initial?.lubeLoggerSyncHash,
-                        ),
-                    )
-                },
+                saveIfChanged(
+                    initial = initial?.takeIf { it.id != 0L },
+                    normalize = { it.copy(uuid = "", updatedAt = 0L) },
+                    onSave = onSave,
+                    onUnchanged = onDismiss,
+                    edited = ChargingRecord(
+                        id = initial?.id ?: 0,
+                        vehicleId = initial?.vehicleId ?: 0,
+                        date = date,
+                        mileage = canonicalMileage,
+                        kwhAdded = canonicalKwh,
+                        chargerSpeed = chargerSpeed,
+                        batteryPercentStart = percentStart.parseToIntOrNull() ?: 20,
+                        batteryPercentEnd = percentEnd.parseToIntOrNull() ?: 80,
+                        totalCost = finalTotalCost,
+                        vendor = vendorName,
+                        vendorType = vendorType,
+                        estimatedRangeAt100 = canonicalEstRange,
+                        lubeLoggerId = initial?.lubeLoggerId,
+                        lubeLoggerSyncHash = initial?.lubeLoggerSyncHash,
+                    ),
+                )
+            }
+
+            if (showConflictConfirm && odometerConflict != null && canonicalInput != null) {
+                OdometerConflictDialog(
+                    conflict = odometerConflict,
+                    newMiles = canonicalInput,
+                    unitSystem = unitSystem,
+                    onConfirm = {
+                        showConflictConfirm = false
+                        saveRecord()
+                    },
+                    onDismiss = { showConflictConfirm = false },
+                )
+            }
+
+            Button(
+                onClick = { if (odometerConflict != null) showConflictConfirm = true else saveRecord() },
                 enabled = canSave,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -1308,6 +1354,8 @@ internal fun AddEditFuelRecordSheet(
     defaultFuelGrade: String? = null,
     /** The vehicle's odometer readings; trip distance mode adds to the latest earlier one. */
     odometerReadings: List<OdometerReading> = emptyList(),
+    /** The vehicle's initial mileage, checked only while nothing dated has been logged (issue #118). */
+    initialMileage: Double? = null,
     /** Distance entry mode to start in (true = trip distance), i.e. the last one chosen. */
     tripDistanceMode: Boolean = false,
     onTripDistanceModeChange: (Boolean) -> Unit = {},
@@ -1357,6 +1405,20 @@ internal fun AddEditFuelRecordSheet(
     val gallonsValue = gallons.parseToDoubleOrNull()
     val totalCostValue = totalCost.parseToDoubleOrNull()
     val canSave = canSaveFuelRecord(effectiveMileage, gallons, totalCost)
+
+    // Out-of-order odometer check (issue #118): warn, but let the user save anyway.
+    val canonicalInput = effectiveMileage.parseToIntOrNull()
+        ?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, initial?.mileage) }
+    val odometerConflict = canonicalInput?.let { miles ->
+        OdometerReadings.findConflict(
+            newMiles = miles,
+            date = date,
+            readings = odometerReadings,
+            editing = editingReading?.takeIf { initial?.id != 0L },
+            initialMileage = initialMileage,
+        )
+    }
+    var showConflictConfirm by remember { mutableStateOf(false) }
 
     if (showDatePicker) {
         val datePickerState = rememberDatePickerState(
@@ -1551,6 +1613,9 @@ internal fun AddEditFuelRecordSheet(
                     keyboardActions = KeyboardActions(
                         onDone = { focusManager.clearFocus() },
                     ),
+                    supportingText = odometerConflict?.let { conflict ->
+                        { OdometerConflictHint(conflict, unitSystem) }
+                    },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -1642,44 +1707,59 @@ internal fun AddEditFuelRecordSheet(
                 modifier = Modifier.fillMaxWidth(),
             )
 
+            val saveRecord = {
+                val inputMileage = effectiveMileage.parseToIntOrNull() ?: 0
+                // Unchanged fields keep their stored values (no unit-rounding drift).
+                val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, initial?.mileage)
+                val inputGallons = gallonsValue ?: 0.0
+                val canonicalGallons = UnitConverter.canonicalGallonsFromInput(inputGallons, unitSystem, initial?.gallons)
+                val finalTotalCost = totalCostValue ?: 0.0
+                val pricePerGallon = when {
+                    (initial != null) && (canonicalGallons == initial.gallons) && (finalTotalCost == initial.totalCost) -> initial.pricePerGallon
+                    canonicalGallons > 0.0 -> finalTotalCost / canonicalGallons
+                    else -> 0.0
+                }
+                saveIfChanged(
+                    initial = initial?.takeIf { it.id != 0L },
+                    normalize = { it.copy(uuid = "", updatedAt = 0L) },
+                    onSave = onSave,
+                    onUnchanged = onDismiss,
+                    edited = FuelRecord(
+                        id = initial?.id ?: 0,
+                        vehicleId = initial?.vehicleId ?: 0,
+                        date = date,
+                        mileage = canonicalMileage,
+                        gallons = canonicalGallons,
+                        totalCost = finalTotalCost,
+                        pricePerGallon = pricePerGallon,
+                        isFullTank = isFullTank,
+                        missedFuelUp = missedFuelUp,
+                        lubeLoggerId = initial?.lubeLoggerId,
+                        lubeLoggerSyncHash = initial?.lubeLoggerSyncHash,
+                        fuelGrade = when {
+                            isCustomGrade -> customGrade.trim().takeIf { it.isNotEmpty() }
+                            else -> selectedGrade?.name
+                        },
+                        notes = notes.trim(),
+                    ),
+                )
+            }
+
+            if (showConflictConfirm && odometerConflict != null && canonicalInput != null) {
+                OdometerConflictDialog(
+                    conflict = odometerConflict,
+                    newMiles = canonicalInput,
+                    unitSystem = unitSystem,
+                    onConfirm = {
+                        showConflictConfirm = false
+                        saveRecord()
+                    },
+                    onDismiss = { showConflictConfirm = false },
+                )
+            }
+
             Button(
-                onClick = {
-                    val inputMileage = effectiveMileage.parseToIntOrNull() ?: 0
-                    // Unchanged fields keep their stored values (no unit-rounding drift).
-                    val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, initial?.mileage)
-                    val inputGallons = gallonsValue ?: 0.0
-                    val canonicalGallons = UnitConverter.canonicalGallonsFromInput(inputGallons, unitSystem, initial?.gallons)
-                    val finalTotalCost = totalCostValue ?: 0.0
-                    val pricePerGallon = when {
-                        (initial != null) && (canonicalGallons == initial.gallons) && (finalTotalCost == initial.totalCost) -> initial.pricePerGallon
-                        canonicalGallons > 0.0 -> finalTotalCost / canonicalGallons
-                        else -> 0.0
-                    }
-                    saveIfChanged(
-                        initial = initial?.takeIf { it.id != 0L },
-                        normalize = { it.copy(uuid = "", updatedAt = 0L) },
-                        onSave = onSave,
-                        onUnchanged = onDismiss,
-                        edited = FuelRecord(
-                            id = initial?.id ?: 0,
-                            vehicleId = initial?.vehicleId ?: 0,
-                            date = date,
-                            mileage = canonicalMileage,
-                            gallons = canonicalGallons,
-                            totalCost = finalTotalCost,
-                            pricePerGallon = pricePerGallon,
-                            isFullTank = isFullTank,
-                            missedFuelUp = missedFuelUp,
-                            lubeLoggerId = initial?.lubeLoggerId,
-                            lubeLoggerSyncHash = initial?.lubeLoggerSyncHash,
-                            fuelGrade = when {
-                                isCustomGrade -> customGrade.trim().takeIf { it.isNotEmpty() }
-                                else -> selectedGrade?.name
-                            },
-                            notes = notes.trim(),
-                        ),
-                    )
-                },
+                onClick = { if (odometerConflict != null) showConflictConfirm = true else saveRecord() },
                 enabled = canSave,
                 modifier = Modifier.fillMaxWidth(),
             ) {
