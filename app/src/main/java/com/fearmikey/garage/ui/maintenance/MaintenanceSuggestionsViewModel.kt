@@ -12,7 +12,9 @@ import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.Vehicle
 import com.fearmikey.garage.data.local.entity.VehicleSpecs
 import com.fearmikey.garage.data.local.entity.VehicleType
+import com.fearmikey.garage.data.repository.ChargingRepository
 import com.fearmikey.garage.data.repository.CustomMaintenanceRuleRepository
+import com.fearmikey.garage.data.repository.FuelRepository
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
@@ -21,6 +23,7 @@ import com.fearmikey.garage.data.schedule.MaintenanceSuggestion
 import com.fearmikey.garage.data.schedule.MaintenanceTemplate
 import com.fearmikey.garage.data.schedule.toMaintenanceRule
 import com.fearmikey.garage.notification.WorkScheduler
+import com.fearmikey.garage.ui.fuel.OdometerReading
 import com.fearmikey.garage.ui.navigation.Destinations
 import com.fearmikey.garage.ui.util.UnitSystem
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -29,6 +32,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -42,6 +46,8 @@ class MaintenanceSuggestionsViewModel @Inject constructor(
     private val maintenanceRepository: MaintenanceRepository,
     private val customMaintenanceRuleRepository: CustomMaintenanceRuleRepository,
     preferencesRepository: PreferencesRepository,
+    fuelRepository: FuelRepository? = null,
+    chargingRepository: ChargingRepository? = null,
     @ApplicationContext private val context: Context? = null,
 ) : ViewModel() {
 
@@ -55,6 +61,19 @@ class MaintenanceSuggestionsViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), VehicleType.CAR)
 
     val latestMileage: StateFlow<Double?> = maintenanceRepository.getLatestMileageForVehicle(vehicleId)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Every dated odometer reading (maintenance, fuel, charging) for the log sheet's order check (issue #118). */
+    val odometerReadings: StateFlow<List<OdometerReading>> = combine(
+        maintenanceRepository.getRecordsForVehicle(vehicleId),
+        fuelRepository?.getRecordsForVehicle(vehicleId) ?: flowOf(emptyList()),
+        chargingRepository?.getRecordsForVehicle(vehicleId) ?: flowOf(emptyList()),
+    ) { maintenance, fuel, charging -> OdometerReading.fromRecords(maintenance, fuel, charging) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** The vehicle's initial mileage, checked only while nothing dated has been logged. */
+    val initialMileage: StateFlow<Double?> = vehicleRepository.getVehicleById(vehicleId)
+        .map { it?.initialMileage }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val customRules: StateFlow<List<CustomMaintenanceRule>> =

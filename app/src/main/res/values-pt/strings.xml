@@ -457,6 +457,11 @@
     <string name="odo_lower_hint">Menor que a última leitura (%1$s)</string>
     <string name="odo_lower_title">Menor que a última leitura</string>
     <string name="odo_lower_message">%1$s é menor que a última leitura de %2$s. Salvar mesmo assim?</string>
+    <string name="odo_order_title">Odômetro fora de ordem</string>
+    <string name="odo_earlier_higher_hint">Menor que %1$s registrado em %2$s</string>
+    <string name="odo_later_lower_hint">Maior que %1$s registrado em %2$s</string>
+    <string name="odo_earlier_higher_message">%1$s é menor que os %2$s registrados antes, em %3$s. Salvar mesmo assim?</string>
+    <string name="odo_later_lower_message">%1$s é maior que os %2$s registrados depois, em %3$s. Salvar mesmo assim?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

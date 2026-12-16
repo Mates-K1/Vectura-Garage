@@ -457,6 +457,11 @@
     <string name="odo_lower_hint">آخری ریڈنگ سے کم (%1$s)</string>
     <string name="odo_lower_title">آخری ریڈنگ سے کم</string>
     <string name="odo_lower_message">%1$s آخری ریڈنگ %2$s سے کم ہے۔ کیا پھر بھی محفوظ کریں؟</string>
+    <string name="odo_order_title">اوڈومیٹر ترتیب میں نہیں</string>
+    <string name="odo_earlier_higher_hint">%2$s کو درج %1$s سے کم</string>
+    <string name="odo_later_lower_hint">%2$s کو درج %1$s سے زیادہ</string>
+    <string name="odo_earlier_higher_message">%1$s، %3$s کو پہلے درج کیے گئے %2$s سے کم ہے۔ پھر بھی محفوظ کریں؟</string>
+    <string name="odo_later_lower_message">%1$s، %3$s کو بعد میں درج کیے گئے %2$s سے زیادہ ہے۔ پھر بھی محفوظ کریں؟</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

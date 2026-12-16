@@ -60,6 +60,8 @@ data class FuelUiState(
     val batteryHealth: BatteryHealthSummary = BatteryHealthSummary(),
     /** Every odometer reading (maintenance, fuel, charging) for the fill-up sheet's trip distance mode. */
     val odometerReadings: List<OdometerReading> = emptyList(),
+    /** The vehicle's initial mileage, checked only while nothing dated has been logged (issue #118). */
+    val initialMileage: Double? = null,
     /** Last distance entry mode chosen in the fill-up sheet (true = trip distance). */
     val fuelTripDistanceMode: Boolean = false,
     /** False only for the placeholder state shown before the database has emitted. */
@@ -128,9 +130,8 @@ class FuelViewModel @Inject constructor(
             averageMpge = ChargingCalculator.averageMpge(chargingEntries),
             totalChargingSpent = chargingRecords.sumOf { it.totalCost },
             batteryHealth = batteryHealth,
-            odometerReadings = maintenanceRecords.map { OdometerReading(it.date, it.mileage) } +
-                fuelRecords.map { OdometerReading(it.date, it.mileage, fuelRecordId = it.id) } +
-                chargingRecords.map { OdometerReading(it.date, it.mileage) },
+            odometerReadings = OdometerReading.fromRecords(maintenanceRecords, fuelRecords, chargingRecords),
+            initialMileage = vehicle?.initialMileage,
             fuelTripDistanceMode = fuelTripDistanceMode,
             isLoaded = true,
         )

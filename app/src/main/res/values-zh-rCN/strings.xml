@@ -454,6 +454,11 @@
     <string name="odo_lower_hint">低于最新读数（%1$s）</string>
     <string name="odo_lower_title">低于最新读数</string>
     <string name="odo_lower_message">%1$s 低于最新读数 %2$s。仍要保存吗？</string>
+    <string name="odo_order_title">里程顺序不一致</string>
+    <string name="odo_earlier_higher_hint">低于 %2$s 记录的 %1$s</string>
+    <string name="odo_later_lower_hint">高于 %2$s 记录的 %1$s</string>
+    <string name="odo_earlier_higher_message">%1$s 低于较早日期 %3$s 记录的 %2$s。仍要保存吗？</string>
+    <string name="odo_later_lower_message">%1$s 高于较晚日期 %3$s 记录的 %2$s。仍要保存吗？</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

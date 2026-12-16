@@ -463,6 +463,11 @@
     <string name="odo_lower_hint">Nižší než poslední stav (%1$s)</string>
     <string name="odo_lower_title">Nižší než poslední stav</string>
     <string name="odo_lower_message">%1$s je nižší než poslední stav %2$s. Přesto uložit?</string>
+    <string name="odo_order_title">Stav tachometru mimo pořadí</string>
+    <string name="odo_earlier_higher_hint">Nižší než %1$s zapsaný %2$s</string>
+    <string name="odo_later_lower_hint">Vyšší než %1$s zapsaný %2$s</string>
+    <string name="odo_earlier_higher_message">%1$s je nižší než %2$s zapsaný dříve, %3$s. Přesto uložit?</string>
+    <string name="odo_later_lower_message">%1$s je vyšší než %2$s zapsaný později, %3$s. Přesto uložit?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

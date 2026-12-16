@@ -460,6 +460,11 @@
     <string name="odo_lower_hint">Меньше последнего показания (%1$s)</string>
     <string name="odo_lower_title">Меньше последнего показания</string>
     <string name="odo_lower_message">%1$s меньше последнего показания %2$s. Всё равно сохранить?</string>
+    <string name="odo_order_title">Пробег не по порядку</string>
+    <string name="odo_earlier_higher_hint">Меньше %1$s от %2$s</string>
+    <string name="odo_later_lower_hint">Больше %1$s от %2$s</string>
+    <string name="odo_earlier_higher_message">%1$s меньше, чем %2$s, записанные раньше (%3$s). Всё равно сохранить?</string>
+    <string name="odo_later_lower_message">%1$s больше, чем %2$s, записанные позже (%3$s). Всё равно сохранить?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

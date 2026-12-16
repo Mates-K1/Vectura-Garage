@@ -105,9 +105,10 @@ import com.fearmikey.garage.ui.util.toDisplayDate
 import com.fearmikey.garage.ui.util.toUtcDatePickerMillis
 import java.io.File
 import com.fearmikey.garage.ui.components.ScrollToTopOnInsert
-import com.fearmikey.garage.ui.components.LowerOdometerConfirmDialog
-import com.fearmikey.garage.ui.components.LowerOdometerHint
+import com.fearmikey.garage.ui.components.OdometerConflictDialog
+import com.fearmikey.garage.ui.components.OdometerConflictHint
 import com.fearmikey.garage.ui.components.OdometerReadings
+import com.fearmikey.garage.ui.fuel.OdometerReading
 
 @Composable
 fun MaintenanceTimelineScreen(
@@ -122,6 +123,8 @@ fun MaintenanceTimelineScreen(
     val unitSystem by viewModel.unitSystem.collectAsStateWithLifecycle()
     val currencySymbol by viewModel.currencySymbol.collectAsStateWithLifecycle()
     val vehicleType by viewModel.vehicleType.collectAsStateWithLifecycle()
+    val odometerReadings by viewModel.odometerReadings.collectAsStateWithLifecycle()
+    val initialMileage by viewModel.initialMileage.collectAsStateWithLifecycle()
     var showAddSheet by remember { mutableStateOf(value = false) }
     var showOdometerDialog by remember { mutableStateOf(value = false) }
     var editingRecord by remember { mutableStateOf<MaintenanceRecord?>(null) }
@@ -168,6 +171,8 @@ fun MaintenanceTimelineScreen(
                 showOdometerDialog = false
             },
             latestMileage = latestMileage,
+            odometerReadings = odometerReadings,
+            initialMileage = initialMileage,
             unitSystem = unitSystem,
         )
     }
@@ -178,6 +183,8 @@ fun MaintenanceTimelineScreen(
             vehicleType = vehicleType,
             currencySymbol = currencySymbol,
             latestMileage = latestMileage,
+            odometerReadings = odometerReadings,
+            initialMileage = initialMileage,
             initial = editingRecord,
             receiptFileProvider = viewModel::receiptFileFor,
             onDismiss = { showAddSheet = false; editingRecord = null },
@@ -354,6 +361,10 @@ internal fun AddEditMaintenanceRecordSheet(
     onSave: (record: MaintenanceRecord, pickedFiles: List<Uri>, removedAttachments: List<MaintenanceAttachment>) -> Unit,
     initial: MaintenanceRecord? = null,
     latestMileage: Double? = null,
+    /** The vehicle's dated odometer readings, to warn about an out-of-order entry (issue #118). */
+    odometerReadings: List<OdometerReading> = emptyList(),
+    /** The vehicle's initial mileage, checked only while nothing dated has been logged. */
+    initialMileage: Double? = null,
     unitSystem: UnitSystem = UnitSystem.IMPERIAL,
     currencySymbol: String = "$",
     receiptFileProvider: (String) -> File? = { null },
@@ -391,6 +402,21 @@ internal fun AddEditMaintenanceRecordSheet(
     var taskMenuExpanded by remember { mutableStateOf(value = false) }
     var date by remember { mutableLongStateOf(initial?.date ?: System.currentTimeMillis()) }
     var showDatePicker by remember { mutableStateOf(value = false) }
+
+    // Out-of-order odometer check (issue #118): warn, but let the user save anyway.
+    val storedRecord = initial?.takeIf { it.id != 0L }
+    val canonicalInput = mileage.parseToIntOrNull()
+        ?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, storedRecord?.mileage) }
+    val odometerConflict = canonicalInput?.let { miles ->
+        OdometerReadings.findConflict(
+            newMiles = miles,
+            date = date,
+            readings = odometerReadings,
+            editing = storedRecord?.let { OdometerReading(it.date, it.mileage, maintenanceRecordId = it.id) },
+            initialMileage = initialMileage,
+        )
+    }
+    var showConflictConfirm by remember { mutableStateOf(value = false) }
 
     var isDeferred by remember { mutableStateOf(initial?.isDeferred == true) }
     var deferredMiles by remember {
@@ -647,6 +673,9 @@ internal fun AddEditMaintenanceRecordSheet(
                 keyboardActions = KeyboardActions(
                     onNext = { focusManager.moveFocus(FocusDirection.Down) },
                 ),
+                supportingText = odometerConflict?.let { conflict ->
+                    { OdometerConflictHint(conflict, unitSystem) }
+                },
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
@@ -749,36 +778,51 @@ internal fun AddEditMaintenanceRecordSheet(
 
             val canSave = category != null && description.isNotBlank() && (!isDeferred || (deferredMiles.parseToIntOrNull() != null && deferredMonths.parseToIntOrNull() != null))
 
+            val saveRecord = {
+                val inputMileage = mileage.parseToIntOrNull() ?: 0
+                // Unchanged fields keep their stored values (no unit-rounding drift).
+                val stored = initial?.takeIf { it.id != 0L }
+                val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, stored?.mileage)
+                val edited =
+                    MaintenanceRecord(
+                        id = initial?.id ?: 0,
+                        vehicleId = initial?.vehicleId ?: 0,
+                        date = date,
+                        mileage = canonicalMileage,
+                        description = description,
+                        cost = cost.parseToDoubleOrNull() ?: 0.0,
+                        category = category!!,
+                        taskName = taskName,
+                        notes = notes.trimEnd(),
+                        attachments = keptAttachments,
+                        isDeferred = isDeferred,
+                        deferredMiles = deferredMiles.parseToIntOrNull()?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, stored?.deferredMiles) },
+                        deferredMonths = deferredMonths.parseToIntOrNull(),
+                        lubeLoggerId = initial?.lubeLoggerId,
+                        lubeLoggerSyncHash = initial?.lubeLoggerSyncHash,
+                        lubeLoggerRecordType = initial?.lubeLoggerRecordType,
+                        lubeLoggerFileLocations = initial?.lubeLoggerFileLocations.orEmpty(),
+                    )
+                val unchanged = pickedFiles.isEmpty() && removedAttachments.isEmpty() &&
+                    isUnchangedEdit(stored, edited) { it.copy(uuid = "", updatedAt = 0L) }
+                if (unchanged) onDismiss() else onSave(edited, pickedFiles, removedAttachments)
+            }
+
+            if (showConflictConfirm && odometerConflict != null && canonicalInput != null) {
+                OdometerConflictDialog(
+                    conflict = odometerConflict,
+                    newMiles = canonicalInput,
+                    unitSystem = unitSystem,
+                    onConfirm = {
+                        showConflictConfirm = false
+                        saveRecord()
+                    },
+                    onDismiss = { showConflictConfirm = false },
+                )
+            }
+
             Button(
-                onClick = {
-                    val inputMileage = mileage.parseToIntOrNull() ?: 0
-                    // Unchanged fields keep their stored values (no unit-rounding drift).
-                    val stored = initial?.takeIf { it.id != 0L }
-                    val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, stored?.mileage)
-                    val edited =
-                        MaintenanceRecord(
-                            id = initial?.id ?: 0,
-                            vehicleId = initial?.vehicleId ?: 0,
-                            date = date,
-                            mileage = canonicalMileage,
-                            description = description,
-                            cost = cost.parseToDoubleOrNull() ?: 0.0,
-                            category = category!!,
-                            taskName = taskName,
-                            notes = notes.trimEnd(),
-                            attachments = keptAttachments,
-                            isDeferred = isDeferred,
-                            deferredMiles = deferredMiles.parseToIntOrNull()?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, stored?.deferredMiles) },
-                            deferredMonths = deferredMonths.parseToIntOrNull(),
-                            lubeLoggerId = initial?.lubeLoggerId,
-                            lubeLoggerSyncHash = initial?.lubeLoggerSyncHash,
-                            lubeLoggerRecordType = initial?.lubeLoggerRecordType,
-                            lubeLoggerFileLocations = initial?.lubeLoggerFileLocations.orEmpty(),
-                        )
-                    val unchanged = pickedFiles.isEmpty() && removedAttachments.isEmpty() &&
-                        isUnchangedEdit(stored, edited) { it.copy(uuid = "", updatedAt = 0L) }
-                    if (unchanged) onDismiss() else onSave(edited, pickedFiles, removedAttachments)
-                },
+                onClick = { if (odometerConflict != null) showConflictConfirm = true else saveRecord() },
                 enabled = canSave,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -833,6 +877,10 @@ internal fun AddOdometerUpdateDialog(
     onDismiss: () -> Unit,
     onSave: (record: MaintenanceRecord) -> Unit,
     latestMileage: Double? = null,
+    /** The vehicle's dated odometer readings, so a backdated reading is checked by date (issue #118). */
+    odometerReadings: List<OdometerReading> = emptyList(),
+    /** The vehicle's initial mileage, checked only while nothing dated has been logged. */
+    initialMileage: Double? = null,
     unitSystem: UnitSystem = UnitSystem.IMPERIAL,
 ) {
     var mileage by remember {
@@ -842,7 +890,9 @@ internal fun AddOdometerUpdateDialog(
     var showDatePicker by remember { mutableStateOf(value = false) }
     val focusManager = LocalFocusManager.current
     val canonicalInput = mileage.parseToIntOrNull()?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem) }
-    val isBelowLatest = canonicalInput != null && OdometerReadings.isBelowLatest(canonicalInput, latestMileage)
+    val odometerConflict = canonicalInput?.let { miles ->
+        OdometerReadings.findConflict(miles, date, odometerReadings, initialMileage = initialMileage)
+    }
     var showLowerConfirm by remember { mutableStateOf(value = false) }
 
     val save = {
@@ -859,10 +909,11 @@ internal fun AddOdometerUpdateDialog(
         onSave(record)
     }
 
-    if (showLowerConfirm && canonicalInput != null && latestMileage != null) {
-        LowerOdometerConfirmDialog(
-            newReading = UnitConverter.formatDistance(canonicalInput, unitSystem),
-            latestReading = UnitConverter.formatDistance(latestMileage, unitSystem),
+    if (showLowerConfirm && canonicalInput != null && odometerConflict != null) {
+        OdometerConflictDialog(
+            conflict = odometerConflict,
+            newMiles = canonicalInput,
+            unitSystem = unitSystem,
             onConfirm = {
                 showLowerConfirm = false
                 save()
@@ -926,8 +977,8 @@ internal fun AddOdometerUpdateDialog(
                     keyboardActions = KeyboardActions(
                         onDone = { focusManager.clearFocus() },
                     ),
-                    supportingText = latestMileage?.takeIf { isBelowLatest }?.let { latest ->
-                        { LowerOdometerHint(UnitConverter.formatDistance(latest, unitSystem)) }
+                    supportingText = odometerConflict?.let { conflict ->
+                        { OdometerConflictHint(conflict, unitSystem) }
                     },
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -935,7 +986,7 @@ internal fun AddOdometerUpdateDialog(
         },
         confirmButton = {
             Button(
-                onClick = { if (isBelowLatest) showLowerConfirm = true else save() },
+                onClick = { if (odometerConflict != null) showLowerConfirm = true else save() },
                 enabled = mileage.isNotBlank()
             ) {
                 Text(stringResource(R.string.common_save))
