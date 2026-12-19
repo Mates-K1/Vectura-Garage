@@ -20,7 +20,6 @@
     <string name="sugg_add_title">Özel kural ekle</string>
     <string name="sugg_presets">Plan şablonları</string>
     <string name="sugg_presets_desc">Hazır bakım şablonları uygulayın (çekme, elektrikli, günlük kullanım, klasik).</string>
-    <string name="sugg_task_name">İşlem adı</string>
     <string name="sugg_interval_distance">Aralık (%1$s)</string>
     <string name="sugg_interval_months">Aralık (ay)</string>
     <string name="cost_fuel_fillup">Yakıt alımı</string>

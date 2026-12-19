@@ -21,7 +21,6 @@
     <string name="sugg_add_title">Přidat vlastní pravidlo</string>
     <string name="sugg_presets">Předvolby plánu</string>
     <string name="sugg_presets_desc">Použít připravené šablony údržby (tahání přívěsu, elektromobil, dojíždění, veterán).</string>
-    <string name="sugg_task_name">Název úkonu</string>
     <string name="sugg_interval_distance">Interval (%1$s)</string>
     <string name="sugg_interval_months">Interval (měsíce)</string>
 

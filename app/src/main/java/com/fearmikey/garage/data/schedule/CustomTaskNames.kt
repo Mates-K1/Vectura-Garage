@@ -68,6 +68,16 @@ object CustomTaskNames {
         return if (cur != null && out.none { key(it.name) == key(cur) }) out + Option(cur, custom = true) else out
     }
 
+    /**
+     * Issue #127: true when [rawName], saved as a Schedule custom rule under [category], should also
+     * be added as a [CustomTask] so Timeline's "Specific task" list offers it. False for blank names,
+     * built-in tasks of the category and custom tasks it already has (ignoring case and spacing).
+     */
+    fun shouldCreateCustomTask(rawName: String, category: MaintenanceCategory, customTasks: List<CustomTask>): Boolean {
+        val name = clean(rawName) ?: return false
+        return existingName(name, category, customTasks) == null
+    }
+
     /** Custom tasks grouped by category in the enum's order, each group alphabetical. */
     fun grouped(customTasks: List<CustomTask>): List<Pair<MaintenanceCategory, List<CustomTask>>> =
         MaintenanceCategory.entries.mapNotNull { c ->

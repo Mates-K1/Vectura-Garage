@@ -20,7 +20,6 @@
     <string name="sugg_add_title">Eigen regel toevoegen</string>
     <string name="sugg_presets">Schemasjablonen</string>
     <string name="sugg_presets_desc">Kant-en-klare onderhoudssjablonen toepassen (trekken, EV, woon-werk, klassieker).</string>
-    <string name="sugg_task_name">Taaknaam</string>
     <string name="sugg_interval_distance">Interval (%1$s)</string>
     <string name="sugg_interval_months">Interval (maanden)</string>
     <string name="cost_fuel_fillup">Tankbeurt</string>

@@ -20,7 +20,6 @@
     <string name="sugg_add_title">Dodaj własną regułę</string>
     <string name="sugg_presets">Szablony harmonogramu</string>
     <string name="sugg_presets_desc">Zastosuj gotowe szablony serwisowe (holowanie, EV, dojazdy, klasyk).</string>
-    <string name="sugg_task_name">Nazwa czynności</string>
     <string name="sugg_interval_distance">Interwał (%1$s)</string>
     <string name="sugg_interval_months">Interwał (miesiące)</string>
     <string name="cost_fuel_fillup">Tankowanie</string>

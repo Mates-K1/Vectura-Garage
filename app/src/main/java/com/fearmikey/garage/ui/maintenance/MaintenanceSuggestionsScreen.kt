@@ -57,9 +57,12 @@ import com.fearmikey.garage.R
 import com.fearmikey.garage.ui.util.label
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -69,6 +72,8 @@ import com.fearmikey.garage.data.local.entity.CustomMaintenanceRule
 import com.fearmikey.garage.data.local.entity.IgnoredMaintenanceRule
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
+import com.fearmikey.garage.data.local.entity.VehicleType
+import com.fearmikey.garage.data.schedule.CustomTaskNames
 import com.fearmikey.garage.data.schedule.MaintenanceRule
 import com.fearmikey.garage.data.schedule.MaintenanceSuggestion
 import com.fearmikey.garage.data.schedule.toMaintenanceRule
@@ -81,6 +86,7 @@ import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.formatTaskName
 import com.fearmikey.garage.ui.util.keepStoredIfUnchanged
+import com.fearmikey.garage.ui.util.localizedTaskName
 import com.fearmikey.garage.ui.util.scheduleNote
 import com.fearmikey.garage.ui.util.sanitizeMileageInput
 import com.fearmikey.garage.ui.util.toDisplayDate
@@ -145,6 +151,7 @@ fun MaintenanceSuggestionsScreen(
     if (showAddRuleSheet) {
         AddCustomMaintenanceRuleSheet(
             unitSystem = unitSystem,
+            vehicleType = vehicleType,
             initialRule = editingRule,
             onDismiss = {
                 showAddRuleSheet = false
@@ -476,17 +483,41 @@ private fun AddCustomMaintenanceRuleSheet(
     onDismiss: () -> Unit,
     initialRule: MaintenanceRule? = null,
     unitSystem: UnitSystem = UnitSystem.IMPERIAL,
+    vehicleType: VehicleType = VehicleType.CAR,
     onOpenApplyTemplate: () -> Unit = {},
+    customTasksViewModel: CustomTasksViewModel = hiltViewModel(),
     onSave: (CustomMaintenanceRule) -> Unit,
 ) {
+    val customTasks by customTasksViewModel.tasks.collectAsStateWithLifecycle()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     // Built-in task names and preset notes are stored in English; show them translated and map an
     // unchanged translation back to the stored English text on save (see keepStoredIfUnchanged).
     val shownTaskName = initialRule?.taskName?.let { formatTaskName(it) }
     val shownNotes = initialRule?.notes?.let { scheduleNote(it) }
-    var taskName by remember(initialRule) { mutableStateOf(shownTaskName ?: "") }
+    // TextFieldValue so picking a suggestion can put the cursor after the picked name.
+    var taskField by remember(initialRule) { mutableStateOf((shownTaskName ?: "").let { TextFieldValue(it, TextRange(it.length)) }) }
+    val taskName = taskField.text
     var category by remember(initialRule) { mutableStateOf(initialRule?.category ?: MaintenanceCategory.OTHER) }
     var categoryMenuExpanded by remember { mutableStateOf(false) }
+    var taskMenuExpanded by remember { mutableStateOf(false) }
+    // Issue #127: the same "Specific task" list as Timeline (built-in tasks of the category, then the
+    // user's custom tasks), shown translated; free text is still allowed.
+    val taskOptions = remember(category, vehicleType, customTasks) {
+        CustomTaskNames.options(category, vehicleType, customTasks).map { it.name }
+    }
+    val localContext = LocalContext.current
+    val localizedTaskOptions = remember(taskOptions, localContext) {
+        taskOptions.associateWith { localContext.localizedTaskName(it) }
+    }
+    // Typing filters the list; an exact match (e.g. a just-picked entry) still shows every option.
+    val typedKey = CustomTaskNames.key(taskName)
+    val shownTaskOptions = if (typedKey.isEmpty() || taskOptions.any { CustomTaskNames.key(localizedTaskOptions[it] ?: it) == typedKey }) {
+        taskOptions
+    } else {
+        taskOptions.filter {
+            CustomTaskNames.key(localizedTaskOptions[it] ?: it).contains(typedKey) || CustomTaskNames.key(it).contains(typedKey)
+        }
+    }
     var intervalMiles by remember(initialRule) { 
         mutableStateOf(initialRule?.intervalMiles?.let { UnitConverter.displayDistanceValue(it, unitSystem).toString() } ?: "") 
     }
@@ -551,18 +582,6 @@ private fun AddCustomMaintenanceRuleSheet(
                 }
             }
 
-            OutlinedTextField(
-                value = taskName,
-                onValueChange = { taskName = it },
-                label = { Text(stringResource(R.string.sugg_task_name)) },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                keyboardActions = KeyboardActions(
-                    onNext = { focusManager.moveFocus(FocusDirection.Down) },
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            )
-
             ExposedDropdownMenuBox(
                 expanded = categoryMenuExpanded,
                 onExpandedChange = { categoryMenuExpanded = it },
@@ -589,6 +608,48 @@ private fun AddCustomMaintenanceRuleSheet(
                             onClick = {
                                 category = entry
                                 categoryMenuExpanded = false
+                            },
+                        )
+                    }
+                }
+            }
+
+            // Changing the category keeps whatever was typed here.
+            ExposedDropdownMenuBox(
+                expanded = taskMenuExpanded && shownTaskOptions.isNotEmpty(),
+                onExpandedChange = { taskMenuExpanded = it },
+            ) {
+                OutlinedTextField(
+                    value = taskField,
+                    onValueChange = {
+                        if (it.text != taskField.text) taskMenuExpanded = true
+                        taskField = it
+                    },
+                    label = { Text(stringResource(R.string.maint_specific_task)) },
+                    singleLine = true,
+                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = taskMenuExpanded && shownTaskOptions.isNotEmpty()) },
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                    keyboardActions = KeyboardActions(
+                        onNext = {
+                            taskMenuExpanded = false
+                            focusManager.moveFocus(FocusDirection.Down)
+                        },
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable),
+                )
+                ExposedDropdownMenu(
+                    expanded = taskMenuExpanded && shownTaskOptions.isNotEmpty(),
+                    onDismissRequest = { taskMenuExpanded = false },
+                ) {
+                    shownTaskOptions.forEach { option ->
+                        DropdownMenuItem(
+                            text = { Text(localizedTaskOptions[option] ?: option) },
+                            onClick = {
+                                val picked = localizedTaskOptions[option] ?: option
+                                taskField = TextFieldValue(picked, TextRange(picked.length))
+                                taskMenuExpanded = false
                             },
                         )
                     }
@@ -640,10 +701,20 @@ private fun AddCustomMaintenanceRuleSheet(
                 onClick = {
                     val inputMiles = intervalMiles.filter(Char::isDigit).toIntOrNull()
                     val canonicalIntervalMiles = inputMiles?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, initialRule?.intervalMiles) }
+                    // A picked (translated) entry is stored under its English name, like Timeline.
+                    val typedTaskKey = CustomTaskNames.key(taskName)
+                    val pickedTask = taskOptions.firstOrNull { CustomTaskNames.key(localizedTaskOptions[it] ?: it) == typedTaskKey }
+                    val enteredTask = pickedTask ?: keepStoredIfUnchanged(taskName, initialRule?.taskName, shownTaskName).trim()
+                    val storedTaskName = CustomTaskNames.existingName(enteredTask, category, customTasks)
+                        ?: enteredTask.replace(Regex("\\s+"), " ")
+                    // Issue #127: a new name also joins the category's custom tasks, so Timeline lists it.
+                    if (CustomTaskNames.shouldCreateCustomTask(storedTaskName, category, customTasks)) {
+                        customTasksViewModel.add(category, storedTaskName)
+                    }
                     onSave(
                         CustomMaintenanceRule(
                             vehicleId = 0,
-                            taskName = keepStoredIfUnchanged(taskName, initialRule?.taskName, shownTaskName),
+                            taskName = storedTaskName,
                             category = category,
                             intervalMiles = canonicalIntervalMiles,
                             intervalMonths = intervalMonths.toIntOrNull(),

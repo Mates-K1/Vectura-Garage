@@ -20,7 +20,6 @@
     <string name="sugg_add_title">Aggiungi regola personalizzata</string>
     <string name="sugg_presets">Modelli di piano</string>
     <string name="sugg_presets_desc">Applica modelli di manutenzione predefiniti (traino, elettrico, pendolare, d\'epoca).</string>
-    <string name="sugg_task_name">Nome intervento</string>
     <string name="sugg_interval_distance">Intervallo (%1$s)</string>
     <string name="sugg_interval_months">Intervallo (mesi)</string>
     <string name="cost_fuel_fillup">Rifornimento</string>
