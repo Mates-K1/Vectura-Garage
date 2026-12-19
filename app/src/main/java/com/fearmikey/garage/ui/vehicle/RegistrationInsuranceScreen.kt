@@ -62,6 +62,7 @@ import androidx.compose.material.icons.filled.Store
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.foundation.lazy.items
 import com.fearmikey.garage.data.local.entity.CustomDocument
+import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.RecurringCost
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.SwapVert
@@ -153,7 +154,7 @@ private fun RegistrationInsuranceContent(
     uiState: RegistrationInsuranceUiState,
     imageFileProvider: (String) -> File,
     onEditDocuments: () -> Unit,
-    onSaveCustomDocument: (CustomDocument, Uri?, Boolean) -> Unit = { _, _, _ -> },
+    onSaveCustomDocument: (CustomDocument, List<Uri>, List<MaintenanceAttachment>) -> Unit = { _, _, _ -> },
     onDeleteCustomDocument: (CustomDocument) -> Unit = {},
     onSaveRecurringCost: (RecurringCost) -> Unit = {},
     onDeleteRecurringCost: (RecurringCost) -> Unit = {},
@@ -312,7 +313,6 @@ private fun RegistrationInsuranceContent(
                                 document = document,
                                 currencySymbol = uiState.currencySymbol,
                                 attachmentFileProvider = imageFileProvider,
-                                onImageClicked = { previewImageFile = it },
                                 onEdit = {
                                     editingCustomDocument = document
                                     showCustomDocumentSheet = true
@@ -362,8 +362,8 @@ private fun RegistrationInsuranceContent(
                 showCustomDocumentSheet = false
                 editingCustomDocument = null
             },
-            onSave = { document, picked, remove ->
-                onSaveCustomDocument(document, picked, remove)
+            onSave = { document, picked, removed ->
+                onSaveCustomDocument(document, picked, removed)
                 showCustomDocumentSheet = false
                 editingCustomDocument = null
             },

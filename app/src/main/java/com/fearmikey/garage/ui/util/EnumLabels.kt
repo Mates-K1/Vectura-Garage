@@ -8,6 +8,7 @@ import com.fearmikey.garage.data.local.entity.ChargerSpeed
 import com.fearmikey.garage.data.local.entity.ChargerVendorType
 import com.fearmikey.garage.data.local.entity.Drivetrain
 import com.fearmikey.garage.data.local.entity.FuelGrade
+import com.fearmikey.garage.data.local.entity.CustomDocumentCategory
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.ModificationCategory
 import com.fearmikey.garage.data.local.entity.RecurringCostCategory
@@ -196,3 +197,17 @@ val RecurringCostInterval.labelRes: Int
 
 @Composable
 fun RecurringCostInterval.label(): String = stringResource(labelRes)
+
+@get:StringRes
+val CustomDocumentCategory.labelRes: Int
+    get() = when (this) {
+        CustomDocumentCategory.REGISTRATION -> R.string.custom_doc_category_registration
+        CustomDocumentCategory.INSURANCE -> R.string.custom_doc_category_insurance
+        CustomDocumentCategory.TAX -> R.string.custom_doc_category_tax
+        CustomDocumentCategory.FINE -> R.string.custom_doc_category_fine
+        CustomDocumentCategory.ROADSIDE -> R.string.custom_doc_category_roadside
+        CustomDocumentCategory.OTHER -> R.string.custom_doc_category_other
+    }
+
+@Composable
+fun CustomDocumentCategory.label(): String = stringResource(labelRes)

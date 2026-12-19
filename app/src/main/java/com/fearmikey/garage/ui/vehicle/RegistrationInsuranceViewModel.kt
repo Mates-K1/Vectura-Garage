@@ -5,6 +5,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fearmikey.garage.data.local.entity.CustomDocument
+import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.RecurringCost
 import com.fearmikey.garage.data.local.entity.VehicleRegistrationInsurance
@@ -79,13 +80,13 @@ class RegistrationInsuranceViewModel @Inject constructor(
 
     fun imageFileFor(filename: String): File = imageStorageManager.imageFile(filename)
 
-    fun saveCustomDocument(document: CustomDocument, pickedAttachment: Uri?, removeAttachment: Boolean) {
+    fun saveCustomDocument(document: CustomDocument, pickedFiles: List<Uri>, removedAttachments: List<MaintenanceAttachment>) {
         val repository = customDocumentRepository ?: return
         viewModelScope.launch {
             repository.saveDocument(
                 document = document.copy(vehicleId = vehicleId),
-                pickedAttachment = pickedAttachment,
-                removeAttachment = removeAttachment,
+                newPickedFiles = pickedFiles,
+                removedAttachments = removedAttachments,
             )
         }
     }

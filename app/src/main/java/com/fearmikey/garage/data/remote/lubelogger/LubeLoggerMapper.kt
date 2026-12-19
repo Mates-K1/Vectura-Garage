@@ -95,11 +95,11 @@ internal fun mergeExtraFields(
 }
 
 /** Non-blank value of the extra field called [name] (case-insensitive), or null. */
-private fun List<LubeLoggerExtraFieldDto>?.fieldValue(name: String): String? = orEmpty()
+internal fun List<LubeLoggerExtraFieldDto>?.fieldValue(name: String): String? = orEmpty()
     .firstOrNull { it.name?.trim().equals(name, ignoreCase = true) }
     ?.value?.trim()?.takeIf { it.isNotEmpty() }
 
-private fun List<LubeLoggerExtraFieldDto>?.hasField(name: String): Boolean =
+internal fun List<LubeLoggerExtraFieldDto>?.hasField(name: String): Boolean =
     orEmpty().any { it.name?.trim().equals(name, ignoreCase = true) }
 
 // ---------------------------------------------------------------------------------------------

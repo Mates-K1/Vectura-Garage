@@ -43,6 +43,10 @@ import com.fearmikey.garage.data.remote.lubelogger.parseDateToEpochMillisOrNull
 import com.fearmikey.garage.data.remote.lubelogger.purchaseInfo
 import com.fearmikey.garage.data.remote.lubelogger.purchasePriceFormValue
 import com.fearmikey.garage.data.remote.lubelogger.toLubeLoggerNoteDto
+import com.fearmikey.garage.data.remote.lubelogger.isPushableToLubeLogger
+import com.fearmikey.garage.data.remote.lubelogger.isSameTaxRecordAs
+import com.fearmikey.garage.data.remote.lubelogger.toCustomDocument
+import com.fearmikey.garage.data.remote.lubelogger.toLubeLoggerTaxDto
 import com.fearmikey.garage.data.remote.lubelogger.toVehicleNote
 import com.fearmikey.garage.data.remote.lubelogger.describeLubeLoggerHttpFailure
 import com.fearmikey.garage.data.remote.lubelogger.estimateMileageAtDate
@@ -69,6 +73,7 @@ import com.fearmikey.garage.data.remote.lubelogger.withServerNotesIfBlank
 import com.fearmikey.garage.data.remote.lubelogger.toUpdateDto
 import com.fearmikey.garage.data.remote.lubelogger.withSyncDetails
 import com.fearmikey.garage.data.repository.ChargingRepository
+import com.fearmikey.garage.data.repository.CustomDocumentRepository
 import com.fearmikey.garage.data.repository.FuelRepository
 import com.fearmikey.garage.data.repository.ImageStorageManager
 import com.fearmikey.garage.data.repository.KnowledgeRepository
@@ -103,6 +108,7 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
     private val pendingDeleteDao: LubeLoggerPendingDeleteDao,
     private val registrationDao: VehicleRegistrationDao,
     private val imageStorageManager: ImageStorageManager,
+    private val customDocumentRepository: CustomDocumentRepository,
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
@@ -291,6 +297,8 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
                 syncUpgradeRecords(api, local.id, mappedId, unitSystem, pendingDeletes)
                 syncSupplyRecords(api, local.id, mappedId, pendingDeletes)
                 syncNotes(api, local.id, mappedId, pendingDeletes)
+                syncTaxRecords(api, local.id, mappedId, pendingDeletes)
+                syncTaxRecordAttachments(api, local.id, mappedId)
                 syncOdometerRecords(api, local.id, mappedId, unitSystem, pendingDeletes)
             }
             credentialsManager.markSyncSucceeded()
@@ -704,6 +712,106 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
             onDeletesSkipped = ::logSkippedDeletes,
         )
     }
+
+    /**
+     * Custom documents <-> LubeLogger tax records (issue #126). Servers without the tax record API
+     * answer 404, so the sync skips them. Documents without a title stay local. LubeLogger needs a
+     * date, so a titled document without one gets today's date first (saved locally, so both sides
+     * agree). Recurring tax records arrive as one document each; Garage never creates recurrences.
+     */
+    private suspend fun syncTaxRecords(
+        api: LubeLoggerApiService,
+        localVehicleId: Long,
+        mappedId: Int,
+        pendingDeletes: List<LubeLoggerPendingDelete>,
+    ) {
+        val remoteRecords = api.getTaxRecords(mappedId).bodyIfSuccessful()
+            ?.filter { (parseLubeLoggerInt(it.id) ?: 0) > 0 } ?: return
+        val today = startOfToday()
+        val localRecords = customDocumentRepository.getDocumentsForVehicle(localVehicleId).first()
+            .filter { it.isPushableToLubeLogger }
+            .map { doc ->
+                if (doc.date != null) doc else doc.copy(date = today).also { customDocumentRepository.saveDocumentFromSync(it) }
+            }
+
+        syncLubeLoggerRecords(
+            localRecords = localRecords,
+            remoteRecords = remoteRecords,
+            pendingDeletes = pendingDeletes.filter { it.type == LubeLoggerRecordType.TAX },
+            getLubeLoggerId = { it.lubeLoggerId },
+            getRemoteId = { parseLubeLoggerInt(it.id) ?: 0 },
+            getStoredHash = { it.lubeLoggerSyncHash },
+            getLocalFingerprint = { it.syncFingerprint() },
+            getRemoteFingerprint = { it.toCustomDocument(localVehicleId)?.syncFingerprint().orEmpty() },
+            toDto = { local, remote -> local.toLubeLoggerTaxDto(mappedId, remote) },
+            toLocal = { dto, existing -> dto.toCustomDocument(localVehicleId, existing) },
+            isSameReadingAs = { local, remote -> local.isSameTaxRecordAs(remote) },
+            addLocal = { customDocumentRepository.saveDocumentFromSync(it) },
+            updateLocal = { customDocumentRepository.saveDocumentFromSync(it) },
+            deleteLocal = { customDocumentRepository.deleteDocumentFromSync(it) },
+            addRemote = { api.addTaxRecord(mappedId, it).recordIdOrNull() },
+            updateRemote = { api.updateTaxRecord(it).isOperationSuccess },
+            deleteRemote = { api.deleteTaxRecord(it).isDeleted },
+            onPendingDeleteProcessed = { pendingDeleteDao.delete(it.id) },
+            withSyncState = { local, remoteId, hash -> local.copy(lubeLoggerId = remoteId, lubeLoggerSyncHash = hash) },
+            onDeletesSkipped = ::logSkippedDeletes,
+        )
+    }
+
+    /**
+     * Mirrors files between custom documents and their tax records (after the record sync), exactly
+     * like service/repair attachments: downloads server documents not yet known, uploads local
+     * attachments without a server copy, never deletes or overwrites either side.
+     */
+    private suspend fun syncTaxRecordAttachments(api: LubeLoggerApiService, localVehicleId: Long, mappedId: Int) {
+        val remoteRecords = api.getTaxRecords(mappedId).bodyIfSuccessful()
+            ?.filter { (parseLubeLoggerInt(it.id) ?: 0) > 0 } ?: return
+        val serverFiles = remoteRecords.associate { parseLubeLoggerInt(it.id)!! to it.files }
+        val localRecords = customDocumentRepository.getDocumentsForVehicle(localVehicleId).first().filter { it.lubeLoggerId != null }
+        for (local in localRecords) {
+            val remoteId = local.lubeLoggerId ?: continue
+            if (!serverFiles.containsKey(remoteId)) continue
+            val files = serverFiles[remoteId]
+            val plan = planAttachmentSync(local, files)
+            if (plan.isEmpty) continue
+
+            var updated = local
+            for (file in plan.toDownload) {
+                downloadAttachment(api, file)?.let { filename -> updated = updated.withDownloadedAttachment(file, filename) }
+            }
+            val uploaded = linkedMapOf<String, LubeLoggerServerFile>()
+            for (attachment in plan.toUpload) {
+                uploadAttachment(api, attachment)?.let { uploaded[attachment.filename] = it }
+            }
+            if (uploaded.isNotEmpty()) {
+                val remote = remoteRecords.first { parseLubeLoggerInt(it.id) == remoteId }
+                val dto = updated.toLubeLoggerTaxDto(mappedId, remote.copy(files = filesWithUploads(files, uploaded.values.toList())))
+                if (api.updateTaxRecord(dto).isOperationSuccess) {
+                    updated = updated.withUploadedAttachments(uploaded)
+                } else {
+                    Log.w(TAG, "Could not attach ${uploaded.size} uploaded file(s) to LubeLogger tax record $remoteId")
+                }
+            }
+
+            if (updated != local) {
+                // Re-read so an edit made while files transferred isn't lost.
+                val current = customDocumentRepository.getDocument(local.id)
+                if (current == null) {
+                    val before = local.attachments.map { it.filename }.toSet()
+                    updated.attachments.filter { it.filename !in before }.forEach { imageStorageManager.deleteImage(it.filename) }
+                    continue
+                }
+                customDocumentRepository.saveDocumentFromSync(mergeAttachmentSyncResult(current = current, before = local, after = updated))
+            }
+        }
+    }
+
+    private fun startOfToday(): Long = java.util.Calendar.getInstance().apply {
+        set(java.util.Calendar.HOUR_OF_DAY, 0)
+        set(java.util.Calendar.MINUTE, 0)
+        set(java.util.Calendar.SECOND, 0)
+        set(java.util.Calendar.MILLISECOND, 0)
+    }.timeInMillis
 
     private suspend fun syncOdometerRecords(
         api: LubeLoggerApiService,

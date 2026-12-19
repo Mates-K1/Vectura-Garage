@@ -143,4 +143,18 @@
     <string name="recurring_interval_monthly">Monthly</string>
     <string name="recurring_interval_quarterly">Quarterly</string>
     <string name="recurring_interval_annual">Annually</string>
+
+    <!-- Custom document category, date and attachments (issue #126) -->
+    <string name="custom_doc_category_label">Category</string>
+    <string name="custom_doc_category_registration">Registration</string>
+    <string name="custom_doc_category_insurance">Insurance</string>
+    <string name="custom_doc_category_tax">Tax</string>
+    <string name="custom_doc_category_fine">Fine / Ticket</string>
+    <string name="custom_doc_category_roadside">Roadside Assistance</string>
+    <string name="custom_doc_category_other">Other</string>
+    <string name="custom_doc_date">Date</string>
+    <string name="custom_doc_date_optional">Date (optional)</string>
+    <string name="custom_doc_clear_date">Clear date</string>
+    <string name="custom_doc_select_date">Select date</string>
+    <string name="custom_doc_attachments">Attachments</string>
 </resources>

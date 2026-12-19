@@ -1,6 +1,7 @@
 package com.fearmikey.garage.data.local
 
 import androidx.room.TypeConverter
+import com.fearmikey.garage.data.local.entity.CustomDocumentCategory
 import com.fearmikey.garage.data.local.entity.CustomSpec
 import com.fearmikey.garage.data.local.entity.Drivetrain
 import com.fearmikey.garage.data.local.entity.LubeLoggerRecordType
@@ -76,6 +77,13 @@ class Converters {
     @TypeConverter
     fun toRecurringCostCategory(value: String): RecurringCostCategory =
         RecurringCostCategory.entries.firstOrNull { it.name == value } ?: RecurringCostCategory.OTHER
+
+    @TypeConverter
+    fun fromCustomDocumentCategory(category: CustomDocumentCategory): String = category.name
+
+    @TypeConverter
+    fun toCustomDocumentCategory(value: String?): CustomDocumentCategory =
+        CustomDocumentCategory.entries.firstOrNull { it.name == value } ?: CustomDocumentCategory.OTHER
 
     @TypeConverter
     fun fromRecurringCostInterval(interval: RecurringCostInterval): String = interval.name

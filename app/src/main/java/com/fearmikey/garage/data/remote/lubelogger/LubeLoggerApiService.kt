@@ -212,6 +212,28 @@ interface LubeLoggerApiService {
         @Query("id") id: Int
     ): Response<LubeLoggerOperationResponse>
 
+    /** Tax records (Garage custom documents). Servers without the endpoint answer 404, which skips the sync. */
+    @GET("api/vehicle/taxrecords")
+    suspend fun getTaxRecords(
+        @Query("vehicleId") vehicleId: Int
+    ): Response<List<LubeLoggerTaxRecordDto>>
+
+    @POST("api/vehicle/taxrecords/add")
+    suspend fun addTaxRecord(
+        @Query("vehicleId") vehicleId: Int,
+        @Body taxRecord: LubeLoggerTaxRecordDto
+    ): Response<LubeLoggerOperationResponse>
+
+    @PUT("api/vehicle/taxrecords/update")
+    suspend fun updateTaxRecord(
+        @Body taxRecord: LubeLoggerTaxRecordDto
+    ): Response<LubeLoggerOperationResponse>
+
+    @DELETE("api/vehicle/taxrecords/delete")
+    suspend fun deleteTaxRecord(
+        @Query("id") id: Int
+    ): Response<LubeLoggerOperationResponse>
+
     @Multipart
     @POST("api/documents/upload")
     suspend fun uploadDocument(

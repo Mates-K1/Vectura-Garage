@@ -143,4 +143,18 @@
     <string name="recurring_interval_monthly">ماہانہ</string>
     <string name="recurring_interval_quarterly">سہ ماہی</string>
     <string name="recurring_interval_annual">سالانہ</string>
+
+    <!-- Custom document category, date and attachments (issue #126) -->
+    <string name="custom_doc_category_label">زمرہ</string>
+    <string name="custom_doc_category_registration">رجسٹریشن</string>
+    <string name="custom_doc_category_insurance">بیمہ</string>
+    <string name="custom_doc_category_tax">ٹیکس</string>
+    <string name="custom_doc_category_fine">جرمانہ / چالان</string>
+    <string name="custom_doc_category_roadside">روڈ سائیڈ مدد</string>
+    <string name="custom_doc_category_other">دیگر</string>
+    <string name="custom_doc_date">تاریخ</string>
+    <string name="custom_doc_date_optional">تاریخ (اختیاری)</string>
+    <string name="custom_doc_clear_date">تاریخ صاف کریں</string>
+    <string name="custom_doc_select_date">تاریخ منتخب کریں</string>
+    <string name="custom_doc_attachments">منسلکات</string>
 </resources>

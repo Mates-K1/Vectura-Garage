@@ -139,4 +139,18 @@
     <string name="recurring_interval_monthly">Maandelijks</string>
     <string name="recurring_interval_quarterly">Per kwartaal</string>
     <string name="recurring_interval_annual">Jaarlijks</string>
+
+    <!-- Custom document category, date and attachments (issue #126) -->
+    <string name="custom_doc_category_label">Categorie</string>
+    <string name="custom_doc_category_registration">Registratie</string>
+    <string name="custom_doc_category_insurance">Verzekering</string>
+    <string name="custom_doc_category_tax">Belasting</string>
+    <string name="custom_doc_category_fine">Boete / Bekeuring</string>
+    <string name="custom_doc_category_roadside">Pechhulp</string>
+    <string name="custom_doc_category_other">Overig</string>
+    <string name="custom_doc_date">Datum</string>
+    <string name="custom_doc_date_optional">Datum (optioneel)</string>
+    <string name="custom_doc_clear_date">Datum wissen</string>
+    <string name="custom_doc_select_date">Datum kiezen</string>
+    <string name="custom_doc_attachments">Bijlagen</string>
 </resources>

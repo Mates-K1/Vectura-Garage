@@ -121,7 +121,6 @@ class AutoBackupManager @Inject constructor(
             "recall_campaign_states",
             "torque_specs",
             "trip_records",
-            "custom_documents",
             "recurring_costs",
         )
 
@@ -135,6 +134,8 @@ class AutoBackupManager @Inject constructor(
             "modification_records",
             "supply_records",
             "vehicle_notes",
+            // Custom documents sync with LubeLogger tax records (issue #126).
+            "custom_documents",
         )
     }
 }
