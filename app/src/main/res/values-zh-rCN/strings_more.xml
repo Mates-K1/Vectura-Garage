@@ -21,7 +21,6 @@
     <string name="sugg_add_title">添加自定义规则</string>
     <string name="sugg_presets">保养计划预设</string>
     <string name="sugg_presets_desc">应用预置的保养模板（牵引、电动车、通勤、经典车）。</string>
-    <string name="sugg_task_name">项目名称</string>
     <string name="sugg_interval_distance">间隔（%1$s）</string>
     <string name="sugg_interval_months">间隔（月）</string>
 

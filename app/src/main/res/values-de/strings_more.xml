@@ -20,7 +20,6 @@
     <string name="sugg_add_title">Eigene Regel hinzufügen</string>
     <string name="sugg_presets">Planvorlagen</string>
     <string name="sugg_presets_desc">Fertige Wartungsvorlagen anwenden (Anhänger, E-Auto, Pendler, Oldtimer).</string>
-    <string name="sugg_task_name">Name der Arbeit</string>
     <string name="sugg_interval_distance">Intervall (%1$s)</string>
     <string name="sugg_interval_months">Intervall (Monate)</string>
     <string name="cost_fuel_fillup">Tankvorgang</string>

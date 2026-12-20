@@ -21,7 +21,6 @@
     <string name="sugg_add_title">حسب منشا اصول شامل کریں</string>
     <string name="sugg_presets">شیڈول پری سیٹس</string>
     <string name="sugg_presets_desc">پہلے سے تیار دیکھ بھال کے سانچے لاگو کریں (ٹوئنگ، EV، روزانہ سفر، کلاسک)۔</string>
-    <string name="sugg_task_name">کام کا نام</string>
     <string name="sugg_interval_distance">وقفہ (%1$s)</string>
     <string name="sugg_interval_months">وقفہ (ماہ)</string>
 

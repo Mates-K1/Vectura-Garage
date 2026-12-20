@@ -20,7 +20,6 @@
     <string name="sugg_add_title">Добавить своё правило</string>
     <string name="sugg_presets">Шаблоны графика</string>
     <string name="sugg_presets_desc">Применить готовые шаблоны обслуживания (буксировка, электромобиль, поездки на работу, классика).</string>
-    <string name="sugg_task_name">Название работы</string>
     <string name="sugg_interval_distance">Интервал (%1$s)</string>
     <string name="sugg_interval_months">Интервал (месяцы)</string>
     <string name="cost_fuel_fillup">Заправка</string>

@@ -21,7 +21,6 @@
     <string name="sugg_add_title">Add Custom Rule</string>
     <string name="sugg_presets">Schedule Presets</string>
     <string name="sugg_presets_desc">Apply pre-built maintenance templates (Towing, EV, Commuter, Classic).</string>
-    <string name="sugg_task_name">Task name</string>
     <string name="sugg_interval_distance">Interval (%1$s)</string>
     <string name="sugg_interval_months">Interval (months)</string>
 

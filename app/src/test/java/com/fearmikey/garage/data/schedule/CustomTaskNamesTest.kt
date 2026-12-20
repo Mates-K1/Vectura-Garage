@@ -69,4 +69,20 @@ class CustomTaskNamesTest {
         assertEquals(listOf(MaintenanceCategory.FLUIDS, MaintenanceCategory.BRAKES, MaintenanceCategory.OTHER), grouped.map { it.first })
         assertEquals(listOf("a task", "B task"), grouped.first().second.map { it.name })
     }
+
+    @Test
+    fun shouldCreateCustomTaskOnlyForNamesNewToTheCategory() {
+        val customs = listOf(task("Manual transmission flush"))
+        // Built-in task of the category (any case): already listed, nothing to add.
+        val builtIn = CustomTaskNames.builtInNames(MaintenanceCategory.FLUIDS).first()
+        assertFalse(CustomTaskNames.shouldCreateCustomTask(builtIn, MaintenanceCategory.FLUIDS, customs))
+        assertFalse(CustomTaskNames.shouldCreateCustomTask(builtIn.lowercase(), MaintenanceCategory.FLUIDS, customs))
+        // Existing custom task typed in another case and spacing.
+        assertFalse(CustomTaskNames.shouldCreateCustomTask("  MANUAL transmission   flush ", MaintenanceCategory.FLUIDS, customs))
+        // New names, including an existing custom name under another category.
+        assertTrue(CustomTaskNames.shouldCreateCustomTask("Track day check", MaintenanceCategory.INSPECTION, customs))
+        assertTrue(CustomTaskNames.shouldCreateCustomTask("Manual transmission flush", MaintenanceCategory.REPAIR, customs))
+        // Blank names never create anything.
+        assertFalse(CustomTaskNames.shouldCreateCustomTask("   ", MaintenanceCategory.OTHER, customs))
+    }
 }

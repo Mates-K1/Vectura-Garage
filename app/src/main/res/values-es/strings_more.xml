@@ -20,7 +20,6 @@
     <string name="sugg_add_title">Añadir regla personalizada</string>
     <string name="sugg_presets">Plantillas de plan</string>
     <string name="sugg_presets_desc">Aplica plantillas de mantenimiento predefinidas (remolque, eléctrico, diario, clásico).</string>
-    <string name="sugg_task_name">Nombre de la tarea</string>
     <string name="sugg_interval_distance">Intervalo (%1$s)</string>
     <string name="sugg_interval_months">Intervalo (meses)</string>
     <string name="cost_fuel_fillup">Repostaje</string>

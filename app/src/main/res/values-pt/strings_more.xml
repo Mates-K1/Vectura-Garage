@@ -20,7 +20,6 @@
     <string name="sugg_add_title">Adicionar regra personalizada</string>
     <string name="sugg_presets">Modelos de plano</string>
     <string name="sugg_presets_desc">Aplicar modelos de manutenção prontos (reboque, elétrico, uso diário, clássico).</string>
-    <string name="sugg_task_name">Nome do serviço</string>
     <string name="sugg_interval_distance">Intervalo (%1$s)</string>
     <string name="sugg_interval_months">Intervalo (meses)</string>
     <string name="cost_fuel_fillup">Abastecimento</string>
