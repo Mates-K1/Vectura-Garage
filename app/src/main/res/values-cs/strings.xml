@@ -437,10 +437,10 @@
     <!-- Fleet Summary -->
     <string name="fleet_overview_title">Přehled vozového parku</string>
     <string name="fleet_vehicles">Vozidla</string>
-    <string name="fleet_avg">Průměr parku</string>
+    <string name="fleet_avg">Spotřeba</string>
     <string name="fleet_overdue_count">Po termínu: %1$d</string>
     <string name="fleet_due_soon_count">Brzy na řadě: %1$d</string>
-    <string name="fleet_all_clear">Vše v pořádku</string>
+    <string name="fleet_all_clear">V pořádku</string>
     <string name="fleet_status">Stav</string>
 
     <!-- Vehicle Card -->
