@@ -15,7 +15,7 @@
     <string name="scan_vin_prompt">Naskenujte čárový kód VIN</string>
 
     <!-- Vehicle type / drivetrain -->
-    <string name="vehicle_type_car">Osobní / nákladní auto</string>
+    <string name="vehicle_type_car">Auto</string>
     <string name="vehicle_type_motorcycle">Motocykl</string>
     <string name="drivetrain_unknown">Neznámý</string>
 
