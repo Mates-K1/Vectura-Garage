@@ -111,8 +111,8 @@
     <string name="startup_support_subtitle">Vectura Garage je zcela bezplatný software s otevřeným zdrojovým kódem. Pokud vám pomáhá, zvažte podporu vývoje!</string>
     <string name="startup_buy_coffee_title">Buy Me a Coffee</string>
     <string name="startup_buy_coffee_button">Podpořit přes Buy Me a Coffee</string>
-    <string name="startup_affiliate_title">Povolit affiliate odkazy</string>
-    <string name="startup_affiliate_subtitle">Povolte aplikaci zobrazovat volitelné affiliate odkazy na Amazon na nářadí a díly doporučené vývojářem. Nákup přes tyto odkazy podporuje projekt bez dalších nákladů pro vás.</string>
+    <string name="startup_affiliate_title">Povolit partnerské odkazy</string>
+    <string name="startup_affiliate_subtitle">Povolte aplikaci zobrazovat volitelné partnerské odkazy na Amazon na nářadí a díly doporučené vývojářem. Nákup přes tyto odkazy podporuje projekt bez dalších nákladů pro vás.</string>
 
     <!-- Guided onboarding -->
     <string name="onboarding_step_progress">Krok %1$d z %2$d</string>
@@ -153,7 +153,7 @@
     <string name="onboarding_dashboard_section">Přehled</string>
     <string name="onboarding_fuel_trend_title">Graf vývoje spotřeby</string>
     <string name="onboarding_fuel_trend_subtitle">Zobrazit na kartě každého vozidla minigraf spotřeby</string>
-    <string name="onboarding_fleet_overview_title">Přehled vozového parku</string>
+    <string name="onboarding_fleet_overview_title">Přehled vozidel</string>
     <string name="onboarding_fleet_overview_subtitle">Zobrazit souhrnnou kartu s průměry všech vašich vozidel</string>
     <string name="onboarding_vehicle_tabs_section">Karty vozidla</string>
     <string name="onboarding_vehicle_tabs_subtitle">Karty zobrazené při otevření nově přidaného vozidla. U kteréhokoli vozidla je můžete později upravit v jeho nabídce → Upravit karty.</string>
@@ -322,36 +322,36 @@
     <!-- OBD2 scanner: settings -->
     <string name="settings_obd_adapter_title">Adaptér OBD2</string>
     <string name="settings_obd_adapter_summary">%1$s · %2$s (%3$s)</string>
-    <string name="settings_obd_adapter_not_set">Nenastaveno — klepnutím vyberte adaptér Bluetooth, BLE nebo Wi-Fi</string>
+    <string name="settings_obd_adapter_not_set">Nenastaveno – klepnutím vyberte adaptér Bluetooth, BLE nebo Wi-Fi</string>
 
     <!-- OBD2 scanner: documents (emissions) -->
     <string name="documents_obd_readiness_label">Připravenost OBD2</string>
     <string name="documents_obd_readiness_label_scanned">Připravenost OBD2 (skenováno %1$s)</string>
-    <string name="documents_obd_readiness_value">Dokončeno %1$d/%2$d monitorů — %3$s</string>
+    <string name="documents_obd_readiness_value">Dokončeno %1$d/%2$d monitorů – %3$s</string>
     <string name="documents_obd_readiness_not_ready_list">Nepřipraveno: %1$s</string>
-    <string name="documents_obd_readiness_mil_on">Kontrolka motoru svítí — pravděpodobně neuspěje</string>
+    <string name="documents_obd_readiness_mil_on">Kontrolka motoru svítí – pravděpodobně neuspěje</string>
     <string name="documents_obd_readiness_likely_ready">Pravděpodobně připraveno na měření</string>
-    <string name="documents_obd_readiness_not_ready">Zatím nepřipraveno — před měřením ještě jezděte</string>
+    <string name="documents_obd_readiness_not_ready">Zatím nepřipraveno – před měřením ještě jezděte</string>
     <!-- Documents & Driver's License -->
     <string name="license_empty_message">Zatím nejsou přidány údaje o řidičském průkazu.\nSledujte platnost řidičského průkazu a dostávejte včasné připomínky obnovení.</string>
     <string name="license_add_button">Přidat řidičský průkaz</string>
     <string name="license_title">Řidičský průkaz</string>
-    <string name="license_expiration_date">Datum platnosti</string>
+    <string name="license_expiration_date">Platnost do</string>
     <string name="license_number">Číslo řidičského průkazu</string>
-    <string name="license_issuing_state">Vydávající stát / úřad</string>
-    <string name="license_notes">Poznámky / oprávnění</string>
+    <string name="license_issuing_state">Stát / úřad vydání</string>
+    <string name="license_notes">Poznámky / skupiny</string>
     <string name="license_photos">Fotky průkazu</string>
     <string name="license_edit">Upravit průkaz</string>
     <string name="license_delete">Smazat</string>
     <string name="license_delete_confirm_title">Smazat údaje o řidičském průkazu?</string>
     <string name="license_delete_confirm_msg">Opravdu chcete smazat záznam o řidičském průkazu? Smažou se i všechny uložené fotky.</string>
     <string name="license_details_title">Údaje o řidičském průkazu</string>
-    <string name="license_select_exp_date">Vyberte datum platnosti</string>
+    <string name="license_select_exp_date">Vyberte konec platnosti</string>
     <string name="license_number_label">Číslo průkazu</string>
     <string name="license_number_placeholder">např. EF123456</string>
-    <string name="license_state_label">Vydávající stát</string>
+    <string name="license_state_label">Stát vydání</string>
     <string name="license_state_placeholder">např. CZ</string>
-    <string name="license_notes_placeholder">Skupina B, oprávnění pro motocykly, poznámky…</string>
+    <string name="license_notes_placeholder">Skupiny B, A1, kód 01, poznámky…</string>
     <string name="license_front_photo">Přední strana průkazu</string>
     <string name="license_back_photo">Zadní strana průkazu</string>
     <string name="license_save">Uložit řidičský průkaz</string>
@@ -435,7 +435,7 @@
     <string name="doc_save_docs_btn">Uložit dokumenty vozidla</string>
     <string name="doc_saving_btn">Ukládání…</string>
     <!-- Fleet Summary -->
-    <string name="fleet_overview_title">Přehled vozového parku</string>
+    <string name="fleet_overview_title">Přehled vozidel</string>
     <string name="fleet_vehicles">Vozidla</string>
     <string name="fleet_avg">Spotřeba</string>
     <string name="fleet_overdue_count">Po termínu: %1$d</string>
@@ -497,8 +497,8 @@
     <string name="specs_transmission_speeds">Počet převodových stupňů</string>
     <string name="specs_towing_braked">Hmotnost přívěsu (brzděného)</string>
     <string name="specs_towing_unbraked">Hmotnost přívěsu (nebrzděného)</string>
-    <string name="specs_gcwr">Největší hmotnost jízdní soupravy</string>
-    <string name="specs_gvwr">Největší technicky přípustná hmotnost</string>
+    <string name="specs_gcwr">Max. hmotnost soupravy</string>
+    <string name="specs_gvwr">Max. přípustná hmotnost</string>
     <string name="specs_curb_weight">Pohotovostní hmotnost</string>
     <string name="specs_vehicle_type">Typ vozidla</string>
     <string name="specs_body_class">Typ karoserie</string>

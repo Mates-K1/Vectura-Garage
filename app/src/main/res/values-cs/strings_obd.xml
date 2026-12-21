@@ -4,12 +4,12 @@
     <string name="obd_progress_connecting">Připojování k adaptéru…</string>
     <string name="obd_progress_reconnecting">Opětovné připojování…</string>
     <string name="obd_progress_protocol">Zjišťování protokolu vozidla…</string>
-    <string name="obd_progress_battery">Kontrola napětí baterie…</string>
+    <string name="obd_progress_battery">Kontrola napětí akumulátoru…</string>
     <string name="obd_progress_readiness">Kontrola kontrolky motoru a připravenosti…</string>
     <string name="obd_progress_stored_codes">Čtení uložených chybových kódů…</string>
     <string name="obd_progress_pending_codes">Čtení čekajících chybových kódů…</string>
     <string name="obd_progress_permanent_codes">Čtení trvalých chybových kódů…</string>
-    <string name="obd_progress_freeze_frame">Čtení zmrazeného rámce…</string>
+    <string name="obd_progress_freeze_frame">Čtení freeze frame…</string>
     <string name="obd_progress_odometer">Čtení stavu tachometru…</string>
     <string name="obd_progress_distance_cleared">Čtení vzdálenosti od vymazání kódů…</string>
     <string name="obd_progress_vin">Čtení VIN…</string>
@@ -30,7 +30,7 @@
     <string name="obd_error_can_bus">Chyba sběrnice CAN. Zkontrolujte, že je adaptér pevně zasunutý v portu OBD2.</string>
     <string name="obd_error_vehicle_bus">Chyba sběrnice vozidla. Zkontrolujte, že je adaptér pevně zasunutý v portu OBD2.</string>
     <string name="obd_error_bus_feedback">Chyba zpětné vazby sběrnice vozidla. Zkontrolujte připojení adaptéru.</string>
-    <string name="obd_error_low_voltage">Adaptér se restartoval kvůli nízkému napětí. Zkontrolujte baterii vozidla.</string>
+    <string name="obd_error_low_voltage">Adaptér se restartoval kvůli nízkému napětí. Zkontrolujte akumulátor vozidla.</string>
     <string name="obd_error_bus_init">Adaptér hlásí chybu inicializace sběrnice. Je zapnuté zapalování?</string>
     <string name="obd_error_internal">Adaptér hlásí interní chybu %1$s.</string>
     <string name="obd_error_not_elm327">Adaptér nereaguje na příkazy ELM327. Pokud jde o adaptér Deep OBD, nahrajte do něj firmware ELM327 z aplikace Deep OBD a zkuste to znovu.</string>
@@ -73,7 +73,7 @@
     <string name="obd_pid_fuel_rail_pressure">Tlak v palivové liště</string>
     <string name="obd_pid_fuel_level">Hladina paliva</string>
     <string name="obd_pid_barometric_pressure">Barometrický tlak</string>
-    <string name="obd_pid_module_voltage">Napětí baterie / modulu</string>
+    <string name="obd_pid_module_voltage">Napětí akumulátoru / modulu</string>
     <string name="obd_pid_ambient_air_temp">Venkovní teplota</string>
     <string name="obd_pid_hybrid_battery">Nabití hybridní baterie</string>
     <string name="obd_pid_oil_temp">Teplota motorového oleje</string>

@@ -101,12 +101,12 @@
 
     <!-- Vehicle color presets -->
     <string name="color_racing_red">Závodní červená</string>
-    <string name="color_sunset_orange">Oranžová západ slunce</string>
-    <string name="color_speed_yellow">Rychlá žlutá</string>
+    <string name="color_sunset_orange">Oranž západu slunce</string>
+    <string name="color_speed_yellow">Sportovní žlutá</string>
     <string name="color_british_racing_green">Britská závodní zelená</string>
     <string name="color_electric_cyan">Elektrická azurová</string>
     <string name="color_daytona_blue">Modrá Daytona</string>
-    <string name="color_midnight_navy">Půlnoční námořnická</string>
+    <string name="color_midnight_navy">Půlnoční modrá</string>
     <string name="color_midnight_purple">Půlnoční fialová</string>
     <string name="color_silver_slate">Stříbrná / břidlicová</string>
     <string name="color_charcoal_graphite">Grafitová</string>

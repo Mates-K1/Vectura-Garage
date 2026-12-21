@@ -19,7 +19,7 @@
     <string name="doc_tab_toll">Mýto / parkování</string>
     <string name="doc_tab_purchase">Koupě</string>
     <string name="doc_select_expiration_date">Vyberte datum vypršení platnosti</string>
-    <string name="doc_select_due_date">Vyberte datum splatnosti</string>
+    <string name="doc_select_due_date">Vyberte termín</string>
     <string name="doc_select_date_tested">Vyberte datum testu</string>
     <string name="doc_reg_notes_placeholder">VIN v technickém průkazu, poznámky z registru vozidel…</string>
     <string name="doc_reg_card_front">Osvědčení o registraci – přední strana / strana 1</string>
@@ -122,7 +122,7 @@
     <string name="recurring_cost_name_placeholder">např. povinné ručení, silniční daň, leasing</string>
     <string name="recurring_cost_category_label">Kategorie</string>
     <string name="recurring_cost_amount_label">Částka za platbu *</string>
-    <string name="recurring_cost_interval_label">Platba</string>
+    <string name="recurring_cost_interval_label">Četnost plateb</string>
     <string name="recurring_cost_start_label">První platba *</string>
     <string name="recurring_cost_end_optional">Poslední platba (volitelné)</string>
     <string name="recurring_cost_end_before_start">Poslední platba nemůže být před první.</string>
@@ -138,7 +138,7 @@
     <string name="recurring_category_insurance">Pojištění</string>
     <string name="recurring_category_tax">Daň</string>
     <string name="recurring_category_registration">Registrace</string>
-    <string name="recurring_category_loan_lease">Úvěr / Leasing</string>
+    <string name="recurring_category_loan_lease">Úvěr / leasing</string>
     <string name="recurring_category_other">Jiný pravidelný</string>
     <string name="recurring_interval_monthly">Měsíčně</string>
     <string name="recurring_interval_quarterly">Čtvrtletně</string>

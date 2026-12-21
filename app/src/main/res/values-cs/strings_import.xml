@@ -32,7 +32,7 @@
     <string name="import_new_vehicle">Nové vozidlo</string>
     <string name="import_new_vehicle_name">Název vozidla</string>
     <string name="import_include_other_costs">Importovat i ostatní náklady</string>
-    <string name="import_include_other_costs_summary">Pojištění, daně, mýtné, parkování a neznámé typy nákladů se vynechají, pokud tuto možnost nezapnete. Pak se uloží jako údržba typu „Jiné“.</string>
+    <string name="import_include_other_costs_summary">Pojištění, daně, mýtné, parkování a neznámé typy nákladů se vynechají, pokud tuto možnost nezapnete. Pak se uloží jako údržba typu „Ostatní“.</string>
     <string name="import_header_preview">Náhled</string>
     <string name="import_preview_fuel">Tankování k přidání: %1$d</string>
     <string name="import_preview_maintenance">Servisní záznamy k přidání: %1$d</string>

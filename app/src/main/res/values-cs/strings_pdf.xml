@@ -2,13 +2,13 @@
 <resources>
     <!-- Seller report PDF body (drawn in MaintenanceExportScreen.generatePdf). Long text is ellipsized
          to fit fixed-width columns, so keep table headers and labels short. -->
-    <string name="pdf_footer">Vectura Garage – servisní kniha a historie vozidla</string>
+    <string name="pdf_footer">Vectura Garage – servisní knížka a historie vozidla</string>
     <string name="pdf_page_of">Strana %1$d z %2$d</string>
     <!-- %1$s: vehicle, e.g. "2023 Toyota Tacoma SR5" -->
-    <string name="pdf_header_continued_title">SERVISNÍ KNIHA A HISTORIE VOZIDLA – %1$s</string>
+    <string name="pdf_header_continued_title">SERVISNÍ KNÍŽKA A HISTORIE VOZIDLA – %1$s</string>
     <string name="pdf_continued">Pokračování</string>
-    <string name="pdf_banner_title">SERVISNÍ KNIHA A HISTORIE VOZIDLA</string>
-    <string name="pdf_banner_subtitle">Oficiální zpráva o prodeji a průběžné péči</string>
+    <string name="pdf_banner_title">SERVISNÍ KNÍŽKA A HISTORIE VOZIDLA</string>
+    <string name="pdf_banner_subtitle">Oficiální přehled péče pro prodej vozidla</string>
     <string name="pdf_generated">Vytvořeno %1$s</string>
 
     <!-- Vehicle overview -->
@@ -23,7 +23,7 @@
     <string name="pdf_transmission_speeds">%1$s st.</string>
     <string name="pdf_standard">Standardní</string>
     <!-- %1$s: number of cylinders -->
-    <string name="pdf_engine_cylinders">%1$s válce</string>
+    <string name="pdf_engine_cylinders">%1$sválec</string>
     <string name="pdf_standard_engine">Standardní motor</string>
     <string name="pdf_label_engine">MOTOR:</string>
     <string name="pdf_label_fuel_type">PALIVO:</string>
@@ -37,10 +37,10 @@
     <string name="pdf_total_investment">CELKOVÉ NÁKLADY</string>
     <string name="pdf_maintenance_care">ÚDRŽBA A PÉČE</string>
     <plurals name="pdf_records_logged">
-        <item quantity="one">%d zaznamenaný záznam</item>
-        <item quantity="few">%d zaznamenané záznamy</item>
-        <item quantity="many">%d zaznamenaného záznamu</item>
-        <item quantity="other">%d zaznamenaných záznamů</item>
+        <item quantity="one">%d záznam</item>
+        <item quantity="few">%d záznamy</item>
+        <item quantity="many">%d záznamu</item>
+        <item quantity="other">%d záznamů</item>
     </plurals>
     <string name="pdf_upgrades_mods">VYLEPŠENÍ A ÚPRAVY</string>
     <plurals name="pdf_installed_items">

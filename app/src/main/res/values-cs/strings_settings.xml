@@ -80,7 +80,7 @@
     </plurals>
     <string name="settings_doc_window_title">Předstih upozornění na vypršení dokumentů</string>
     <string name="settings_select_accent">Vyberte barvu zvýraznění</string>
-    <string name="palette_garage_blue">Garážová modrá</string>
+    <string name="palette_garage_blue">Modrá Vectura</string>
     <string name="palette_racing_red">Závodní červená</string>
     <string name="palette_racing_green">Závodní zelená</string>
     <string name="palette_tuner_amber">Tunerská jantarová</string>
@@ -106,8 +106,8 @@
     <string name="webdav_disabled_cd">WebDAV vypnuto</string>
     <string name="lubelogger_title">Synchronizace LubeLogger</string>
     <string name="lubelogger_disabled_cd">LubeLogger vypnuto</string>
-    <string name="local_not_configured">Nenastaveno — není vybrána žádná složka</string>
-    <string name="local_disabled_folder">Vypnuto — složka: %1$s</string>
+    <string name="local_not_configured">Nenastaveno – není vybrána žádná složka</string>
+    <string name="local_disabled_folder">Vypnuto – složka: %1$s</string>
     <string name="local_failed">Automatické zálohování selhalo</string>
     <string name="local_active">Aktivní</string>
     <string name="local_active_last">Aktivní · naposledy uloženo %1$s</string>
@@ -130,8 +130,8 @@
     <string name="appearance_tint_summary">Použít barvu jednotlivých aut na jejich stránkách s detaily</string>
     <string name="appearance_fuel_graph">Zobrazit graf trendu spotřeby</string>
     <string name="appearance_fuel_graph_summary">Zobrazit na kartách vozidel minigraf trendu spotřeby</string>
-    <string name="appearance_fleet">Zobrazit přehled vozového parku</string>
-    <string name="appearance_fleet_summary">Zobrazit na přehledu souhrnnou kartu s průměry vozového parku</string>
+    <string name="appearance_fleet">Zobrazit přehled vozidel</string>
+    <string name="appearance_fleet_summary">Zobrazit na přehledu souhrnnou kartu s průměry všech vozidel</string>
 
     <!-- Settings: reminders -->
     <string name="reminders_header_documents">Vypršení platnosti dokumentů</string>
@@ -144,8 +144,8 @@
     <string name="reminders_time_title">Předstih upozornění na údržbu podle času</string>
     <string name="reminders_header_push">Push oznámení</string>
     <string name="reminders_permission_title">Oprávnění k oznámením</string>
-    <string name="reminders_permission_granted">Uděleno — připomínky a upozornění na vypršení platnosti mohou být doručovány.</string>
-    <string name="reminders_permission_denied">Neuděleno — klepnutím povolíte aplikaci Vectura Garage odesílat oznámení.</string>
+    <string name="reminders_permission_granted">Uděleno – připomínky a upozornění na vypršení platnosti mohou být doručovány.</string>
+    <string name="reminders_permission_denied">Neuděleno – klepnutím povolíte aplikaci Vectura Garage odesílat oznámení.</string>
     <string name="reminders_test_title">Odeslat testovací oznámení</string>
     <string name="reminders_test_summary">Odešle ukázkové oznámení pro ověření, že push oznámení fungují správně.</string>
     <string name="reminders_overdue_repeat_title">Připomínat položky po termínu</string>

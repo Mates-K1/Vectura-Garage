@@ -26,12 +26,12 @@
     <string name="tpl_task_chassis_grease">Mazání podvozku a kulových čepů</string>
     <string name="tpl_task_hd_brake_suspension">Kontrola brzd a odpružení pro těžký provoz</string>
     <string name="tpl_task_synthetic_oil">Plně syntetický olej a filtr</string>
-    <string name="tpl_task_rotation_pressure">Přezutí pneumatik křížem a kontrola tlaku</string>
+    <string name="tpl_task_rotation_pressure">Přehození kol a kontrola tlaku</string>
     <string name="tpl_task_air_filters">Kabinový a vzduchový filtr motoru</string>
     <string name="tpl_task_multipoint">Komplexní kontrola</string>
     <string name="tpl_task_hv_duct">Kabinový filtr a kontrola sání chlazení VN baterie</string>
     <string name="tpl_task_brake_slides">Mazání vodítek brzd a kontrola kapaliny</string>
-    <string name="tpl_task_rotation_alignment">Přezutí pneumatik křížem a kontrola geometrie</string>
+    <string name="tpl_task_rotation_alignment">Přehození kol a kontrola geometrie</string>
     <string name="tpl_task_inverter_coolant">Výměna chladicí kapaliny měniče a baterie</string>
     <string name="tpl_task_high_zinc_oil">Výměna oleje s vysokým obsahem zinku / pro vysoký nájezd</string>
     <string name="tpl_task_cooling_hoses">Kontrola chladicí soustavy a hadic</string>
