@@ -62,9 +62,9 @@ class ModPartNumberMigrationTest {
     }
 
     @Test
-    fun `migration is the last manual step and the database is on v47`() {
-        assertEquals(47, GARAGE_DATABASE_VERSION)
-        assertTrue(ALL_MANUAL_MIGRATIONS.last() === MIGRATION_46_47)
+    fun `migration is registered as the 46 to 47 step`() {
+        assertTrue(GARAGE_DATABASE_VERSION >= 47)
+        assertTrue(ALL_MANUAL_MIGRATIONS.any { it === MIGRATION_46_47 })
         assertTrue(MIGRATION_46_47.startVersion == 46 && MIGRATION_46_47.endVersion == 47)
     }
 

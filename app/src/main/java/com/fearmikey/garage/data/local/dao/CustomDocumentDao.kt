@@ -12,6 +12,9 @@ interface CustomDocumentDao {
     @Query("SELECT * FROM custom_documents WHERE vehicleId = :vehicleId ORDER BY title COLLATE NOCASE")
     fun getForVehicle(vehicleId: Long): Flow<List<CustomDocument>>
 
+    @Query("SELECT * FROM custom_documents WHERE id = :id")
+    suspend fun getById(id: Long): CustomDocument?
+
     @Upsert
     suspend fun upsert(document: CustomDocument): Long
 

@@ -139,4 +139,18 @@
     <string name="recurring_interval_monthly">Mensal</string>
     <string name="recurring_interval_quarterly">Trimestral</string>
     <string name="recurring_interval_annual">Anual</string>
+
+    <!-- Custom document category, date and attachments (issue #126) -->
+    <string name="custom_doc_category_label">Categoria</string>
+    <string name="custom_doc_category_registration">Licenciamento</string>
+    <string name="custom_doc_category_insurance">Seguro</string>
+    <string name="custom_doc_category_tax">Imposto</string>
+    <string name="custom_doc_category_fine">Multa</string>
+    <string name="custom_doc_category_roadside">Assistência na estrada</string>
+    <string name="custom_doc_category_other">Outro</string>
+    <string name="custom_doc_date">Data</string>
+    <string name="custom_doc_date_optional">Data (opcional)</string>
+    <string name="custom_doc_clear_date">Limpar data</string>
+    <string name="custom_doc_select_date">Selecionar data</string>
+    <string name="custom_doc_attachments">Anexos</string>
 </resources>

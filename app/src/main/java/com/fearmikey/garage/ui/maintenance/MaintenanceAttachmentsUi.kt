@@ -64,9 +64,9 @@ private fun MaintenanceAttachment.icon(): ImageVector = when {
 
 /** The name to show for an attachment: its original name, else what kind of file it is. */
 @Composable
-internal fun attachmentLabel(attachment: MaintenanceAttachment): String = attachment.name ?: when {
-    attachment.isPdf -> stringResource(R.string.maint_pdf_receipt)
-    attachment.isImage -> stringResource(R.string.maint_receipt_image)
+internal fun attachmentLabel(attachment: MaintenanceAttachment, forDocuments: Boolean = false): String = attachment.name ?: when {
+    attachment.isPdf -> stringResource(if (forDocuments) R.string.custom_doc_view_pdf else R.string.maint_pdf_receipt)
+    attachment.isImage -> stringResource(if (forDocuments) R.string.custom_doc_view_photo else R.string.maint_receipt_image)
     else -> attachment.filename
 }
 
@@ -80,6 +80,8 @@ internal fun MaintenanceAttachmentChips(
     attachments: List<MaintenanceAttachment>,
     fileProvider: (String) -> File?,
     modifier: Modifier = Modifier,
+    /** Custom documents (Documents tab) word unnamed files as photo/PDF instead of receipt. */
+    forDocuments: Boolean = false,
 ) {
     val context = LocalContext.current
     val existing = remember(attachments) {
@@ -92,7 +94,7 @@ internal fun MaintenanceAttachmentChips(
         existing.forEach { (attachment, file) ->
             AssistChip(
                 onClick = { if (attachment.isImage) preview = attachment to file else openReceiptFile(context, file) },
-                label = { Text(attachmentLabel(attachment), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(attachmentLabel(attachment, forDocuments), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = { Icon(attachment.icon(), contentDescription = null, modifier = Modifier.size(16.dp)) },
             )
         }
@@ -101,7 +103,7 @@ internal fun MaintenanceAttachmentChips(
     preview?.let { (attachment, file) ->
         AlertDialog(
             onDismissRequest = { preview = null },
-            title = { Text(attachmentLabel(attachment), maxLines = 2, overflow = TextOverflow.Ellipsis) },
+            title = { Text(attachmentLabel(attachment, forDocuments), maxLines = 2, overflow = TextOverflow.Ellipsis) },
             text = {
                 Box(
                     modifier = Modifier
@@ -143,10 +145,12 @@ internal fun MaintenanceAttachmentsEditor(
     onPickFiles: () -> Unit,
     onRemoveKept: (MaintenanceAttachment) -> Unit,
     onRemovePicked: (Uri) -> Unit,
+    /** Custom documents (Documents tab): "Attachments" heading and photo/PDF wording. */
+    forDocuments: Boolean = false,
 ) {
     val context = LocalContext.current
     Text(
-        stringResource(R.string.maint_receipt_invoice),
+        stringResource(if (forDocuments) R.string.custom_doc_attachments else R.string.maint_receipt_invoice),
         style = MaterialTheme.typography.titleMedium,
         fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
     )
@@ -174,7 +178,7 @@ internal fun MaintenanceAttachmentsEditor(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.maint_attach_receipt),
+                    text = stringResource(if (forDocuments) R.string.custom_doc_attach else R.string.maint_attach_receipt),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -187,7 +191,7 @@ internal fun MaintenanceAttachmentsEditor(
         kept.forEach { attachment ->
             val file = remember(attachment.filename) { fileProvider(attachment.filename)?.takeIf { it.exists() } }
             AttachmentEditorRow(
-                label = attachmentLabel(attachment),
+                label = attachmentLabel(attachment, forDocuments),
                 icon = attachment.icon(),
                 thumbnail = file?.takeIf { attachment.isImage },
                 onOpen = file?.let { { openReceiptFile(context, it) } },
@@ -206,7 +210,13 @@ internal fun MaintenanceAttachmentsEditor(
                 (context.contentResolver.getType(uri) == "application/pdf") || uri.toString().endsWith(".pdf", ignoreCase = true)
             }
             AttachmentEditorRow(
-                label = name ?: stringResource(if (isPdf) R.string.maint_pdf_receipt else R.string.maint_receipt_image),
+                label = name ?: stringResource(
+                    when {
+                        forDocuments -> if (isPdf) R.string.custom_doc_view_pdf else R.string.custom_doc_view_photo
+                        isPdf -> R.string.maint_pdf_receipt
+                        else -> R.string.maint_receipt_image
+                    },
+                ),
                 icon = if (isPdf) Icons.Filled.PictureAsPdf else Icons.Filled.Receipt,
                 thumbnail = uri.takeIf { !isPdf },
                 onOpen = null,

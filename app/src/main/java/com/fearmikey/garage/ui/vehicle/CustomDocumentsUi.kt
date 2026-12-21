@@ -25,22 +25,29 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Notes
-import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Event
+import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.LocalShipping
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Payments
-import androidx.compose.material.icons.filled.PictureAsPdf
-import androidx.compose.material.icons.filled.Image
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -61,7 +68,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.fearmikey.garage.R
 import androidx.compose.ui.text.font.FontWeight
@@ -70,7 +77,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.fearmikey.garage.data.local.entity.CustomDocument
-import com.fearmikey.garage.ui.maintenance.openReceiptFile
+import com.fearmikey.garage.data.local.entity.CustomDocumentCategory
+import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
+import com.fearmikey.garage.ui.maintenance.ATTACHMENT_PICKER_TYPES
+import com.fearmikey.garage.ui.maintenance.MaintenanceAttachmentChips
+import com.fearmikey.garage.ui.maintenance.MaintenanceAttachmentsEditor
+import com.fearmikey.garage.ui.util.label
 import com.fearmikey.garage.ui.theme.GarageTheme
 import com.fearmikey.garage.ui.util.fromUtcDatePickerMillis
 import com.fearmikey.garage.ui.util.parseToDoubleOrNull
@@ -79,21 +91,24 @@ import com.fearmikey.garage.ui.util.toUtcDatePickerMillis
 import java.io.File
 import java.util.concurrent.TimeUnit
 
+/** Icon for a custom document category (Documents tab). */
+internal fun CustomDocumentCategory.icon(): ImageVector = when (this) {
+    CustomDocumentCategory.REGISTRATION -> Icons.Default.Badge
+    CustomDocumentCategory.INSURANCE -> Icons.Default.Shield
+    CustomDocumentCategory.TAX -> Icons.Default.AccountBalance
+    CustomDocumentCategory.FINE -> Icons.Default.Gavel
+    CustomDocumentCategory.ROADSIDE -> Icons.Default.LocalShipping
+    CustomDocumentCategory.OTHER -> Icons.Default.Description
+}
+
 /** Read-only card for a user-named document on the Documents tab. */
 @Composable
 internal fun CustomDocumentCard(
     document: CustomDocument,
     currencySymbol: String,
     attachmentFileProvider: (String) -> File,
-    onImageClicked: (File) -> Unit,
     onEdit: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val attachment = remember(document.imageUri) {
-        document.imageUri?.let(attachmentFileProvider)?.takeIf { it.exists() }
-    }
-    val isPdf = attachment?.extension.equals("pdf", ignoreCase = true)
-
     ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -115,7 +130,7 @@ internal fun CustomDocumentCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Description,
+                        imageVector = document.category.icon(),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.size(20.dp),
@@ -133,16 +148,38 @@ internal fun CustomDocumentCard(
                 }
             }
 
-            ExpirationStatusChip(expirationDate = document.expiration)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    modifier = Modifier.padding(top = 4.dp),
+                ) {
+                    Text(
+                        text = document.category.label(),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
+                ExpirationStatusChip(expirationDate = document.expiration)
+            }
 
-            val hasDetails = (document.expiration != null) || !document.referenceNumber.isNullOrBlank() ||
-                (document.cost != null) || !document.notes.isNullOrBlank() || (attachment != null)
+            val hasDetails = (document.date != null) || (document.expiration != null) || !document.referenceNumber.isNullOrBlank() ||
+                (document.cost != null) || !document.notes.isNullOrBlank() || document.attachments.isNotEmpty()
             if (hasDetails) {
                 Spacer(modifier = Modifier.height(8.dp))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Spacer(modifier = Modifier.height(8.dp))
             }
 
+            document.date?.let { date ->
+                InfoRow(
+                    icon = Icons.Default.Event,
+                    label = stringResource(R.string.custom_doc_date),
+                    value = date.toDisplayDate(),
+                    isCopyable = false,
+                )
+            }
             document.expiration?.let { exp ->
                 InfoRow(
                     icon = Icons.Default.CalendarToday,
@@ -173,18 +210,12 @@ internal fun CustomDocumentCard(
                     value = document.notes,
                 )
             }
-            if (attachment != null) {
+            if (document.attachments.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(4.dp))
-                AssistChip(
-                    onClick = { if (isPdf) openReceiptFile(context, attachment) else onImageClicked(attachment) },
-                    label = { Text(stringResource(if (isPdf) R.string.custom_doc_view_pdf else R.string.custom_doc_view_photo)) },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = if (isPdf) Icons.Default.PictureAsPdf else Icons.Default.Image,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                        )
-                    },
+                MaintenanceAttachmentChips(
+                    attachments = document.attachments,
+                    fileProvider = attachmentFileProvider,
+                    forDocuments = true,
                 )
             }
         }
@@ -192,8 +223,8 @@ internal fun CustomDocumentCard(
 }
 
 /**
- * Bottom sheet for adding/editing a [CustomDocument]. [onSave] receives the edited document,
- * a newly picked attachment (image or PDF) if any, and whether the existing one was removed.
+ * Bottom sheet for adding/editing a [CustomDocument]. [onSave] receives the edited document (with
+ * the attachments kept), the files picked in this session, and the saved attachments removed.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -202,7 +233,7 @@ internal fun AddEditCustomDocumentSheet(
     currencySymbol: String,
     attachmentFileProvider: (String) -> File,
     onDismiss: () -> Unit,
-    onSave: (document: CustomDocument, pickedAttachment: Uri?, removeAttachment: Boolean) -> Unit,
+    onSave: (document: CustomDocument, pickedFiles: List<Uri>, removedAttachments: List<MaintenanceAttachment>) -> Unit,
     onDelete: (CustomDocument) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -211,23 +242,20 @@ internal fun AddEditCustomDocumentSheet(
     var expiration by remember { mutableStateOf(initial?.expiration) }
     var cost by remember { mutableStateOf(initial?.cost?.let { "%.2f".format(it) }.orEmpty()) }
     var notes by remember { mutableStateOf(initial?.notes.orEmpty()) }
-    var pickedAttachment by remember { mutableStateOf<Uri?>(null) }
-    var removeAttachment by remember { mutableStateOf(false) }
+    var category by remember { mutableStateOf(initial?.category ?: CustomDocumentCategory.OTHER) }
+    var categoryMenuExpanded by remember { mutableStateOf(false) }
+    var date by remember { mutableStateOf(initial?.date) }
+    var keptAttachments by remember { mutableStateOf(initial?.attachments.orEmpty()) }
+    var removedAttachments by remember { mutableStateOf(emptyList<MaintenanceAttachment>()) }
+    var pickedFiles by remember { mutableStateOf(emptyList<Uri>()) }
     var showDatePicker by remember { mutableStateOf(false) }
+    var showDocumentDatePicker by remember { mutableStateOf(false) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
 
-    val existingAttachment = remember(initial?.imageUri) {
-        initial?.imageUri?.let(attachmentFileProvider)?.takeIf { it.exists() }
-    }
-    val hasAttachment = (pickedAttachment != null) || ((existingAttachment != null) && !removeAttachment)
-
     val attachmentPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        if (uri != null) {
-            pickedAttachment = uri
-            removeAttachment = false
-        }
+        contract = ActivityResultContracts.OpenMultipleDocuments(),
+    ) { uris ->
+        if (uris.isNotEmpty()) pickedFiles = (pickedFiles + uris).distinct()
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
@@ -254,6 +282,67 @@ internal fun AddEditCustomDocumentSheet(
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                 modifier = Modifier.fillMaxWidth(),
             )
+
+            ExposedDropdownMenuBox(
+                expanded = categoryMenuExpanded,
+                onExpandedChange = { categoryMenuExpanded = it },
+            ) {
+                OutlinedTextField(
+                    value = category.label(),
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text(stringResource(R.string.custom_doc_category_label)) },
+                    leadingIcon = { Icon(category.icon(), contentDescription = null) },
+                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = categoryMenuExpanded) },
+                    modifier = Modifier
+                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                        .fillMaxWidth(),
+                )
+                ExposedDropdownMenu(
+                    expanded = categoryMenuExpanded,
+                    onDismissRequest = { categoryMenuExpanded = false },
+                ) {
+                    CustomDocumentCategory.entries.forEach { option ->
+                        DropdownMenuItem(
+                            text = { Text(option.label()) },
+                            leadingIcon = { Icon(option.icon(), contentDescription = null) },
+                            onClick = {
+                                category = option
+                                categoryMenuExpanded = false
+                            },
+                        )
+                    }
+                }
+            }
+
+            Box(modifier = Modifier.fillMaxWidth()) {
+                OutlinedTextField(
+                    value = date?.toDisplayDate().orEmpty(),
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text(stringResource(R.string.custom_doc_date_optional)) },
+                    trailingIcon = {
+                        Row {
+                            if (date != null) {
+                                IconButton(onClick = { date = null }) {
+                                    Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.custom_doc_clear_date))
+                                }
+                            }
+                            IconButton(onClick = { showDocumentDatePicker = true }) {
+                                Icon(Icons.Default.Event, contentDescription = stringResource(R.string.custom_doc_select_date))
+                            }
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                if (date == null) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .clickable { showDocumentDatePicker = true },
+                    )
+                }
+            }
 
             OutlinedTextField(
                 value = referenceNumber,
@@ -313,29 +402,18 @@ internal fun AddEditCustomDocumentSheet(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                OutlinedButton(
-                    onClick = { attachmentPicker.launch(arrayOf("image/*", "application/pdf")) },
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Icon(Icons.Default.AttachFile, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(if (hasAttachment) R.string.custom_doc_replace_attachment else R.string.custom_doc_attach))
-                }
-                if (hasAttachment) {
-                    TextButton(
-                        onClick = {
-                            pickedAttachment = null
-                            removeAttachment = true
-                        },
-                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                    ) { Text(stringResource(R.string.common_remove)) }
-                }
-            }
+            MaintenanceAttachmentsEditor(
+                kept = keptAttachments,
+                picked = pickedFiles,
+                fileProvider = attachmentFileProvider,
+                onPickFiles = { attachmentPicker.launch(ATTACHMENT_PICKER_TYPES) },
+                onRemoveKept = { attachment ->
+                    keptAttachments = keptAttachments - attachment
+                    removedAttachments = removedAttachments + attachment
+                },
+                onRemovePicked = { uri -> pickedFiles = pickedFiles - uri },
+                forDocuments = true,
+            )
 
             Button(
                 onClick = {
@@ -345,8 +423,11 @@ internal fun AddEditCustomDocumentSheet(
                         expiration = expiration,
                         cost = cost.parseToDoubleOrNull(),
                         notes = notes.trim().ifBlank { null },
+                        category = category,
+                        date = date,
+                        attachments = keptAttachments,
                     )
-                    onSave(document, pickedAttachment, removeAttachment)
+                    onSave(document, pickedFiles, removedAttachments)
                 },
                 enabled = title.isNotBlank(),
                 modifier = Modifier.fillMaxWidth(),
@@ -378,6 +459,20 @@ internal fun AddEditCustomDocumentSheet(
                 }) { Text(stringResource(R.string.common_ok)) }
             },
             dismissButton = { TextButton(onClick = { showDatePicker = false }) { Text(stringResource(R.string.common_cancel)) } },
+        ) { DatePicker(state = datePickerState) }
+    }
+
+    if (showDocumentDatePicker) {
+        val datePickerState = rememberDatePickerState(initialSelectedDateMillis = date?.toUtcDatePickerMillis())
+        DatePickerDialog(
+            onDismissRequest = { showDocumentDatePicker = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    datePickerState.selectedDateMillis?.let { date = it.fromUtcDatePickerMillis() }
+                    showDocumentDatePicker = false
+                }) { Text(stringResource(R.string.common_ok)) }
+            },
+            dismissButton = { TextButton(onClick = { showDocumentDatePicker = false }) { Text(stringResource(R.string.common_cancel)) } },
         ) { DatePicker(state = datePickerState) }
     }
 
@@ -413,10 +508,11 @@ private fun CustomDocumentCardPreview() {
                 expiration = System.currentTimeMillis() + TimeUnit.DAYS.toMillis(20),
                 cost = 1899.0,
                 notes = "Powertrain + electrical, \$100 deductible. Call 1-800-555-0100.",
+                category = CustomDocumentCategory.OTHER,
+                date = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(300),
             ),
             currencySymbol = "$",
             attachmentFileProvider = { File("") },
-            onImageClicked = {},
             onEdit = {},
         )
     }

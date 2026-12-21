@@ -13,6 +13,8 @@ enum class LubeLoggerRecordType {
     UPGRADE,
     SUPPLY,
     NOTE,
+    /** LubeLogger tax records <-> Garage custom documents (issue #126). */
+    TAX,
 }
 
 @Entity(
