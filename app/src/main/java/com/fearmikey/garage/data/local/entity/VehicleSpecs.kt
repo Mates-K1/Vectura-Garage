@@ -7,11 +7,35 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.google.gson.annotations.SerializedName
 
-/** A user-defined spec row (e.g. "Chain size" → "520"), shown in its own group on the Specs tab. */
+/**
+ * A user-defined spec row (e.g. "Chain size" → "520") on the Specs tab.
+ *
+ * [group] is the Specs tab section the row belongs to (issue #134): one of the stable,
+ * untranslated keys in [CustomSpecGroup], or null for "no explicit group" (rows saved before groups
+ * existed, hand-typed rows). It lives inside the existing `customSpecs` JSON column, so there's no schema
+ * change; Gson omits a null group, so ungrouped rows serialize exactly as before.
+ */
 data class CustomSpec(
     @SerializedName("label") val label: String = "",
     @SerializedName("value") val value: String = "",
+    @SerializedName("group") val group: String? = null,
 )
+
+/** Stable keys for [CustomSpec.group]. Never translate or rename: they're stored and synced. */
+object CustomSpecGroup {
+    const val ENGINE = "engine"
+    const val WHEELS = "wheels"
+    const val BATTERY = "battery"
+    const val WEIGHTS = "weights"
+    const val BODY = "body"
+    const val OTHER = "other"
+
+    /** Every key, in the order the Specs editor offers them. */
+    val all: List<String> = listOf(ENGINE, WHEELS, BATTERY, WEIGHTS, BODY, OTHER)
+
+    /** [raw] as a known key (trimmed, case-insensitive), or null when blank or unknown. */
+    fun parse(raw: String?): String? = raw?.trim()?.lowercase()?.takeIf { it in all }
+}
 
 /**
  * Extended vehicle specs, initially decoded from NHTSA's vPIC VIN decode API and

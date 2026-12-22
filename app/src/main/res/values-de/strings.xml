@@ -469,6 +469,7 @@
     <string name="specs_add_custom">Eintrag hinzufügen</string>
     <string name="specs_custom_label">Bezeichnung</string>
     <string name="specs_custom_value">Wert</string>
+    <string name="specs_custom_group">Gruppe: %1$s</string>
     <string name="specs_remove_custom">Eintrag entfernen</string>
     <string name="specs_plant_city">Werk (Stadt)</string>
     <string name="specs_plant_state">Werk (Bundesland/Region)</string>

@@ -101,7 +101,7 @@ class Converters {
             .getOrNull()
             ?.filterNotNull()
             // Gson bypasses Kotlin defaults, so guard against missing fields in stored JSON.
-            ?.map { CustomSpec(label = it.label.orEmpty(), value = it.value.orEmpty()) }
+            ?.map { CustomSpec(label = it.label.orEmpty(), value = it.value.orEmpty(), group = it.group?.takeIf { g -> g.isNotBlank() }) }
             .orEmpty()
 
     @TypeConverter

@@ -472,6 +472,7 @@
     <string name="specs_add_custom">خصوصیت شامل کریں</string>
     <string name="specs_custom_label">نام</string>
     <string name="specs_custom_value">قدر</string>
+    <string name="specs_custom_group">گروپ: %1$s</string>
     <string name="specs_remove_custom">خصوصیت ہٹائیں</string>
     <string name="specs_plant_city">پلانٹ کا شہر</string>
     <string name="specs_plant_state">پلانٹ کا صوبہ/علاقہ</string>

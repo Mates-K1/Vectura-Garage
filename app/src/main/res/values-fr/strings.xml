@@ -472,6 +472,7 @@
     <string name="specs_add_custom">Ajouter une caractéristique</string>
     <string name="specs_custom_label">Nom</string>
     <string name="specs_custom_value">Valeur</string>
+    <string name="specs_custom_group">Groupe : %1$s</string>
     <string name="specs_remove_custom">Supprimer la caractéristique</string>
     <string name="specs_plant_city">Ville de l\'usine</string>
     <string name="specs_plant_state">État/région de l\'usine</string>

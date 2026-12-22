@@ -35,6 +35,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import com.fearmikey.garage.data.local.entity.CustomSpec
+import com.fearmikey.garage.data.local.entity.CustomSpecGroup
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -116,6 +121,14 @@ private fun VehicleSpecs.toGroups(unitSystem: UnitSystem, isMotorcycle: Boolean)
     val hasTowingOrWeightSpecs = listOf(trailerBrakedCapacity, trailerUnbrakedCapacity, gcwr, curbWeight)
         .any { !it.isNullOrBlank() }
 
+    // Custom rows go to their group's section (issue #134); ungrouped rows that carry a preset's label
+    // in any app language follow that preset's group, everything else lands in "Other specs".
+    val groupByLabel = rememberPresetGroupByLabel()
+    val custom = customSpecs
+        .filter { it.label.isNotBlank() || it.value.isNotBlank() }
+        .groupBy({ SpecPresets.effectiveGroup(it, groupByLabel) }, { it.label to it.value })
+    fun customRows(group: String) = custom[group].orEmpty()
+
     return listOf(
         SpecGroup(
             title = stringResource(R.string.specs_group_engine),
@@ -126,7 +139,15 @@ private fun VehicleSpecs.toGroups(unitSystem: UnitSystem, isMotorcycle: Boolean)
                 fuelType?.let { stringResource(R.string.specs_fuel_type) to it },
                 transmissionStyle?.let { stringResource(R.string.specs_transmission) to it },
                 transmissionSpeeds?.let { stringResource(R.string.specs_transmission_speeds) to it },
-            ),
+            ) + customRows(CustomSpecGroup.ENGINE),
+        ),
+        SpecGroup(
+            title = stringResource(R.string.spec_preset_group_wheels),
+            rows = customRows(CustomSpecGroup.WHEELS),
+        ),
+        SpecGroup(
+            title = stringResource(R.string.spec_preset_group_battery),
+            rows = customRows(CustomSpecGroup.BATTERY),
         ),
         SpecGroup(
             title = stringResource(R.string.specs_group_weights),
@@ -140,7 +161,7 @@ private fun VehicleSpecs.toGroups(unitSystem: UnitSystem, isMotorcycle: Boolean)
                 )
             } else {
                 emptyList()
-            },
+            } + customRows(CustomSpecGroup.WEIGHTS),
         ),
         SpecGroup(
             title = stringResource(R.string.specs_group_body),
@@ -150,7 +171,7 @@ private fun VehicleSpecs.toGroups(unitSystem: UnitSystem, isMotorcycle: Boolean)
                 doors?.let { stringResource(R.string.specs_doors) to it },
                 series?.let { stringResource(R.string.specs_series) to it },
                 if (!hasTowingOrWeightSpecs) gvwr?.let { stringResource(R.string.specs_gvwr) to formatWeight(it) } else null,
-            ),
+            ) + customRows(CustomSpecGroup.BODY),
         ),
         SpecGroup(
             title = stringResource(R.string.specs_group_manufacturing),
@@ -162,11 +183,55 @@ private fun VehicleSpecs.toGroups(unitSystem: UnitSystem, isMotorcycle: Boolean)
         ),
         SpecGroup(
             title = stringResource(R.string.specs_group_custom),
-            rows = customSpecs
-                .filter { it.label.isNotBlank() || it.value.isNotBlank() }
-                .map { it.label to it.value },
+            rows = customRows(CustomSpecGroup.OTHER),
         ),
     ).filter { it.rows.isNotEmpty() }
+}
+
+/** Preset label (any app language, lowercased) to its [CustomSpecGroup] key; see [SpecPresets.groupByLabel]. */
+@Composable
+private fun rememberPresetGroupByLabel(): Map<String, String> {
+    val context = LocalContext.current
+    return remember(context) { SpecPresets.groupByLabel(SpecPresets.translations(context)) }
+}
+
+/** The Specs tab section title for a [CustomSpecGroup] key. */
+@Composable
+private fun customGroupTitle(group: String): String = stringResource(
+    when (group) {
+        CustomSpecGroup.ENGINE -> R.string.specs_group_engine
+        CustomSpecGroup.WHEELS -> R.string.spec_preset_group_wheels
+        CustomSpecGroup.BATTERY -> R.string.spec_preset_group_battery
+        CustomSpecGroup.WEIGHTS -> R.string.specs_group_weights
+        CustomSpecGroup.BODY -> R.string.specs_group_body
+        else -> R.string.specs_group_custom
+    },
+)
+
+/** Dropdown that picks the Specs tab section of one custom row (issue #134). */
+@Composable
+private fun CustomSpecGroupPicker(
+    selected: String,
+    onSelect: (String) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        TextButton(onClick = { open = true }) {
+            Text(stringResource(R.string.specs_custom_group, customGroupTitle(selected)))
+            Icon(Icons.Filled.ArrowDropDown, contentDescription = null)
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            CustomSpecGroup.all.forEach { group ->
+                DropdownMenuItem(
+                    text = { Text(customGroupTitle(group)) },
+                    onClick = {
+                        open = false
+                        onSelect(group)
+                    },
+                )
+            }
+        }
+    }
 }
 
 @Composable
@@ -365,6 +430,7 @@ private fun EditSpecsSheet(
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(top = 8.dp),
             )
+            val groupByLabel = rememberPresetGroupByLabel()
             draft.customSpecs.forEachIndexed { index, custom ->
                 fun update(newSpec: CustomSpec) {
                     draft = draft.copy(
@@ -397,6 +463,10 @@ private fun EditSpecsSheet(
                         Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.specs_remove_custom))
                     }
                 }
+                CustomSpecGroupPicker(
+                    selected = SpecPresets.effectiveGroup(custom, groupByLabel),
+                    onSelect = { update(custom.copy(group = it)) },
+                )
             }
             OutlinedButton(
                 onClick = { draft = draft.copy(customSpecs = draft.customSpecs + CustomSpec()) },
@@ -408,7 +478,7 @@ private fun EditSpecsSheet(
             SpecPresetSuggestions(
                 existing = draft.customSpecs,
                 expandedByDefault = SpecPresets.expandedByDefault(isMotorcycle, isElectric),
-                onAdd = { label -> draft = draft.copy(customSpecs = SpecPresets.add(draft.customSpecs, label)) },
+                onAdd = { label, group -> draft = draft.copy(customSpecs = SpecPresets.add(draft.customSpecs, label, group)) },
             )
 
             Spacer(Modifier.height(8.dp))
@@ -433,15 +503,15 @@ private fun EditSpecsSheet(
 private fun SpecPresetSuggestions(
     existing: List<CustomSpec>,
     expandedByDefault: Boolean,
-    onAdd: (String) -> Unit,
+    onAdd: (label: String, group: String) -> Unit,
 ) {
     var expanded by rememberSaveable { mutableStateOf(expandedByDefault) }
     val context = LocalContext.current
     val translations = remember(context) { SpecPresets.translations(context) }
     val groups = SpecPresets.groups.map { group ->
         val presets = group.labelRes.map { SpecPresets.Preset(stringResource(it), translations[it].orEmpty()) }
-        stringResource(group.titleRes) to SpecPresets.missingPresets(presets, existing)
-    }.filter { it.second.isNotEmpty() }
+        Triple(stringResource(group.titleRes), group.groupKey, SpecPresets.missingPresets(presets, existing))
+    }.filter { it.third.isNotEmpty() }
     if (groups.isEmpty()) return
 
     Row(
@@ -464,13 +534,13 @@ private fun SpecPresetSuggestions(
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    groups.forEach { (title, labels) ->
+    groups.forEach { (title, groupKey, labels) ->
         Text(title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             labels.forEach { label ->
                 val addDescription = stringResource(R.string.spec_preset_add, label)
                 AssistChip(
-                    onClick = { onAdd(label) },
+                    onClick = { onAdd(label, groupKey) },
                     label = { Text(label) },
                     leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) },
                     modifier = Modifier.semantics { contentDescription = addDescription },

@@ -475,6 +475,7 @@
     <string name="specs_add_custom">Dodaj pozycję</string>
     <string name="specs_custom_label">Nazwa</string>
     <string name="specs_custom_value">Wartość</string>
+    <string name="specs_custom_group">Grupa: %1$s</string>
     <string name="specs_remove_custom">Usuń pozycję</string>
     <string name="specs_plant_city">Miasto fabryki</string>
     <string name="specs_plant_state">Województwo/region fabryki</string>
