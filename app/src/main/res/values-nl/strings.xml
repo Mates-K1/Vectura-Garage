@@ -469,6 +469,7 @@
     <string name="specs_add_custom">Specificatie toevoegen</string>
     <string name="specs_custom_label">Naam</string>
     <string name="specs_custom_value">Waarde</string>
+    <string name="specs_custom_group">Groep: %1$s</string>
     <string name="specs_remove_custom">Specificatie verwijderen</string>
     <string name="specs_plant_city">Fabriek (stad)</string>
     <string name="specs_plant_state">Fabriek (provincie/regio)</string>

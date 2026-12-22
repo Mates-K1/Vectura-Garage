@@ -469,6 +469,7 @@
     <string name="specs_add_custom">添加规格</string>
     <string name="specs_custom_label">名称</string>
     <string name="specs_custom_value">值</string>
+    <string name="specs_custom_group">分组：%1$s</string>
     <string name="specs_remove_custom">移除规格</string>
     <string name="specs_plant_city">工厂所在城市</string>
     <string name="specs_plant_state">工厂所在州/地区</string>

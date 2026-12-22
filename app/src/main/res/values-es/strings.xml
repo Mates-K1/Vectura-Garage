@@ -472,6 +472,7 @@
     <string name="specs_add_custom">Añadir especificación</string>
     <string name="specs_custom_label">Nombre</string>
     <string name="specs_custom_value">Valor</string>
+    <string name="specs_custom_group">Grupo: %1$s</string>
     <string name="specs_remove_custom">Quitar especificación</string>
     <string name="specs_plant_city">Ciudad de la planta</string>
     <string name="specs_plant_state">Estado/región de la planta</string>

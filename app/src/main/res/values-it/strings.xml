@@ -473,6 +473,7 @@
     <string name="specs_add_custom">Aggiungi specifica</string>
     <string name="specs_custom_label">Nome</string>
     <string name="specs_custom_value">Valore</string>
+    <string name="specs_custom_group">Gruppo: %1$s</string>
     <string name="specs_remove_custom">Rimuovi specifica</string>
     <string name="specs_plant_city">Città dello stabilimento</string>
     <string name="specs_plant_state">Stato/regione dello stabilimento</string>

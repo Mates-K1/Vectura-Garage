@@ -75,7 +75,7 @@ class VehicleSpecsViewModel @Inject constructor(
                 gcwr = specs.gcwr.clean(),
                 curbWeight = specs.curbWeight.clean(),
                 customSpecs = specs.customSpecs
-                    .map { CustomSpec(label = it.label.trim(), value = it.value.trim()) }
+                    .map { CustomSpec(label = it.label.trim(), value = it.value.trim(), group = it.group?.trim()?.ifEmpty { null }) }
                     .filter { it.label.isNotEmpty() || it.value.isNotEmpty() },
             )
         }

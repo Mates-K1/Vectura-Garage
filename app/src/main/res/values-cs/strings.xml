@@ -478,6 +478,7 @@
     <string name="specs_add_custom">Přidat parametr</string>
     <string name="specs_custom_label">Název</string>
     <string name="specs_custom_value">Hodnota</string>
+    <string name="specs_custom_group">Skupina: %1$s</string>
     <string name="specs_remove_custom">Odebrat parametr</string>
     <string name="specs_plant_city">Město závodu</string>
     <string name="specs_plant_state">Stát/region závodu</string>

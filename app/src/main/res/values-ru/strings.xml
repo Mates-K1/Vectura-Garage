@@ -475,6 +475,7 @@
     <string name="specs_add_custom">Добавить характеристику</string>
     <string name="specs_custom_label">Название</string>
     <string name="specs_custom_value">Значение</string>
+    <string name="specs_custom_group">Группа: %1$s</string>
     <string name="specs_remove_custom">Удалить характеристику</string>
     <string name="specs_plant_city">Город завода</string>
     <string name="specs_plant_state">Регион завода</string>

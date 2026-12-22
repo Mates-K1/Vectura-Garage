@@ -46,4 +46,28 @@ class CustomSpecsTest {
         assertTrue(VehicleSpecs(vehicleId = 1).isEmpty())
         assertFalse(VehicleSpecs(vehicleId = 1, customSpecs = listOf(CustomSpec("Chain", "520"))).isEmpty())
     }
+
+    @Test
+    fun customSpecs_groupRoundTripsAndIsOmittedWhenNull() {
+        val specs = listOf(CustomSpec("Nominal power (W)", "800", "engine"), CustomSpec("Chain size", "520"))
+        val json = converters.fromCustomSpecs(specs)
+        assertEquals(specs, converters.toCustomSpecs(json))
+        // Ungrouped rows serialize exactly as before groups existed (older apps and the server read them).
+        assertEquals("""[{"label":"Nominal power (W)","value":"800","group":"engine"},{"label":"Chain size","value":"520"}]""", json)
+    }
+
+    @Test
+    fun customSpecs_jsonWithoutOrWithBlankGroupReadsAsNull() {
+        assertEquals(listOf(CustomSpec("Range", "40 km", null)), converters.toCustomSpecs("""[{"label":"Range","value":"40 km"}]"""))
+        assertEquals(listOf(CustomSpec("Range", "40 km", null)), converters.toCustomSpecs("""[{"label":"Range","value":"40 km","group":" "}]"""))
+        assertEquals(listOf(CustomSpec("Range", "40 km", "battery")), converters.toCustomSpecs("""[{"label":"Range","value":"40 km","group":"battery"}]"""))
+    }
+
+    @Test
+    fun normalize_keepsGroup() {
+        val normalized = VehicleSpecsViewModel.normalize(
+            VehicleSpecs(vehicleId = 1, customSpecs = listOf(CustomSpec(" Range ", " 40 ", "battery"), CustomSpec("Chain", "520", " "))),
+        )
+        assertEquals(listOf(CustomSpec("Range", "40", "battery"), CustomSpec("Chain", "520", null)), normalized.customSpecs)
+    }
 }
