@@ -27,6 +27,26 @@ const val ODOMETER_CHECK_IN_TASK = "Odometer Check-in"
 private const val ODOMETER_CHECK_IN_DESCRIPTION = "Odometer check-in"
 
 /**
+ * The record every odometer check-in saves: the widget/shortcut dialog and the Timeline's
+ * speedometer button both use it, so readings logged either way are identical (issue #137).
+ * Blank [notes] fall back to the default check-in description.
+ */
+fun odometerCheckInRecord(
+    vehicleId: Long,
+    date: Long,
+    mileage: Double,
+    notes: String = "",
+): MaintenanceRecord = MaintenanceRecord(
+    vehicleId = vehicleId,
+    date = date,
+    mileage = mileage,
+    description = notes.ifBlank { ODOMETER_CHECK_IN_DESCRIPTION },
+    cost = 0.0,
+    category = MaintenanceCategory.INSPECTION,
+    taskName = ODOMETER_CHECK_IN_TASK,
+)
+
+/**
  * Odometer check-ins live in the maintenance table but sync to LubeLogger's *odometer* records,
  * whose IDs are a separate namespace from service record IDs.
  */

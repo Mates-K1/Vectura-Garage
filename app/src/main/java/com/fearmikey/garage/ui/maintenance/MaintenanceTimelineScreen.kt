@@ -86,6 +86,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
+import com.fearmikey.garage.data.remote.lubelogger.odometerCheckInRecord
 import com.fearmikey.garage.data.local.entity.VehicleType
 import com.fearmikey.garage.data.schedule.MaintenanceScheduleRules
 import com.fearmikey.garage.ui.components.EmptyState
@@ -869,9 +870,9 @@ private fun MaintenanceTimelineScreenPreview() {
 }
 
 /**
- * Lightweight dialog for logging a mileage-only reading on the timeline. Saved as a $0
- * [MaintenanceRecord] (category OTHER, no taskName) so it feeds latestMileage without
- * fulfilling any scheduled maintenance rule.
+ * Lightweight dialog for logging a mileage-only reading on the timeline. Saved as the same $0
+ * odometer check-in the widget/shortcut creates ([odometerCheckInRecord]: Inspection,
+ * "Odometer Check-in") so it feeds latestMileage without fulfilling any scheduled maintenance rule.
  */
 @Composable
 internal fun AddOdometerUpdateDialog(
@@ -899,13 +900,11 @@ internal fun AddOdometerUpdateDialog(
     val save = {
         val parsedDistance = mileage.parseToIntOrNull() ?: 0
         val baseMileage = UnitConverter.canonicalMilesFromInput(parsedDistance, unitSystem)
-        val record = MaintenanceRecord(
+        // Same record as the widget/shortcut check-in (issue #137).
+        val record = odometerCheckInRecord(
             vehicleId = 0L, // will be replaced in viewModel
             date = date,
             mileage = baseMileage,
-            description = ODOMETER_UPDATE_DESCRIPTION,
-            cost = 0.0,
-            category = MaintenanceCategory.OTHER,
         )
         onSave(record)
     }
