@@ -455,14 +455,13 @@
     <string name="vehicle_save_check_vin_length">Questo VIN ha %1$d caratteri; i VIN standard ne hanno %2$d. È normale per alcune auto e moto d\'epoca.</string>
     <string name="vehicle_save_check_vin_duplicate">Il veicolo %1$s ha già questo VIN.</string>
     <string name="vehicle_save_anyway">Salva comunque</string>
-    <string name="odo_lower_hint">Inferiore all\'ultima lettura (%1$s)</string>
-    <string name="odo_lower_title">Inferiore all\'ultima lettura</string>
-    <string name="odo_lower_message">%1$s è inferiore all\'ultima lettura di %2$s. Salvare comunque?</string>
-    <string name="odo_order_title">Contachilometri fuori ordine</string>
-    <string name="odo_earlier_higher_hint">Inferiore a %1$s registrato il %2$s</string>
-    <string name="odo_later_lower_hint">Superiore a %1$s registrato il %2$s</string>
-    <string name="odo_earlier_higher_message">%1$s è inferiore ai %2$s registrati prima, il %3$s. Salvare comunque?</string>
-    <string name="odo_later_lower_message">%1$s è superiore ai %2$s registrati dopo, il %3$s. Salvare comunque?</string>
+    <string name="odo_check_title">Controlla il contachilometri</string>
+    <string name="odo_check_earlier_hint">%1$s registrati prima, il %2$s</string>
+    <string name="odo_check_later_hint">%1$s registrati dopo, il %2$s</string>
+    <string name="odo_check_initial_hint">Chilometraggio iniziale: %1$s</string>
+    <string name="odo_check_earlier_message">%2$s registrati prima, il %3$s. Salvare %1$s?</string>
+    <string name="odo_check_later_message">%2$s registrati dopo, il %3$s. Salvare %1$s?</string>
+    <string name="odo_check_initial_message">%1$s è inferiore al chilometraggio iniziale di %2$s inserito per questo veicolo. Salvare?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

@@ -128,3 +128,34 @@ odometer fields) and `reimbursementRate` as "Rate per mile".
   mixed-version case; the odometer-span marker gets the same idempotency with no migration.
 * LubeLogger has no trip records (nothing mapped). CSV imports don't create trips. Backups carry the
   rows as stored; an older backup is converted by the pass after the restore restarts the app.
+
+## D11. Unknown mileage, never-logged schedule tasks and the odometer order check (persona round 2)
+
+**Blank mileage = unknown, with no schema change.** `MaintenanceRecord.mileage` is `REAL NOT NULL`. A
+nullable column (DB v50) would need a migration, a server schema bump and sync changes for every
+older phone. The app already stored a blank Mileage as `0.0` and already read `<= 0` as unknown in
+several places (the edit form shows it blank, `findConflict` and `knownMileage` skip it), so the
+fix makes every remaining consumer read it the same way: the schedule engine uses such a record for
+the date-based due point only (`lastServiceMileageUnknown`; a newer unknown-mileage record beats an
+older known one, because it is the real last service), the timeline and PDF leave the mileage out,
+and trip-distance and GPS bases skip it. Existing 0-mileage records are fixed the moment the app
+reads them, with no migration. Rejected: requiring the field (people who don't know it would type 0
+or guess) and defaulting to the latest reading (an older receipt would silently get a too-high
+mileage and a wrong due point). Cost: a real reading of 0 (a new car at delivery) also reads as
+unknown, which changes nothing useful.
+
+**Never-logged tasks get no due point.** Projecting "due at the next round multiple of the interval"
+for a task with no history said "On track" for a 150,000-mile car that never logged a timing belt.
+The engine now returns `neverLogged = true` with no due mileage or date. Its status stays `OK` so
+reminders, badges, widgets and the dashboard count ignore it without each needing a new case; the
+Schedule card shows the interval, "Never logged. When was it last done?" and a neutral "No record
+yet" chip, with Log now. These cards sort after the tracked ones.
+
+**One order check everywhere.** The maintenance, fuel and charging forms and both odometer dialogs
+use `OdometerReadings.findConflict`: compare only with readings from earlier days (must not be
+higher) and later days (must not be lower). Same-day readings carry no reliable time (a record's
+time is when it was typed), so they never conflict, except for an entry that stands for the
+odometer right now (`currentReading`: the Update odometer dialog and a GPS-estimated fill-up). The
+initial mileage has no date, so it is only checked for entries dated today or later. Hint text is
+neutral ("119,402 mi was logged earlier, on Dec 23, 2026", not an error color) and the confirm
+dialog is the same everywhere ("Check the odometer", Save / Cancel).

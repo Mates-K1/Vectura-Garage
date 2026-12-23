@@ -85,9 +85,9 @@
     <string name="fuel_save_needs_cost">Zadejte platnou celkovou cenu, nebo pole nechte prázdné.</string>
     <string name="fuel_save_needs_odometer">Pro uložení zadejte stav tachometru.</string>
     <string name="fuel_save_needs_odometer_trip_running">Zadejte stav tachometru, nebo zastavte jízdu GPS, která se stále nahrává, aby se její vzdálenost započítala.</string>
-    <string name="fuel_save_needs_odometer_no_fillup">Zadejte stav tachometru: neexistuje dřívější tankování, ke kterému by šlo přičíst vzdálenost jízd.</string>
-    <string name="fuel_save_needs_odometer_no_trips">Zadejte stav tachometru: od posledního tankování nebyly zaznamenány žádné jízdy.</string>
-    <string name="fuel_gps_estimate_hint">Nechte prázdné a uloží se %1$s odhadnuté z GPS (poslední tankování %2$s + %3$s, %4$s).</string>
+    <string name="fuel_save_needs_odometer_no_reading">Zadejte stav tachometru: neexistuje dřívější stav, ke kterému by šlo přičíst vzdálenost jízd.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Zadejte stav tachometru: od posledního stavu nebyly zaznamenány žádné jízdy.</string>
+    <string name="fuel_gps_estimate_hint_reading">Nechte prázdné a uloží se %1$s odhadnuté z GPS (poslední stav %2$s + %3$s, %4$s).</string>
     <string name="fuel_odometer_estimated_edit_hint">Odhadnuto z jízd GPS. Opravte ho zadáním skutečného stavu.</string>
     <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (odhad GPS)</string>
 </resources>

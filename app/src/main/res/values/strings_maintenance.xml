@@ -20,6 +20,7 @@
     <string name="maint_specific_task">Specific task</string>
     <string name="maint_description">Description</string>
     <string name="maint_mileage_unit">Mileage (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Don\'t know it? Leave it blank. Reminders then go by date for this record.</string>
     <string name="maint_cost_unit">Cost (%1$s)</string>
     <string name="maint_inspected_only">Inspected only (defer replacement)</string>
     <string name="maint_remind_in_distance">Remind in (%1$s) *</string>

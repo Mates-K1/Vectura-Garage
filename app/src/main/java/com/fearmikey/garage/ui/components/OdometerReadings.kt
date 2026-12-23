@@ -16,8 +16,12 @@ sealed interface OdometerConflict {
     /** A record dated after the entry has a lower reading. */
     data class LaterLower(override val otherMiles: Double, val otherDate: Long) : OdometerConflict
 
-    /** Nothing dated to compare with, but the entry is below the vehicle's initial mileage. */
-    data class BelowLatest(override val otherMiles: Double) : OdometerConflict
+    /**
+     * Nothing dated to compare with, and an entry dated today or later is below the vehicle's
+     * starting (initial) mileage. The initial mileage carries no date, so a backdated entry (an old
+     * receipt from before the car was added) is never compared with it.
+     */
+    data class BelowInitial(override val otherMiles: Double) : OdometerConflict
 }
 
 /** Pure rules for odometer readings shared by the odometer dialogs and the dashboard. */
@@ -39,14 +43,19 @@ object OdometerReadings {
 
     /**
      * Checks a reading of [newMiles] dated [date] against the vehicle's other [readings] by date:
-     * a record from an earlier day with a higher reading, or one from a later day with a lower
-     * reading, is a conflict. Readings from the same day carry no time of day, so they never
-     * conflict. Backdated entries that fit the timeline pass.
+     * only a record from an earlier day with a higher reading, or one from a later day with a lower
+     * reading, is a conflict. Readings from the same day carry no reliable time of day (a record's
+     * time is when it was typed in, not when the work was done), so they never conflict unless
+     * [currentReading] is set. Backdated entries that fit the timeline pass. The maintenance, fuel
+     * and odometer forms all use this one rule, so they agree with each other.
      *
      * - [editing]: the stored record being edited. It is left out of [readings], and an edit
      *   that keeps its day and reading is never flagged (the user already accepted it).
-     * - [initialMileage]: the vehicle's initial mileage, used only when there is no other
-     *   reading to compare with (it has no date).
+     * - [initialMileage]: the vehicle's starting mileage. It has no date, so it is used only when
+     *   there is no other reading to compare with, and only for entries dated [today] or later.
+     * - [currentReading]: the entry stands for the odometer right now (the Update odometer dialog
+     *   dated today, a fill-up whose odometer is estimated from GPS), so same-day readings count as
+     *   earlier ones too.
      *
      * Readings of 0 or less mean "unknown" and are ignored. Returns null when nothing conflicts.
      */
@@ -57,6 +66,8 @@ object OdometerReadings {
         editing: OdometerReading? = null,
         initialMileage: Double? = null,
         zone: ZoneId = ZoneId.systemDefault(),
+        currentReading: Boolean = false,
+        today: LocalDate = LocalDate.now(zone),
     ): OdometerConflict? {
         if (newMiles <= 0) return null
         val day = date.toLocalDate(zone)
@@ -68,10 +79,14 @@ object OdometerReadings {
         val others = readings.filter { it.mileage > 0 && !it.isSameRecord(editing) }
         if (others.isEmpty()) {
             val initial = initialMileage?.takeIf { it > 0 } ?: return null
-            return if (isBelowLatest(newMiles, initial)) OdometerConflict.BelowLatest(initial) else null
+            if (day.isBefore(today)) return null
+            return if (isBelowLatest(newMiles, initial)) OdometerConflict.BelowInitial(initial) else null
         }
         val earlierHigher = others
-            .filter { it.date.toLocalDate(zone).isBefore(day) }
+            .filter {
+                val readingDay = it.date.toLocalDate(zone)
+                readingDay.isBefore(day) || (currentReading && readingDay == day)
+            }
             .maxByOrNull { it.mileage }
         if (earlierHigher != null && newMiles < earlierHigher.mileage - TOLERANCE_MILES) {
             return OdometerConflict.EarlierHigher(earlierHigher.mileage, earlierHigher.date)

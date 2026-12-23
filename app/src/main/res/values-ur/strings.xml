@@ -454,14 +454,13 @@
     <string name="vehicle_save_check_vin_length">اس VIN میں %1$d حروف ہیں؛ معیاری VIN میں %2$d ہوتے ہیں۔ کچھ پرانی گاڑیوں اور موٹر سائیکلوں میں یہ عام ہے۔</string>
     <string name="vehicle_save_check_vin_duplicate">آپ کی %1$s میں یہ VIN پہلے سے موجود ہے۔</string>
     <string name="vehicle_save_anyway">پھر بھی محفوظ کریں</string>
-    <string name="odo_lower_hint">آخری ریڈنگ سے کم (%1$s)</string>
-    <string name="odo_lower_title">آخری ریڈنگ سے کم</string>
-    <string name="odo_lower_message">%1$s آخری ریڈنگ %2$s سے کم ہے۔ کیا پھر بھی محفوظ کریں؟</string>
-    <string name="odo_order_title">اوڈومیٹر ترتیب میں نہیں</string>
-    <string name="odo_earlier_higher_hint">%2$s کو درج %1$s سے کم</string>
-    <string name="odo_later_lower_hint">%2$s کو درج %1$s سے زیادہ</string>
-    <string name="odo_earlier_higher_message">%1$s، %3$s کو پہلے درج کیے گئے %2$s سے کم ہے۔ پھر بھی محفوظ کریں؟</string>
-    <string name="odo_later_lower_message">%1$s، %3$s کو بعد میں درج کیے گئے %2$s سے زیادہ ہے۔ پھر بھی محفوظ کریں؟</string>
+    <string name="odo_check_title">اوڈومیٹر چیک کریں</string>
+    <string name="odo_check_earlier_hint">%1$s پہلے، %2$s کو درج کیا گیا</string>
+    <string name="odo_check_later_hint">%1$s بعد میں، %2$s کو درج کیا گیا</string>
+    <string name="odo_check_initial_hint">ابتدائی مائلیج: %1$s</string>
+    <string name="odo_check_earlier_message">%2$s پہلے، %3$s کو درج کیا گیا۔ کیا %1$s محفوظ کریں؟</string>
+    <string name="odo_check_later_message">%2$s بعد میں، %3$s کو درج کیا گیا۔ کیا %1$s محفوظ کریں؟</string>
+    <string name="odo_check_initial_message">%1$s اس گاڑی کے لیے درج ابتدائی مائلیج %2$s سے کم ہے۔ کیا محفوظ کریں؟</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

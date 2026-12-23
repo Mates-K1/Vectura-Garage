@@ -10,6 +10,9 @@
     <string name="sugg_cd_reset_rule">Varsayılana sıfırla</string>
     <string name="sugg_custom_badge">Özel</string>
     <string name="sugg_last_done_at">son yapılan: %1$s</string>
+    <string name="sugg_last_done_mileage_unknown">son yapılan: %1$s (kilometre girilmedi)</string>
+    <string name="sugg_never_logged">Hiç kaydedilmedi. En son ne zaman yapıldı?</string>
+    <string name="sugg_no_record_chip">Henüz kayıt yok</string>
     <string name="sugg_due_at">gereken: %1$s</string>
     <string name="sugg_due_by">son tarih: %1$s</string>
     <string name="sugg_ignore">Yok say</string>

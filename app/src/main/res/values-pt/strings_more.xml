@@ -10,6 +10,9 @@
     <string name="sugg_cd_reset_rule">Restaurar padrão</string>
     <string name="sugg_custom_badge">Personalizada</string>
     <string name="sugg_last_done_at">última vez em %1$s</string>
+    <string name="sugg_last_done_mileage_unknown">última vez em %1$s (quilometragem não registrada)</string>
+    <string name="sugg_never_logged">Nunca registrado. Quando foi feito pela última vez?</string>
+    <string name="sugg_no_record_chip">Sem registro ainda</string>
     <string name="sugg_due_at">vence em %1$s</string>
     <string name="sugg_due_by">até %1$s</string>
     <string name="sugg_ignore">Ignorar</string>

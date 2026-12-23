@@ -20,6 +20,7 @@
     <string name="maint_specific_task">مخصوص کام</string>
     <string name="maint_description">تفصیل</string>
     <string name="maint_mileage_unit">مائلیج (%1$s)</string>
+    <string name="maint_mileage_blank_hint">معلوم نہیں؟ خالی چھوڑ دیں۔ پھر اس ریکارڈ کی یاد دہانیاں تاریخ کے مطابق ہوں گی۔</string>
     <string name="maint_cost_unit">لاگت (%1$s)</string>
     <string name="maint_inspected_only">صرف معائنہ (تبدیلی مؤخر)</string>
     <string name="maint_remind_in_distance">یاد دہانی بعد از (%1$s) *</string>

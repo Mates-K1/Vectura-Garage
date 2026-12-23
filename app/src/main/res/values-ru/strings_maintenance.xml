@@ -19,6 +19,7 @@
     <string name="maint_specific_task">Конкретная работа</string>
     <string name="maint_description">Описание</string>
     <string name="maint_mileage_unit">Пробег (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Не знаете? Оставьте пустым. Тогда напоминания для этой записи будут по дате.</string>
     <string name="maint_cost_unit">Стоимость (%1$s)</string>
     <string name="maint_inspected_only">Только осмотр (замена позже)</string>
     <string name="maint_remind_in_distance">Напомнить через (%1$s) *</string>

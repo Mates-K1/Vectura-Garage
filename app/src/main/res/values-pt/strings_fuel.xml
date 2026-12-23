@@ -82,9 +82,9 @@
     <string name="fuel_save_needs_cost">Insira um custo total válido ou deixe em branco.</string>
     <string name="fuel_save_needs_odometer">Insira a leitura do odômetro para salvar.</string>
     <string name="fuel_save_needs_odometer_trip_running">Insira o odômetro ou pare a viagem GPS que ainda está gravando para que a distância dela conte.</string>
-    <string name="fuel_save_needs_odometer_no_fillup">Insira o odômetro: não há abastecimento anterior ao qual somar a distância das viagens.</string>
-    <string name="fuel_save_needs_odometer_no_trips">Insira o odômetro: nenhuma viagem foi registrada desde o último abastecimento.</string>
-    <string name="fuel_gps_estimate_hint">Deixe em branco para salvar %1$s, estimado pelo GPS (último abastecimento %2$s + %3$s, %4$s).</string>
+    <string name="fuel_save_needs_odometer_no_reading">Insira o odômetro: não há leitura anterior à qual somar a distância das viagens.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Insira o odômetro: nenhuma viagem foi registrada desde a última leitura.</string>
+    <string name="fuel_gps_estimate_hint_reading">Deixe em branco para salvar %1$s, estimado pelo GPS (última leitura %2$s + %3$s, %4$s).</string>
     <string name="fuel_odometer_estimated_edit_hint">Estimado pelas viagens GPS. Digite a leitura real para corrigir.</string>
     <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (estimativa GPS)</string>
 </resources>

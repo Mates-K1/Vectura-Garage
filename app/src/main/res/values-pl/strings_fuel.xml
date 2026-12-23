@@ -83,9 +83,9 @@
     <string name="fuel_save_needs_cost">Wpisz poprawny koszt całkowity albo zostaw pole puste.</string>
     <string name="fuel_save_needs_odometer">Wpisz stan licznika, aby zapisać.</string>
     <string name="fuel_save_needs_odometer_trip_running">Wpisz stan licznika albo zatrzymaj wciąż nagrywany przejazd GPS, żeby jego dystans się liczył.</string>
-    <string name="fuel_save_needs_odometer_no_fillup">Wpisz stan licznika: nie ma wcześniejszego tankowania, do którego można dodać dystans przejazdów.</string>
-    <string name="fuel_save_needs_odometer_no_trips">Wpisz stan licznika: od ostatniego tankowania nie zapisano żadnych przejazdów.</string>
-    <string name="fuel_gps_estimate_hint">Zostaw puste, aby zapisać %1$s, oszacowane z GPS (ostatnie tankowanie %2$s + %3$s, %4$s).</string>
+    <string name="fuel_save_needs_odometer_no_reading">Wpisz stan licznika: nie ma wcześniejszego odczytu, do którego można dodać dystans przejazdów.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Wpisz stan licznika: od ostatniego odczytu nie zapisano żadnych przejazdów.</string>
+    <string name="fuel_gps_estimate_hint_reading">Zostaw puste, aby zapisać %1$s, oszacowane z GPS (ostatni odczyt %2$s + %3$s, %4$s).</string>
     <string name="fuel_odometer_estimated_edit_hint">Oszacowano z przejazdów GPS. Wpisz prawdziwy stan, żeby go poprawić.</string>
     <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (szacunek GPS)</string>
 </resources>

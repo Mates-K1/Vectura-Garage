@@ -460,14 +460,13 @@
     <string name="vehicle_save_check_vin_length">Tento VIN má %1$d znaků, standardní VIN má %2$d. U některých starších aut a motocyklů je to normální.</string>
     <string name="vehicle_save_check_vin_duplicate">Vozidlo %1$s už má tento VIN.</string>
     <string name="vehicle_save_anyway">Přesto uložit</string>
-    <string name="odo_lower_hint">Nižší než poslední stav (%1$s)</string>
-    <string name="odo_lower_title">Nižší než poslední stav</string>
-    <string name="odo_lower_message">%1$s je nižší než poslední stav %2$s. Přesto uložit?</string>
-    <string name="odo_order_title">Stav tachometru mimo pořadí</string>
-    <string name="odo_earlier_higher_hint">Nižší než %1$s zapsaný %2$s</string>
-    <string name="odo_later_lower_hint">Vyšší než %1$s zapsaný %2$s</string>
-    <string name="odo_earlier_higher_message">%1$s je nižší než %2$s zapsaný dříve, %3$s. Přesto uložit?</string>
-    <string name="odo_later_lower_message">%1$s je vyšší než %2$s zapsaný později, %3$s. Přesto uložit?</string>
+    <string name="odo_check_title">Zkontrolujte stav tachometru</string>
+    <string name="odo_check_earlier_hint">%1$s zapsáno dříve, %2$s</string>
+    <string name="odo_check_later_hint">%1$s zapsáno později, %2$s</string>
+    <string name="odo_check_initial_hint">Počáteční stav: %1$s</string>
+    <string name="odo_check_earlier_message">%2$s zapsáno dříve, %3$s. Uložit %1$s?</string>
+    <string name="odo_check_later_message">%2$s zapsáno později, %3$s. Uložit %1$s?</string>
+    <string name="odo_check_initial_message">%1$s je nižší než počáteční stav %2$s zadaný u tohoto vozidla. Uložit?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

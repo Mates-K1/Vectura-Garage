@@ -153,6 +153,94 @@ fun sanitizeMileageInput(input: String): String {
 }
 
 /**
+ * Raw text of a distance field that takes decimals, like a trip meter's "395.2" (persona testing:
+ * [sanitizeMileageInput] dropped the decimal point while typing, so 395.2 became 3952). Keeps the
+ * digits and one decimal separator, stored as [locale]'s own separator, with at most
+ * [maxFractionDigits] digits after it. Either '.' or ',' typed by itself is taken as the decimal
+ * separator (keyboards in comma locales often only offer '.'), except that a lone separator other
+ * than the locale's followed by exactly three digits ("1,234" in English) is a thousands separator.
+ * Text with both separators keeps the locale's own one as the decimal separator.
+ */
+fun sanitizeDecimalInput(input: String, locale: Locale = Locale.getDefault(), maxFractionDigits: Int = 2): String {
+    val decimalSeparator = java.text.DecimalFormatSymbols.getInstance(locale).decimalSeparator
+    val kept = input.filter { it.isDigit() || it == '.' || it == ',' }
+    val separators = kept.filter { it == '.' || it == ',' }
+    val decimalIndex = when {
+        separators.isEmpty() -> -1
+        // Both kinds: the locale's decimal separator wins and the other one is grouping
+        // ("1,234.5" in English); a stray separator typed after the decimal one is dropped.
+        separators.toSet().size > 1 ->
+            kept.indexOf(decimalSeparator).takeIf { it >= 0 } ?: kept.indexOfLast { it == '.' || it == ',' }
+        // Repeated decimal separator (typed twice): the first one counts, the rest are dropped.
+        separators.length > 1 && separators[0] == decimalSeparator -> kept.indexOf(decimalSeparator)
+        separators.length > 1 -> -1 // "1,234,567": grouping only
+        else -> {
+            val index = kept.indexOfFirst { it == '.' || it == ',' }
+            val fraction = kept.length - index - 1
+            if (kept[index] != decimalSeparator && fraction == 3) -1 else index
+        }
+    }
+    val integerDigits = (if (decimalIndex >= 0) kept.substring(0, decimalIndex) else kept).filter(Char::isDigit)
+    val integerPart = integerDigits.dropWhile { it == '0' }.ifEmpty { if (integerDigits.isNotEmpty() || decimalIndex >= 0) "0" else "" }
+    if (decimalIndex < 0) return integerPart
+    val fractionPart = kept.substring(decimalIndex + 1).filter(Char::isDigit).take(maxFractionDigits)
+    return integerPart + decimalSeparator + fractionPart
+}
+
+/** Text for a stored decimal distance in a [sanitizeDecimalInput] field: up to two decimals, no grouping. */
+fun decimalInputText(value: Double, locale: Locale = Locale.getDefault()): String {
+    val format = NumberFormat.getNumberInstance(locale)
+    format.isGroupingUsed = false
+    format.minimumFractionDigits = 0
+    format.maximumFractionDigits = 2
+    return format.format(value)
+}
+
+/**
+ * Shows the integer part of a [sanitizeDecimalInput] value with [locale]'s grouping separator
+ * ("1234,5" -> "1.234,5" in German) without changing the raw text or moving the cursor.
+ */
+class DecimalGroupingVisualTransformation(private val locale: Locale = Locale.getDefault()) : VisualTransformation {
+    override fun filter(text: AnnotatedString): TransformedText {
+        val raw = text.text
+        val symbols = java.text.DecimalFormatSymbols.getInstance(locale)
+        val decimalIndex = raw.indexOf(symbols.decimalSeparator).let { if (it < 0) raw.length else it }
+        val integerPart = raw.substring(0, decimalIndex)
+        if (integerPart.length <= 3 || !integerPart.all(Char::isDigit)) {
+            return TransformedText(text, OffsetMapping.Identity)
+        }
+        val grouped = StringBuilder()
+        // Number of grouping characters inserted before each original offset in the integer part.
+        val insertedBefore = IntArray(integerPart.length + 1)
+        var inserted = 0
+        integerPart.forEachIndexed { index, c ->
+            if (index > 0 && (integerPart.length - index) % 3 == 0) {
+                grouped.append(symbols.groupingSeparator)
+                inserted++
+            }
+            insertedBefore[index] = inserted
+            grouped.append(c)
+        }
+        insertedBefore[integerPart.length] = inserted
+        val transformed = grouped.toString() + raw.substring(decimalIndex)
+        val mapping = object : OffsetMapping {
+            override fun originalToTransformed(offset: Int): Int {
+                val clamped = offset.coerceIn(0, raw.length)
+                return clamped + insertedBefore[clamped.coerceAtMost(integerPart.length)]
+            }
+
+            override fun transformedToOriginal(offset: Int): Int {
+                val clamped = offset.coerceIn(0, transformed.length)
+                var original = 0
+                while (original < raw.length && originalToTransformed(original + 1) <= clamped) original++
+                return original
+            }
+        }
+        return TransformedText(AnnotatedString(transformed), mapping)
+    }
+}
+
+/**
  * A [VisualTransformation] that formats numeric input (digits) with thousands separators (commas)
  * without altering the underlying raw digit string or shifting cursor position.
  */

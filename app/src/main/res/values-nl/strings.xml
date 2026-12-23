@@ -451,14 +451,13 @@
     <string name="vehicle_save_check_vin_length">Dit VIN heeft %1$d tekens; standaard-VIN\'s hebben er %2$d. Dat is normaal bij sommige oudere auto\'s en motoren.</string>
     <string name="vehicle_save_check_vin_duplicate">Je %1$s heeft dit VIN al.</string>
     <string name="vehicle_save_anyway">Toch opslaan</string>
-    <string name="odo_lower_hint">Lager dan de laatste stand (%1$s)</string>
-    <string name="odo_lower_title">Lager dan de laatste stand</string>
-    <string name="odo_lower_message">%1$s is lager dan de laatste stand van %2$s. Toch opslaan?</string>
-    <string name="odo_order_title">Kilometerstand niet op volgorde</string>
-    <string name="odo_earlier_higher_hint">Lager dan %1$s op %2$s</string>
-    <string name="odo_later_lower_hint">Hoger dan %1$s op %2$s</string>
-    <string name="odo_earlier_higher_message">%1$s is lager dan de eerder ingevoerde %2$s op %3$s. Toch opslaan?</string>
-    <string name="odo_later_lower_message">%1$s is hoger dan de later ingevoerde %2$s op %3$s. Toch opslaan?</string>
+    <string name="odo_check_title">Controleer de kilometerstand</string>
+    <string name="odo_check_earlier_hint">%1$s eerder ingevoerd, op %2$s</string>
+    <string name="odo_check_later_hint">%1$s later ingevoerd, op %2$s</string>
+    <string name="odo_check_initial_hint">Beginkilometerstand: %1$s</string>
+    <string name="odo_check_earlier_message">%2$s eerder ingevoerd, op %3$s. %1$s opslaan?</string>
+    <string name="odo_check_later_message">%2$s later ingevoerd, op %3$s. %1$s opslaan?</string>
+    <string name="odo_check_initial_message">%1$s is lager dan de beginkilometerstand van %2$s die voor dit voertuig is ingevoerd. Opslaan?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
