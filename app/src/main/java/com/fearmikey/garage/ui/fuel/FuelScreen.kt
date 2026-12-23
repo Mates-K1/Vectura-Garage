@@ -37,7 +37,8 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import com.fearmikey.garage.ui.components.FabListBottomPadding
+import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
@@ -56,7 +57,13 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import com.fearmikey.garage.ui.components.DiscardChangesDialog
+import com.fearmikey.garage.ui.components.DiscardGuardBackHandler
+import com.fearmikey.garage.ui.components.discardGuardSheetProperties
+import com.fearmikey.garage.ui.components.rememberDiscardGuardedSheetState
+import com.fearmikey.garage.ui.components.rememberUndoableDelete
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -148,6 +155,15 @@ fun FuelScreen(
     var showAddChargingSheet by rememberSaveable { mutableStateOf(false) }
     var editingFuelRecord by remember { mutableStateOf<FuelRecord?>(null) }
     var editingChargingRecord by remember { mutableStateOf<ChargingRecord?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    // Deletes with Undo (A11): the row disappears at once and is deleted when the snackbar goes.
+    val undoFuelDelete = rememberUndoableDelete<FuelRecord>(snackbarHostState, viewModel::deleteRecord)
+    val undoChargingDelete = rememberUndoableDelete<ChargingRecord>(snackbarHostState, viewModel::deleteChargingRecord)
+    val pendingFuelId = undoFuelDelete.pending?.id
+    val pendingChargingId = undoChargingDelete.pending?.id
+    val fillUpDeleted = stringResource(R.string.fuel_fillup_deleted_snackbar)
+    val chargingDeleted = stringResource(R.string.fuel_charging_deleted_snackbar)
+    val undoLabel = stringResource(R.string.common_undo)
 
     // Wait for the real state: before it loads, isPureEv is always false and EVs would get the fuel sheet.
     LaunchedEffect(autoOpenAddSheet, uiState.isLoaded) {
@@ -167,11 +183,23 @@ fun FuelScreen(
         ?.let { it.vehicleId == null || it.vehicleId == viewModel.vehicleId } == true
 
     FuelContent(
-        uiState = uiState,
+        uiState = if (pendingFuelId == null && pendingChargingId == null) {
+            uiState
+        } else {
+            uiState.copy(
+                records = uiState.records.filter { it.id != pendingFuelId },
+                chargingRecords = uiState.chargingRecords.filter { it.id != pendingChargingId },
+            )
+        },
+        snackbarHostState = snackbarHostState,
         onAddFuelClicked = { showAddFuelSheet = true },
         onAddChargingClicked = { showAddChargingSheet = true },
-        onDeleteRecord = viewModel::deleteRecord,
-        onDeleteChargingRecord = viewModel::deleteChargingRecord,
+        onDeleteRecord = { record ->
+            undoFuelDelete.request(record, fillUpDeleted.format(record.date.toDisplayDate()), undoLabel)
+        },
+        onDeleteChargingRecord = { record ->
+            undoChargingDelete.request(record, chargingDeleted.format(record.date.toDisplayDate()), undoLabel)
+        },
         onEditFuelRecord = { editingFuelRecord = it },
         onEditChargingRecord = { editingChargingRecord = it },
         onMarkMissed = viewModel::markMissedFuelUp,
@@ -261,6 +289,7 @@ private fun FuelContent(
     onEditFuelRecord: (FuelRecord) -> Unit = {},
     onEditChargingRecord: (ChargingRecord) -> Unit = {},
     onMarkMissed: (FuelRecord) -> Unit = {},
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     // 0 = Charging, 1 = Fuel
     var selectedEvTab by remember(uiState.isEvOrPhev, uiState.isPureEv) {
@@ -269,6 +298,7 @@ private fun FuelContent(
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
             if (uiState.isEvOrPhev && !uiState.isPureEv) {
                 // PHEV: can add either charging or fuel
@@ -329,7 +359,7 @@ private fun FuelContent(
                     LazyColumn(
                         state = listState,
                         modifier = Modifier.verticalScrollbar(listState),
-                        contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 88.dp),
+                        contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = FabListBottomPadding),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         item {
@@ -382,7 +412,7 @@ private fun FuelContent(
                     LazyColumn(
                         state = listState,
                         modifier = Modifier.verticalScrollbar(listState),
-                        contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 88.dp),
+                        contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = FabListBottomPadding),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         item {
@@ -618,7 +648,16 @@ private fun ChargingRecordRow(
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text(stringResource(R.string.fuel_delete_charging_title)) },
-            text = { Text(stringResource(R.string.fuel_delete_charging_msg)) },
+            // Names the entry, so the right one is deleted (A11).
+            text = {
+                Text(
+                    stringResource(
+                        R.string.fuel_delete_charging_named,
+                        record.date.toDisplayDate(),
+                        formatMoney(record.totalCost, currencySymbol),
+                    ),
+                )
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -715,7 +754,13 @@ internal fun AddEditChargingRecordSheet(
     /** The vehicle's initial mileage, checked only while nothing dated has been logged. */
     initialMileage: Double? = null,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var showDiscardDialog by remember { mutableStateOf(false) }
+    var isFormDirty: () -> Boolean = { false }
+    // Back, a scrim tap or a swipe down with unsaved edits asks first instead of discarding (A10).
+    val sheetState = rememberDiscardGuardedSheetState(
+        isDirty = { isFormDirty() },
+        onDismissBlocked = { showDiscardDialog = true },
+    )
     var mileage by remember {
         mutableStateOf(
             initial?.let { UnitConverter.displayDistanceValue(it.mileage, unitSystem).toString() }.orEmpty()
@@ -748,6 +793,19 @@ internal fun AddEditChargingRecordSheet(
     var date by remember { mutableLongStateOf(initial?.date ?: System.currentTimeMillis()) }
     var showDatePicker by remember { mutableStateOf(false) }
 
+    val formFields = listOf(mileage, kwhAdded, chargerSpeed, vendorType, vendorName, percentStart, percentEnd, totalCost, pricePerKwh, estRange100, rangeAtEnd, date)
+    val openedWith = remember { formFields }
+    isFormDirty = { formFields != openedWith }
+    if (showDiscardDialog) {
+        DiscardChangesDialog(
+            onKeepEditing = { showDiscardDialog = false },
+            onDiscard = {
+                showDiscardDialog = false
+                onDismiss()
+            },
+        )
+    }
+
     val kwhValue = kwhAdded.parseToDoubleOrNull()
     val totalCostValue = totalCost.parseToDoubleOrNull()
     val canSave = (mileage.parseToIntOrNull() != null) &&
@@ -774,7 +832,7 @@ internal fun AddEditChargingRecordSheet(
             initialSelectedDateMillis = date.toUtcDatePickerMillis()
         )
 
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -804,7 +862,9 @@ internal fun AddEditChargingRecordSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
+        properties = discardGuardSheetProperties(isFormDirty()),
     ) {
+        DiscardGuardBackHandler(isFormDirty()) { showDiscardDialog = true }
         val sheetScrollState = rememberScrollState()
         Column(
             modifier = Modifier
@@ -1221,7 +1281,16 @@ private fun FuelRecordRow(
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text(stringResource(R.string.fuel_delete_fillup_title)) },
-            text = { Text(stringResource(R.string.fuel_delete_fillup_msg)) },
+            // Names the entry, so the right one is deleted (A11).
+            text = {
+                Text(
+                    stringResource(
+                        R.string.fuel_delete_fillup_named,
+                        record.date.toDisplayDate(),
+                        formatMoney(record.totalCost, currencySymbol),
+                    ),
+                )
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -1388,7 +1457,13 @@ internal fun AddEditFuelRecordSheet(
     /** Issue #113 phase 2: estimating a blank odometer from trips, for the sheet's date. */
     gpsOdometer: (date: Long) -> GpsOdometerState = { GpsOdometerState() },
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var showDiscardDialog by remember { mutableStateOf(false) }
+    var isFormDirty: () -> Boolean = { false }
+    // Back, a scrim tap or a swipe down with unsaved edits asks first instead of discarding (A10).
+    val sheetState = rememberDiscardGuardedSheetState(
+        isDirty = { isFormDirty() },
+        onDismissBlocked = { showDiscardDialog = true },
+    )
     // Decimal separator of the app language, for the trip distance field.
     val locale = LocalConfiguration.current.locales[0]
     var mileage by remember {
@@ -1421,6 +1496,19 @@ internal fun AddEditFuelRecordSheet(
     var customGrade by remember { mutableStateOf(if (FuelGrade.fromStored(startGrade) == null) startGrade.orEmpty() else "") }
     var date by remember { mutableLongStateOf(initial?.date ?: System.currentTimeMillis()) }
     var showDatePicker by remember { mutableStateOf(false) }
+
+    val formFields = listOf(mileage, tripDistance, gallons, totalCost, isFullTank, missedFuelUp, notes, selectedGrade, isCustomGrade, customGrade, date)
+    val openedWith = remember { formFields }
+    isFormDirty = { formFields != openedWith }
+    if (showDiscardDialog) {
+        DiscardChangesDialog(
+            onKeepEditing = { showDiscardDialog = false },
+            onDiscard = {
+                showDiscardDialog = false
+                onDismiss()
+            },
+        )
+    }
 
     // The vehicle's initial mileage counts as a reading, so the first fill-up can use trip distance too.
     val tripBase = remember(odometerReadings, date, initialMileage) {
@@ -1476,7 +1564,7 @@ internal fun AddEditFuelRecordSheet(
             initialSelectedDateMillis = date.toUtcDatePickerMillis()
         )
 
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -1506,7 +1594,9 @@ internal fun AddEditFuelRecordSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
+        properties = discardGuardSheetProperties(isFormDirty()),
     ) {
+        DiscardGuardBackHandler(isFormDirty()) { showDiscardDialog = true }
         val sheetScrollState = rememberScrollState()
         Column(
             modifier = Modifier

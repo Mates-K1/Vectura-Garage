@@ -6,6 +6,10 @@
     <string name="common_ok">OK</string>
     <string name="common_back">Terug</string>
     <string name="common_discard">Negeren</string>
+    <string name="common_discard_changes_title">Wijzigingen weggooien?</string>
+    <string name="common_discard_changes_message">Wat je hier hebt ingevuld, is nog niet opgeslagen.</string>
+    <string name="common_keep_editing">Verder bewerken</string>
+    <string name="common_undo">Ongedaan maken</string>
     <string name="common_edit">Bewerken</string>
     <string name="common_close">Sluiten</string>
     <string name="common_saving">Opslaan…</string>

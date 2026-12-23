@@ -9,6 +9,7 @@
     <string name="common_copied_to_clipboard">%1$s copiado para a área de transferência</string>
 
     <string name="doc_edit_title">Editar documentos</string>
+    <string name="doc_add_title">Adicionar documentos</string>
     <string name="doc_tab_registration">Placa e registro</string>
     <string name="doc_tab_insurance">Seguro</string>
     <string name="doc_tab_inspection">Inspeção</string>

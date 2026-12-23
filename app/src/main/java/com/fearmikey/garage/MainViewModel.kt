@@ -9,6 +9,8 @@ import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.notification.WorkScheduler
+import com.fearmikey.garage.ui.components.SupportPromptFacts
+import com.fearmikey.garage.ui.components.SupportPromptPolicy
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.vehicle.VehicleTab
 import com.fearmikey.garage.ui.whatsnew.WhatsNewUpdate
@@ -47,9 +49,17 @@ class MainViewModel @Inject constructor(
     private val preferencesRepository: PreferencesRepository,
     private val vehicleRepository: VehicleRepository,
     private val maintenanceRepository: MaintenanceRepository,
+    private val supportPromptFacts: SupportPromptFacts? = null,
 ) : ViewModel() {
 
     private val _dismissedBuyMeACoffeeForSession = MutableStateFlow(value = false)
+
+    /** Whether this launch qualifies for the support prompt ([SupportPromptPolicy]); null until known. */
+    private val _supportPromptEligible = MutableStateFlow<Boolean?>(null)
+
+    /** Set once per launch by [onSupportPromptCheckpoint]: eligible and on the dashboard at that moment. */
+    private val _supportPromptArmed = MutableStateFlow(value = false)
+    private var supportPromptDecided = false
 
     val allVehicles: StateFlow<List<Vehicle>> = vehicleRepository.getAllVehicles().stateIn(
         scope = viewModelScope,
@@ -95,14 +105,16 @@ class MainViewModel @Inject constructor(
         initialValue = "default"
     )
 
+    /**
+     * The support prompt: decided once when the app starts (never as a reaction to a save or in the
+     * middle of a flow) and only shown if the dashboard was on screen at that moment.
+     */
     val showBuyMeACoffeePrompt: StateFlow<Boolean> = combine(
-        preferencesRepository.appOpenCount,
+        _supportPromptArmed,
         preferencesRepository.buyMeACoffeeDontAskAgain,
-        preferencesRepository.buyMeACoffeeNextPromptOpenCount,
-        preferencesRepository.onboardingCompleted,
         _dismissedBuyMeACoffeeForSession,
-    ) { openCount, dontAskAgain, nextPromptOpenCount, onboardingCompleted, dismissedForSession ->
-        (openCount >= nextPromptOpenCount) && !dontAskAgain && onboardingCompleted && !dismissedForSession
+    ) { armed, dontAskAgain, dismissedForSession ->
+        armed && !dontAskAgain && !dismissedForSession
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -119,7 +131,17 @@ class MainViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            preferencesRepository.incrementAppOpenCount()
+            val openCount = preferencesRepository.incrementAppOpenCount()
+            val facts = supportPromptFacts
+            _supportPromptEligible.value = (facts != null) && SupportPromptPolicy.isEligible(
+                openCount = openCount,
+                nextPromptOpenCount = preferencesRepository.buyMeACoffeeNextPromptOpenCount.first(),
+                dontAskAgain = preferencesRepository.buyMeACoffeeDontAskAgain.first(),
+                onboardingCompleted = preferencesRepository.onboardingCompleted.first(),
+                installedAtMillis = facts.installedAtMillis(),
+                nowMillis = System.currentTimeMillis(),
+                savedEntries = facts.savedEntryCount(),
+            )
         }
         viewModelScope.launch {
             _whatsNew.value = WhatsNewPolicy.resolve(
@@ -140,6 +162,21 @@ class MainViewModel @Inject constructor(
             WhatsNewPolicy.record(preferencesRepository, BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME)
         }
     }
+
+    /**
+     * Called with whether the dashboard is the current screen, whenever that or the eligibility
+     * changes. The first call after eligibility is known decides the prompt for this launch: shown
+     * only if the user is on the dashboard right then, never later (e.g. after saving an entry).
+     */
+    fun onSupportPromptCheckpoint(onDashboard: Boolean) {
+        val eligible = _supportPromptEligible.value ?: return
+        if (supportPromptDecided) return
+        supportPromptDecided = true
+        _supportPromptArmed.value = eligible && onDashboard
+    }
+
+    /** Eligibility for this launch, null while it is being worked out. */
+    val supportPromptEligible: StateFlow<Boolean?> = _supportPromptEligible.asStateFlow()
 
     fun getLatestMileageForVehicle(vehicleId: Long): Flow<Double?> =
         maintenanceRepository.getLatestMileageForVehicle(vehicleId)

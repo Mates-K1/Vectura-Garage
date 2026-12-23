@@ -16,6 +16,7 @@
     <string name="sugg_due_at">toca a %1$s</string>
     <string name="sugg_due_by">antes del %1$s</string>
     <string name="sugg_ignore">Ignorar</string>
+    <string name="sugg_ignored_snackbar">«%1$s» ignorada. Puedes restaurarla en Tareas ignoradas.</string>
     <string name="sugg_log_now">Registrar</string>
     <string name="sugg_ignored_for_vehicle">Ignorada para este vehículo</string>
     <string name="sugg_restore">Restaurar</string>

@@ -355,6 +355,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">No cost records logged yet.\nAdd maintenance or fuel entries to track cost of ownership.</string>
+    <string name="cost_empty_period">Nothing spent in “%1$s”.\nPick All Time to see every entry.</string>
     <string name="cost_category_breakdown">Category Breakdown</string>
     <string name="cost_total_title">Total Cost of Ownership</string>
     <string name="cost_include_mods">Include mods</string>
@@ -372,7 +373,8 @@
     <string name="fuel_est_range_100" formatted="false">Current Est. 100% Range</string>
     <string name="fuel_initial_range_100" formatted="false">Initial Est. 100% Range</string>
     <string name="fuel_delete_charging_title">Delete Charging Session</string>
-    <string name="fuel_delete_charging_msg">Are you sure you want to delete this charging record?</string>
+    <string name="fuel_delete_charging_named">Delete the charging session from %1$s (%2$s)?</string>
+    <string name="fuel_charging_deleted_snackbar">Charging session from %1$s deleted</string>
     <string name="fuel_log_charging">Log Charging Session</string>
     <string name="fuel_edit_charging">Edit Charging Session</string>
     <string name="fuel_kwh_added">kWh added</string>
@@ -389,7 +391,8 @@
     <string name="fuel_auto_calculate">Auto-Calculate</string>
     <string name="fuel_save_charging">Save Charging Session</string>
     <string name="fuel_delete_fillup_title">Delete Fill-Up</string>
-    <string name="fuel_delete_fillup_msg">Are you sure you want to delete this fuel record?</string>
+    <string name="fuel_delete_fillup_named">Delete the fill-up from %1$s (%2$s)?</string>
+    <string name="fuel_fillup_deleted_snackbar">Fill-up from %1$s deleted</string>
     <string name="fuel_log_fillup">Log Fuel Fill-Up</string>
     <string name="fuel_edit_fillup">Edit Fuel Fill-Up</string>
     <string name="fuel_liters">Liters</string>

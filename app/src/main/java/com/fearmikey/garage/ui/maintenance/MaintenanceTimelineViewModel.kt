@@ -30,6 +30,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.stateIn
+import com.fearmikey.garage.di.ApplicationScope
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import java.io.File
 import javax.inject.Inject
@@ -44,6 +46,8 @@ class MaintenanceTimelineViewModel @Inject constructor(
     fuelRepository: FuelRepository,
     chargingRepository: ChargingRepository,
     @ApplicationContext private val context: Context,
+    /** Deletes run after an Undo window and may land as the screen closes, so they outlive the ViewModel. */
+    @ApplicationScope private val appScope: CoroutineScope,
 ) : ViewModel() {
 
     val vehicleId: Long = checkNotNull(savedStateHandle[Destinations.VEHICLE_ID_ARG])
@@ -123,7 +127,7 @@ class MaintenanceTimelineViewModel @Inject constructor(
     }
 
     fun deleteRecord(record: MaintenanceRecord) {
-        viewModelScope.launch {
+        appScope.launch {
             maintenanceRepository.deleteRecord(record)
             WorkScheduler.triggerImmediateReminderCheck(context)
             WorkScheduler.triggerImmediateLubeLoggerSync(context)

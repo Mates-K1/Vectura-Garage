@@ -354,6 +354,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">ابھی تک اخراجات کا کوئی ریکارڈ درج نہیں۔\nملکیت کی لاگت ٹریک کرنے کے لیے دیکھ بھال یا ایندھن کے اندراجات شامل کریں۔</string>
+    <string name="cost_empty_period">“%1$s” میں کوئی خرچ نہیں۔\nتمام اندراجات دیکھنے کے لیے تمام عرصہ منتخب کریں۔</string>
     <string name="cost_category_breakdown">زمرہ وار تفصیل</string>
     <string name="cost_total_title">ملکیت کی کل لاگت</string>
     <string name="cost_include_mods">موڈز شامل کریں</string>
@@ -371,7 +372,8 @@
     <string name="fuel_est_range_100" formatted="false">موجودہ تخمینی 100% رینج</string>
     <string name="fuel_initial_range_100" formatted="false">ابتدائی تخمینی 100% رینج</string>
     <string name="fuel_delete_charging_title">چارجنگ سیشن حذف کریں</string>
-    <string name="fuel_delete_charging_msg">کیا آپ واقعی یہ چارجنگ ریکارڈ حذف کرنا چاہتے ہیں؟</string>
+    <string name="fuel_delete_charging_named">%1$s کی چارجنگ (%2$s) حذف کریں؟</string>
+    <string name="fuel_charging_deleted_snackbar">%1$s کی چارجنگ حذف ہو گئی</string>
     <string name="fuel_log_charging">چارجنگ سیشن درج کریں</string>
     <string name="fuel_edit_charging">چارجنگ سیشن میں ترمیم کریں</string>
     <string name="fuel_kwh_added">شامل شدہ kWh</string>
@@ -388,7 +390,8 @@
     <string name="fuel_auto_calculate">خودکار حساب</string>
     <string name="fuel_save_charging">چارجنگ سیشن محفوظ کریں</string>
     <string name="fuel_delete_fillup_title">ایندھن کا اندراج حذف کریں</string>
-    <string name="fuel_delete_fillup_msg">کیا آپ واقعی یہ ایندھن ریکارڈ حذف کرنا چاہتے ہیں؟</string>
+    <string name="fuel_delete_fillup_named">%1$s کی ایندھن بھرائی (%2$s) حذف کریں؟</string>
+    <string name="fuel_fillup_deleted_snackbar">%1$s کی ایندھن بھرائی حذف ہو گئی</string>
     <string name="fuel_log_fillup">ایندھن بھروانا درج کریں</string>
     <string name="fuel_edit_fillup">ایندھن کے اندراج میں ترمیم کریں</string>
     <string name="fuel_liters">لیٹر</string>

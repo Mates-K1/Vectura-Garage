@@ -11,6 +11,7 @@
 
     <!-- Vehicle documents: edit screen -->
     <string name="doc_edit_title">编辑证件</string>
+    <string name="doc_add_title">添加证件</string>
     <string name="doc_tab_registration">车牌与行驶证</string>
     <string name="doc_tab_insurance">保险</string>
     <string name="doc_tab_inspection">年检</string>

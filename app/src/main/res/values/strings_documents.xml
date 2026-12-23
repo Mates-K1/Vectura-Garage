@@ -11,6 +11,7 @@
 
     <!-- Vehicle documents: edit screen -->
     <string name="doc_edit_title">Edit Documents</string>
+    <string name="doc_add_title">Add Documents</string>
     <string name="doc_tab_registration">Tag &amp; Reg</string>
     <string name="doc_tab_insurance">Insurance</string>
     <string name="doc_tab_inspection">Inspection</string>

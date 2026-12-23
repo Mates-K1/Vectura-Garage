@@ -355,6 +355,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">Записей о расходах пока нет.\nДобавьте записи об обслуживании или заправках для отслеживания стоимости владения.</string>
+    <string name="cost_empty_period">За период «%1$s» расходов нет.\nВыберите «За всё время», чтобы увидеть все записи.</string>
     <string name="cost_category_breakdown">Расходы по категориям</string>
     <string name="cost_total_title">Общая стоимость владения</string>
     <string name="cost_include_mods">Учитывать доработки</string>
@@ -372,7 +373,8 @@
     <string name="fuel_est_range_100" formatted="false">Текущий оц. запас хода при 100%</string>
     <string name="fuel_initial_range_100" formatted="false">Начальный оц. запас хода при 100%</string>
     <string name="fuel_delete_charging_title">Удалить сессию зарядки?</string>
-    <string name="fuel_delete_charging_msg">Вы уверены, что хотите удалить эту запись о зарядке?</string>
+    <string name="fuel_delete_charging_named">Удалить зарядку от %1$s (%2$s)?</string>
+    <string name="fuel_charging_deleted_snackbar">Зарядка от %1$s удалена</string>
     <string name="fuel_log_charging">Записать зарядку</string>
     <string name="fuel_edit_charging">Редактировать зарядку</string>
     <string name="fuel_kwh_added">Заряжено кВт·ч</string>
@@ -389,7 +391,8 @@
     <string name="fuel_auto_calculate">Авторасчет</string>
     <string name="fuel_save_charging">Сохранить сессию зарядки</string>
     <string name="fuel_delete_fillup_title">Удалить заправку?</string>
-    <string name="fuel_delete_fillup_msg">Вы уверены, что хотите удалить эту запись о заправке?</string>
+    <string name="fuel_delete_fillup_named">Удалить заправку от %1$s (%2$s)?</string>
+    <string name="fuel_fillup_deleted_snackbar">Заправка от %1$s удалена</string>
     <string name="fuel_log_fillup">Записать заправку</string>
     <string name="fuel_edit_fillup">Редактировать заправку</string>
     <string name="fuel_liters">Литры</string>

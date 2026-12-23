@@ -481,4 +481,49 @@ class CostOfOwnershipViewModelTest {
         assertEquals(66.67f, insurance.percentage, 0.01f)
         collectJob.cancel()
     }
+
+    @Test
+    fun `empty period with records elsewhere is flagged, a vehicle without records is not`() = runTest {
+        val vehicleId = 1L
+        val savedStateHandle = SavedStateHandle(mapOf("vehicleId" to vehicleId))
+        val maintDao = FakeMaintenanceDao()
+        val twoYearsAgo = Calendar.getInstance().apply { add(Calendar.YEAR, -2) }.timeInMillis
+        val viewModel = CostOfOwnershipViewModel(
+            savedStateHandle = savedStateHandle,
+            maintenanceRepository = MaintenanceRepository(maintDao),
+            fuelRepository = FuelRepository(FakeFuelDao()),
+            chargingRepository = ChargingRepository(FakeChargingDao()),
+            modificationRepository = ModificationRepository(FakeModificationDao(), FakeImageStorageManager()),
+            preferencesRepository = FakePreferencesRepository(),
+        )
+        val collectJob = backgroundScope.launch { viewModel.uiState.collect {} }
+
+        // No records at all: "No cost records logged yet", for every period.
+        viewModel.setTimeFilter(TimeFilter.THIS_YEAR)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.categories.isEmpty())
+        assertFalse(viewModel.uiState.value.hasRecordsOutsidePeriod)
+
+        maintDao.recordsFlow.value = listOf(
+            MaintenanceRecord(
+                id = 1,
+                vehicleId = vehicleId,
+                date = twoYearsAgo,
+                mileage = 5000.0,
+                description = "Old Oil Change",
+                cost = 80.00,
+                category = MaintenanceCategory.FLUIDS,
+            ),
+        )
+        testDispatcher.scheduler.advanceUntilIdle()
+        // A record exists, just not this year: "Nothing spent in This Year".
+        assertTrue(viewModel.uiState.value.categories.isEmpty())
+        assertTrue(viewModel.uiState.value.hasRecordsOutsidePeriod)
+
+        // All Time never says "nothing in this period".
+        viewModel.setTimeFilter(TimeFilter.ALL_TIME)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertFalse(viewModel.uiState.value.hasRecordsOutsidePeriod)
+        collectJob.cancel()
+    }
 }

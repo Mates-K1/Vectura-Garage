@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.fearmikey.garage.ui.vehicle
 
 import com.fearmikey.garage.ui.util.formatMoney
@@ -7,6 +9,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,7 +45,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
@@ -59,7 +63,10 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberModalBottomSheetState
+import com.fearmikey.garage.ui.components.DiscardChangesDialog
+import com.fearmikey.garage.ui.components.DiscardGuardBackHandler
+import com.fearmikey.garage.ui.components.discardGuardSheetProperties
+import com.fearmikey.garage.ui.components.rememberDiscardGuardedSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -148,7 +155,12 @@ internal fun CustomDocumentCard(
                 }
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // FlowRow: the expiration chip wraps under the category at large font sizes.
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
                     color = MaterialTheme.colorScheme.secondaryContainer,
@@ -236,7 +248,13 @@ internal fun AddEditCustomDocumentSheet(
     onSave: (document: CustomDocument, pickedFiles: List<Uri>, removedAttachments: List<MaintenanceAttachment>) -> Unit,
     onDelete: (CustomDocument) -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var showDiscardDialog by remember { mutableStateOf(false) }
+    var isFormDirty: () -> Boolean = { false }
+    // Back, a scrim tap or a swipe down with unsaved edits asks first instead of discarding (A10).
+    val sheetState = rememberDiscardGuardedSheetState(
+        isDirty = { isFormDirty() },
+        onDismissBlocked = { showDiscardDialog = true },
+    )
     var title by remember { mutableStateOf(initial?.title.orEmpty()) }
     var referenceNumber by remember { mutableStateOf(initial?.referenceNumber.orEmpty()) }
     var expiration by remember { mutableStateOf(initial?.expiration) }
@@ -252,13 +270,31 @@ internal fun AddEditCustomDocumentSheet(
     var showDocumentDatePicker by remember { mutableStateOf(false) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
 
+    val formFields = listOf(title, referenceNumber, expiration, cost, notes, category, date)
+    val openedWith = remember { formFields }
+    isFormDirty = { (formFields != openedWith) || pickedFiles.isNotEmpty() || removedAttachments.isNotEmpty() }
+    if (showDiscardDialog) {
+        DiscardChangesDialog(
+            onKeepEditing = { showDiscardDialog = false },
+            onDiscard = {
+                showDiscardDialog = false
+                onDismiss()
+            },
+        )
+    }
+
     val attachmentPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenMultipleDocuments(),
     ) { uris ->
         if (uris.isNotEmpty()) pickedFiles = (pickedFiles + uris).distinct()
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        properties = discardGuardSheetProperties(isFormDirty()),
+    ) {
+        DiscardGuardBackHandler(isFormDirty()) { showDiscardDialog = true }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -450,7 +486,7 @@ internal fun AddEditCustomDocumentSheet(
 
     if (showDatePicker) {
         val datePickerState = rememberDatePickerState(initialSelectedDateMillis = expiration?.toUtcDatePickerMillis())
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(onClick = {
@@ -464,7 +500,7 @@ internal fun AddEditCustomDocumentSheet(
 
     if (showDocumentDatePicker) {
         val datePickerState = rememberDatePickerState(initialSelectedDateMillis = date?.toUtcDatePickerMillis())
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showDocumentDatePicker = false },
             confirmButton = {
                 TextButton(onClick = {

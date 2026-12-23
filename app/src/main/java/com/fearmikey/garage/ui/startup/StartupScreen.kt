@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.fearmikey.garage.ui.startup
 
 import android.Manifest
@@ -23,7 +25,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -109,6 +114,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.R
 import com.fearmikey.garage.config.FlavorConfig
+import com.fearmikey.garage.ui.components.ChipLabel
 import com.fearmikey.garage.ui.components.CurrencySelectionDialog
 import com.fearmikey.garage.ui.components.verticalScrollbar
 import com.fearmikey.garage.ui.theme.AppThemePalette
@@ -340,7 +346,8 @@ private fun OnboardingTopBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp),
+                    // Grows with large font sizes: a fixed 48 dp hid the step title under "Step N of 6".
+                    .heightIn(min = 48.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
@@ -398,7 +405,8 @@ private fun OnboardingBottomBar(
                         onClick = { onFinish(true) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(52.dp),
+                            // Min, not fixed: at large font sizes the label wraps instead of being cut off.
+                            .heightIn(min = 52.dp),
                         shape = RoundedCornerShape(16.dp),
                     ) {
                         Icon(imageVector = Icons.Default.Add, contentDescription = null)
@@ -409,6 +417,7 @@ private fun OnboardingBottomBar(
                             ),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center,
                         )
                     }
                     TextButton(
@@ -438,7 +447,7 @@ private fun OnboardingBottomBar(
                     ) {
                         OutlinedButton(
                             onClick = onBack,
-                            modifier = Modifier.height(52.dp),
+                            modifier = Modifier.heightIn(min = 52.dp),
                             shape = RoundedCornerShape(16.dp),
                         ) {
                             Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
@@ -465,7 +474,7 @@ private fun PrimaryNextButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.height(52.dp),
+        modifier = modifier.heightIn(min = 52.dp),
         shape = RoundedCornerShape(16.dp),
     ) {
         Text(
@@ -831,16 +840,18 @@ private fun ScreensStep(
     ) {
         val allHideable = VehicleTab.entries.filter { it.canHide }.toSet()
         val essentialsHidden = allHideable - ESSENTIAL_VEHICLE_TABS
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // FlowRow + one-line labels: at large font sizes "Essentials only" moves to its own line
+        // instead of breaking as "Essential/s only".
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = uiState.defaultHiddenTabs.isEmpty(),
                 onClick = { actions.onSetDefaultHiddenTabs(emptySet()) },
-                label = { Text(stringResource(R.string.onboarding_tabs_show_all)) },
+                label = { ChipLabel(stringResource(R.string.onboarding_tabs_show_all)) },
             )
             FilterChip(
                 selected = uiState.defaultHiddenTabs == essentialsHidden,
                 onClick = { actions.onSetDefaultHiddenTabs(essentialsHidden) },
-                label = { Text(stringResource(R.string.onboarding_tabs_essentials)) },
+                label = { ChipLabel(stringResource(R.string.onboarding_tabs_essentials)) },
             )
         }
 

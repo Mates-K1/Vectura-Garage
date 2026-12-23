@@ -47,6 +47,7 @@ import com.fearmikey.garage.R
 import com.fearmikey.garage.data.local.entity.SupplyRecord
 import com.fearmikey.garage.data.local.entity.VehiclePartsInfo
 import com.fearmikey.garage.data.local.entity.VehicleType
+import com.fearmikey.garage.ui.components.FabListBottomPadding
 import com.fearmikey.garage.ui.components.verticalScrollbar
 import com.fearmikey.garage.ui.theme.GarageTheme
 import com.fearmikey.garage.ui.util.SampleData
@@ -217,7 +218,7 @@ private fun PartsContent(
             modifier = Modifier
                 .padding(innerPadding)
                 .verticalScrollbar(listState),
-            contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 88.dp),
+            contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = FabListBottomPadding),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item(key = "reference_header") {

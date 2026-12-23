@@ -7,6 +7,10 @@
     <string name="common_ok">ٹھیک ہے</string>
     <string name="common_back">واپس</string>
     <string name="common_discard">رد کریں</string>
+    <string name="common_discard_changes_title">تبدیلیاں رد کریں؟</string>
+    <string name="common_discard_changes_message">یہاں درج کی گئی معلومات ابھی محفوظ نہیں ہوئیں۔</string>
+    <string name="common_keep_editing">ترمیم جاری رکھیں</string>
+    <string name="common_undo">واپس کریں</string>
     <string name="common_edit">ترمیم</string>
     <string name="common_close">بند کریں</string>
     <string name="common_saving">محفوظ ہو رہا ہے…</string>

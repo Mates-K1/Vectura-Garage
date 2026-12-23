@@ -351,6 +351,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">Nog geen kosten geregistreerd.\nVoeg onderhouds- of brandstofinvoer toe om de totale eigendomskosten bij te houden.</string>
+    <string name="cost_empty_period">Niets uitgegeven in ‘%1$s’.\nKies Gehele periode om alle invoer te zien.</string>
     <string name="cost_category_breakdown">Verdeling per categorie</string>
     <string name="cost_total_title">Totale eigendomskosten (Cost of Ownership)</string>
     <string name="cost_include_mods">Inclusief aanpassingen</string>
@@ -368,7 +369,8 @@
     <string name="fuel_est_range_100" formatted="false">Huidige geschatte 100% actieradius</string>
     <string name="fuel_initial_range_100" formatted="false">Oorspronkelijke geschatte 100% actieradius</string>
     <string name="fuel_delete_charging_title">Laadsessie verwijderen?</string>
-    <string name="fuel_delete_charging_msg">Weet je zeker dat je deze laadsessie wilt verwijderen?</string>
+    <string name="fuel_delete_charging_named">Laadsessie van %1$s (%2$s) verwijderen?</string>
+    <string name="fuel_charging_deleted_snackbar">Laadsessie van %1$s verwijderd</string>
     <string name="fuel_log_charging">Laadsessie registreren</string>
     <string name="fuel_edit_charging">Laadsessie bewerken</string>
     <string name="fuel_kwh_added">kWh geladen</string>
@@ -385,7 +387,8 @@
     <string name="fuel_auto_calculate">Automatisch berekenen</string>
     <string name="fuel_save_charging">Laadsessie opslaan</string>
     <string name="fuel_delete_fillup_title">Tankbeurt verwijderen?</string>
-    <string name="fuel_delete_fillup_msg">Weet je zeker dat je deze tankbeurt wilt verwijderen?</string>
+    <string name="fuel_delete_fillup_named">Tankbeurt van %1$s (%2$s) verwijderen?</string>
+    <string name="fuel_fillup_deleted_snackbar">Tankbeurt van %1$s verwijderd</string>
     <string name="fuel_log_fillup">Tankbeurt registreren</string>
     <string name="fuel_edit_fillup">Tankbeurt bewerken</string>
     <string name="fuel_liters">Liter</string>

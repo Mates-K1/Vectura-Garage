@@ -15,7 +15,6 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -47,6 +46,7 @@ import com.fearmikey.garage.data.local.entity.TripRecord
 import com.fearmikey.garage.data.trip.TripDates
 import com.fearmikey.garage.data.trip.TripDeduction
 import com.fearmikey.garage.data.trip.TripUnits
+import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.fromUtcDatePickerMillis
 import com.fearmikey.garage.ui.util.label
@@ -109,7 +109,7 @@ fun AddTripDialog(
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = TripDates.startMillis(date, null, zone).toUtcDatePickerMillis(),
         )
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(onClick = {

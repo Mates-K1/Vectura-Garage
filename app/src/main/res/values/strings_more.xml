@@ -17,6 +17,7 @@
     <string name="sugg_due_at">due at %1$s</string>
     <string name="sugg_due_by">due by %1$s</string>
     <string name="sugg_ignore">Ignore</string>
+    <string name="sugg_ignored_snackbar">“%1$s” ignored. Restore it anytime under Ignored tasks.</string>
     <string name="sugg_log_now">Log now</string>
     <string name="sugg_ignored_for_vehicle">Ignored for this vehicle</string>
     <string name="sugg_restore">Restore</string>

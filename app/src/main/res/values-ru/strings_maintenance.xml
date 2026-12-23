@@ -8,7 +8,8 @@
     <string name="maint_no_matches">Нет записей, подходящих под фильтры.</string>
     <string name="maint_clear_filters">Сбросить фильтры</string>
     <string name="maint_delete_title">Удалить запись</string>
-    <string name="maint_delete_message">Удалить эту запись?</string>
+    <string name="maint_delete_message_named">Удалить «%1$s» от %2$s?</string>
+    <string name="maint_deleted_snackbar">«%1$s» удалено</string>
     <string name="maint_receipt_invoice">Чек / Счёт</string>
     <string name="maint_receipt_image">Фото чека</string>
     <string name="maint_pdf_receipt">Чек в PDF</string>

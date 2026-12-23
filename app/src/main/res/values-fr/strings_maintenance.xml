@@ -8,7 +8,8 @@
     <string name="maint_no_matches">Aucune entrée ne correspond à vos filtres.</string>
     <string name="maint_clear_filters">Effacer les filtres</string>
     <string name="maint_delete_title">Supprimer l\'entrée</string>
-    <string name="maint_delete_message">Voulez-vous vraiment supprimer cette entrée ?</string>
+    <string name="maint_delete_message_named">Supprimer « %1$s » du %2$s ?</string>
+    <string name="maint_deleted_snackbar">« %1$s » supprimé</string>
     <string name="maint_receipt_invoice">Reçu / Facture</string>
     <string name="maint_receipt_image">Image du reçu</string>
     <string name="maint_pdf_receipt">Reçu PDF</string>

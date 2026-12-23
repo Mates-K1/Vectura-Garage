@@ -11,6 +11,7 @@
 
     <!-- Vehicle documents: edit screen -->
     <string name="doc_edit_title">دستاویزات میں ترمیم</string>
+    <string name="doc_add_title">دستاویزات شامل کریں</string>
     <string name="doc_tab_registration">پلیٹ اور رجسٹریشن</string>
     <string name="doc_tab_insurance">انشورنس</string>
     <string name="doc_tab_inspection">معائنہ</string>

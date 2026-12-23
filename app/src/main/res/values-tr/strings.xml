@@ -351,6 +351,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">Henüz harcama kaydı yok.\nMaliyet takibi yapmak için bakım veya yakıt kaydı ekleyin.</string>
+    <string name="cost_empty_period">“%1$s” döneminde harcama yok.\nTüm kayıtları görmek için Tüm Zamanlar\'ı seçin.</string>
     <string name="cost_category_breakdown">Kategoriye Göre Dağılım</string>
     <string name="cost_total_title">Toplam Sahiplik Maliyeti</string>
     <string name="cost_include_mods">Modifikasyonları dahil et</string>
@@ -368,7 +369,8 @@
     <string name="fuel_est_range_100" formatted="false">Mevcut Tahmini %100 Menzil</string>
     <string name="fuel_initial_range_100" formatted="false">İlk Tahmini %100 Menzil</string>
     <string name="fuel_delete_charging_title">Şarj Oturumunu Sil?</string>
-    <string name="fuel_delete_charging_msg">Bu şarj kaydını silmek istediğinizden emin misiniz?</string>
+    <string name="fuel_delete_charging_named">%1$s tarihli şarj (%2$s) silinsin mi?</string>
+    <string name="fuel_charging_deleted_snackbar">%1$s tarihli şarj silindi</string>
     <string name="fuel_log_charging">Şarj Kaydı Ekle</string>
     <string name="fuel_edit_charging">Şarj Kaydını Düzenle</string>
     <string name="fuel_kwh_added">Eklenen kWh</string>
@@ -385,7 +387,8 @@
     <string name="fuel_auto_calculate">Otomatik Hesapla</string>
     <string name="fuel_save_charging">Şarj Kaydını Kaydet</string>
     <string name="fuel_delete_fillup_title">Yakıt Kaydını Sil?</string>
-    <string name="fuel_delete_fillup_msg">Bu yakıt alım kaydını silmek istediğinizden emin misiniz?</string>
+    <string name="fuel_delete_fillup_named">%1$s tarihli yakıt alımı (%2$s) silinsin mi?</string>
+    <string name="fuel_fillup_deleted_snackbar">%1$s tarihli yakıt alımı silindi</string>
     <string name="fuel_log_fillup">Yakıt Alımını Kaydet</string>
     <string name="fuel_edit_fillup">Yakıt Alımını Düzenle</string>
     <string name="fuel_liters">Litre</string>

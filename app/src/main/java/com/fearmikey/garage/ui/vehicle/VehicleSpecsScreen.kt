@@ -50,6 +50,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import com.fearmikey.garage.ui.components.FabListBottomPadding
 import com.fearmikey.garage.ui.components.verticalScrollbar
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -263,7 +264,7 @@ private fun VehicleSpecsContent(
                 modifier = Modifier
                     .padding(innerPadding)
                     .verticalScrollbar(listState),
-                contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 88.dp),
+                contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = FabListBottomPadding),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 items(groups, key = { it.title }) { group ->

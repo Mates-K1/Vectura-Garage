@@ -9,6 +9,7 @@
     <string name="common_copied_to_clipboard">%1$s copié dans le presse-papiers</string>
 
     <string name="doc_edit_title">Modifier les documents</string>
+    <string name="doc_add_title">Ajouter des documents</string>
     <string name="doc_tab_registration">Immatriculation</string>
     <string name="doc_tab_insurance">Assurance</string>
     <string name="doc_tab_inspection">Contrôle technique</string>

@@ -15,6 +15,8 @@ import com.fearmikey.garage.data.remote.dto.VinDecodeResponse
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
+import com.fearmikey.garage.ui.components.SupportPromptFacts
+import com.fearmikey.garage.ui.components.SupportPromptPolicy
 import com.fearmikey.garage.ui.util.AppCurrency
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.vehicle.VehicleTab
@@ -37,6 +39,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.util.concurrent.TimeUnit
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainViewModelTest {
@@ -132,13 +135,30 @@ class MainViewModelTest {
         Dispatchers.resetMain()
     }
 
+    /** Install age and saved entries for the support prompt (D22): "real use" by default. */
+    private class FakeSupportPromptFacts(
+        private val installedDaysAgo: Long = 8,
+        private val entries: Int = 12,
+    ) : SupportPromptFacts {
+        override suspend fun installedAtMillis(): Long =
+            System.currentTimeMillis() - TimeUnit.DAYS.toMillis(installedDaysAgo)
+        override suspend fun savedEntryCount(): Int = entries
+    }
+
+    private fun promptViewModel(
+        prefsRepo: FakePreferencesRepository,
+        facts: SupportPromptFacts? = FakeSupportPromptFacts(),
+    ) = MainViewModel(prefsRepo, createFakeVehicleRepository(), createFakeMaintenanceRepository(), facts)
+
     @Test
     fun `first open does not show buy me a coffee prompt`() = runTest {
         val prefsRepo = FakePreferencesRepository()
-        val viewModel = MainViewModel(prefsRepo, createFakeVehicleRepository(), createFakeMaintenanceRepository())
+        val viewModel = promptViewModel(prefsRepo)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
             viewModel.showBuyMeACoffeePrompt.collect()
         }
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.onSupportPromptCheckpoint(onDashboard = true)
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(1, prefsRepo.appOpenCountFlow.value)
@@ -146,14 +166,17 @@ class MainViewModelTest {
     }
 
     @Test
-    fun `second open shows buy me a coffee prompt`() = runTest {
+    fun `second open after a week of real use shows the prompt on the dashboard`() = runTest {
         val prefsRepo = FakePreferencesRepository().apply {
             appOpenCountFlow.value = 1 // next increment will make it 2
         }
-        val viewModel = MainViewModel(prefsRepo, createFakeVehicleRepository(), createFakeMaintenanceRepository())
+        val viewModel = promptViewModel(prefsRepo)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
             viewModel.showBuyMeACoffeePrompt.collect()
         }
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertFalse("nothing before the dashboard checkpoint", viewModel.showBuyMeACoffeePrompt.value)
+        viewModel.onSupportPromptCheckpoint(onDashboard = true)
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertEquals(2, prefsRepo.appOpenCountFlow.value)
@@ -161,14 +184,63 @@ class MainViewModelTest {
     }
 
     @Test
+    fun `early launches never show the prompt`() = runTest {
+        // Second open, minutes after install (what persona testing hit), or too few entries.
+        for (facts in listOf(FakeSupportPromptFacts(installedDaysAgo = 0), FakeSupportPromptFacts(entries = 9), null)) {
+            val prefsRepo = FakePreferencesRepository().apply { appOpenCountFlow.value = 1 }
+            val viewModel = promptViewModel(prefsRepo, facts)
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+                viewModel.showBuyMeACoffeePrompt.collect()
+            }
+            testDispatcher.scheduler.advanceUntilIdle()
+            viewModel.onSupportPromptCheckpoint(onDashboard = true)
+            testDispatcher.scheduler.advanceUntilIdle()
+            assertFalse(viewModel.showBuyMeACoffeePrompt.value)
+        }
+    }
+
+    @Test
+    fun `prompt is never shown mid-task or later in the session`() = runTest {
+        val prefsRepo = FakePreferencesRepository().apply { appOpenCountFlow.value = 1 }
+        val viewModel = promptViewModel(prefsRepo)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            viewModel.showBuyMeACoffeePrompt.collect()
+        }
+        testDispatcher.scheduler.advanceUntilIdle()
+        // Launched into a form (widget "Log fuel"): decided "no" for this launch...
+        viewModel.onSupportPromptCheckpoint(onDashboard = false)
+        // ...and coming back to the dashboard after saving doesn't bring it up.
+        viewModel.onSupportPromptCheckpoint(onDashboard = true)
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertFalse(viewModel.showBuyMeACoffeePrompt.value)
+    }
+
+    @Test
+    fun `support prompt policy needs a week and ten entries`() {
+        val day = TimeUnit.DAYS.toMillis(1)
+        val now = 100 * day
+        fun eligible(daysAgo: Long, entries: Int, open: Int = 2, next: Int = 2, dontAsk: Boolean = false, onboarded: Boolean = true) =
+            SupportPromptPolicy.isEligible(open, next, dontAsk, onboarded, now - daysAgo * day, now, entries)
+        assertTrue(eligible(daysAgo = 7, entries = 10))
+        assertFalse(eligible(daysAgo = 6, entries = 50))
+        assertFalse(eligible(daysAgo = 30, entries = 9))
+        assertFalse(eligible(daysAgo = 30, entries = 50, open = 5, next = 6))
+        assertFalse(eligible(daysAgo = 30, entries = 50, dontAsk = true))
+        assertFalse(eligible(daysAgo = 30, entries = 50, onboarded = false))
+        assertFalse(SupportPromptPolicy.isEligible(2, 2, false, true, null, now, 50))
+    }
+
+    @Test
     fun `dont ask again hides prompt permanently`() = runTest {
         val prefsRepo = FakePreferencesRepository().apply {
             appOpenCountFlow.value = 1
         }
-        val viewModel = MainViewModel(prefsRepo, createFakeVehicleRepository(), createFakeMaintenanceRepository())
+        val viewModel = promptViewModel(prefsRepo)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
             viewModel.showBuyMeACoffeePrompt.collect()
         }
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.onSupportPromptCheckpoint(onDashboard = true)
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertTrue(viewModel.showBuyMeACoffeePrompt.value)
@@ -185,10 +257,12 @@ class MainViewModelTest {
         val prefsRepo = FakePreferencesRepository().apply {
             appOpenCountFlow.value = 1 // becomes 2 on init
         }
-        val viewModel = MainViewModel(prefsRepo, createFakeVehicleRepository(), createFakeMaintenanceRepository())
+        val viewModel = promptViewModel(prefsRepo)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
             viewModel.showBuyMeACoffeePrompt.collect()
         }
+        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.onSupportPromptCheckpoint(onDashboard = true)
         testDispatcher.scheduler.advanceUntilIdle()
 
         assertTrue(viewModel.showBuyMeACoffeePrompt.value)

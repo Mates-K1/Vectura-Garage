@@ -9,6 +9,7 @@
     <string name="common_copied_to_clipboard">Panoya kopyalandı: %1$s</string>
 
     <string name="doc_edit_title">Belgeleri düzenle</string>
+    <string name="doc_add_title">Belge ekle</string>
     <string name="doc_tab_registration">Plaka ve ruhsat</string>
     <string name="doc_tab_insurance">Sigorta</string>
     <string name="doc_tab_inspection">Muayene</string>

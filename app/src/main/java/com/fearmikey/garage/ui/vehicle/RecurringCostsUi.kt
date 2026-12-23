@@ -38,7 +38,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -343,7 +343,7 @@ internal fun AddEditRecurringCostSheet(
     datePickerFor?.let { field ->
         val current = if (field == PickerTarget.START) startDate else endDate
         val datePickerState = rememberDatePickerState(initialSelectedDateMillis = (current ?: startDate)?.toUtcDatePickerMillis())
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { datePickerFor = null },
             confirmButton = {
                 TextButton(onClick = {

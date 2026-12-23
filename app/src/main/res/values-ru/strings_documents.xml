@@ -9,6 +9,7 @@
     <string name="common_copied_to_clipboard">Скопировано в буфер обмена: %1$s</string>
 
     <string name="doc_edit_title">Изменить документы</string>
+    <string name="doc_add_title">Добавить документы</string>
     <string name="doc_tab_registration">Номер и СТС</string>
     <string name="doc_tab_insurance">Страховка</string>
     <string name="doc_tab_inspection">Техосмотр</string>

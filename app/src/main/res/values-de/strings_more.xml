@@ -16,6 +16,7 @@
     <string name="sugg_due_at">fällig bei %1$s</string>
     <string name="sugg_due_by">fällig bis %1$s</string>
     <string name="sugg_ignore">Ignorieren</string>
+    <string name="sugg_ignored_snackbar">„%1$s“ wird ignoriert. Unter „Ignorierte Arbeiten“ jederzeit wiederherstellbar.</string>
     <string name="sugg_log_now">Jetzt erfassen</string>
     <string name="sugg_ignored_for_vehicle">Für dieses Fahrzeug ignoriert</string>
     <string name="sugg_restore">Wiederherstellen</string>

@@ -16,6 +16,7 @@
     <string name="sugg_due_at">scade a %1$s</string>
     <string name="sugg_due_by">entro il %1$s</string>
     <string name="sugg_ignore">Ignora</string>
+    <string name="sugg_ignored_snackbar">«%1$s» ignorato. Puoi ripristinarlo in Interventi ignorati.</string>
     <string name="sugg_log_now">Registra ora</string>
     <string name="sugg_ignored_for_vehicle">Ignorato per questo veicolo</string>
     <string name="sugg_restore">Ripristina</string>

@@ -352,6 +352,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">尚未记录任何费用。\n添加保养或加油记录以统计用车成本。</string>
+    <string name="cost_empty_period">“%1$s”期间没有支出。\n选择“全部时间”可查看所有记录。</string>
     <string name="cost_category_breakdown">分类明细</string>
     <string name="cost_total_title">总用车成本</string>
     <string name="cost_include_mods">包含改装</string>
@@ -369,7 +370,8 @@
     <string name="fuel_est_range_100" formatted="false">当前预估 100% 续航</string>
     <string name="fuel_initial_range_100" formatted="false">初始预估 100% 续航</string>
     <string name="fuel_delete_charging_title">删除充电记录</string>
-    <string name="fuel_delete_charging_msg">确定要删除这条充电记录吗？</string>
+    <string name="fuel_delete_charging_named">删除 %1$s 的充电记录（%2$s）？</string>
+    <string name="fuel_charging_deleted_snackbar">已删除 %1$s 的充电记录</string>
     <string name="fuel_log_charging">记录充电</string>
     <string name="fuel_edit_charging">编辑充电记录</string>
     <string name="fuel_kwh_added">充入电量 (kWh)</string>
@@ -386,7 +388,8 @@
     <string name="fuel_auto_calculate">自动计算</string>
     <string name="fuel_save_charging">保存充电记录</string>
     <string name="fuel_delete_fillup_title">删除加油记录</string>
-    <string name="fuel_delete_fillup_msg">确定要删除这条加油记录吗？</string>
+    <string name="fuel_delete_fillup_named">删除 %1$s 的加油记录（%2$s）？</string>
+    <string name="fuel_fillup_deleted_snackbar">已删除 %1$s 的加油记录</string>
     <string name="fuel_log_fillup">记录加油</string>
     <string name="fuel_edit_fillup">编辑加油记录</string>
     <string name="fuel_liters">升</string>

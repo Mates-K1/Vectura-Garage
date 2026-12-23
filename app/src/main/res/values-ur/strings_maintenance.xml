@@ -9,7 +9,8 @@
     <string name="maint_no_matches">آپ کے فلٹرز سے کوئی اندراج میل نہیں کھاتا۔</string>
     <string name="maint_clear_filters">فلٹرز صاف کریں</string>
     <string name="maint_delete_title">ریکارڈ حذف کریں</string>
-    <string name="maint_delete_message">کیا آپ واقعی یہ اندراج حذف کرنا چاہتے ہیں؟</string>
+    <string name="maint_delete_message_named">%2$s کا “%1$s” حذف کریں؟</string>
+    <string name="maint_deleted_snackbar">“%1$s” حذف ہو گیا</string>
     <string name="maint_receipt_invoice">رسید / انوائس</string>
     <string name="maint_receipt_image">رسید کی تصویر</string>
     <string name="maint_pdf_receipt">PDF رسید</string>

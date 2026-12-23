@@ -17,6 +17,7 @@
     <string name="sugg_due_at">%1$s 时到期</string>
     <string name="sugg_due_by">%1$s 前到期</string>
     <string name="sugg_ignore">忽略</string>
+    <string name="sugg_ignored_snackbar">已忽略“%1$s”。可随时在“已忽略的项目”中恢复。</string>
     <string name="sugg_log_now">立即记录</string>
     <string name="sugg_ignored_for_vehicle">已对此车辆忽略</string>
     <string name="sugg_restore">恢复</string>

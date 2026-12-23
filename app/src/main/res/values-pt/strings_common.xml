@@ -6,6 +6,10 @@
     <string name="common_ok">OK</string>
     <string name="common_back">Voltar</string>
     <string name="common_discard">Descartar</string>
+    <string name="common_discard_changes_title">Descartar alterações?</string>
+    <string name="common_discard_changes_message">O que você digitou aqui ainda não foi salvo.</string>
+    <string name="common_keep_editing">Continuar editando</string>
+    <string name="common_undo">Desfazer</string>
     <string name="common_edit">Editar</string>
     <string name="common_close">Fechar</string>
     <string name="common_saving">Salvando…</string>

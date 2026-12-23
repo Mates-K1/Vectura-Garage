@@ -353,6 +353,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">Aucun coût enregistré.\nAjoutez des enregistrements d\'entretien ou de carburant pour suivre le coût de possession.</string>
+    <string name="cost_empty_period">Aucune dépense sur « %1$s ».\nChoisissez Tout pour voir toutes les entrées.</string>
     <string name="cost_category_breakdown">Ventilation par catégorie</string>
     <string name="cost_total_title">Coût total de possession</string>
     <string name="cost_include_mods">Inclure les modifications</string>
@@ -370,7 +371,8 @@
     <string name="fuel_est_range_100" formatted="false">Autonomie estimée à 100%</string>
     <string name="fuel_initial_range_100" formatted="false">Autonomie initiale à 100%</string>
     <string name="fuel_delete_charging_title">Supprimer la session de recharge ?</string>
-    <string name="fuel_delete_charging_msg">Voulez-vous vraiment supprimer cet enregistrement de recharge ?</string>
+    <string name="fuel_delete_charging_named">Supprimer la recharge du %1$s (%2$s) ?</string>
+    <string name="fuel_charging_deleted_snackbar">Recharge du %1$s supprimée</string>
     <string name="fuel_log_charging">Enregistrer une recharge</string>
     <string name="fuel_edit_charging">Modifier la recharge</string>
     <string name="fuel_kwh_added">kWh ajoutés</string>
@@ -387,7 +389,8 @@
     <string name="fuel_auto_calculate">Calcul automatique</string>
     <string name="fuel_save_charging">Enregistrer la recharge</string>
     <string name="fuel_delete_fillup_title">Supprimer le plein ?</string>
-    <string name="fuel_delete_fillup_msg">Voulez-vous vraiment supprimer cet enregistrement de carburant ?</string>
+    <string name="fuel_delete_fillup_named">Supprimer le plein du %1$s (%2$s) ?</string>
+    <string name="fuel_fillup_deleted_snackbar">Plein du %1$s supprimé</string>
     <string name="fuel_log_fillup">Enregistrer un plein</string>
     <string name="fuel_edit_fillup">Modifier le plein</string>
     <string name="fuel_liters">Litres</string>
