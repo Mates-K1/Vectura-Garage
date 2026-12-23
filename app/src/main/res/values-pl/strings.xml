@@ -460,14 +460,13 @@
     <string name="vehicle_save_check_vin_length">Ten VIN ma %1$d znaków; standardowy VIN ma %2$d. To normalne w niektórych starszych autach i motocyklach.</string>
     <string name="vehicle_save_check_vin_duplicate">Pojazd %1$s ma już ten VIN.</string>
     <string name="vehicle_save_anyway">Zapisz mimo to</string>
-    <string name="odo_lower_hint">Niższy niż ostatni odczyt (%1$s)</string>
-    <string name="odo_lower_title">Niższy niż ostatni odczyt</string>
-    <string name="odo_lower_message">%1$s to mniej niż ostatni odczyt %2$s. Zapisać mimo to?</string>
-    <string name="odo_order_title">Przebieg nie po kolei</string>
-    <string name="odo_earlier_higher_hint">Mniej niż %1$s zapisane %2$s</string>
-    <string name="odo_later_lower_hint">Więcej niż %1$s zapisane %2$s</string>
-    <string name="odo_earlier_higher_message">%1$s to mniej niż %2$s zapisane wcześniej, %3$s. Zapisać mimo to?</string>
-    <string name="odo_later_lower_message">%1$s to więcej niż %2$s zapisane później, %3$s. Zapisać mimo to?</string>
+    <string name="odo_check_title">Sprawdź przebieg</string>
+    <string name="odo_check_earlier_hint">%1$s zapisano wcześniej, %2$s</string>
+    <string name="odo_check_later_hint">%1$s zapisano później, %2$s</string>
+    <string name="odo_check_initial_hint">Przebieg początkowy: %1$s</string>
+    <string name="odo_check_earlier_message">%2$s zapisano wcześniej, %3$s. Zapisać %1$s?</string>
+    <string name="odo_check_later_message">%2$s zapisano później, %3$s. Zapisać %1$s?</string>
+    <string name="odo_check_initial_message">%1$s to mniej niż przebieg początkowy %2$s wpisany dla tego pojazdu. Zapisać?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

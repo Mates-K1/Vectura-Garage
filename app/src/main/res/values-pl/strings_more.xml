@@ -10,6 +10,9 @@
     <string name="sugg_cd_reset_rule">Przywróć domyślną</string>
     <string name="sugg_custom_badge">Własna</string>
     <string name="sugg_last_done_at">ostatnio przy %1$s</string>
+    <string name="sugg_last_done_mileage_unknown">ostatnio %1$s (przebieg nieznany)</string>
+    <string name="sugg_never_logged">Nigdy nie zapisano. Kiedy zrobiono to ostatnio?</string>
+    <string name="sugg_no_record_chip">Brak wpisu</string>
     <string name="sugg_due_at">termin przy %1$s</string>
     <string name="sugg_due_by">termin do %1$s</string>
     <string name="sugg_ignore">Ignoruj</string>

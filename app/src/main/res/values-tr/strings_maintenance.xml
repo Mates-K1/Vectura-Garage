@@ -20,6 +20,7 @@
     <string name="maint_specific_task">Belirli işlem</string>
     <string name="maint_description">Açıklama</string>
     <string name="maint_mileage_unit">Kilometre (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Bilmiyor musunuz? Boş bırakın. Bu kayıt için hatırlatmalar tarihe göre yapılır.</string>
     <string name="maint_cost_unit">Maliyet (%1$s)</string>
     <string name="maint_inspected_only">Yalnızca kontrol edildi (değişim ertelendi)</string>
     <string name="maint_remind_in_distance">Hatırlatma aralığı (%1$s) *</string>

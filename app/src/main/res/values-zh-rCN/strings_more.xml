@@ -11,6 +11,9 @@
     <string name="sugg_cd_reset_rule">恢复默认</string>
     <string name="sugg_custom_badge">自定义</string>
     <string name="sugg_last_done_at">上次于 %1$s 完成</string>
+    <string name="sugg_last_done_mileage_unknown">上次于 %1$s 完成（未记录里程）</string>
+    <string name="sugg_never_logged">从未记录。上次是什么时候做的？</string>
+    <string name="sugg_no_record_chip">暂无记录</string>
     <string name="sugg_due_at">%1$s 时到期</string>
     <string name="sugg_due_by">%1$s 前到期</string>
     <string name="sugg_ignore">忽略</string>

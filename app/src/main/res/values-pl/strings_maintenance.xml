@@ -20,6 +20,7 @@
     <string name="maint_specific_task">Konkretna czynność</string>
     <string name="maint_description">Opis</string>
     <string name="maint_mileage_unit">Przebieg (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Nie wiesz? Zostaw puste. Przypomnienia dla tego wpisu będą wtedy liczone według daty.</string>
     <string name="maint_cost_unit">Koszt (%1$s)</string>
     <string name="maint_inspected_only">Tylko sprawdzono (wymiana później)</string>
     <string name="maint_remind_in_distance">Przypomnij za (%1$s) *</string>

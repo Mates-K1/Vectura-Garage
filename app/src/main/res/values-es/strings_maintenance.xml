@@ -20,6 +20,7 @@
     <string name="maint_specific_task">Tarea concreta</string>
     <string name="maint_description">Descripción</string>
     <string name="maint_mileage_unit">Kilometraje (%1$s)</string>
+    <string name="maint_mileage_blank_hint">¿No lo sabes? Déjalo en blanco. Los recordatorios usarán la fecha para este registro.</string>
     <string name="maint_cost_unit">Coste (%1$s)</string>
     <string name="maint_inspected_only">Solo revisado (aplazar sustitución)</string>
     <string name="maint_remind_in_distance">Recordar en (%1$s) *</string>

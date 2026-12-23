@@ -346,11 +346,17 @@ private fun MaintenanceRecordRow(
             Column(modifier = Modifier.weight(1f)) {
                 Text(record.category.label(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Text(record.displayTitle(resources), style = MaterialTheme.typography.titleMedium)
+                // A blank Mileage is stored as 0 ("unknown"): leave it out instead of showing "0 mi".
+                val mileageText = record.mileage.takeIf { it > 0 }?.let { UnitConverter.formatDistance(it, unitSystem) }
                 Text(
                     if (record.isOdometerOnlyEntry) {
-                        "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)}"
+                        listOfNotNull(record.date.toDisplayDate(), mileageText).joinToString(" · ")
                     } else {
-                        "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)} · %s%s".format(currencySymbol, "%.2f".format(record.cost))
+                        listOfNotNull(
+                            record.date.toDisplayDate(),
+                            mileageText,
+                            "%s%s".format(currencySymbol, "%.2f".format(record.cost)),
+                        ).joinToString(" · ")
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -718,8 +724,15 @@ internal fun AddEditMaintenanceRecordSheet(
                 keyboardActions = KeyboardActions(
                     onNext = { focusManager.moveFocus(FocusDirection.Down) },
                 ),
-                supportingText = odometerConflict?.let { conflict ->
-                    { OdometerConflictHint(conflict, unitSystem) }
+                supportingText = when {
+                    odometerConflict != null -> {
+                        { OdometerConflictHint(odometerConflict, unitSystem) }
+                    }
+                    // Blank is allowed and means "unknown": say what that does, so nobody types 0.
+                    mileage.isBlank() -> {
+                        { Text(stringResource(R.string.maint_mileage_blank_hint)) }
+                    }
+                    else -> null
                 },
                 modifier = Modifier.fillMaxWidth(),
             )

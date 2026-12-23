@@ -82,9 +82,9 @@
     <string name="fuel_save_needs_cost">Introduce un coste total válido o déjalo en blanco.</string>
     <string name="fuel_save_needs_odometer">Introduce la lectura del cuentakilómetros para guardar.</string>
     <string name="fuel_save_needs_odometer_trip_running">Introduce el cuentakilómetros o detén el viaje GPS que sigue grabando para que cuente su distancia.</string>
-    <string name="fuel_save_needs_odometer_no_fillup">Introduce el cuentakilómetros: no hay un repostaje anterior al que sumar la distancia de los viajes.</string>
-    <string name="fuel_save_needs_odometer_no_trips">Introduce el cuentakilómetros: no se registraron viajes desde el último repostaje.</string>
-    <string name="fuel_gps_estimate_hint">Déjalo en blanco para guardar %1$s, estimado por GPS (último repostaje %2$s + %3$s, %4$s).</string>
+    <string name="fuel_save_needs_odometer_no_reading">Introduce el cuentakilómetros: no hay una lectura anterior a la que sumar la distancia de los viajes.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Introduce el cuentakilómetros: no se registraron viajes desde la última lectura.</string>
+    <string name="fuel_gps_estimate_hint_reading">Déjalo en blanco para guardar %1$s, estimado por GPS (última lectura %2$s + %3$s, %4$s).</string>
     <string name="fuel_odometer_estimated_edit_hint">Estimado con viajes GPS. Escribe la lectura real para corregirlo.</string>
     <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (estimación GPS)</string>
 </resources>

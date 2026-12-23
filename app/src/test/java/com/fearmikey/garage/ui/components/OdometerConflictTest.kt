@@ -27,7 +27,9 @@ class OdometerConflictTest {
         readings: List<OdometerReading>,
         editing: OdometerReading? = null,
         initialMileage: Double? = null,
-    ) = OdometerReadings.findConflict(miles, date, readings, editing, initialMileage, zone)
+        currentReading: Boolean = false,
+        today: LocalDate = LocalDate.parse("2026-12-16"),
+    ) = OdometerReadings.findConflict(miles, date, readings, editing, initialMileage, zone, currentReading, today)
 
     private val lastYear = OdometerReading(day("2025-06-01"), 20_000.0, maintenanceRecordId = 1)
 
@@ -109,11 +111,38 @@ class OdometerConflictTest {
 
     @Test
     fun `initial mileage is checked only when nothing dated exists`() {
-        assertEquals(OdometerConflict.BelowLatest(85_000.0), check(80_000.0, day("2026-12-16"), emptyList(), initialMileage = 85_000.0))
+        assertEquals(OdometerConflict.BelowInitial(85_000.0), check(80_000.0, day("2026-12-16"), emptyList(), initialMileage = 85_000.0))
         assertNull(check(86_000.0, day("2026-12-16"), emptyList(), initialMileage = 85_000.0))
         assertNull(check(80_000.0, day("2026-12-16"), emptyList()))
         // With dated readings, the timeline decides (a backdated pre-purchase record is fine).
         assertNull(check(15_000.0, day("2025-01-01"), listOf(lastYear), initialMileage = 85_000.0))
+    }
+
+    @Test
+    fun `an older receipt below the starting mileage is not flagged (persona D12)`() {
+        // Rosa added her car at 61,200 mi on Dec 23, then logged an Oct 2 oil change at 60,880.
+        // The starting mileage has no date, so a backdated record can't be compared with it.
+        val today = LocalDate.parse("2026-12-23")
+        assertNull(check(60_880.0, day("2026-10-02"), emptyList(), initialMileage = 61_200.0, today = today))
+        // Dated today it still gets the (neutral) check: likely a typo.
+        assertEquals(
+            OdometerConflict.BelowInitial(61_200.0),
+            check(60_880.0, day("2026-12-23"), emptyList(), initialMileage = 61_200.0, today = today),
+        )
+    }
+
+    @Test
+    fun `a current reading is compared with same-day readings too`() {
+        // The Update odometer dialog and a GPS-estimated fill-up stand for the odometer right now:
+        // a lower value than this morning's check-in is flagged (persona E7: 119,294 vs 119,402).
+        val checkIn = OdometerReading(day("2026-12-23", hour = 9), 119_402.0, maintenanceRecordId = 8)
+        assertEquals(
+            OdometerConflict.EarlierHigher(119_402.0, checkIn.date),
+            check(119_294.0, day("2026-12-23", hour = 18), listOf(checkIn), currentReading = true),
+        )
+        // A typed record for the same day is not (its time is when it was typed, not when it happened).
+        assertNull(check(119_294.0, day("2026-12-23", hour = 18), listOf(checkIn)))
+        assertNull(check(119_410.0, day("2026-12-23", hour = 18), listOf(checkIn), currentReading = true))
     }
 
     @Test

@@ -11,6 +11,9 @@
     <string name="sugg_cd_reset_rule">Obnovit výchozí</string>
     <string name="sugg_custom_badge">Vlastní</string>
     <string name="sugg_last_done_at">naposledy při %1$s</string>
+    <string name="sugg_last_done_mileage_unknown">naposledy %1$s (stav tachometru nezadán)</string>
+    <string name="sugg_never_logged">Ještě nezaznamenáno. Kdy se to dělalo naposledy?</string>
+    <string name="sugg_no_record_chip">Zatím bez záznamu</string>
     <string name="sugg_due_at">na řadě při %1$s</string>
     <string name="sugg_due_by">na řadě do %1$s</string>
     <string name="sugg_ignore">Ignorovat</string>

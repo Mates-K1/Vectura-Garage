@@ -10,6 +10,9 @@
     <string name="sugg_cd_reset_rule">Standaard herstellen</string>
     <string name="sugg_custom_badge">Eigen</string>
     <string name="sugg_last_done_at">laatst bij %1$s</string>
+    <string name="sugg_last_done_mileage_unknown">laatst op %1$s (kilometerstand niet ingevoerd)</string>
+    <string name="sugg_never_logged">Nog nooit vastgelegd. Wanneer is het voor het laatst gedaan?</string>
+    <string name="sugg_no_record_chip">Nog geen gegevens</string>
     <string name="sugg_due_at">nodig bij %1$s</string>
     <string name="sugg_due_by">uiterlijk %1$s</string>
     <string name="sugg_ignore">Negeren</string>

@@ -10,6 +10,9 @@
     <string name="sugg_cd_reset_rule">Вернуть по умолчанию</string>
     <string name="sugg_custom_badge">Своё</string>
     <string name="sugg_last_done_at">последний раз при %1$s</string>
+    <string name="sugg_last_done_mileage_unknown">последний раз %1$s (пробег не указан)</string>
+    <string name="sugg_never_logged">Ещё не записано. Когда это делали в последний раз?</string>
+    <string name="sugg_no_record_chip">Записей пока нет</string>
     <string name="sugg_due_at">срок при %1$s</string>
     <string name="sugg_due_by">срок до %1$s</string>
     <string name="sugg_ignore">Игнорировать</string>

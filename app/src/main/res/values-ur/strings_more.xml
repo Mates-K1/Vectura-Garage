@@ -11,6 +11,9 @@
     <string name="sugg_cd_reset_rule">ڈیفالٹ پر واپس کریں</string>
     <string name="sugg_custom_badge">حسب منشا</string>
     <string name="sugg_last_done_at">آخری بار %1$s پر کیا گیا</string>
+    <string name="sugg_last_done_mileage_unknown">آخری بار %1$s کو کیا گیا (مائلیج درج نہیں)</string>
+    <string name="sugg_never_logged">کبھی درج نہیں کیا گیا۔ آخری بار کب کیا گیا تھا؟</string>
+    <string name="sugg_no_record_chip">ابھی کوئی ریکارڈ نہیں</string>
     <string name="sugg_due_at">%1$s پر واجب</string>
     <string name="sugg_due_by">%1$s تک واجب</string>
     <string name="sugg_ignore">نظر انداز کریں</string>

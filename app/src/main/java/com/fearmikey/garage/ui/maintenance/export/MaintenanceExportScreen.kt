@@ -1381,7 +1381,8 @@ suspend fun generatePdf(
             }
 
             canvas.drawText(record.date.toDisplayDate(), marginLeft + 8f, yPos + 11f, valueNormalPaint)
-            val miStr = UnitConverter.formatDistance(record.mileage, unitSystem)
+            // Unknown mileage (blank field, stored as 0) prints a dash, not "0 mi".
+            val miStr = if (record.mileage > 0) UnitConverter.formatDistance(record.mileage, unitSystem) else "\u2014"
             canvas.drawText(miStr, marginLeft + 72f, yPos + 11f, valueNormalPaint)
             canvas.drawText(fit(str(record.category.labelRes), valueNormalPaint, 83f), marginLeft + 138f, yPos + 11f, valueNormalPaint)
 

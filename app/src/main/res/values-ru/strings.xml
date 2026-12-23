@@ -460,14 +460,13 @@
     <string name="vehicle_save_check_vin_length">В этом VIN %1$d символов, в стандартном — %2$d. Для некоторых старых автомобилей и мотоциклов это нормально.</string>
     <string name="vehicle_save_check_vin_duplicate">У автомобиля %1$s уже указан этот VIN.</string>
     <string name="vehicle_save_anyway">Всё равно сохранить</string>
-    <string name="odo_lower_hint">Меньше последнего показания (%1$s)</string>
-    <string name="odo_lower_title">Меньше последнего показания</string>
-    <string name="odo_lower_message">%1$s меньше последнего показания %2$s. Всё равно сохранить?</string>
-    <string name="odo_order_title">Пробег не по порядку</string>
-    <string name="odo_earlier_higher_hint">Меньше %1$s от %2$s</string>
-    <string name="odo_later_lower_hint">Больше %1$s от %2$s</string>
-    <string name="odo_earlier_higher_message">%1$s меньше, чем %2$s, записанные раньше (%3$s). Всё равно сохранить?</string>
-    <string name="odo_later_lower_message">%1$s больше, чем %2$s, записанные позже (%3$s). Всё равно сохранить?</string>
+    <string name="odo_check_title">Проверьте пробег</string>
+    <string name="odo_check_earlier_hint">%1$s записано раньше, %2$s</string>
+    <string name="odo_check_later_hint">%1$s записано позже, %2$s</string>
+    <string name="odo_check_initial_hint">Начальный пробег: %1$s</string>
+    <string name="odo_check_earlier_message">%2$s записано раньше, %3$s. Сохранить %1$s?</string>
+    <string name="odo_check_later_message">%2$s записано позже, %3$s. Сохранить %1$s?</string>
+    <string name="odo_check_initial_message">%1$s меньше начального пробега %2$s, указанного для этого автомобиля. Сохранить?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

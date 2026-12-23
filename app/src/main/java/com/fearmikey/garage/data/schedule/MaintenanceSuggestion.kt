@@ -31,4 +31,15 @@ data class MaintenanceSuggestion(
      * offers "Reset to default" for these instead of a plain delete.
      */
     val overridesBuiltIn: Boolean = false,
+    /**
+     * No record matches [rule] yet. There is nothing to project a due point from, so [status] is
+     * [ReminderStatus.OK] only to keep it out of alerts, badges and widgets; the Schedule tab shows
+     * a distinct "No record yet" state instead of "On track" and asks when it was last done.
+     */
+    val neverLogged: Boolean = false,
+    /**
+     * The last matching record was saved without a mileage (blank field, stored as 0). It still
+     * sets the date-based due point; [lastServiceMileage] and [nextDueMileage] are null.
+     */
+    val lastServiceMileageUnknown: Boolean = false,
 )

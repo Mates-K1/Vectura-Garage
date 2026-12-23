@@ -80,6 +80,7 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -122,6 +123,7 @@ import com.fearmikey.garage.ui.theme.FuelWorstOnContainerDark
 import com.fearmikey.garage.ui.theme.FuelWorstOnContainerLight
 import com.fearmikey.garage.ui.theme.GarageTheme
 import com.fearmikey.garage.ui.util.SampleData
+import com.fearmikey.garage.ui.util.DecimalGroupingVisualTransformation
 import com.fearmikey.garage.ui.util.ThousandsSeparatorVisualTransformation
 import com.fearmikey.garage.ui.components.ChipLabel
 import com.fearmikey.garage.ui.util.UnitConverter
@@ -133,6 +135,7 @@ import com.fearmikey.garage.ui.util.fromUtcDatePickerMillis
 import com.fearmikey.garage.ui.util.parseToDoubleOrNull
 import com.fearmikey.garage.ui.util.toMoneyInputText
 import com.fearmikey.garage.ui.util.parseToIntOrNull
+import com.fearmikey.garage.ui.util.sanitizeDecimalInput
 import com.fearmikey.garage.ui.util.sanitizeMileageInput
 import com.fearmikey.garage.ui.util.toDisplayDate
 import com.fearmikey.garage.ui.util.toUtcDatePickerMillis
@@ -1461,6 +1464,8 @@ internal fun AddEditFuelRecordSheet(
         isDirty = { isFormDirty() },
         onDismissBlocked = { showDiscardDialog = true },
     )
+    // Decimal separator of the app language, for the trip distance field.
+    val locale = LocalConfiguration.current.locales[0]
     var mileage by remember {
         mutableStateOf(
             initial?.let { UnitConverter.displayDistanceValue(it.mileage, unitSystem).toString() }.orEmpty()
@@ -1469,16 +1474,13 @@ internal fun AddEditFuelRecordSheet(
     val editingReading = initial?.let { OdometerReading(it.date, it.mileage, fuelRecordId = it.id) }
     var isTripMode by remember { mutableStateOf(tripDistanceMode) }
     // Editing in trip mode starts from the distance this record already covers since its base reading.
-    var tripDistance by remember {
-        mutableStateOf(
-            initial?.let { record ->
-                val base = tripBaseMileage(odometerReadings, record.date, editingReading) ?: return@let null
-                val distance = UnitConverter.displayDistanceValue(record.mileage, unitSystem) -
-                    UnitConverter.displayDistanceValue(base, unitSystem)
-                distance.takeIf { it >= 0 }?.toString()
-            }.orEmpty()
-        )
+    val initialTripBase = remember {
+        initial?.let { tripBaseMileage(odometerReadings, it.date, editingReading, initialMileage = initialMileage) }
     }
+    val initialTripDistance = remember {
+        initial?.let { record -> initialTripBase?.let { tripDistanceInputText(record.mileage, it, unitSystem, locale) } }.orEmpty()
+    }
+    var tripDistance by remember { mutableStateOf(initialTripDistance) }
     var gallons by remember {
         mutableStateOf(
             initial?.let { UnitConverter.volumeInputText(it.gallons, unitSystem) }.orEmpty()
@@ -1508,12 +1510,26 @@ internal fun AddEditFuelRecordSheet(
         )
     }
 
-    val tripBase = remember(odometerReadings, date) { tripBaseMileage(odometerReadings, date, editingReading) }
+    // The vehicle's initial mileage counts as a reading, so the first fill-up can use trip distance too.
+    val tripBase = remember(odometerReadings, date, initialMileage) {
+        tripBaseMileage(odometerReadings, date, editingReading, initialMileage = initialMileage)
+    }
     val tripBaseDisplay = tripBase?.let { UnitConverter.displayDistanceValue(it, unitSystem) }
     // Trip mode needs an earlier reading; without one the sheet falls back to the odometer field.
-    val useTripDistance = isTripMode && (tripBaseDisplay != null)
-    val tripResult = tripResultDisplayOdometer(tripBaseDisplay, tripDistance)
-    val effectiveMileage = if (useTripDistance) tripResult?.toString().orEmpty() else mileage
+    val useTripDistance = isTripMode && (tripBase != null)
+    // Decimals count ("395.2" / "395,2"). An untouched distance keeps the stored odometer exactly.
+    val tripResult = if ((initial != null) && initialTripDistance.isNotEmpty() &&
+        (tripDistance == initialTripDistance) && (tripBase == initialTripBase)
+    ) {
+        initial.mileage
+    } else {
+        tripResultMiles(tripBase, tripDistance, unitSystem)
+    }
+    val effectiveMileage = if (useTripDistance) {
+        tripResult?.let { UnitConverter.displayDistanceValue(it, unitSystem).toString() }.orEmpty()
+    } else {
+        mileage
+    }
 
     val gallonsValue = gallons.parseToDoubleOrNull()
     val totalCostValue = totalCost.parseToDoubleOrNull()
@@ -1524,8 +1540,9 @@ internal fun AddEditFuelRecordSheet(
     val canSave = saveBlock == null
 
     // Out-of-order odometer check (issue #118): warn, but let the user save anyway.
-    val canonicalInput = gpsEstimate?.miles ?: effectiveMileage.parseToIntOrNull()
-        ?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, initial?.mileage) }
+    val canonicalInput = gpsEstimate?.miles
+        ?: (if (useTripDistance) tripResult else null)
+        ?: effectiveMileage.parseToIntOrNull()?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, initial?.mileage) }
     // An estimated reading the user didn't touch stays an estimate; any typed change makes it real.
     val keepsStoredEstimate = (initial != null) && initial.isOdometerEstimated && (canonicalInput == initial.mileage)
     val odometerConflict = canonicalInput?.let { miles ->
@@ -1535,6 +1552,9 @@ internal fun AddEditFuelRecordSheet(
             readings = odometerReadings,
             editing = editingReading?.takeIf { initial?.id != 0L },
             initialMileage = initialMileage,
+            // A GPS estimate stands for the odometer now: below any reading up to today, warn
+            // like the Update odometer dialog does.
+            currentReading = gpsEstimate != null,
         )
     }
     var showConflictConfirm by remember { mutableStateOf(false) }
@@ -1652,7 +1672,7 @@ internal fun AddEditFuelRecordSheet(
                     onClick = {
                         if (useTripDistance) {
                             // Carry the computed reading over so switching modes doesn't lose it.
-                            tripResult?.let { mileage = it.toString() }
+                            tripResult?.let { mileage = UnitConverter.displayDistanceValue(it, unitSystem).toString() }
                             isTripMode = false
                             onTripDistanceModeChange(false)
                         }
@@ -1674,14 +1694,14 @@ internal fun AddEditFuelRecordSheet(
                             onTripDistanceModeChange(true)
                         }
                     },
-                    enabled = tripBaseDisplay != null,
+                    enabled = tripBase != null,
                     shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
                     icon = {},
                 ) {
                     Text(stringResource(R.string.fuel_entry_mode_trip), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            if (tripBaseDisplay == null) {
+            if (tripBase == null) {
                 Text(
                     stringResource(R.string.fuel_trip_needs_earlier_reading),
                     style = MaterialTheme.typography.bodySmall,
@@ -1692,30 +1712,31 @@ internal fun AddEditFuelRecordSheet(
             if (useTripDistance) {
                 OutlinedTextField(
                     value = tripDistance,
-                    onValueChange = { tripDistance = sanitizeMileageInput(it) },
+                    onValueChange = { tripDistance = sanitizeDecimalInput(it, locale) },
                     label = { Text(stringResource(R.string.fuel_trip_distance, unitSystem.distanceUnit)) },
                     singleLine = true,
-                    visualTransformation = ThousandsSeparatorVisualTransformation(),
+                    visualTransformation = DecimalGroupingVisualTransformation(locale),
                     keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Number,
+                        keyboardType = KeyboardType.Decimal,
                         imeAction = ImeAction.Done,
                     ),
                     keyboardActions = KeyboardActions(
                         onDone = { focusManager.clearFocus() },
                     ),
                     supportingText = {
-                        val baseText = UnitConverter.formatDistance(
-                            UnitConverter.canonicalMilesFromInput(tripBaseDisplay ?: 0, unitSystem),
-                            unitSystem,
-                        )
+                        val baseText = UnitConverter.formatDistance(tripBase ?: 0.0, unitSystem)
                         if (tripResult != null) {
-                            val resultText = UnitConverter.formatDistance(
-                                UnitConverter.canonicalMilesFromInput(tripResult, unitSystem),
-                                unitSystem,
-                            )
-                            Text(stringResource(R.string.fuel_trip_resulting_odometer, resultText, baseText))
+                            Column {
+                                val resultText = UnitConverter.formatDistance(tripResult, unitSystem)
+                                Text(stringResource(R.string.fuel_trip_resulting_odometer, resultText, baseText))
+                                odometerConflict?.let { OdometerConflictHint(it, unitSystem) }
+                            }
                         } else if (gpsEstimate != null) {
-                            GpsEstimateHint(gpsEstimate, unitSystem)
+                            // The estimate and, below it, the reading it doesn't fit (issue: persona E7).
+                            Column {
+                                GpsEstimateHint(gpsEstimate, unitSystem)
+                                odometerConflict?.let { OdometerConflictHint(it, unitSystem) }
+                            }
                         } else {
                             Text(stringResource(R.string.fuel_trip_last_reading, baseText))
                         }
@@ -1737,11 +1758,17 @@ internal fun AddEditFuelRecordSheet(
                         onDone = { focusManager.clearFocus() },
                     ),
                     supportingText = when {
+                        gpsEstimate != null -> {
+                            // The estimate and, below it, the reading it doesn't fit (persona E7).
+                            {
+                                Column {
+                                    GpsEstimateHint(gpsEstimate, unitSystem)
+                                    odometerConflict?.let { OdometerConflictHint(it, unitSystem) }
+                                }
+                            }
+                        }
                         odometerConflict != null -> {
                             { OdometerConflictHint(odometerConflict, unitSystem) }
-                        }
-                        gpsEstimate != null -> {
-                            { GpsEstimateHint(gpsEstimate, unitSystem) }
                         }
                         keepsStoredEstimate -> {
                             { Text(stringResource(R.string.fuel_odometer_estimated_edit_hint)) }
@@ -1842,8 +1869,10 @@ internal fun AddEditFuelRecordSheet(
             val saveRecord = {
                 val inputMileage = effectiveMileage.parseToIntOrNull() ?: 0
                 // Unchanged fields keep their stored values (no unit-rounding drift). A blank
-                // odometer takes the GPS estimate (previous fill-up + trips since), flagged as such.
+                // odometer takes the GPS estimate (latest reading + trips since), flagged as such.
+                // Trip distance keeps its decimals (base reading + distance, not rounded).
                 val canonicalMileage = gpsEstimate?.miles
+                    ?: (if (useTripDistance) tripResult else null)
                     ?: UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, initial?.mileage)
                 val odometerSource = if ((gpsEstimate != null) || keepsStoredEstimate) OdometerSource.GPS_ESTIMATE else OdometerSource.MANUAL
                 val inputGallons = gallonsValue ?: 0.0

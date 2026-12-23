@@ -457,14 +457,13 @@
     <string name="vehicle_save_check_vin_length">Ce VIN compte %1$d caractères ; les VIN standard en comptent %2$d. C\'est normal pour certaines voitures et motos anciennes.</string>
     <string name="vehicle_save_check_vin_duplicate">Votre %1$s a déjà ce VIN.</string>
     <string name="vehicle_save_anyway">Enregistrer quand même</string>
-    <string name="odo_lower_hint">Inférieur au dernier relevé (%1$s)</string>
-    <string name="odo_lower_title">Inférieur au dernier relevé</string>
-    <string name="odo_lower_message">%1$s est inférieur au dernier relevé de %2$s. Enregistrer quand même ?</string>
-    <string name="odo_order_title">Kilométrage incohérent</string>
-    <string name="odo_earlier_higher_hint">Inférieur à %1$s relevé le %2$s</string>
-    <string name="odo_later_lower_hint">Supérieur à %1$s relevé le %2$s</string>
-    <string name="odo_earlier_higher_message">%1$s est inférieur aux %2$s relevés plus tôt, le %3$s. Enregistrer quand même ?</string>
-    <string name="odo_later_lower_message">%1$s est supérieur aux %2$s relevés plus tard, le %3$s. Enregistrer quand même ?</string>
+    <string name="odo_check_title">Vérifiez le compteur</string>
+    <string name="odo_check_earlier_hint">%1$s relevés plus tôt, le %2$s</string>
+    <string name="odo_check_later_hint">%1$s relevés plus tard, le %2$s</string>
+    <string name="odo_check_initial_hint">Kilométrage de départ : %1$s</string>
+    <string name="odo_check_earlier_message">%2$s relevés plus tôt, le %3$s. Enregistrer %1$s ?</string>
+    <string name="odo_check_later_message">%2$s relevés plus tard, le %3$s. Enregistrer %1$s ?</string>
+    <string name="odo_check_initial_message">%1$s est inférieur au kilométrage de départ de %2$s saisi pour ce véhicule. Enregistrer ?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
