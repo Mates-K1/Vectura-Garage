@@ -83,3 +83,48 @@ recording) and says the trip was started automatically.
 * The trip notification's **Stop & Save** now opens a "Stop and save this trip?" confirmation for
   every GPS trip, not only automatic ones (owner's rule: destructive actions outside the main
   screen ask first). Stop on the Trips tab itself still stops at once.
+
+## D7. Trip distances are stored in canonical miles; older rows are read once in the unit active at upgrade
+
+**Problem.** Trips stored `calculatedDistance` as the number typed (or measured by GPS) in the unit
+active at save time, and the Trip Logger showed it with whatever unit was current: a 46 mi trip read
+"46.0 km" after switching to metric, and the GPS-distance-on-fill-ups figures (#113) were off by
+1.609 after a switch. Every other distance in the database (fuel/maintenance/charging odometers) is
+canonical miles converted only for display, and Vectura Garage Server already reads trip
+`calculatedDistance` as miles (it computes it as `endOdometer - startOdometer` from its miles
+odometer fields) and `reimbursementRate` as "Rate per mile".
+
+**Decision: no schema change.** Trips follow the same convention (`data/trip/TripUnits.kt`):
+
+* `calculatedDistance` is miles and `reimbursementRate` is money per mile. The Trip dialog shows
+  and parses both in the current unit (km and per km for metric; UK mixed counts miles), keeping
+  the stored value exactly when a field is saved untouched; an untouched edit isn't saved at all.
+  TripTrackingService (hand-started and automatic trips) stores meters / 1609.344 and converts the
+  Settings rate (which is per displayed unit, see `mileageRateAfterUnitChange`) to per mile.
+  The reimbursement amount is miles x rate per mile, the same number in every unit.
+  GpsDistanceCalculator.tripSpans reads the same miles.
+* **Marker.** A canonical row has `endOdometer - startOdometer == calculatedDistance` (tolerance
+  1e-6 mi): the app writes `endOdometer = startOdometer + miles` (start stays 0 for app trips, a
+  server-entered start odometer is kept), and server-created trips already satisfy it. Rows from
+  older app versions have both odometers 0 and a distance > 0, so they don't. The marker travels in
+  existing synced columns, so it reaches every phone, the server and backups without a server change.
+* **Older rows (unknown unit).** Until rewritten, a non-canonical row is read in the phone's current
+  unit (what older versions showed). `TripUnitNormalizer` rewrites every non-canonical row into
+  canonical form, reading it in the unit active at that moment: distance and rate are converted
+  together, so the amount the old version showed is kept. It runs at app start (so: once at upgrade,
+  and after restoring an older backup, since a restore restarts the app), at the start of each
+  Garage Server sync cycle, and before a unit switch in Settings. Each rewrite is an ordinary edit
+  (the sync triggers stamp and queue it), and a rewritten row is canonical, so no phone ever
+  converts it again: running the pass any number of times, on any phone, converts nothing twice.
+* **Mixed units across synced phones.** The first updated phone that sees an older row decides its
+  unit for everyone; the others receive the canonical row and leave it alone. With settings sync on
+  (the default) both phones share the unit, so that is the unit the trips were typed in. With
+  settings sync off and different units, an older row logged on the other phone gets this phone's
+  unit; those rows were already shown wrong on one of the two phones before this change, and nothing
+  in the data says which phone typed them. A row edited later on a phone still running an older
+  version is non-canonical again and is read once more, in the unit of the updated phone that pulls it.
+* **Why not a unit column (DB v50).** A per-row unit column needs a server change and still can't
+  label the rows older phones keep writing (they don't know the column), so it doesn't remove the
+  mixed-version case; the odometer-span marker gets the same idempotency with no migration.
+* LubeLogger has no trip records (nothing mapped). CSV imports don't create trips. Backups carry the
+  rows as stored; an older backup is converted by the pass after the restore restarts the app.
