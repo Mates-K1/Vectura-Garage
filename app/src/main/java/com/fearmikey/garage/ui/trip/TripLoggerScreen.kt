@@ -116,6 +116,10 @@ fun TripLoggerScreen(
                 ActiveTripCard(viewModel = viewModel, distanceUnit = unitSystem.distanceUnit)
             }
 
+            item {
+                AutoTripCard()
+            }
+
             if (trips.isNotEmpty()) {
                 item {
                     LazyRow(
@@ -331,6 +335,23 @@ private fun ActiveTripCard(
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.padding(vertical = 8.dp)
                     )
+                    state.autoDeviceName?.let { deviceName ->
+                        val stopAt = state.autoStopAt
+                        Text(
+                            text = if (stopAt != null) {
+                                stringResource(
+                                    R.string.autotrip_notif_grace_text,
+                                    android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(stopAt)),
+                                    deviceName,
+                                )
+                            } else {
+                                stringResource(R.string.autotrip_notif_started_by, deviceName)
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        )
+                    }
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         modifier = Modifier.padding(top = 8.dp)

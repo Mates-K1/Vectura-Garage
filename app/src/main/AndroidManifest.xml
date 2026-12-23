@@ -9,6 +9,11 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- "Start trips automatically" (#113 phase 3), opt-in per vehicle and only requested from that
+         setting: Android lets a trip that the car's Bluetooth connection starts (app not on screen)
+         use GPS only with location "Allow all the time". Without it the app asks with a
+         notification instead. See docs/DECISIONS.md D4. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <!-- Legacy Bluetooth permissions are only consulted on Android 11 and lower. -->
@@ -181,6 +186,27 @@
             android:name=".service.TripTrackingService"
             android:foregroundServiceType="location"
             android:exported="false" />
+
+        <!-- "Start trips automatically": car Bluetooth connect/disconnect. Disabled until a vehicle
+             picks its car device (AutoTripCoordinator.refreshReceiver). Exported because the
+             Bluetooth stack runs as its own uid; both actions are protected system broadcasts. -->
+        <receiver
+            android:name=".autotrip.BluetoothConnectionReceiver"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- "Stop and save this trip?" from the trip notification. -->
+        <activity
+            android:name=".autotrip.TripStopConfirmActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Garage.Translucent" />
     </application>
 
 </manifest>

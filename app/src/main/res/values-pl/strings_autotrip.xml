@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">Uruchamiaj przejazdy automatycznie</string>
+    <string name="autotrip_off_summary">Rejestruj przejazd za każdym razem, gdy ten telefon połączy się z Bluetooth samochodu, i kończ go po rozłączeniu.</string>
+    <string name="autotrip_car_device">Samochód: %1$s</string>
+    <string name="autotrip_your_car">twój samochód</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="one">%d minutę</item>
+        <item quantity="few">%d minuty</item>
+        <item quantity="many">%d minut</item>
+        <item quantity="other">%d minuty</item>
+    </plurals>
+    <string name="autotrip_status_automatic">Startuje po połączeniu samochodu i kończy się %1$s po rozłączeniu, żeby postój na stacji nie dzielił przejazdu.</string>
+    <string name="autotrip_status_asks">Gdy samochód się połączy, powiadomienie zapyta, czy rozpocząć przejazd. Kończy się %1$s po rozłączeniu samochodu. Aby startować bez dotykania, zezwól na lokalizację cały czas.</string>
+    <string name="autotrip_status_needs_bluetooth">Potrzebne jest uprawnienie Urządzenia w pobliżu, by wykryć połączenie samochodu. Nic nie jest wyszukiwane ani łączone.</string>
+    <string name="autotrip_status_needs_location">Potrzebna jest dokładna lokalizacja, by rejestrować przejazdy.</string>
+    <string name="autotrip_status_needs_notifications">Potrzebne są powiadomienia, by zapytać o start przejazdu, albo dostęp do lokalizacji cały czas, by startował sam.</string>
+    <string name="autotrip_action_allow">Zezwól</string>
+    <string name="autotrip_action_allow_all_the_time">Zezwalaj zawsze</string>
+    <string name="autotrip_action_change_device">Zmień urządzenie</string>
+    <string name="autotrip_picker_title">Bluetooth twojego samochodu</string>
+    <string name="autotrip_picker_empty">Brak sparowanych urządzeń. Sparuj samochód w ustawieniach Bluetooth Androida i wróć tutaj.</string>
+    <string name="autotrip_picker_open_settings">Ustawienia Bluetooth</string>
+    <string name="autotrip_picker_used_by">Używane przez %1$s (zostanie przeniesione do tego pojazdu)</string>
+    <string name="autotrip_picker_car_audio">Audio samochodowe</string>
+    <string name="autotrip_bg_title">Uruchamiać przejazdy bez dotykania?</string>
+    <string name="autotrip_bg_body">Aby rejestracja startowała sama, gdy telefon połączy się z %1$s, Vectura Garage potrzebuje dostępu do lokalizacji ustawionego na „%2$s”. Android pozwala tak używać GPS tylko aplikacji, która nie jest na ekranie.\n\nLokalizacja jest używana tylko podczas rejestrowania przejazdu, powiadomienie o przejeździe jest wtedy zawsze widoczne, a nic nie opuszcza telefonu. Bez tego uprawnienia powiadomienie poprosi o dotknięcie Start, gdy samochód się połączy.</string>
+    <string name="autotrip_bg_ask_each_time">Pytaj za każdym razem</string>
+    <string name="autotrip_channel_name">Automatyczne przejazdy</string>
+    <string name="autotrip_channel_description">Pyta o rozpoczęcie przejazdu, gdy samochód się połączy</string>
+    <string name="autotrip_ask_title">Połączono z %1$s</string>
+    <string name="autotrip_ask_text">Rejestrować przejazd dla %1$s?</string>
+    <string name="autotrip_ask_hint">Zezwól na lokalizację cały czas na karcie Przejazdy, by startować bez dotykania.</string>
+    <string name="autotrip_ask_start">Rozpocznij przejazd</string>
+    <string name="autotrip_notif_started_by">Uruchomiony automatycznie po połączeniu %1$s</string>
+    <string name="autotrip_notif_grace_title">Samochód rozłączony</string>
+    <string name="autotrip_notif_grace_text">Zatrzyma się i zapisze o %1$s, chyba że %2$s połączy się ponownie</string>
+    <string name="autotrip_keep_recording">Rejestruj dalej</string>
+    <string name="autotrip_confirm_stop_title">Zatrzymać i zapisać ten przejazd?</string>
+    <string name="autotrip_confirm_stop_body">Zostanie zapisany z dotychczas zarejestrowanym dystansem.</string>
+    <string name="autotrip_confirm_stop_body_auto">Uruchomił się automatycznie po połączeniu %1$s. Zostanie zapisany z dotychczas zarejestrowanym dystansem.</string>
+</resources>

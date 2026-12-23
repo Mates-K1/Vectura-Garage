@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">Avvia i viaggi automaticamente</string>
+    <string name="autotrip_off_summary">Registra un viaggio ogni volta che questo telefono si collega al Bluetooth della tua auto e fermalo quando si scollega.</string>
+    <string name="autotrip_car_device">Auto: %1$s</string>
+    <string name="autotrip_your_car">la tua auto</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="many">%d di minuti</item>
+        <item quantity="other">%d minuti</item>
+    </plurals>
+    <string name="autotrip_status_automatic">Parte quando l\'auto si collega e si ferma %1$s dopo che si scollega, così una sosta per il rifornimento non divide il viaggio.</string>
+    <string name="autotrip_status_asks">Quando l\'auto si collega, una notifica ti chiede se avviare il viaggio. Si ferma %1$s dopo che l\'auto si scollega. Per avviarlo senza toccare nulla, consenti la posizione sempre.</string>
+    <string name="autotrip_status_needs_bluetooth">Serve l\'autorizzazione Dispositivi nelle vicinanze per accorgersi di quando l\'auto si collega. Non cerca né si collega a nulla.</string>
+    <string name="autotrip_status_needs_location">Serve la posizione precisa per registrare i viaggi.</string>
+    <string name="autotrip_status_needs_notifications">Servono le notifiche per chiederti di avviare un viaggio, oppure l\'accesso alla posizione sempre per avviarlo da solo.</string>
+    <string name="autotrip_action_allow">Consenti</string>
+    <string name="autotrip_action_allow_all_the_time">Consenti sempre</string>
+    <string name="autotrip_action_change_device">Cambia dispositivo</string>
+    <string name="autotrip_picker_title">Bluetooth della tua auto</string>
+    <string name="autotrip_picker_empty">Nessun dispositivo associato. Associa la tua auto nelle impostazioni Bluetooth di Android, poi torna qui.</string>
+    <string name="autotrip_picker_open_settings">Impostazioni Bluetooth</string>
+    <string name="autotrip_picker_used_by">Usato da %1$s (passa a questo veicolo)</string>
+    <string name="autotrip_picker_car_audio">Audio auto</string>
+    <string name="autotrip_bg_title">Avviare i viaggi senza toccare nulla?</string>
+    <string name="autotrip_bg_body">Per avviare la registrazione da sola quando il telefono si collega a %1$s, Vectura Garage ha bisogno dell\'accesso alla posizione impostato su “%2$s”. Android consente di usare il GPS così solo a un\'app che non è sullo schermo.\n\nLa posizione viene usata solo mentre si registra un viaggio, la notifica del viaggio è sempre visibile in quel momento e nulla lascia il telefono. Senza questa autorizzazione, una notifica ti chiede di toccare Avvia quando l\'auto si collega.</string>
+    <string name="autotrip_bg_ask_each_time">Chiedimelo ogni volta</string>
+    <string name="autotrip_channel_name">Viaggi automatici</string>
+    <string name="autotrip_channel_description">Chiede di avviare un viaggio quando la tua auto si collega</string>
+    <string name="autotrip_ask_title">Collegato a %1$s</string>
+    <string name="autotrip_ask_text">Registrare un viaggio per %1$s?</string>
+    <string name="autotrip_ask_hint">Consenti la posizione sempre nella scheda Viaggi per avviare senza toccare nulla.</string>
+    <string name="autotrip_ask_start">Avvia viaggio</string>
+    <string name="autotrip_notif_started_by">Avviato automaticamente quando si è collegato %1$s</string>
+    <string name="autotrip_notif_grace_title">Auto scollegata</string>
+    <string name="autotrip_notif_grace_text">Si ferma e salva alle %1$s se %2$s non si ricollega</string>
+    <string name="autotrip_keep_recording">Continua a registrare</string>
+    <string name="autotrip_confirm_stop_title">Fermare e salvare questo viaggio?</string>
+    <string name="autotrip_confirm_stop_body">Viene salvato con la distanza registrata finora.</string>
+    <string name="autotrip_confirm_stop_body_auto">È stato avviato automaticamente quando si è collegato %1$s. Viene salvato con la distanza registrata finora.</string>
+</resources>

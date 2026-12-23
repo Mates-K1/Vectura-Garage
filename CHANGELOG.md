@@ -6,9 +6,14 @@
 * **GPS Distance Between Fill-Ups:** Turn on Settings › User Preferences › GPS distance on fill-ups to see, on each fill-up, the distance of the trips on the Trips tab since the previous fill-up next to the odometer distance, with the difference in %, and a GPS-based consumption (mpg or L/100 km) for each full-tank segment the trips cover. A trip that runs across a fill-up is split by time, and partial and missed fill-ups follow the same rules as the regular fuel economy. Off by default (part of #113).
 * **Fill-Ups Without an Odometer:** With GPS distance on fill-ups turned on, you can leave the odometer blank when trips were recorded since the previous fill-up: the fill-up is saved with the previous reading plus the trip distance, marked "≈ … (GPS estimate)" in the list. Type the real reading in the fill-up later to correct it. LubeLogger gets the estimate as the odometer with a "Garage Odometer Source: GPS estimate" extra field, and Vectura Garage Server and backups carry the new source column (part of #113, DB v48 → v49).
 
+### Changed
+
+* **Confirm Before Stopping a Trip from the Notification:** Stop & Save on the trip notification now asks "Stop and save this trip?" first, so a stray tap in the notification shade doesn't end a trip. Stop on the Trips tab still stops right away (#113).
+
 ### Fixed
 
 * **Save Button Explains Itself:** When the fill-up sheet's Save button is disabled, a line under it now says what's missing (amount of fuel, a valid cost, or the odometer, and with GPS distance on, why trips can't stand in for it) instead of just greying out.
+* **Start Trips Automatically:** On a vehicle's Trips tab, turn on "Start trips automatically" and pick your car's Bluetooth from your paired devices. When the phone connects to it, a GPS trip starts for that vehicle; when it disconnects, the trip stops and saves after 5 minutes (backdated to the disconnect, so a fuel stop with the engine off doesn't split the trip, and reconnecting continues it). With location set to "Allow all the time" it starts on its own; without it, a notification asks you to tap Start trip. The trip notification says it was started automatically, shows when it will stop, and offers Keep recording. Trips you start by hand are never stopped automatically. Off by default; the car device stays on this phone (not synced or backed up) (#113).
 
 ## [1.7.0] - 2026-12-16
 
