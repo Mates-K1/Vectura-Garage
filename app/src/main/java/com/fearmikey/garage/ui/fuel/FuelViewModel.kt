@@ -11,6 +11,7 @@ import com.fearmikey.garage.data.fuel.FuelEconomyCalculator
 import com.fearmikey.garage.data.fuel.FuelEconomyEntry
 import com.fearmikey.garage.data.fuel.GpsDistanceCalculator
 import com.fearmikey.garage.data.fuel.GpsFuelSummary
+import com.fearmikey.garage.data.fuel.TripSpan
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelRecord
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
@@ -73,6 +74,8 @@ data class FuelUiState(
     val gpsDistanceEnabled: Boolean = false,
     /** Trip distance per fill-up interval and GPS consumption per segment; empty while [gpsDistanceEnabled] is off. */
     val gps: GpsFuelSummary = GpsFuelSummary(),
+    /** The vehicle's trips in canonical miles (empty while [gpsDistanceEnabled] is off); phase 2 odometer estimates. */
+    val tripSpans: List<TripSpan> = emptyList(),
     /** False only for the placeholder state shown before the database has emitted. */
     val isLoaded: Boolean = false,
 )
@@ -117,6 +120,7 @@ class FuelViewModel @Inject constructor(
         @Suppress("UNCHECKED_CAST")
         val trips = array[8] as List<TripRecord>
         val gpsDistanceEnabled = array[9] as Boolean
+        val tripSpans = if (gpsDistanceEnabled) GpsDistanceCalculator.tripSpans(trips, unitSystem) else emptyList()
 
         val isEvOrPhev = (specs?.isEvOrPhev() == true) || isVehicleEvByDetails(vehicle, specs)
         val isPureEv = vehicle?.isPureEv(specs) == true
@@ -150,17 +154,30 @@ class FuelViewModel @Inject constructor(
             fuelTripDistanceMode = fuelTripDistanceMode,
             gpsDistanceEnabled = gpsDistanceEnabled,
             gps = if (gpsDistanceEnabled) {
-                GpsDistanceCalculator.summarize(
-                    fuelRecords,
-                    GpsDistanceCalculator.tripSpans(trips, unitSystem),
-                    ZoneId.systemDefault(),
-                )
+                GpsDistanceCalculator.summarize(fuelRecords, tripSpans, ZoneId.systemDefault())
             } else {
                 GpsFuelSummary()
             },
+            tripSpans = tripSpans,
             isLoaded = true,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FuelUiState())
+
+    /**
+     * Issue #113 phase 2: what the fill-up sheet can do with a blank odometer at [date]. [editingId]
+     * is the fill-up being edited (left out as its own predecessor); [tripRecording] = a GPS trip of
+     * this vehicle is running.
+     */
+    fun gpsOdometerState(state: FuelUiState, date: Long, editingId: Long?, tripRecording: Boolean): GpsOdometerState {
+        if (!state.gpsDistanceEnabled) return GpsOdometerState()
+        val zone = ZoneId.systemDefault()
+        return GpsOdometerState(
+            enabled = true,
+            estimate = GpsDistanceCalculator.estimateOdometer(state.records, state.tripSpans, date, zone, editingId),
+            hasPreviousFillUp = GpsDistanceCalculator.previousFillUp(state.records, date, zone, editingId) != null,
+            tripRecording = tripRecording,
+        )
+    }
 
     fun saveRecord(record: FuelRecord) {
         viewModelScope.launch {

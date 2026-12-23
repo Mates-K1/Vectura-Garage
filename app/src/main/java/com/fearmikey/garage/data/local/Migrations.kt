@@ -248,11 +248,27 @@ val MIGRATION_47_48: Migration = object : Migration(47, 48) {
     }
 }
 
+/** Statements of [MIGRATION_48_49], kept separate so JVM tests can run them on desktop SQLite. */
+internal val MIGRATION_48_49_STATEMENTS: List<String> = listOf(
+    "ALTER TABLE `fuel_records` ADD COLUMN `odometerSource` TEXT NOT NULL DEFAULT 'MANUAL'",
+)
+
+/**
+ * fuel_records gets `odometerSource` (issue #113 phase 2): MANUAL for a typed reading, GPS_ESTIMATE
+ * for one estimated from trips when the fill-up was saved without an odometer. Existing rows (and
+ * old backups) are typed readings. The sync triggers are row-level, so they need no change.
+ */
+val MIGRATION_48_49: Migration = object : Migration(48, 49) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        MIGRATION_48_49_STATEMENTS.forEach(db::execSQL)
+    }
+}
+
 /** Register these on every [GarageDatabase] builder (app, tests). */
 val ALL_MANUAL_MIGRATIONS: Array<Migration> =
     arrayOf(
         MIGRATION_38_39, MIGRATION_39_40, MIGRATION_40_41, MIGRATION_41_42, MIGRATION_42_43, MIGRATION_43_44,
-        MIGRATION_44_45, MIGRATION_45_46, MIGRATION_46_47, MIGRATION_47_48,
+        MIGRATION_44_45, MIGRATION_45_46, MIGRATION_46_47, MIGRATION_47_48, MIGRATION_48_49,
     )
 
 /**

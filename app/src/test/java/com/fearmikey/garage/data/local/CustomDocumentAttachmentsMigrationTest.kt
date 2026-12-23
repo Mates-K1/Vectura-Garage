@@ -114,9 +114,9 @@ class CustomDocumentAttachmentsMigrationTest {
     }
 
     @Test
-    fun `migration is the last manual step and the database is on v48`() {
-        assertEquals(48, GARAGE_DATABASE_VERSION)
-        assertTrue(ALL_MANUAL_MIGRATIONS.last() === MIGRATION_47_48)
+    fun `migration is registered and the database is at least on v48`() {
+        assertTrue(GARAGE_DATABASE_VERSION >= 48)
+        assertTrue(ALL_MANUAL_MIGRATIONS.any { it === MIGRATION_47_48 })
         assertTrue(MIGRATION_47_48.startVersion == 47 && MIGRATION_47_48.endVersion == 48)
     }
 

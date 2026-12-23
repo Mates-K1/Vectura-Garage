@@ -65,7 +65,7 @@
 
     <!-- #113 phase 1 -->
     <string name="prefs_fuel_gps_title">Distance GPS entre les pleins</string>
-    <string name="prefs_fuel_gps_summary">Additionne les trajets de l\'onglet Trajets entre deux pleins, les compare au compteur et affiche une consommation basée sur le GPS.</string>
+    <string name="prefs_fuel_gps_summary">Additionne les trajets de l\'onglet Trajets entre deux pleins, les compare au compteur et affiche une consommation basée sur le GPS. Vous pouvez alors enregistrer un plein sans compteur quand les trajets couvrent le temps depuis le précédent.</string>
     <string name="fuel_gps_vs_odometer">GPS %1$s · compteur %2$s (%3$s)</string>
     <string name="fuel_gps_distance_only">GPS %1$s depuis le dernier plein</string>
     <plurals name="fuel_gps_trip_count">
@@ -76,4 +76,15 @@
     <string name="fuel_gps_split_trip">inclut une partie d\'un trajet à cheval sur un plein</string>
     <string name="fuel_gps_large_difference">écart important : tous les trajets ont-ils été enregistrés ?</string>
     <string name="fuel_gps_economy">GPS : %1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">Saisissez la quantité de carburant pour enregistrer.</string>
+    <string name="fuel_save_needs_cost">Saisissez un coût total valide ou laissez le champ vide.</string>
+    <string name="fuel_save_needs_odometer">Saisissez le relevé du compteur pour enregistrer.</string>
+    <string name="fuel_save_needs_odometer_trip_running">Saisissez le compteur, ou arrêtez le trajet GPS en cours d\'enregistrement pour que sa distance compte.</string>
+    <string name="fuel_save_needs_odometer_no_fillup">Saisissez le compteur : aucun plein antérieur auquel ajouter la distance des trajets.</string>
+    <string name="fuel_save_needs_odometer_no_trips">Saisissez le compteur : aucun trajet enregistré depuis le dernier plein.</string>
+    <string name="fuel_gps_estimate_hint">Laissez vide pour enregistrer %1$s, estimé par GPS (dernier plein %2$s + %3$s, %4$s).</string>
+    <string name="fuel_odometer_estimated_edit_hint">Estimé à partir des trajets GPS. Saisissez le vrai relevé pour le corriger.</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (estimation GPS)</string>
 </resources>

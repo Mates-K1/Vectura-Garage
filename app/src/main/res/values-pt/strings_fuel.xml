@@ -65,7 +65,7 @@
 
     <!-- #113 phase 1 -->
     <string name="prefs_fuel_gps_title">Distância GPS nos abastecimentos</string>
-    <string name="prefs_fuel_gps_summary">Soma as viagens da aba Viagens entre abastecimentos, compara-as com o odômetro e mostra um consumo baseado no GPS.</string>
+    <string name="prefs_fuel_gps_summary">Soma as viagens da aba Viagens entre abastecimentos, compara-as com o odômetro e mostra um consumo baseado no GPS. Assim você pode salvar abastecimentos sem odômetro quando as viagens cobrem o tempo desde o anterior.</string>
     <string name="fuel_gps_vs_odometer">GPS %1$s · odômetro %2$s (%3$s)</string>
     <string name="fuel_gps_distance_only">GPS %1$s desde o último abastecimento</string>
     <plurals name="fuel_gps_trip_count">
@@ -76,4 +76,15 @@
     <string name="fuel_gps_split_trip">inclui parte de uma viagem que atravessa um abastecimento</string>
     <string name="fuel_gps_large_difference">diferença grande: você registrou todas as viagens?</string>
     <string name="fuel_gps_economy">GPS: %1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">Insira a quantidade de combustível para salvar.</string>
+    <string name="fuel_save_needs_cost">Insira um custo total válido ou deixe em branco.</string>
+    <string name="fuel_save_needs_odometer">Insira a leitura do odômetro para salvar.</string>
+    <string name="fuel_save_needs_odometer_trip_running">Insira o odômetro ou pare a viagem GPS que ainda está gravando para que a distância dela conte.</string>
+    <string name="fuel_save_needs_odometer_no_fillup">Insira o odômetro: não há abastecimento anterior ao qual somar a distância das viagens.</string>
+    <string name="fuel_save_needs_odometer_no_trips">Insira o odômetro: nenhuma viagem foi registrada desde o último abastecimento.</string>
+    <string name="fuel_gps_estimate_hint">Deixe em branco para salvar %1$s, estimado pelo GPS (último abastecimento %2$s + %3$s, %4$s).</string>
+    <string name="fuel_odometer_estimated_edit_hint">Estimado pelas viagens GPS. Digite a leitura real para corrigir.</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (estimativa GPS)</string>
 </resources>

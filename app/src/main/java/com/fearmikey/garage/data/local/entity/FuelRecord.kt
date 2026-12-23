@@ -72,7 +72,23 @@ data class FuelRecord(
      */
     @ColumnInfo(defaultValue = "")
     val notes: String = "",
-)
+    /**
+     * Where [mileage] came from (issue #113 phase 2, schema v49): typed in ([OdometerSource.MANUAL]),
+     * or estimated as the previous fill-up's reading plus the trip distance recorded since then
+     * ([OdometerSource.GPS_ESTIMATE]) when the fill-up was saved without an odometer. [mileage] is
+     * always filled in, so everything that reads odometers keeps working; the UI marks estimates.
+     */
+    @ColumnInfo(defaultValue = "MANUAL")
+    val odometerSource: OdometerSource = OdometerSource.MANUAL,
+) {
+    val isOdometerEstimated: Boolean get() = odometerSource == OdometerSource.GPS_ESTIMATE
+}
+
+/** Source of a fill-up's odometer reading ([FuelRecord.odometerSource]); stored by [name], keep names stable. */
+enum class OdometerSource {
+    MANUAL,
+    GPS_ESTIMATE,
+}
 
 /**
  * Preset fuel grades offered when logging a fill-up. Stored in [FuelRecord.fuelGrade] by [name],
