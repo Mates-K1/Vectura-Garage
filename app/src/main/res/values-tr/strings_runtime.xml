@@ -16,6 +16,8 @@
     <string name="trip_channel_name">Yolculuk kaydı</string>
     <string name="trip_channel_description">Devam eden yolculukların güncel mesafesini gösterir</string>
     <string name="trip_notification_distance">Mesafe: %1$s</string>
+    <string name="trip_interrupted_saved">Yolculuk kesildi – %1$s kaydedildi</string>
+    <string name="trip_interrupted_notif_text">Android, kayıt sırasında Vectura Garage\'ı durdurdu. O ana kadarki mesafe yolculuk olarak kaydedildi.</string>
 
     <!-- Seller report screen -->
     <plurals name="export_records_logged">

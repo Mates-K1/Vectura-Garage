@@ -16,6 +16,8 @@
     <string name="trip_channel_name">Fahrtenaufzeichnung</string>
     <string name="trip_channel_description">Zeigt die aktuelle Strecke laufender Fahrten an</string>
     <string name="trip_notification_distance">Strecke: %1$s</string>
+    <string name="trip_interrupted_saved">Fahrt unterbrochen – %1$s gespeichert</string>
+    <string name="trip_interrupted_notif_text">Android hat Vectura Garage während der Aufzeichnung beendet. Die bisherige Strecke wurde als Fahrt gespeichert.</string>
 
     <!-- Seller report screen -->
     <plurals name="export_records_logged">

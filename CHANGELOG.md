@@ -8,6 +8,8 @@
 
 ### Changed
 
+* **Personal Trips Show No Deduction:** Only Business, Medical and Charity trips show a "Deduction" amount; Personal, Commute and Other trips don't (and the trip dialog hides the rate for them). New trips start in the category of your previous trip instead of always Business.
+* **Date and Time on Logged Trips:** Log Trip has a date and an optional time, so a forgotten shift can be backdated. When several trips share a day, the list shows each one's time.
 * **Undo After Deleting:** Deleting a service record, fill-up or charging session now names the entry in the confirmation ("Delete “Oil change” from Mar 3, 2026?") and shows an Undo snackbar for a few seconds before the entry is really deleted. Ignoring a task on the Schedule tab shows the same Undo.
 * **Ask Before Discarding a Form:** Closing the service, fill-up, charging or other-document sheet, or leaving the Documents screen, with unsaved changes now asks "Discard changes?" instead of throwing the typing away. The Documents screen is titled "Add Documents" until something is saved, and only offers a section's Delete button once that section is saved.
 * **Vehicle Screen Header:** The vehicle photo header collapses as you scroll a tab's list and comes back at the top, a vehicle without a photo gets a short header band instead of a tall empty box, the name keeps to two lines, and the tab row fades at an edge when more tabs scroll in. Tapping a service record on the Timeline opens it for editing, like fill-ups, and a vehicle opened from the dashboard returns to the tab it was on last.
@@ -16,6 +18,9 @@
 
 ### Fixed
 
+* **GPS Trip Lost When Android Closed the App:** If Android stops Vectura Garage while a trip is recording (low memory, force stop), the distance is no longer lost: the recording carries on when Android allows it, otherwise the trip is saved up to that point and a "Trip interrupted - saved X mi" message says so. A leftover trip is also no longer added to the next one you start.
+* **Undo for Deleted Trips:** Deleting a trip shows an Undo snackbar instead of deleting it on the spot.
+* **Keep or Discard After Stop & Save:** The Edit Trip dialog that opens after Stop & Save says Keep instead of Cancel (the trip is already saved) and has a Discard trip button that asks first.
 * **Large Font Sizes:** Fixed layouts that broke with a large font and display size: Documents card titles shown one letter per line next to their status chip, the photo Replace/Remove buttons and "Total Cost of Ownership" amount split apart, the setup guide's step title hidden under "Step N of 6" and its "Add my first vehicle" button cut off, the Add Vehicle color row and Car/Motorcycle toggle crammed, the date picker running off the screen, the OBD2 scanner's intro card cut off, and the Expenses period chips running off the screen. Lists under the + buttons now scroll far enough that their last row isn't covered.
 * **Expenses With No Costs in a Period:** Picking a period with no costs on the Expenses tab now says "Nothing spent in “Last Year”" instead of "No cost records logged yet" when the vehicle does have costs in other periods.
 * **Trip Distances After Switching Units:** Trips are now stored the same way as odometer readings and converted when you switch between miles and kilometers, so a 46 mi trip shows as 74.03 km in metric instead of "46.0 km", and switching back shows 46.0 mi again. The reimbursement amount stays the same in both units, and GPS distance on fill-ups uses the converted distance. Trips logged before this update are read once in the unit you have set when you update (the same number you saw before), and phones syncing through Vectura Garage Server get the same converted trips.

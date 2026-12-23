@@ -79,4 +79,14 @@
     <string name="trip_distance">Distanza (%1$s)</string>
     <string name="trip_rate">Tariffa di rimborso (%1$s/%2$s)</string>
     <string name="trip_notes">Note (destinazione, motivo)</string>
+    <string name="trip_date">Data</string>
+    <string name="trip_time_optional">Ora (facoltativa)</string>
+    <string name="trip_time_clear">Cancella l\'ora</string>
+    <string name="trip_not_deductible_hint">Questa categoria non dà diritto a deduzioni chilometriche.</string>
+    <string name="trip_keep">Mantieni</string>
+    <string name="trip_discard">Elimina viaggio</string>
+    <string name="trip_discard_confirm_title">Eliminare questo viaggio?</string>
+    <string name="trip_discard_confirm_text">Il viaggio di %1$s del %2$s verrà eliminato.</string>
+    <string name="trip_deleted">Viaggio eliminato (%1$s)</string>
+    <string name="trip_undo">Annulla</string>
 </resources>

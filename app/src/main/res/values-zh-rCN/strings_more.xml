@@ -76,4 +76,14 @@
     <string name="trip_distance">距离（%1$s）</string>
     <string name="trip_rate">报销费率（%1$s/%2$s）</string>
     <string name="trip_notes">备注（目的地、事由）</string>
+    <string name="trip_date">日期</string>
+    <string name="trip_time_optional">时间（可选）</string>
+    <string name="trip_time_clear">清除时间</string>
+    <string name="trip_not_deductible_hint">此类别不享受里程扣除。</string>
+    <string name="trip_keep">保留</string>
+    <string name="trip_discard">放弃行程</string>
+    <string name="trip_discard_confirm_title">放弃此行程？</string>
+    <string name="trip_discard_confirm_text">%2$s 的 %1$s 行程将被删除。</string>
+    <string name="trip_deleted">已删除行程（%1$s）</string>
+    <string name="trip_undo">撤销</string>
 </resources>

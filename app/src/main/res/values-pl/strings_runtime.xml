@@ -16,6 +16,8 @@
     <string name="trip_channel_name">Rejestrowanie tras</string>
     <string name="trip_channel_description">Pokazuje bieżący dystans trwających tras</string>
     <string name="trip_notification_distance">Dystans: %1$s</string>
+    <string name="trip_interrupted_saved">Przejazd przerwany – zapisano %1$s</string>
+    <string name="trip_interrupted_notif_text">Android zatrzymał Vectura Garage podczas nagrywania. Dotychczasowy dystans zapisano jako przejazd.</string>
 
     <!-- Seller report screen -->
     <plurals name="export_records_logged">

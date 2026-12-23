@@ -16,6 +16,8 @@
     <string name="trip_channel_name">Registrazione viaggi</string>
     <string name="trip_channel_description">Mostra la distanza attuale dei viaggi in corso</string>
     <string name="trip_notification_distance">Distanza: %1$s</string>
+    <string name="trip_interrupted_saved">Viaggio interrotto – salvati %1$s</string>
+    <string name="trip_interrupted_notif_text">Android ha chiuso Vectura Garage durante la registrazione. La distanza percorsa è stata salvata come viaggio.</string>
 
     <!-- Seller report screen -->
     <plurals name="export_records_logged">

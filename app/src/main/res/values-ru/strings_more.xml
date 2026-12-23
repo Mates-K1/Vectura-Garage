@@ -83,4 +83,14 @@
     <string name="trip_distance">Расстояние (%1$s)</string>
     <string name="trip_rate">Ставка компенсации (%1$s/%2$s)</string>
     <string name="trip_notes">Заметки (куда, зачем)</string>
+    <string name="trip_date">Дата</string>
+    <string name="trip_time_optional">Время (необязательно)</string>
+    <string name="trip_time_clear">Очистить время</string>
+    <string name="trip_not_deductible_hint">Эта категория не даёт вычета за пробег.</string>
+    <string name="trip_keep">Оставить</string>
+    <string name="trip_discard">Удалить поездку</string>
+    <string name="trip_discard_confirm_title">Удалить эту поездку?</string>
+    <string name="trip_discard_confirm_text">Поездка на %1$s от %2$s будет удалена.</string>
+    <string name="trip_deleted">Поездка удалена (%1$s)</string>
+    <string name="trip_undo">Отменить</string>
 </resources>
