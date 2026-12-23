@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.fearmikey.garage.data.repository.OverdueRemindFrequency
 import com.fearmikey.garage.data.sync.SettingsSync
+import com.fearmikey.garage.data.trip.ActiveTripSnapshot
 import com.fearmikey.garage.obd.ObdAdapterConfig
 import com.fearmikey.garage.obd.ObdAdapterType
 import com.fearmikey.garage.ui.util.AppCurrency
@@ -72,6 +73,10 @@ class PreferencesManager(private val context: Context) {
         val ACTIVE_TRIP_LAST_LAT_KEY = doublePreferencesKey("active_trip_last_lat")
         val ACTIVE_TRIP_LAST_LNG_KEY = doublePreferencesKey("active_trip_last_lng")
         val ACTIVE_TRIP_VEHICLE_ID_KEY = longPreferencesKey("active_trip_vehicle_id")
+        /** Last time the recording trip service was alive (heartbeat / counted segment), for recovery. */
+        val ACTIVE_TRIP_UPDATED_AT_KEY = longPreferencesKey("active_trip_updated_at")
+        val ACTIVE_TRIP_AUTO_ADDRESS_KEY = stringPreferencesKey("active_trip_auto_address")
+        val ACTIVE_TRIP_AUTO_NAME_KEY = stringPreferencesKey("active_trip_auto_name")
         val SAVED_OBD_DEVICE_ADDRESS_KEY = stringPreferencesKey("saved_obd_device_address")
         val SAVED_OBD_DEVICE_NAME_KEY = stringPreferencesKey("saved_obd_device_name")
         val SAVED_OBD_DEVICE_TYPE_KEY = stringPreferencesKey("saved_obd_device_type")
@@ -631,13 +636,65 @@ class PreferencesManager(private val context: Context) {
     }
 
     suspend fun clearActiveTrip() {
+        context.dataStore.edit { preferences -> preferences.removeActiveTrip() }
+    }
+
+    private fun MutablePreferences.removeActiveTrip() {
+        remove(ACTIVE_TRIP_DISTANCE_KEY)
+        remove(ACTIVE_TRIP_START_TIME_KEY)
+        remove(ACTIVE_TRIP_IS_PAUSED_KEY)
+        remove(ACTIVE_TRIP_LAST_LAT_KEY)
+        remove(ACTIVE_TRIP_LAST_LNG_KEY)
+        remove(ACTIVE_TRIP_VEHICLE_ID_KEY)
+        remove(ACTIVE_TRIP_UPDATED_AT_KEY)
+        remove(ACTIVE_TRIP_AUTO_ADDRESS_KEY)
+        remove(ACTIVE_TRIP_AUTO_NAME_KEY)
+    }
+
+    /**
+     * The recording trip's saved state in one read (TripTrackingService crash recovery, persona
+     * finding E3), or null when no trip was started.
+     */
+    suspend fun activeTripSnapshot(): ActiveTripSnapshot? {
+        val preferences = context.dataStore.data.first()
+        val start = preferences[ACTIVE_TRIP_START_TIME_KEY] ?: return null
+        return ActiveTripSnapshot(
+            vehicleId = preferences[ACTIVE_TRIP_VEHICLE_ID_KEY],
+            startTime = start,
+            distanceMeters = preferences[ACTIVE_TRIP_DISTANCE_KEY] ?: 0.0,
+            isPaused = preferences[ACTIVE_TRIP_IS_PAUSED_KEY] ?: false,
+            updatedAt = preferences[ACTIVE_TRIP_UPDATED_AT_KEY] ?: 0L,
+            lastLat = preferences[ACTIVE_TRIP_LAST_LAT_KEY],
+            lastLng = preferences[ACTIVE_TRIP_LAST_LNG_KEY],
+            autoAddress = preferences[ACTIVE_TRIP_AUTO_ADDRESS_KEY],
+            autoDeviceName = preferences[ACTIVE_TRIP_AUTO_NAME_KEY],
+        )
+    }
+
+    /** Replaces any saved trip state with a freshly started trip, in one write. */
+    suspend fun startActiveTrip(startTime: Long, vehicleId: Long?, autoAddress: String?, autoDeviceName: String?) {
         context.dataStore.edit { preferences ->
-            preferences.remove(ACTIVE_TRIP_DISTANCE_KEY)
-            preferences.remove(ACTIVE_TRIP_START_TIME_KEY)
-            preferences.remove(ACTIVE_TRIP_IS_PAUSED_KEY)
-            preferences.remove(ACTIVE_TRIP_LAST_LAT_KEY)
-            preferences.remove(ACTIVE_TRIP_LAST_LNG_KEY)
-            preferences.remove(ACTIVE_TRIP_VEHICLE_ID_KEY)
+            preferences.removeActiveTrip()
+            preferences[ACTIVE_TRIP_START_TIME_KEY] = startTime
+            preferences[ACTIVE_TRIP_UPDATED_AT_KEY] = startTime
+            preferences[ACTIVE_TRIP_DISTANCE_KEY] = 0.0
+            vehicleId?.let { preferences[ACTIVE_TRIP_VEHICLE_ID_KEY] = it }
+            autoAddress?.let { preferences[ACTIVE_TRIP_AUTO_ADDRESS_KEY] = it }
+            autoDeviceName?.let { preferences[ACTIVE_TRIP_AUTO_NAME_KEY] = it }
+        }
+    }
+
+    /** Recording progress in one write: distance so far, last counted fix (if any) and a heartbeat. */
+    suspend fun saveActiveTripProgress(distanceMeters: Double, updatedAt: Long, lat: Double? = null, lng: Double? = null) {
+        context.dataStore.edit { preferences ->
+            // A trip saved (and cleared) in the meantime must not be brought back by a late write.
+            if (preferences[ACTIVE_TRIP_START_TIME_KEY] == null) return@edit
+            preferences[ACTIVE_TRIP_DISTANCE_KEY] = distanceMeters
+            preferences[ACTIVE_TRIP_UPDATED_AT_KEY] = updatedAt
+            if ((lat != null) && (lng != null)) {
+                preferences[ACTIVE_TRIP_LAST_LAT_KEY] = lat
+                preferences[ACTIVE_TRIP_LAST_LNG_KEY] = lng
+            }
         }
     }
 

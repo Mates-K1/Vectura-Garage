@@ -1,5 +1,6 @@
 package com.fearmikey.garage.service
 
+import android.Manifest
 import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
@@ -7,6 +8,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.location.Location
 import android.location.LocationListener
@@ -16,16 +18,17 @@ import android.os.SystemClock
 import android.text.format.DateFormat
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.fearmikey.garage.R
 import com.fearmikey.garage.autotrip.AutoTripCoordinator
 import com.fearmikey.garage.autotrip.AutoTripEvent
 import com.fearmikey.garage.autotrip.AutoTripNotifications
 import com.fearmikey.garage.autotrip.TripStopConfirmActivity
 import com.fearmikey.garage.data.local.PreferencesManager
-import com.fearmikey.garage.data.local.entity.TripCategory
 import com.fearmikey.garage.data.local.entity.TripRecord
-import com.fearmikey.garage.data.repository.TripRepository
-import com.fearmikey.garage.data.trip.TripUnits
+import com.fearmikey.garage.data.trip.ActiveTripSnapshot
+import com.fearmikey.garage.data.trip.TripRecovery
+import com.fearmikey.garage.data.trip.TripRecoveryPlan
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.MainActivity
 import dagger.hilt.android.AndroidEntryPoint
@@ -42,6 +45,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.sync.withLock
 import java.util.Locale
 import javax.inject.Inject
 import kotlin.math.max
@@ -53,10 +57,10 @@ class TripTrackingService : Service() {
     lateinit var preferencesManager: PreferencesManager
 
     @Inject
-    lateinit var tripRepository: TripRepository
+    lateinit var autoTripCoordinator: AutoTripCoordinator
 
     @Inject
-    lateinit var autoTripCoordinator: AutoTripCoordinator
+    lateinit var tripRecovery: TripRecoveryManager
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private lateinit var locationManager: LocationManager
@@ -83,6 +87,9 @@ class TripTrackingService : Service() {
      */
     private var graceStopAt: Long? = null
     private var graceJob: Job? = null
+
+    /** Refreshes the saved trip state every [TripRecovery.HEARTBEAT_MILLIS] while recording. */
+    private var heartbeatJob: Job? = null
 
     // For simplicity, we expose a companion object state for the UI to observe instantly.
     // In a larger app, this might live in a Singleton Repository.
@@ -158,9 +165,7 @@ class TripTrackingService : Service() {
             val anchor = anchorLocation
             if (anchor == null) {
                 anchorLocation = location
-                serviceScope.launch {
-                    preferencesManager.setActiveTripLastLocation(location.latitude, location.longitude)
-                }
+                saveProgress(location)
                 return
             }
 
@@ -180,15 +185,31 @@ class TripTrackingService : Service() {
             updateNotification()
             publishState()
 
-            // Save to preferences for crash recovery
-            serviceScope.launch {
-                preferencesManager.setActiveTripDistance(distanceMeters)
-                preferencesManager.setActiveTripLastLocation(location.latitude, location.longitude)
-            }
+            // Saved for crash recovery (TripRecoveryManager): a killed process loses no distance.
+            saveProgress(location)
         }
 
         override fun onProviderEnabled(provider: String) {}
         override fun onProviderDisabled(provider: String) {}
+    }
+
+    /** Writes the distance so far (and the last counted fix) for crash recovery. */
+    private fun saveProgress(location: Location? = null) {
+        val meters = distanceMeters
+        val now = System.currentTimeMillis()
+        serviceScope.launch {
+            preferencesManager.saveActiveTripProgress(meters, now, location?.latitude, location?.longitude)
+        }
+    }
+
+    private fun startHeartbeat() {
+        heartbeatJob?.cancel()
+        heartbeatJob = serviceScope.launch {
+            while (true) {
+                delay(TripRecovery.HEARTBEAT_MILLIS)
+                if (isTracking) saveProgress()
+            }
+        }
     }
 
     private fun isUsableFix(location: Location): Boolean {
@@ -251,12 +272,106 @@ class TripTrackingService : Service() {
             // action delivered to a freshly created service), otherwise they'd fake an active trip.
             ACTION_PAUSE -> if (isTracking) pauseTracking() else stopIfIdle()
             ACTION_RESUME -> if (isTracking) resumeTracking() else stopIfIdle()
-            ACTION_STOP -> stopTracking(intent.getLongExtra(EXTRA_END_TIME, 0L).takeIf { it > 0L })
+            ACTION_STOP -> if (isTracking) {
+                stopTracking(intent.getLongExtra(EXTRA_END_TIME, 0L).takeIf { it > 0L })
+            } else {
+                // A Stop for a trip this process doesn't run (it was killed): save what was recorded.
+                recoverThenStop()
+            }
+            // Android restarting the service after killing the process mid-trip (START_STICKY).
+            null -> handleRestart()
             else -> stopIfIdle()
         }
-        // Not sticky: a system restart would arrive with a null intent and no foreground
-        // notification. The saved distance survives in preferences and is restored on next start.
-        return START_NOT_STICKY
+        // Sticky while recording: if Android kills the process, it restarts the service with a null
+        // intent and handleRestart() resumes or saves the trip (persona finding E3). Otherwise not
+        // sticky, so an idle service is never brought back.
+        return if (isTracking || (intent == null)) START_STICKY else START_NOT_STICKY
+    }
+
+    /**
+     * The process was killed while recording and Android restarted the service. Resume the trip
+     * when it died recently and Android lets a location foreground service start here; otherwise
+     * save the distance as an interrupted trip and say so in a notification. Never loses distance.
+     */
+    private fun handleRestart() {
+        if (isTracking) return
+        serviceScope.launch {
+            tripRecovery.mutex.withLock {
+                val snapshot = preferencesManager.activeTripSnapshot()
+                val plan = TripRecovery.plan(snapshot, System.currentTimeMillis(), canResume = hasPreciseLocation())
+                Log.i("TripTrackingService", "Restarted after the process died: $plan")
+                val resumed = (plan is TripRecoveryPlan.Resume) &&
+                    withContext(Dispatchers.Main) { resumeFrom(plan.snapshot) }
+                if (!resumed) tripRecovery.recoverLocked(notify = true)
+            }
+            withContext(Dispatchers.Main) { stopIfIdle() }
+        }
+    }
+
+    private fun recoverThenStop() {
+        serviceScope.launch {
+            tripRecovery.recoverOrphanedTrip(notify = false)
+            withContext(Dispatchers.Main) { stopIfIdle() }
+        }
+    }
+
+    private fun cancelResume(e: Exception): Boolean {
+        Log.w("TripTrackingService", "Can't resume the interrupted trip here; saving it instead", e)
+        runCatching { locationManager.removeUpdates(locationListener) }
+        runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
+        autoAddress = null
+        autoDeviceName = null
+        distanceMeters = 0.0
+        return false
+    }
+
+    private fun hasPreciseLocation(): Boolean =
+        ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    /**
+     * Carries on recording [snapshot]'s trip in this new process. False when Android refuses the
+     * foreground start or the location request (e.g. background start rules on Android 12+), in
+     * which case the caller saves the trip instead.
+     */
+    private fun resumeFrom(snapshot: ActiveTripSnapshot): Boolean {
+        try {
+            vehicleId = snapshot.vehicleId
+            autoAddress = snapshot.autoAddress
+            autoDeviceName = snapshot.autoDeviceName ?: snapshot.autoAddress
+            distanceMeters = snapshot.distanceMeters
+            startTimeMillis = snapshot.startTime
+            isPaused = snapshot.isPaused
+            startForeground(NOTIFICATION_ID, buildNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+            locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 2000L, 5f, locationListener)
+        } catch (e: SecurityException) { // location (or the location FGS type) not allowed here
+            return cancelResume(e)
+        } catch (e: Exception) { // ForegroundServiceStartNotAllowedException (background start, Android 12+)
+            return cancelResume(e)
+        }
+        // Count the gap from the last saved fix once the first new one arrives (straight line,
+        // so an underestimate, never phantom distance).
+        val lat = snapshot.lastLat
+        val lng = snapshot.lastLng
+        anchorLocation = if ((lat != null) && (lng != null)) {
+            Location(LocationManager.GPS_PROVIDER).apply {
+                latitude = lat
+                longitude = lng
+                accuracy = 0f
+            }
+        } else {
+            null
+        }
+        isTracking = true
+        publishState()
+        startHeartbeat()
+        saveProgress()
+        serviceScope.launch {
+            unitSystem = preferencesManager.unitSystem.first()
+            withContext(Dispatchers.Main) { updateNotification() }
+        }
+        autoTripCoordinator.post(AutoTripEvent.TripStarted(vehicleId ?: -1L, autoAddress))
+        Log.i("TripTrackingService", "Resumed interrupted trip at ${snapshot.distanceMeters} m")
+        return true
     }
 
     private fun stopIfIdle() {
@@ -301,29 +416,32 @@ class TripTrackingService : Service() {
         }
 
         isTracking = true
+        distanceMeters = 0.0
+        anchorLocation = null
+        isPaused = false
+        startTimeMillis = System.currentTimeMillis()
         publishState()
+        startHeartbeat()
         autoTripCoordinator.post(AutoTripEvent.TripStarted(vehicleId ?: -1L, autoAddress))
 
+        val start = startTimeMillis
+        val startVehicle = vehicleId
+        val startAddress = autoAddress
+        val startDeviceName = autoDeviceName
         serviceScope.launch {
             try {
                 unitSystem = preferencesManager.unitSystem.first()
-                // Restore from crash if needed
-                val savedDistance = preferencesManager.activeTripDistance.first()
-                if (savedDistance > 0) {
-                    distanceMeters = savedDistance
-                    startTimeMillis = preferencesManager.activeTripStartTime.first()
-                    isPaused = preferencesManager.activeTripIsPaused.first()
-                    vehicleId = preferencesManager.activeTripVehicleId.first()
-                } else {
-                    distanceMeters = 0.0
-                    startTimeMillis = System.currentTimeMillis()
-                    isPaused = false
-                    preferencesManager.setActiveTripStartTime(startTimeMillis)
-                    vehicleId?.let { preferencesManager.setActiveTripVehicleId(it) }
+                tripRecovery.mutex.withLock {
+                    // A trip a killed process left behind is saved as its own trip, never merged
+                    // into this one (older versions added its distance to the next trip).
+                    tripRecovery.recoverLocked(notify = false, endAutoTrip = false)
+                    preferencesManager.startActiveTrip(start, startVehicle, startAddress, startDeviceName)
+                    // Distance counted while the old trip was being saved.
+                    if (distanceMeters > 0.0) saveProgress()
                 }
-                publishState()
+                updateNotification()
             } catch (e: Exception) {
-                Log.e("TripTrackingService", "Error restoring active trip preferences", e)
+                Log.e("TripTrackingService", "Error saving the new trip's state", e)
             }
         }
     }
@@ -370,12 +488,11 @@ class TripTrackingService : Service() {
     private fun stopTracking(endTimeOverride: Long? = null) {
         locationManager.removeUpdates(locationListener)
         cancelGrace()
+        heartbeatJob?.cancel()
         val wasTracking = isTracking
         isTracking = false
-        _tripState.value = TripState.Stopped
         autoAddress = null
         autoDeviceName = null
-        if (wasTracking) autoTripCoordinator.post(AutoTripEvent.TripEnded)
 
         // An automatic stop ends the trip when the car disconnected, not when the grace ran out.
         val endTime = endTimeOverride?.coerceAtLeast(startTimeMillis) ?: System.currentTimeMillis()
@@ -385,10 +502,16 @@ class TripTrackingService : Service() {
 
         serviceScope.launch {
             withContext(NonCancellable) {
-                if (wasTracking) {
-                    saveCompletedTrip(tripVehicleId, startTime, endTime, finalMeters)
+                // Under the recovery lock, and Stopped only once saved: a screen checking for a
+                // leftover trip in between would otherwise save it a second time.
+                tripRecovery.mutex.withLock {
+                    if (wasTracking) {
+                        saveCompletedTrip(tripVehicleId, startTime, endTime, finalMeters)
+                    }
+                    preferencesManager.clearActiveTrip()
+                    _tripState.value = TripState.Stopped
                 }
-                preferencesManager.clearActiveTrip()
+                if (wasTracking) autoTripCoordinator.post(AutoTripEvent.TripEnded)
             }
             distanceMeters = 0.0
             anchorLocation = null
@@ -416,12 +539,15 @@ class TripTrackingService : Service() {
         isPaused = false
         publishState()
         updateNotification()
+        val newAddress = autoAddress
+        val newDeviceName = autoDeviceName
         serviceScope.launch {
             withContext(NonCancellable) {
-                saveCompletedTrip(finishedVehicle, startTime, endTime.coerceAtLeast(startTime), meters)
-                preferencesManager.clearActiveTrip()
-                preferencesManager.setActiveTripStartTime(newStart)
-                preferencesManager.setActiveTripVehicleId(newVehicleId)
+                tripRecovery.mutex.withLock {
+                    saveCompletedTrip(finishedVehicle, startTime, endTime.coerceAtLeast(startTime), meters)
+                    preferencesManager.startActiveTrip(newStart, newVehicleId, newAddress, newDeviceName)
+                    if (distanceMeters > 0.0) saveProgress()
+                }
             }
         }
         autoTripCoordinator.post(AutoTripEvent.TripStarted(newVehicleId, address))
@@ -472,40 +598,7 @@ class TripTrackingService : Service() {
         endTime: Long,
         meters: Double,
     ) {
-        val vid = tripVehicleId ?: preferencesManager.activeTripVehicleId.first()
-        if (vid == null) {
-            Log.w("TripTrackingService", "No vehicle for completed trip; not saving")
-            return
-        }
-        try {
-            // Stored in canonical miles with the rate per mile, whatever the units (DECISIONS.md D7);
-            // the Settings rate is per displayed unit, so it is converted here.
-            val units = preferencesManager.unitSystem.first()
-            val miles = meters / METERS_PER_MILE
-            val ratePerMile = TripUnits.ratePerMileFromDisplay(preferencesManager.mileageReimbursementRate.first(), units)
-            val trip = TripUnits.withCanonical(
-                TripRecord(
-                    vehicleId = vid,
-                    startDate = if (startTime > 0) startTime else endTime,
-                    endDate = endTime,
-                    startOdometer = 0.0,
-                    endOdometer = 0.0,
-                    calculatedDistance = 0.0,
-                    category = TripCategory.BUSINESS,
-                    reimbursementRate = 0.0,
-                    tollExpense = 0.0,
-                    parkingExpense = 0.0,
-                    notes = "",
-                    isReimbursed = false,
-                ),
-                miles = miles,
-                ratePerMile = ratePerMile,
-            )
-            val id = tripRepository.insertTrip(trip)
-            _lastSavedTrip.value = trip.copy(id = id)
-        } catch (e: Exception) {
-            Log.e("TripTrackingService", "Failed to save completed trip", e)
-        }
+        tripRecovery.saveRecordedTrip(tripVehicleId, startTime, endTime, meters)?.let { _lastSavedTrip.value = it }
     }
 
     private fun publishState() {
@@ -607,6 +700,7 @@ class TripTrackingService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         cancelGrace()
+        heartbeatJob?.cancel()
         locationManager.removeUpdates(locationListener)
         serviceScope.cancel()
     }

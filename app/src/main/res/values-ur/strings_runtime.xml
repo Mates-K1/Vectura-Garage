@@ -17,6 +17,8 @@
     <string name="trip_channel_name">سفر ٹریکنگ</string>
     <string name="trip_channel_description">فعال سفر کا موجودہ فاصلہ دکھاتا ہے</string>
     <string name="trip_notification_distance">فاصلہ: %1$s</string>
+    <string name="trip_interrupted_saved">سفر رک گیا – %1$s محفوظ</string>
+    <string name="trip_interrupted_notif_text">ریکارڈنگ کے دوران Android نے Vectura Garage بند کر دیا۔ اب تک کا فاصلہ سفر کے طور پر محفوظ کر لیا گیا۔</string>
 
     <!-- Seller report screen -->
     <plurals name="export_records_logged">

@@ -16,6 +16,8 @@
     <string name="trip_channel_name">Ritregistratie</string>
     <string name="trip_channel_description">Toont de huidige afstand van lopende ritten</string>
     <string name="trip_notification_distance">Afstand: %1$s</string>
+    <string name="trip_interrupted_saved">Rit onderbroken – %1$s opgeslagen</string>
+    <string name="trip_interrupted_notif_text">Android heeft Vectura Garage tijdens het opnemen gestopt. De afstand tot dan toe is als rit opgeslagen.</string>
 
     <!-- Seller report screen -->
     <plurals name="export_records_logged">

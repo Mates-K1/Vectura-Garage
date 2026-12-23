@@ -74,4 +74,14 @@
     <string name="trip_distance">Afstand (%1$s)</string>
     <string name="trip_rate">Vergoedingstarief (%1$s/%2$s)</string>
     <string name="trip_notes">Notities (bestemming, doel)</string>
+    <string name="trip_date">Datum</string>
+    <string name="trip_time_optional">Tijd (optioneel)</string>
+    <string name="trip_time_clear">Tijd wissen</string>
+    <string name="trip_not_deductible_hint">Deze categorie levert geen kilometeraftrek op.</string>
+    <string name="trip_keep">Behouden</string>
+    <string name="trip_discard">Rit verwijderen</string>
+    <string name="trip_discard_confirm_title">Deze rit verwijderen?</string>
+    <string name="trip_discard_confirm_text">De rit van %1$s op %2$s wordt verwijderd.</string>
+    <string name="trip_deleted">Rit verwijderd (%1$s)</string>
+    <string name="trip_undo">Ongedaan maken</string>
 </resources>

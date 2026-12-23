@@ -159,3 +159,48 @@ odometer right now (`currentReading`: the Update odometer dialog and a GPS-estim
 initial mileage has no date, so it is only checked for entries dated today or later. Hint text is
 neutral ("119,402 mi was logged earlier, on Dec 23, 2026", not an error color) and the confirm
 dialog is the same everywhere ("Check the odometer", Save / Cancel).
+## D10. Trips: surviving a killed process, which trips are deductible, trip dates (persona round 2)
+
+**Recording survives Android killing the app (E3).** TripTrackingService keeps the running trip in
+PreferencesManager (`active_trip_*`: start, vehicle, distance, last counted fix, paused, automatic
+trip's car, and `active_trip_updated_at`), rewritten after every counted GPS segment and every 30 s
+(heartbeat). The service is START_STICKY while a trip runs, so after a low-memory kill or `kill -9`
+Android restarts it with a null intent. `TripRecovery.plan` (pure, `TripRecoveryTest`) decides:
+
+* **Resume** when the restart comes within 10 min of the last heartbeat and precise location is
+  granted, and only if `startForeground(type=location)` and the GPS request succeed. Android 12+
+  refuses a foreground-service start from the background unless an exemption applies, and Android 14+
+  refuses a location FGS without while-in-use access; no new permission is requested for this, so on
+  phones where the restart isn't exempt the next case applies. A resumed trip counts the gap from the
+  last saved fix in a straight line (an underestimate, never phantom distance).
+* **Save** otherwise: the distance so far becomes its own trip ending at the last heartbeat, and a
+  notification says "Trip interrupted - saved X mi" (the Trip Logger shows the same as a snackbar with
+  Edit). Force-stop doesn't restart services, so the next Start (or opening the Trip Logger) saves the
+  leftover trip first. Older versions added a leftover distance to the next trip started; that merge is
+  gone.
+* **Drop** only a trip with no distance (or no vehicle): nothing to lose.
+
+All paths run under `TripRecoveryManager.mutex`, and Stop & Save marks the trip stopped only after it
+is saved, so a trip is resumed or saved exactly once. No schema change; the keys are device-local like
+the rest of the active-trip state.
+
+**Deductible categories (E6).** Business, Medical and Charity show "Deduction" and count toward any
+total (`TripDeduction`); Personal, Commute and Other never do, whatever rate the row stores (the rate
+is kept so switching back restores the amount, and the dialog hides the rate field for them). These
+are the categories US standard mileage rates cover; Other is excluded because it's a catch-all.
+Garage Server shows its own trip pages and isn't changed here (parity follow-up).
+
+**Default category (E15).** A new trip (typed, or recorded by GPS / automatically) takes the category
+of the vehicle's most recent trip, Business for the first. A rideshare driver keeps getting Business
+with no extra tap, and someone who logs personal trips isn't handed a deduction they have to undo.
+
+**Trip dates (E14).** Log Trip has a date and an optional time. A start at exactly local midnight is
+day-only, the fuel-record convention GpsDistanceCalculator already uses (counted at the end of that
+day). A new trip starts "now"; picking another day clears the prefilled time. Editing the date/time
+of a GPS trip moves its end too, keeping the duration; an untouched date/time keeps both stored values
+exactly. The list adds the time to trips that share a day with another timed trip.
+
+**Delete (E16).** Trip > Delete hides the trip with an Undo snackbar; the row is deleted only when the
+snackbar goes away without Undo (or the screen closes), so Undo never re-creates a row that sync has
+already tombstoned. "Discard trip" in the dialog after Stop & Save asks first, then goes through the
+same Undo path; its dismiss button reads Keep instead of Cancel, since the trip is already saved.

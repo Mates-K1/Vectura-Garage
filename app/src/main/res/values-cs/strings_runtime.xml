@@ -17,6 +17,8 @@
     <string name="trip_channel_name">Sledování jízd</string>
     <string name="trip_channel_description">Zobrazuje aktuální vzdálenost probíhajících jízd</string>
     <string name="trip_notification_distance">Vzdálenost: %1$s</string>
+    <string name="trip_interrupted_saved">Jízda přerušena – uloženo %1$s</string>
+    <string name="trip_interrupted_notif_text">Android ukončil Vectura Garage během záznamu. Dosavadní vzdálenost byla uložena jako jízda.</string>
 
     <!-- Seller report screen -->
     <plurals name="export_records_logged">

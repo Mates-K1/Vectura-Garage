@@ -17,6 +17,8 @@
     <string name="trip_channel_name">Trip Tracking</string>
     <string name="trip_channel_description">Shows the current distance for active trips</string>
     <string name="trip_notification_distance">Distance: %1$s</string>
+    <string name="trip_interrupted_saved">Trip interrupted – saved %1$s</string>
+    <string name="trip_interrupted_notif_text">Android stopped Vectura Garage while it was recording. The distance so far was saved as a trip.</string>
 
     <!-- Seller report screen -->
     <plurals name="export_records_logged">

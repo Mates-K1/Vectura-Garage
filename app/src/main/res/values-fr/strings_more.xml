@@ -78,4 +78,14 @@
     <string name="trip_distance">Distance (%1$s)</string>
     <string name="trip_rate">Taux de remboursement (%1$s/%2$s)</string>
     <string name="trip_notes">Notes (destination, motif)</string>
+    <string name="trip_date">Date</string>
+    <string name="trip_time_optional">Heure (facultatif)</string>
+    <string name="trip_time_clear">Effacer l\'heure</string>
+    <string name="trip_not_deductible_hint">Cette catégorie ne donne pas droit à une déduction kilométrique.</string>
+    <string name="trip_keep">Garder</string>
+    <string name="trip_discard">Supprimer le trajet</string>
+    <string name="trip_discard_confirm_title">Supprimer ce trajet ?</string>
+    <string name="trip_discard_confirm_text">Le trajet de %1$s du %2$s sera supprimé.</string>
+    <string name="trip_deleted">Trajet supprimé (%1$s)</string>
+    <string name="trip_undo">Annuler</string>
 </resources>

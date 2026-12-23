@@ -74,4 +74,14 @@
     <string name="trip_distance">Strecke (%1$s)</string>
     <string name="trip_rate">Erstattungssatz (%1$s/%2$s)</string>
     <string name="trip_notes">Notizen (Ziel, Zweck)</string>
+    <string name="trip_date">Datum</string>
+    <string name="trip_time_optional">Uhrzeit (optional)</string>
+    <string name="trip_time_clear">Uhrzeit entfernen</string>
+    <string name="trip_not_deductible_hint">Diese Kategorie ist nicht absetzbar.</string>
+    <string name="trip_keep">Behalten</string>
+    <string name="trip_discard">Fahrt verwerfen</string>
+    <string name="trip_discard_confirm_title">Diese Fahrt verwerfen?</string>
+    <string name="trip_discard_confirm_text">Die Fahrt über %1$s vom %2$s wird gelöscht.</string>
+    <string name="trip_deleted">Fahrt gelöscht (%1$s)</string>
+    <string name="trip_undo">Rückgängig</string>
 </resources>
