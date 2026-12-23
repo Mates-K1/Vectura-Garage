@@ -1635,13 +1635,18 @@ internal fun AddEditFuelRecordSheet(
                     ),
                     supportingText = {
                         val baseText = UnitConverter.formatDistance(tripBase ?: 0.0, unitSystem)
-                        if (odometerConflict != null) {
-                            OdometerConflictHint(odometerConflict, unitSystem)
-                        } else if (tripResult != null) {
-                            val resultText = UnitConverter.formatDistance(tripResult, unitSystem)
-                            Text(stringResource(R.string.fuel_trip_resulting_odometer, resultText, baseText))
+                        if (tripResult != null) {
+                            Column {
+                                val resultText = UnitConverter.formatDistance(tripResult, unitSystem)
+                                Text(stringResource(R.string.fuel_trip_resulting_odometer, resultText, baseText))
+                                odometerConflict?.let { OdometerConflictHint(it, unitSystem) }
+                            }
                         } else if (gpsEstimate != null) {
-                            GpsEstimateHint(gpsEstimate, unitSystem)
+                            // The estimate and, below it, the reading it doesn't fit (issue: persona E7).
+                            Column {
+                                GpsEstimateHint(gpsEstimate, unitSystem)
+                                odometerConflict?.let { OdometerConflictHint(it, unitSystem) }
+                            }
                         } else {
                             Text(stringResource(R.string.fuel_trip_last_reading, baseText))
                         }
@@ -1663,11 +1668,17 @@ internal fun AddEditFuelRecordSheet(
                         onDone = { focusManager.clearFocus() },
                     ),
                     supportingText = when {
+                        gpsEstimate != null -> {
+                            // The estimate and, below it, the reading it doesn't fit (persona E7).
+                            {
+                                Column {
+                                    GpsEstimateHint(gpsEstimate, unitSystem)
+                                    odometerConflict?.let { OdometerConflictHint(it, unitSystem) }
+                                }
+                            }
+                        }
                         odometerConflict != null -> {
                             { OdometerConflictHint(odometerConflict, unitSystem) }
-                        }
-                        gpsEstimate != null -> {
-                            { GpsEstimateHint(gpsEstimate, unitSystem) }
                         }
                         keepsStoredEstimate -> {
                             { Text(stringResource(R.string.fuel_odometer_estimated_edit_hint)) }
