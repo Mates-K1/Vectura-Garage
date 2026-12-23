@@ -16,6 +16,8 @@
     <string name="trip_channel_name">行程记录</string>
     <string name="trip_channel_description">显示进行中行程的当前距离</string>
     <string name="trip_notification_distance">距离：%1$s</string>
+    <string name="trip_interrupted_saved">行程中断 – 已保存 %1$s</string>
+    <string name="trip_interrupted_notif_text">录制过程中 Android 停止了 Vectura Garage。已将目前的距离保存为一条行程。</string>
 
     <!-- Seller report screen -->
     <plurals name="export_records_logged">

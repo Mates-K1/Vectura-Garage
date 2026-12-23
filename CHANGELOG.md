@@ -8,10 +8,15 @@
 
 ### Changed
 
+* **Personal Trips Show No Deduction:** Only Business, Medical and Charity trips show a "Deduction" amount; Personal, Commute and Other trips don't (and the trip dialog hides the rate for them). New trips start in the category of your previous trip instead of always Business.
+* **Date and Time on Logged Trips:** Log Trip has a date and an optional time, so a forgotten shift can be backdated. When several trips share a day, the list shows each one's time.
 * **Confirm Before Stopping a Trip from the Notification:** Stop & Save on the trip notification now asks "Stop and save this trip?" first, so a stray tap in the notification shade doesn't end a trip. Stop on the Trips tab still stops right away (#113).
 
 ### Fixed
 
+* **GPS Trip Lost When Android Closed the App:** If Android stops Vectura Garage while a trip is recording (low memory, force stop), the distance is no longer lost: the recording carries on when Android allows it, otherwise the trip is saved up to that point and a "Trip interrupted - saved X mi" message says so. A leftover trip is also no longer added to the next one you start.
+* **Undo for Deleted Trips:** Deleting a trip shows an Undo snackbar instead of deleting it on the spot.
+* **Keep or Discard After Stop & Save:** The Edit Trip dialog that opens after Stop & Save says Keep instead of Cancel (the trip is already saved) and has a Discard trip button that asks first.
 * **Trip Distances After Switching Units:** Trips are now stored the same way as odometer readings and converted when you switch between miles and kilometers, so a 46 mi trip shows as 74.03 km in metric instead of "46.0 km", and switching back shows 46.0 mi again. The reimbursement amount stays the same in both units, and GPS distance on fill-ups uses the converted distance. Trips logged before this update are read once in the unit you have set when you update (the same number you saw before), and phones syncing through Vectura Garage Server get the same converted trips.
 * **Save Button Explains Itself:** When the fill-up sheet's Save button is disabled, a line under it now says what's missing (amount of fuel, a valid cost, or the odometer, and with GPS distance on, why trips can't stand in for it) instead of just greying out.
 * **Start Trips Automatically:** On a vehicle's Trips tab, turn on "Start trips automatically" and pick your car's Bluetooth from your paired devices. When the phone connects to it, a GPS trip starts for that vehicle; when it disconnects, the trip stops and saves after 5 minutes (backdated to the disconnect, so a fuel stop with the engine off doesn't split the trip, and reconnecting continues it). With location set to "Allow all the time" it starts on its own; without it, a notification asks you to tap Start trip. The trip notification says it was started automatically, shows when it will stop, and offers Keep recording. Trips you start by hand are never stopped automatically. Off by default; the car device stays on this phone (not synced or backed up) (#113).

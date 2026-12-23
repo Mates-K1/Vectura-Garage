@@ -152,7 +152,7 @@ class TripUnitsTest {
 
     @Test
     fun `the dialog stores typed km as miles and an untouched edit is the same record`() {
-        val new = tripFromDialog(null, TripCategory.PERSONAL, "46", "0.45", "Airport", UnitSystem.METRIC, nowMs = 5L)
+        val new = tripFromDialog(null, TripCategory.PERSONAL, "46", "0.45", "Airport", UnitSystem.METRIC, startMs = 5L)
         assertEquals(46.0 / UnitConverter.KM_PER_MILE, new.calculatedDistance, 1e-12)
         assertEquals(0.45 * UnitConverter.KM_PER_MILE, new.reimbursementRate, 1e-12)
         assertTrue(TripUnits.isCanonical(new))
@@ -165,13 +165,13 @@ class TripUnitsTest {
                 stored, stored.category,
                 TripUnits.distanceInputText(TripUnits.miles(stored, units), units),
                 TripUnits.rateInputText(TripUnits.ratePerMile(stored, units), units),
-                stored.notes, units, nowMs = 9L,
+                stored.notes, units, startMs = stored.startDate, endMs = stored.endDate,
             )
             assertEquals(stored, unchanged)
         }
 
         // A real edit in imperial keeps the sync key, dates and tolls.
-        val edited = tripFromDialog(stored, stored.category, "30", "0.725", "Airport", UnitSystem.IMPERIAL, nowMs = 9L)
+        val edited = tripFromDialog(stored, stored.category, "30", "0.725", "Airport", UnitSystem.IMPERIAL, startMs = stored.startDate, endMs = stored.endDate)
         assertEquals(30.0, edited.calculatedDistance, 0.0)
         assertEquals("u-1", edited.uuid)
         assertEquals(5L, edited.startDate)
@@ -184,7 +184,7 @@ class TripUnitsTest {
         val legacy = trip(46.0, rate = 0.45)
         assertEquals("46", TripUnits.distanceInputText(TripUnits.miles(legacy, UnitSystem.METRIC), UnitSystem.METRIC))
         assertEquals("0.45", TripUnits.rateInputText(TripUnits.ratePerMile(legacy, UnitSystem.METRIC), UnitSystem.METRIC))
-        val saved = tripFromDialog(legacy, legacy.category, "46", "0.45", "", UnitSystem.METRIC, nowMs = 9L)
+        val saved = tripFromDialog(legacy, legacy.category, "46", "0.45", "", UnitSystem.METRIC, startMs = legacy.startDate, endMs = legacy.endDate)
         assertEquals(TripUnits.normalized(legacy, UnitSystem.METRIC), saved)
     }
 

@@ -76,4 +76,14 @@
     <string name="trip_distance">فاصلہ (%1$s)</string>
     <string name="trip_rate">معاوضے کی شرح (%1$s/%2$s)</string>
     <string name="trip_notes">نوٹس (منزل، مقصد)</string>
+    <string name="trip_date">تاریخ</string>
+    <string name="trip_time_optional">وقت (اختیاری)</string>
+    <string name="trip_time_clear">وقت صاف کریں</string>
+    <string name="trip_not_deductible_hint">اس زمرے پر مائلیج کٹوتی نہیں ملتی۔</string>
+    <string name="trip_keep">رکھیں</string>
+    <string name="trip_discard">سفر رد کریں</string>
+    <string name="trip_discard_confirm_title">یہ سفر رد کریں؟</string>
+    <string name="trip_discard_confirm_text">%2$s کا %1$s کا سفر حذف کر دیا جائے گا۔</string>
+    <string name="trip_deleted">سفر حذف ہو گیا (%1$s)</string>
+    <string name="trip_undo">واپس لیں</string>
 </resources>

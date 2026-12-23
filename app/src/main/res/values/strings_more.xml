@@ -76,4 +76,14 @@
     <string name="trip_distance">Distance (%1$s)</string>
     <string name="trip_rate">Reimbursement Rate (%1$s/%2$s)</string>
     <string name="trip_notes">Notes (Destination, Purpose)</string>
+    <string name="trip_date">Date</string>
+    <string name="trip_time_optional">Time (optional)</string>
+    <string name="trip_time_clear">Clear time</string>
+    <string name="trip_not_deductible_hint">This category doesn\'t earn a mileage deduction.</string>
+    <string name="trip_keep">Keep</string>
+    <string name="trip_discard">Discard trip</string>
+    <string name="trip_discard_confirm_title">Discard this trip?</string>
+    <string name="trip_discard_confirm_text">The %1$s trip from %2$s will be deleted.</string>
+    <string name="trip_deleted">Trip deleted (%1$s)</string>
+    <string name="trip_undo">Undo</string>
 </resources>

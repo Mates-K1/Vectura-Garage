@@ -16,6 +16,8 @@
     <string name="trip_channel_name">Suivi des trajets</string>
     <string name="trip_channel_description">Affiche la distance actuelle des trajets en cours</string>
     <string name="trip_notification_distance">Distance : %1$s</string>
+    <string name="trip_interrupted_saved">Trajet interrompu – %1$s enregistrés</string>
+    <string name="trip_interrupted_notif_text">Android a arrêté Vectura Garage pendant l\'enregistrement. La distance parcourue a été enregistrée comme trajet.</string>
 
     <!-- Seller report screen -->
     <plurals name="export_records_logged">
