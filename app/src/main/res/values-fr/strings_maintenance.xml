@@ -19,6 +19,7 @@
     <string name="maint_specific_task">Tâche précise</string>
     <string name="maint_description">Description</string>
     <string name="maint_mileage_unit">Kilométrage (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Vous ne savez pas ? Laissez vide. Les rappels se baseront alors sur la date pour cet entretien.</string>
     <string name="maint_cost_unit">Coût (%1$s)</string>
     <string name="maint_inspected_only">Contrôlé seulement (remplacement reporté)</string>
     <string name="maint_remind_in_distance">Rappeler dans (%1$s) *</string>

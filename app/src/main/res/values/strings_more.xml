@@ -11,6 +11,9 @@
     <string name="sugg_cd_reset_rule">Reset to default</string>
     <string name="sugg_custom_badge">Custom</string>
     <string name="sugg_last_done_at">last done at %1$s</string>
+    <string name="sugg_last_done_mileage_unknown">last done %1$s (mileage not recorded)</string>
+    <string name="sugg_never_logged">Never logged. When was it last done?</string>
+    <string name="sugg_no_record_chip">No record yet</string>
     <string name="sugg_due_at">due at %1$s</string>
     <string name="sugg_due_by">due by %1$s</string>
     <string name="sugg_ignore">Ignore</string>

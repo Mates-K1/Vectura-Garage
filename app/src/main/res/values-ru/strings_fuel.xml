@@ -83,9 +83,9 @@
     <string name="fuel_save_needs_cost">Введите правильную общую стоимость или оставьте поле пустым.</string>
     <string name="fuel_save_needs_odometer">Введите показания одометра, чтобы сохранить.</string>
     <string name="fuel_save_needs_odometer_trip_running">Введите показания одометра или остановите ещё записываемую GPS-поездку, чтобы её пробег учёлся.</string>
-    <string name="fuel_save_needs_odometer_no_fillup">Введите показания одометра: нет более ранней заправки, к которой можно прибавить пробег поездок.</string>
-    <string name="fuel_save_needs_odometer_no_trips">Введите показания одометра: с последней заправки не записано ни одной поездки.</string>
-    <string name="fuel_gps_estimate_hint">Оставьте пустым, чтобы сохранить %1$s по оценке GPS (прошлая заправка %2$s + %3$s, %4$s).</string>
+    <string name="fuel_save_needs_odometer_no_reading">Введите показания одометра: нет более раннего показания, к которому можно прибавить пробег поездок.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Введите показания одометра: с последнего показания не записано ни одной поездки.</string>
+    <string name="fuel_gps_estimate_hint_reading">Оставьте пустым, чтобы сохранить %1$s по оценке GPS (последнее показание %2$s + %3$s, %4$s).</string>
     <string name="fuel_odometer_estimated_edit_hint">Оценено по GPS-поездкам. Введите реальные показания, чтобы исправить.</string>
     <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (оценка GPS)</string>
 </resources>

@@ -59,6 +59,8 @@ fun UpdateOdometerDialog(
     onSave: (vehicleId: Long, canonicalMileage: Double, date: Long, notes: String) -> Unit,
     /** "Read from OBD" (issue #113 phase 4): offered when an OBD2 adapter is saved. */
     obdViewModel: ObdOdometerViewModel = hiltViewModel(),
+    /** The vehicle's dated readings, so a lower entry names the reading it is below (same rule as the forms). */
+    readingsViewModel: OdometerReadingsViewModel = hiltViewModel(),
 ) {
     if (vehicles.isEmpty()) return
 
@@ -96,7 +98,18 @@ fun UpdateOdometerDialog(
     val numericInput = mileageInput.parseToIntOrNull()
     val canSave = (numericInput != null) && (numericInput > 0)
     val canonicalInput = numericInput?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem) }
-    val isBelowLatest = canonicalInput != null && OdometerReadings.isBelowLatest(canonicalInput, currentMileage)
+    val readingsFlow = remember(selectedVehicle.id) { readingsViewModel.readingsFor(selectedVehicle.id) }
+    val readings by readingsFlow.collectAsStateWithLifecycle(initialValue = emptyList())
+    // This dialog records the odometer right now, so same-day readings count as earlier ones.
+    val odometerConflict = canonicalInput?.let { miles ->
+        OdometerReadings.findConflict(
+            newMiles = miles,
+            date = selectedDate,
+            readings = readings,
+            initialMileage = selectedVehicle.initialMileage,
+            currentReading = true,
+        )
+    }
     var showLowerConfirm by remember { mutableStateOf(false) }
 
     val save = {
@@ -111,10 +124,11 @@ fun UpdateOdometerDialog(
         )
     }
 
-    if (showLowerConfirm && currentMileage != null && canonicalInput != null) {
-        LowerOdometerConfirmDialog(
-            newReading = UnitConverter.formatDistance(canonicalInput, unitSystem),
-            latestReading = UnitConverter.formatDistance(currentMileage, unitSystem),
+    if (showLowerConfirm && odometerConflict != null && canonicalInput != null) {
+        OdometerConflictDialog(
+            conflict = odometerConflict,
+            newMiles = canonicalInput,
+            unitSystem = unitSystem,
             onConfirm = {
                 showLowerConfirm = false
                 save()
@@ -187,8 +201,8 @@ fun UpdateOdometerDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     visualTransformation = com.fearmikey.garage.ui.util.ThousandsSeparatorVisualTransformation(),
                     singleLine = true,
-                    supportingText = currentMileage?.takeIf { isBelowLatest }?.let { latest ->
-                        { LowerOdometerHint(UnitConverter.formatDistance(latest, unitSystem)) }
+                    supportingText = odometerConflict?.let { conflict ->
+                        { OdometerConflictHint(conflict, unitSystem) }
                     },
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -229,7 +243,7 @@ fun UpdateOdometerDialog(
         },
         confirmButton = {
             TextButton(
-                onClick = { if (isBelowLatest) showLowerConfirm = true else save() },
+                onClick = { if (odometerConflict != null) showLowerConfirm = true else save() },
                 enabled = canSave,
             ) {
                 Text(stringResource(R.string.common_save))
@@ -243,68 +257,28 @@ fun UpdateOdometerDialog(
     )
 }
 
-/** Inline note under a reading lower than the vehicle's latest one ([latestReading] is formatted). */
-@Composable
-internal fun LowerOdometerHint(latestReading: String) {
-    Text(
-        stringResource(R.string.odo_lower_hint, latestReading),
-        color = MaterialTheme.colorScheme.error,
-    )
-}
-
-/** Asks before saving a reading lower than the latest one; the user may still save it (e.g. a typo fix or an old receipt). */
-@Composable
-internal fun LowerOdometerConfirmDialog(
-    newReading: String,
-    latestReading: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-) {
-    OdometerSaveAnywayDialog(
-        title = stringResource(R.string.odo_lower_title),
-        message = stringResource(R.string.odo_lower_message, newReading, latestReading),
-        onConfirm = onConfirm,
-        onDismiss = onDismiss,
-    )
-}
-
-@Composable
-private fun OdometerSaveAnywayDialog(
-    title: String,
-    message: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = { Text(message) },
-        confirmButton = {
-            TextButton(onClick = onConfirm) { Text(stringResource(R.string.vehicle_save_anyway)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
-        },
-    )
-}
-
-/** Inline note under a reading that doesn't fit the vehicle's other readings by date (issue #118). */
+/**
+ * Inline note under a reading that doesn't fit the vehicle's other readings by date (issue #118).
+ * Neutral wording and color: an older receipt or a typo fix is often right, so this only names the
+ * reading it is compared with.
+ */
 @Composable
 internal fun OdometerConflictHint(conflict: OdometerConflict, unitSystem: UnitSystem) {
     val other = UnitConverter.formatDistance(conflict.otherMiles, unitSystem)
     val text = when (conflict) {
         is OdometerConflict.EarlierHigher ->
-            stringResource(R.string.odo_earlier_higher_hint, other, conflict.otherDate.toDisplayDate())
+            stringResource(R.string.odo_check_earlier_hint, other, conflict.otherDate.toDisplayDate())
         is OdometerConflict.LaterLower ->
-            stringResource(R.string.odo_later_lower_hint, other, conflict.otherDate.toDisplayDate())
-        is OdometerConflict.BelowLatest -> stringResource(R.string.odo_lower_hint, other)
+            stringResource(R.string.odo_check_later_hint, other, conflict.otherDate.toDisplayDate())
+        is OdometerConflict.BelowInitial -> stringResource(R.string.odo_check_initial_hint, other)
     }
-    Text(text, color = MaterialTheme.colorScheme.error)
+    Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 /**
  * Asks before saving a reading of [newMiles] that doesn't fit the vehicle's other readings by
- * date; "Save anyway" calls [onConfirm], Cancel returns to the form with its input intact.
+ * date; Save calls [onConfirm], Cancel returns to the form with its input intact. Same title and
+ * buttons in the maintenance, fuel and odometer forms.
  */
 @Composable
 internal fun OdometerConflictDialog(
@@ -316,24 +290,24 @@ internal fun OdometerConflictDialog(
 ) {
     val newReading = UnitConverter.formatDistance(newMiles, unitSystem)
     val other = UnitConverter.formatDistance(conflict.otherMiles, unitSystem)
-    when (conflict) {
-        is OdometerConflict.BelowLatest ->
-            LowerOdometerConfirmDialog(newReading, other, onConfirm, onDismiss)
-        is OdometerConflict.EarlierHigher -> OdometerSaveAnywayDialog(
-            title = stringResource(R.string.odo_order_title),
-            message = stringResource(
-                R.string.odo_earlier_higher_message, newReading, other, conflict.otherDate.toDisplayDate(),
-            ),
-            onConfirm = onConfirm,
-            onDismiss = onDismiss,
+    val message = when (conflict) {
+        is OdometerConflict.EarlierHigher -> stringResource(
+            R.string.odo_check_earlier_message, newReading, other, conflict.otherDate.toDisplayDate(),
         )
-        is OdometerConflict.LaterLower -> OdometerSaveAnywayDialog(
-            title = stringResource(R.string.odo_order_title),
-            message = stringResource(
-                R.string.odo_later_lower_message, newReading, other, conflict.otherDate.toDisplayDate(),
-            ),
-            onConfirm = onConfirm,
-            onDismiss = onDismiss,
+        is OdometerConflict.LaterLower -> stringResource(
+            R.string.odo_check_later_message, newReading, other, conflict.otherDate.toDisplayDate(),
         )
+        is OdometerConflict.BelowInitial -> stringResource(R.string.odo_check_initial_message, newReading, other)
     }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.odo_check_title)) },
+        text = { Text(message) },
+        confirmButton = {
+            TextButton(onClick = onConfirm) { Text(stringResource(R.string.common_save)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
+        },
+    )
 }

@@ -10,6 +10,9 @@
     <string name="sugg_cd_reset_rule">Rétablir la règle par défaut</string>
     <string name="sugg_custom_badge">Personnalisée</string>
     <string name="sugg_last_done_at">fait à %1$s</string>
+    <string name="sugg_last_done_mileage_unknown">fait le %1$s (kilométrage non renseigné)</string>
+    <string name="sugg_never_logged">Jamais enregistré. Quand a-t-il été fait pour la dernière fois ?</string>
+    <string name="sugg_no_record_chip">Aucun historique</string>
     <string name="sugg_due_at">dû à %1$s</string>
     <string name="sugg_due_by">dû avant le %1$s</string>
     <string name="sugg_ignore">Ignorer</string>

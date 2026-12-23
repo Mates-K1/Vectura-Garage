@@ -10,6 +10,7 @@ import com.fearmikey.garage.data.fuel.ChargingEfficiencyEntry
 import com.fearmikey.garage.data.fuel.FuelEconomyCalculator
 import com.fearmikey.garage.data.fuel.FuelEconomyEntry
 import com.fearmikey.garage.data.fuel.GpsDistanceCalculator
+import com.fearmikey.garage.data.fuel.OdometerBase
 import com.fearmikey.garage.data.fuel.GpsFuelSummary
 import com.fearmikey.garage.data.fuel.TripSpan
 import com.fearmikey.garage.data.local.entity.ChargingRecord
@@ -171,10 +172,14 @@ class FuelViewModel @Inject constructor(
     fun gpsOdometerState(state: FuelUiState, date: Long, editingId: Long?, tripRecording: Boolean): GpsOdometerState {
         if (!state.gpsDistanceEnabled) return GpsOdometerState()
         val zone = ZoneId.systemDefault()
+        // Every reading (fill-ups, charges, maintenance, check-ins) except the fill-up being edited.
+        val readings = state.odometerReadings
+            .filter { (editingId == null) || (it.fuelRecordId != editingId) }
+            .map { OdometerBase(it.date, it.mileage) }
         return GpsOdometerState(
             enabled = true,
-            estimate = GpsDistanceCalculator.estimateOdometer(state.records, state.tripSpans, date, zone, editingId),
-            hasPreviousFillUp = GpsDistanceCalculator.previousFillUp(state.records, date, zone, editingId) != null,
+            estimate = GpsDistanceCalculator.estimateOdometer(readings, state.tripSpans, date, zone),
+            hasEarlierReading = GpsDistanceCalculator.latestReadingBefore(readings, date, zone) != null,
             tripRecording = tripRecording,
         )
     }

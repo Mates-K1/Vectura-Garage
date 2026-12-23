@@ -82,9 +82,9 @@
     <string name="fuel_save_needs_cost">请输入有效的总费用，或留空。</string>
     <string name="fuel_save_needs_odometer">请输入里程表读数后再保存。</string>
     <string name="fuel_save_needs_odometer_trip_running">请输入里程表读数，或停止仍在记录的 GPS 行程，以便计入其里程。</string>
-    <string name="fuel_save_needs_odometer_no_fillup">请输入里程表读数：没有更早的加油记录可供累加行程里程。</string>
-    <string name="fuel_save_needs_odometer_no_trips">请输入里程表读数：自上次加油以来没有记录任何行程。</string>
-    <string name="fuel_gps_estimate_hint">留空则保存 GPS 估算值 %1$s（上次加油 %2$s + %3$s，%4$s）。</string>
+    <string name="fuel_save_needs_odometer_no_reading">请输入里程表读数：没有更早的里程读数可供累加行程里程。</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">请输入里程表读数：自上次里程读数以来没有记录任何行程。</string>
+    <string name="fuel_gps_estimate_hint_reading">留空则保存 GPS 估算值 %1$s（上次读数 %2$s + %3$s，%4$s）。</string>
     <string name="fuel_odometer_estimated_edit_hint">根据 GPS 行程估算。输入真实读数即可更正。</string>
     <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s（GPS 估算）</string>
 </resources>

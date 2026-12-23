@@ -451,14 +451,13 @@
     <string name="vehicle_save_check_vin_length">此 VIN 为 %1$d 位，标准 VIN 为 %2$d 位。部分老旧汽车和摩托车属正常情况。</string>
     <string name="vehicle_save_check_vin_duplicate">您的 %1$s 已使用此 VIN。</string>
     <string name="vehicle_save_anyway">仍然保存</string>
-    <string name="odo_lower_hint">低于最新读数（%1$s）</string>
-    <string name="odo_lower_title">低于最新读数</string>
-    <string name="odo_lower_message">%1$s 低于最新读数 %2$s。仍要保存吗？</string>
-    <string name="odo_order_title">里程顺序不一致</string>
-    <string name="odo_earlier_higher_hint">低于 %2$s 记录的 %1$s</string>
-    <string name="odo_later_lower_hint">高于 %2$s 记录的 %1$s</string>
-    <string name="odo_earlier_higher_message">%1$s 低于较早日期 %3$s 记录的 %2$s。仍要保存吗？</string>
-    <string name="odo_later_lower_message">%1$s 高于较晚日期 %3$s 记录的 %2$s。仍要保存吗？</string>
+    <string name="odo_check_title">请核对里程</string>
+    <string name="odo_check_earlier_hint">较早于 %2$s 记录了 %1$s</string>
+    <string name="odo_check_later_hint">较晚于 %2$s 记录了 %1$s</string>
+    <string name="odo_check_initial_hint">初始里程为 %1$s</string>
+    <string name="odo_check_earlier_message">较早于 %3$s 记录了 %2$s。要保存 %1$s 吗？</string>
+    <string name="odo_check_later_message">较晚于 %3$s 记录了 %2$s。要保存 %1$s 吗？</string>
+    <string name="odo_check_initial_message">%1$s 低于您为此车辆填写的初始里程 %2$s。要保存吗？</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

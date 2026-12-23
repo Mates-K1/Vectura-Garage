@@ -83,9 +83,9 @@
     <string name="fuel_save_needs_cost">درست کل لاگت درج کریں، یا خالی چھوڑ دیں۔</string>
     <string name="fuel_save_needs_odometer">محفوظ کرنے کے لیے اوڈومیٹر ریڈنگ درج کریں۔</string>
     <string name="fuel_save_needs_odometer_trip_running">اوڈومیٹر درج کریں، یا ابھی ریکارڈ ہوتا GPS سفر روکیں تاکہ اس کا فاصلہ شمار ہو۔</string>
-    <string name="fuel_save_needs_odometer_no_fillup">اوڈومیٹر درج کریں: کوئی پچھلا اندراج نہیں جس میں سفر کا فاصلہ جوڑا جا سکے۔</string>
-    <string name="fuel_save_needs_odometer_no_trips">اوڈومیٹر درج کریں: پچھلی بار ایندھن بھروانے کے بعد کوئی سفر ریکارڈ نہیں ہوا۔</string>
-    <string name="fuel_gps_estimate_hint">GPS سے اندازہ شدہ %1$s محفوظ کرنے کے لیے خالی چھوڑیں (پچھلا اندراج %2$s + %3$s، %4$s)۔</string>
+    <string name="fuel_save_needs_odometer_no_reading">اوڈومیٹر درج کریں: کوئی پچھلی ریڈنگ نہیں جس میں سفر کا فاصلہ جوڑا جا سکے۔</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">اوڈومیٹر درج کریں: پچھلی ریڈنگ کے بعد کوئی سفر ریکارڈ نہیں ہوا۔</string>
+    <string name="fuel_gps_estimate_hint_reading">GPS سے اندازہ شدہ %1$s محفوظ کرنے کے لیے خالی چھوڑیں (پچھلی ریڈنگ %2$s + %3$s، %4$s)۔</string>
     <string name="fuel_odometer_estimated_edit_hint">GPS سفروں سے اندازہ لگایا گیا۔ درست کرنے کے لیے اصل ریڈنگ لکھیں۔</string>
     <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (GPS اندازہ)</string>
 </resources>

@@ -120,9 +120,9 @@ internal const val LARGE_DIFFERENCE_PERCENT = 15.0
 internal fun GpsEstimateHint(estimate: GpsOdometerEstimate, unitSystem: UnitSystem) {
     Text(
         stringResource(
-            R.string.fuel_gps_estimate_hint,
+            R.string.fuel_gps_estimate_hint_reading,
             UnitConverter.formatDistance(estimate.miles, unitSystem),
-            UnitConverter.formatDistance(estimate.previous.mileage, unitSystem),
+            UnitConverter.formatDistance(estimate.base.miles, unitSystem),
             formatTripDistance(estimate.trips.miles, unitSystem),
             pluralStringResource(R.plurals.fuel_gps_trip_count, estimate.trips.tripCount, estimate.trips.tripCount),
         ),

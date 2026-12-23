@@ -455,14 +455,13 @@
     <string name="vehicle_save_check_vin_length">This VIN has %1$d characters; standard VINs have %2$d. That\'s normal for some older cars and motorcycles.</string>
     <string name="vehicle_save_check_vin_duplicate">Your %1$s already has this VIN.</string>
     <string name="vehicle_save_anyway">Save anyway</string>
-    <string name="odo_lower_hint">Lower than the latest reading (%1$s)</string>
-    <string name="odo_lower_title">Lower than the latest reading</string>
-    <string name="odo_lower_message">%1$s is lower than the latest reading of %2$s. Save it anyway?</string>
-    <string name="odo_order_title">Odometer out of order</string>
-    <string name="odo_earlier_higher_hint">Lower than %1$s logged on %2$s</string>
-    <string name="odo_later_lower_hint">Higher than %1$s logged on %2$s</string>
-    <string name="odo_earlier_higher_message">%1$s is lower than the %2$s logged earlier, on %3$s. Save it anyway?</string>
-    <string name="odo_later_lower_message">%1$s is higher than the %2$s logged later, on %3$s. Save it anyway?</string>
+    <string name="odo_check_title">Check the odometer</string>
+    <string name="odo_check_earlier_hint">%1$s was logged earlier, on %2$s</string>
+    <string name="odo_check_later_hint">%1$s was logged later, on %2$s</string>
+    <string name="odo_check_initial_hint">Starting mileage is %1$s</string>
+    <string name="odo_check_earlier_message">%2$s was logged earlier, on %3$s. Save %1$s?</string>
+    <string name="odo_check_later_message">%2$s was logged later, on %3$s. Save %1$s?</string>
+    <string name="odo_check_initial_message">%1$s is below the starting mileage of %2$s entered for this vehicle. Save it?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->

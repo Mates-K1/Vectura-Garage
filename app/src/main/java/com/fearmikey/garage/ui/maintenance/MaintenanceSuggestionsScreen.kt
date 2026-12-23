@@ -1,6 +1,8 @@
 package com.fearmikey.garage.ui.maintenance
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -10,7 +12,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.ui.draw.clip
+import com.fearmikey.garage.ui.components.ChipLabel
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -364,7 +372,7 @@ private fun MaintenanceSuggestionRow(
                         }
                     }
                     Text(formatTaskName(suggestion.rule.taskName), style = MaterialTheme.typography.titleMedium)
-                    if (isCustom) {
+                    if (isCustom || suggestion.neverLogged) {
                         Text(
                             ruleIntervalText(suggestion.rule.intervalMiles, suggestion.rule.intervalMonths, unitSystem),
                             style = MaterialTheme.typography.bodyMedium,
@@ -388,11 +396,18 @@ private fun MaintenanceSuggestionRow(
                 }
             }
 
-            val details = listOfNotNull(
-                suggestion.lastServiceMileage?.let { stringResource(R.string.sugg_last_done_at, UnitConverter.formatDistance(it, unitSystem)) },
-                suggestion.nextDueMileage?.let { stringResource(R.string.sugg_due_at, UnitConverter.formatDistance(it, unitSystem)) },
-                suggestion.nextDueDate?.let { stringResource(R.string.sugg_due_by, it.toDisplayDate()) },
-            ).joinToString(" · ")
+            val details = if (suggestion.neverLogged) {
+                // No history: no made-up due point, just the question (Log now answers it).
+                stringResource(R.string.sugg_never_logged)
+            } else {
+                listOfNotNull(
+                    suggestion.lastServiceMileage?.let { stringResource(R.string.sugg_last_done_at, UnitConverter.formatDistance(it, unitSystem)) },
+                    suggestion.lastServiceDate?.takeIf { suggestion.lastServiceMileageUnknown }
+                        ?.let { stringResource(R.string.sugg_last_done_mileage_unknown, it.toDisplayDate()) },
+                    suggestion.nextDueMileage?.let { stringResource(R.string.sugg_due_at, UnitConverter.formatDistance(it, unitSystem)) },
+                    suggestion.nextDueDate?.let { stringResource(R.string.sugg_due_by, it.toDisplayDate()) },
+                ).joinToString(" · ")
+            }
             Text(details, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
             suggestion.rule.notes?.let {
@@ -403,7 +418,9 @@ private fun MaintenanceSuggestionRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp),
-                status = { StatusChip(status = suggestion.status) },
+                status = {
+                    if (suggestion.neverLogged) NoRecordChip() else StatusChip(status = suggestion.status)
+                },
                 actions = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         TextButton(onClick = onIgnore) {
@@ -428,6 +445,32 @@ private fun ruleIntervalText(intervalMiles: Double?, intervalMonths: Int?, unitS
         intervalMonths?.let { stringResource(R.string.sugg_months_short, it) },
     ).joinToString(" / ")
     return stringResource(R.string.template_every, interval)
+}
+
+/**
+ * Status pill for a task that was never logged: neutral (outline color), so it reads neither as
+ * "On track" nor as a problem.
+ */
+@Composable
+private fun NoRecordChip() {
+    val color = MaterialTheme.colorScheme.outline
+    AssistChip(
+        onClick = {},
+        enabled = false,
+        label = { ChipLabel(stringResource(R.string.sugg_no_record_chip)) },
+        leadingIcon = {
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .border(1.5.dp, color, CircleShape),
+            )
+        },
+        colors = AssistChipDefaults.assistChipColors(
+            disabledLabelColor = MaterialTheme.colorScheme.onSurface,
+            disabledLeadingIconContentColor = color,
+        ),
+    )
 }
 
 /** Small "Custom" pill on a schedule card that comes from the user's own rule. */

@@ -19,6 +19,7 @@
     <string name="maint_specific_task">Konkrete Arbeit</string>
     <string name="maint_description">Beschreibung</string>
     <string name="maint_mileage_unit">Kilometerstand (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Unbekannt? Leer lassen. Erinnerungen richten sich dann für diesen Eintrag nach dem Datum.</string>
     <string name="maint_cost_unit">Kosten (%1$s)</string>
     <string name="maint_inspected_only">Nur geprüft (Austausch verschieben)</string>
     <string name="maint_remind_in_distance">Erinnern in (%1$s) *</string>
