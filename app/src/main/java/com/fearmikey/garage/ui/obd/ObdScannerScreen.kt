@@ -1,6 +1,7 @@
 package com.fearmikey.garage.ui.obd
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -83,6 +84,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.fearmikey.garage.MainActivity
 import com.fearmikey.garage.R
 import com.fearmikey.garage.obd.DtcDescriptions
 import com.fearmikey.garage.obd.FreezeFrame
@@ -94,6 +96,7 @@ import com.fearmikey.garage.obd.ObdPid
 import com.fearmikey.garage.obd.ObdReading
 import com.fearmikey.garage.obd.ObdScanResult
 import com.fearmikey.garage.obd.ObdUnit
+import com.fearmikey.garage.obd.OdometerSupport
 import com.fearmikey.garage.obd.ReadinessMonitor
 import com.fearmikey.garage.ui.theme.GarageTheme
 import com.fearmikey.garage.ui.util.UnitConverter
@@ -168,6 +171,17 @@ fun ObdScannerScreen(
         onToggleLiveData = viewModel::toggleLiveData,
         onSaveVin = viewModel::saveVinToVehicle,
         onLogAnyway = viewModel::logScanAnyway,
+        onUpdateOdometer = {
+            // Opens the app's Update-odometer dialog over this screen with the reading prefilled.
+            if (viewModel.offerOdometerForUpdate()) {
+                context.startActivity(
+                    Intent(context, MainActivity::class.java)
+                        .setAction(MainActivity.ACTION_UPDATE_ODOMETER)
+                        .putExtra(MainActivity.EXTRA_VEHICLE_ID, vehicleId)
+                        .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                )
+            }
+        },
     )
 
     if (uiState.isDevicePickerOpen) {
@@ -203,6 +217,7 @@ internal fun ObdScannerContent(
     onToggleLiveData: () -> Unit,
     onSaveVin: () -> Unit,
     onLogAnyway: () -> Unit,
+    onUpdateOdometer: () -> Unit = {},
 ) {
     var showClearCodesConfirm by rememberSaveable { mutableStateOf(false) }
     val result = uiState.scanResult
@@ -296,12 +311,14 @@ internal fun ObdScannerContent(
                         item { FreezeFrameCard(frame = frame, unitSystem = unitSystem) }
                     }
 
-                    if (result.odometerKm != null || result.distanceSinceClearedKm != null) {
+                    if (result.odometerKm != null || result.distanceSinceClearedKm != null || result.odometerSupport != null) {
                         item {
                             DistanceCard(
                                 odometerKm = result.odometerKm,
+                                odometerSupport = result.odometerSupport,
                                 distanceSinceClearedKm = result.distanceSinceClearedKm,
                                 unitSystem = unitSystem,
+                                onUpdateOdometer = onUpdateOdometer.takeIf { uiState.vinCheck != ObdViewModel.VinCheck.MISMATCH },
                             )
                         }
                     }
@@ -838,8 +855,11 @@ private fun DtcSection(
 @Composable
 private fun DistanceCard(
     odometerKm: Int?,
+    odometerSupport: OdometerSupport?,
     distanceSinceClearedKm: Int?,
     unitSystem: UnitSystem,
+    /** Null hides the button (e.g. the VIN belongs to another vehicle). */
+    onUpdateOdometer: (() -> Unit)?,
 ) {
     Column {
         SectionTitle(stringResource(R.string.obd_distance_title))
@@ -855,9 +875,28 @@ private fun DistanceCard(
                         UnitConverter.formatDistance(UnitConverter.kmToMiles(km), unitSystem),
                         style = MaterialTheme.typography.headlineSmall,
                     )
+                    if (onUpdateOdometer != null) {
+                        FilledTonalButton(onClick = onUpdateOdometer, modifier = Modifier.padding(top = 8.dp)) {
+                            Text(stringResource(R.string.obd_odo_update_button))
+                        }
+                    }
+                }
+                if (odometerKm == null && odometerSupport != null) {
+                    Text(
+                        stringResource(R.string.obd_odometer),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        stringResource(
+                            if (odometerSupport == OdometerSupport.NOT_SUPPORTED) R.string.obd_odo_not_supported
+                            else R.string.obd_odo_no_data,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                 }
                 distanceSinceClearedKm?.let { km ->
-                    if (odometerKm != null) HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+                    if (odometerKm != null || odometerSupport != null) HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
                     Text(
                         stringResource(R.string.obd_since_codes_cleared),
                         style = MaterialTheme.typography.labelMedium,

@@ -76,4 +76,16 @@
     <string name="obd_pid_ambient_air_temp">Dış hava sıcaklığı</string>
     <string name="obd_pid_hybrid_battery">Hibrit batarya şarjı</string>
     <string name="obd_pid_oil_temp">Motor yağı sıcaklığı</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">OBD\'den oku</string>
+    <string name="obd_odo_reading">Kilometre sayacı okunuyor…</string>
+    <string name="obd_odo_read_result">Araçtan okunan: %1$s. Kontrol edin, ardından Kaydet\'e dokunun.</string>
+    <string name="obd_odo_not_supported">Bu araç kilometresini OBD2 üzerinden bildirmiyor (2019\'dan önce üretilen araçların çoğu bildirmez). Göstergedeki değeri girin.</string>
+    <string name="obd_odo_no_data">Araç kilometre değeri göndermedi. Kontağı açıp tekrar deneyin veya göstergedeki değeri girin.</string>
+    <string name="obd_odo_no_adapter">Önce OBD2 Taraması\'nda bir adaptör ayarlayın.</string>
+    <string name="obd_odo_busy">OBD2 Taraması şu anda adaptörü kullanıyor. Kapatıp tekrar deneyin.</string>
+    <string name="obd_odo_permission_needed">Kilometreyi Bluetooth adaptörünüzden okumak için Yakındaki cihazlar iznini verin.</string>
+    <string name="obd_odo_vin_mismatch">Aracın VIN\'i (%1$s) bu araçla eşleşmiyor. Doğru araca bağlı olduğunuzdan emin olun.</string>
+    <string name="obd_odo_update_button">Kilometreyi güncelle</string>
 </resources>

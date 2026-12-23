@@ -76,4 +76,16 @@
     <string name="obd_pid_ambient_air_temp">Temp. ambiente</string>
     <string name="obd_pid_hybrid_battery">Carga da bateria híbrida</string>
     <string name="obd_pid_oil_temp">Temp. do óleo do motor</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">Ler pelo OBD</string>
+    <string name="obd_odo_reading">Lendo o hodômetro…</string>
+    <string name="obd_odo_read_result">Lido do carro: %1$s. Confira e toque em Salvar.</string>
+    <string name="obd_odo_not_supported">Este carro não informa o hodômetro pelo OBD2 (a maioria dos carros fabricados antes de 2019 não informa). Digite a leitura do painel.</string>
+    <string name="obd_odo_no_data">O carro não enviou a leitura do hodômetro. Ligue a ignição e tente de novo, ou digite a leitura do painel.</string>
+    <string name="obd_odo_no_adapter">Configure primeiro um adaptador no scanner OBD2.</string>
+    <string name="obd_odo_busy">O scanner OBD2 está usando o adaptador agora. Feche-o e tente de novo.</string>
+    <string name="obd_odo_permission_needed">Permita \"Dispositivos por perto\" para ler o hodômetro pelo seu adaptador Bluetooth.</string>
+    <string name="obd_odo_vin_mismatch">O VIN do carro (%1$s) não corresponde a este veículo. Verifique se você está conectado ao carro certo.</string>
+    <string name="obd_odo_update_button">Atualizar hodômetro</string>
 </resources>

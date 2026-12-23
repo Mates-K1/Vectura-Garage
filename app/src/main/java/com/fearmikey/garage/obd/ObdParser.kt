@@ -30,6 +30,13 @@ class ObdParser(
     var supportedPids: Set<Int> = emptySet()
         private set
 
+    /** Bitmap requests (0x00, 0x20, ...) that got a bitmap back; tells "not supported" from "unknown". */
+    var supportedPidBitmaps: Set<Int> = emptySet()
+        private set
+
+    /** Whether the vehicle reports its odometer (PID A6), from the bitmaps read in [init]. */
+    val odometerSupport: OdometerSupport get() = ObdOdometer.support(supportedPids, supportedPidBitmaps)
+
     var protocolName: String? = null
         private set
 
@@ -57,16 +64,22 @@ class ObdParser(
         }
 
         // The first real request triggers the protocol search, which can take several seconds.
-        val supported = ObdResponseParser.parseSupportedPids(query("0100", PROTOCOL_SEARCH_TIMEOUT_MS), 0x00).toMutableSet()
+        val firstBitmap = query("0100", PROTOCOL_SEARCH_TIMEOUT_MS)
+        val supported = ObdResponseParser.parseSupportedPids(firstBitmap, 0x00).toMutableSet()
+        val answered = mutableSetOf<Int>()
+        if (ObdResponseParser.pidData(firstBitmap, 0x00, minBytes = 4) != null) answered += 0x00
         var base = 0x20
         while (base <= 0xC0 && base in supported) {
-            val next = runCatching { ObdResponseParser.parseSupportedPids(query("01%02X".format(base)), base) }
-                .getOrElse { if (it is ObdTimeoutException) emptySet() else throw it }
+            val reply = runCatching { query("01%02X".format(base)) }
+                .getOrElse { if (it is ObdTimeoutException) emptyList() else throw it }
+            val next = ObdResponseParser.parseSupportedPids(reply, base)
             if (next.isEmpty()) break
+            answered += base
             supported += next
             base += 0x20
         }
         supportedPids = supported
+        supportedPidBitmaps = answered
 
         protocolNumber = runCatching {
             ObdResponseParser.parseProtocolNumber(ObdResponseParser.cleanLines(sendRaw("ATDPN")))
@@ -110,10 +123,20 @@ class ObdParser(
         return ObdResponseParser.parseMonitorStatus(query("0101"))
     }
 
-    suspend fun readOdometerKm(): Int? {
-        if (!isSupported(0xA6)) return null
-        return ObdResponseParser.parseOdometerKm(query("01A6"))
+    /**
+     * Reads the odometer (PID A6). Not asked when the bitmaps rule it out; asked when they
+     * advertise it or when support is unknown (no usable bitmaps).
+     */
+    suspend fun readOdometer(): OdometerReading {
+        val support = odometerSupport
+        if (support == OdometerSupport.NOT_SUPPORTED) return OdometerReading.NotSupported
+        val km = ObdOdometer.parseKm(query("01A6")) ?: return OdometerReading.NoData(support)
+        return OdometerReading.Km(km)
     }
+
+    /** The odometer in whole kilometers for the scan summary, or null when unsupported or unanswered. */
+    suspend fun readOdometerKm(): Int? =
+        (readOdometer() as? OdometerReading.Km)?.km?.let { kotlin.math.floor(it).toInt() }
 
     suspend fun readDistanceSinceClearedKm(): Int? {
         if (!isSupported(0x31)) return null

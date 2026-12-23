@@ -76,4 +76,16 @@
     <string name="obd_pid_ambient_air_temp">Temp. esterna</string>
     <string name="obd_pid_hybrid_battery">Carica batteria ibrida</string>
     <string name="obd_pid_oil_temp">Temp. olio motore</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">Leggi da OBD</string>
+    <string name="obd_odo_reading">Lettura del contachilometri…</string>
+    <string name="obd_odo_read_result">Letto dall\'auto: %1$s. Controlla il valore, poi tocca Salva.</string>
+    <string name="obd_odo_not_supported">Quest\'auto non comunica il chilometraggio via OBD2 (la maggior parte delle auto costruite prima del 2019 non lo fa). Inserisci il valore del cruscotto.</string>
+    <string name="obd_odo_no_data">L\'auto non ha inviato il chilometraggio. Accendi il quadro e riprova, oppure inserisci il valore del cruscotto.</string>
+    <string name="obd_odo_no_adapter">Configura prima un adattatore nello scanner OBD2.</string>
+    <string name="obd_odo_busy">Lo scanner OBD2 sta usando l\'adattatore. Chiudilo e riprova.</string>
+    <string name="obd_odo_permission_needed">Consenti «Dispositivi nelle vicinanze» per leggere il contachilometri dal tuo adattatore Bluetooth.</string>
+    <string name="obd_odo_vin_mismatch">Il VIN dell\'auto (%1$s) non corrisponde a questo veicolo. Verifica di essere collegato all\'auto giusta.</string>
+    <string name="obd_odo_update_button">Aggiorna contachilometri</string>
 </resources>

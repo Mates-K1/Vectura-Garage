@@ -17,6 +17,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -28,9 +30,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.R
 import com.fearmikey.garage.data.local.entity.Vehicle
+import com.fearmikey.garage.obd.ObdOdometer
+import com.fearmikey.garage.obd.OdometerReadResult
+import com.fearmikey.garage.ui.obd.ObdOdometerReadRow
+import com.fearmikey.garage.ui.obd.ObdOdometerViewModel
 import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.parseToIntOrNull
@@ -50,6 +57,8 @@ fun UpdateOdometerDialog(
     unitSystem: UnitSystem,
     onDismiss: () -> Unit,
     onSave: (vehicleId: Long, canonicalMileage: Double, date: Long, notes: String) -> Unit,
+    /** "Read from OBD" (issue #113 phase 4): offered when an OBD2 adapter is saved. */
+    obdViewModel: ObdOdometerViewModel = hiltViewModel(),
 ) {
     if (vehicles.isEmpty()) return
 
@@ -68,6 +77,17 @@ fun UpdateOdometerDialog(
 
     var mileageInput by remember(selectedVehicle.id, displayCurrentMileage) {
         mutableStateOf(displayCurrentMileage?.toString().orEmpty())
+    }
+
+    // OBD2 odometer: never saved by itself; a reading only prefills the field for the user to check.
+    val obdAdapter by obdViewModel.savedAdapter.collectAsStateWithLifecycle()
+    val obdState by obdViewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(selectedVehicle.id) { obdViewModel.onVehicleSelected(selectedVehicle.id) }
+    DisposableEffect(obdViewModel) { onDispose { obdViewModel.reset() } }
+    val obdKm = ((obdState as? ObdOdometerViewModel.State.Done)?.result as? OdometerReadResult.Success)?.km
+    // Keyed on the current reading too: the field is re-created when it loads, so prefill again after that.
+    LaunchedEffect(obdKm, displayCurrentMileage) {
+        if (obdKm != null) mileageInput = ObdOdometer.displayValue(obdKm, unitSystem).toString()
     }
 
     var notesInput by remember { mutableStateOf("") }
@@ -172,6 +192,19 @@ fun UpdateOdometerDialog(
                     },
                     modifier = Modifier.fillMaxWidth(),
                 )
+
+                if (obdAdapter != null || obdState is ObdOdometerViewModel.State.Done) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    ObdOdometerReadRow(
+                        state = obdState,
+                        showButton = obdAdapter != null,
+                        needsBluetooth = obdAdapter?.type?.requiresBluetooth == true,
+                        unitSystem = unitSystem,
+                        vehicleVin = selectedVehicle.vin,
+                        onRead = obdViewModel::read,
+                        onPermissionDenied = obdViewModel::onPermissionDenied,
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(12.dp))
 

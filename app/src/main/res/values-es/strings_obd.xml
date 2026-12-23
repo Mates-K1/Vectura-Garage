@@ -76,4 +76,16 @@
     <string name="obd_pid_ambient_air_temp">Temp. ambiente</string>
     <string name="obd_pid_hybrid_battery">Carga de la batería híbrida</string>
     <string name="obd_pid_oil_temp">Temp. del aceite del motor</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">Leer por OBD</string>
+    <string name="obd_odo_reading">Leyendo el cuentakilómetros…</string>
+    <string name="obd_odo_read_result">Leído del coche: %1$s. Compruébalo y toca Guardar.</string>
+    <string name="obd_odo_not_supported">Este coche no informa de su kilometraje por OBD2 (la mayoría de los coches fabricados antes de 2019 no lo hacen). Introduce la lectura del cuadro de instrumentos.</string>
+    <string name="obd_odo_no_data">El coche no ha enviado ninguna lectura del cuentakilómetros. Pon el contacto y vuelve a intentarlo, o introduce la lectura del cuadro de instrumentos.</string>
+    <string name="obd_odo_no_adapter">Primero configura un adaptador en el escáner OBD2.</string>
+    <string name="obd_odo_busy">El escáner OBD2 está usando el adaptador ahora mismo. Ciérralo y vuelve a intentarlo.</string>
+    <string name="obd_odo_permission_needed">Permite «Dispositivos cercanos» para leer el cuentakilómetros desde tu adaptador Bluetooth.</string>
+    <string name="obd_odo_vin_mismatch">El VIN del coche (%1$s) no coincide con este vehículo. Asegúrate de estar conectado al coche correcto.</string>
+    <string name="obd_odo_update_button">Actualizar cuentakilómetros</string>
 </resources>

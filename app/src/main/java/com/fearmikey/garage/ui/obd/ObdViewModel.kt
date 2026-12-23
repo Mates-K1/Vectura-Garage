@@ -16,12 +16,14 @@ import com.fearmikey.garage.obd.ObdAdapterException
 import com.fearmikey.garage.obd.ObdAdapterType
 import com.fearmikey.garage.obd.ObdConnectionManager
 import com.fearmikey.garage.obd.ObdDevice
+import com.fearmikey.garage.obd.ObdOdometerHandoff
 import com.fearmikey.garage.obd.ObdParser
 import com.fearmikey.garage.obd.ObdPid
 import com.fearmikey.garage.obd.ObdReading
 import com.fearmikey.garage.obd.ObdScanResult
 import com.fearmikey.garage.obd.ObdScanSummary
 import com.fearmikey.garage.obd.ObdTimeoutException
+import com.fearmikey.garage.obd.OdometerReading
 import com.fearmikey.garage.ui.util.UiText
 import com.fearmikey.garage.ui.util.UnitConverter
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -52,6 +54,7 @@ class ObdViewModel @Inject constructor(
     private val preferencesRepository: PreferencesRepository,
     private val vehicleRepository: VehicleRepository,
     @ApplicationContext private val context: Context,
+    private val odometerHandoff: ObdOdometerHandoff,
 ) : ViewModel() {
 
     enum class ConnectionStatus { IDLE, CONNECTING, CONNECTED, DISCONNECTED }
@@ -311,8 +314,12 @@ class ObdViewModel @Inject constructor(
                 step(UiText.res(R.string.obd_progress_freeze_frame)) { parser.readFreezeFrame() }
                     ?.let { result = result.copy(freezeFrame = it) }
             }
-            step(UiText.res(R.string.obd_progress_odometer)) { parser.readOdometerKm() }
-                ?.let { result = result.copy(odometerKm = it) }
+            step(UiText.res(R.string.obd_progress_odometer)) { parser.readOdometer() }?.let { reading ->
+                result = result.copy(
+                    odometerKm = (reading as? OdometerReading.Km)?.km?.let { kotlin.math.floor(it).toInt() },
+                    odometerSupport = parser.odometerSupport,
+                )
+            }
             step(UiText.res(R.string.obd_progress_distance_cleared)) { parser.readDistanceSinceClearedKm() }
                 ?.let { result = result.copy(distanceSinceClearedKm = it) }
             step(UiText.res(R.string.obd_progress_vin)) { parser.readVin() }
@@ -369,6 +376,17 @@ class ObdViewModel @Inject constructor(
             vehicleRepository.saveVehicle(vehicle.copy(vin = vin))
             _uiState.update { it.copy(vinCheck = VinCheck.MATCH, vehicleVin = vin) }
         }
+    }
+
+    /**
+     * Hands the scanned odometer to the Update-odometer dialog (issue #113 phase 4), which the
+     * screen then opens prefilled. Returns false when there's no reading or no vehicle.
+     */
+    fun offerOdometerForUpdate(): Boolean {
+        val km = _uiState.value.scanResult?.odometerKm ?: return false
+        if (vehicleId <= 0) return false
+        odometerHandoff.offer(vehicleId, km.toDouble(), _uiState.value.scanResult?.vin)
+        return true
     }
 
     /** Logs a scan that was held back because the VIN didn't match this vehicle. */

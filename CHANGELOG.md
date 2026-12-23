@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### Added
+
+* **Read the Odometer over OBD2:** The Update odometer dialog has a "Read from OBD" button when an OBD2 adapter is set up. It reads the odometer from the car (standard PID A6, which most cars built since 2019 support) and fills it in, converted to your units; you check it and tap Save, nothing is saved on its own. The OBD2 scanner's Distance card has an "Update odometer" button that opens the same dialog with the scanned reading. Cars that don't report their odometer get a plain message instead (the app checks the car's supported-PID list first), and a warning shows if the car's VIN doesn't match the vehicle (#113).
+
 ## [1.7.0] - 2026-12-16
 
 ### Added
