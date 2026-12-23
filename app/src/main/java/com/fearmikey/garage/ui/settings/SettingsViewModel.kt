@@ -109,6 +109,8 @@ class SettingsViewModel @Inject constructor(
     private val lubeLoggerCredentialsManager: com.fearmikey.garage.data.remote.lubelogger.LubeLoggerCredentialsManager,
     /** Null only in tests that don't care about Garage Server sync. */
     private val garageSyncPreferences: com.fearmikey.garage.data.sync.GarageSyncPreferences? = null,
+    /** Null only in tests. */
+    private val tripUnitNormalizer: com.fearmikey.garage.data.trip.TripUnitNormalizer? = null,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SettingsUiState())
@@ -328,6 +330,8 @@ class SettingsViewModel @Inject constructor(
 
     fun setUnits(units: String) {
         viewModelScope.launch {
+            // Pin any not-yet-converted older trip to the unit it was read in so far (DECISIONS.md D7).
+            tripUnitNormalizer?.normalizeLegacyTrips()
             preferencesRepository.setUnitsType(units)
         }
     }

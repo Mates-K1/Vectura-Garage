@@ -7,6 +7,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.fearmikey.garage.data.local.entity.TripRecord
+import com.fearmikey.garage.data.trip.TripUnits
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -22,4 +23,14 @@ interface TripDao {
 
     @Delete
     suspend fun deleteTrip(trip: TripRecord)
+
+    /**
+     * Older rows whose distance is still in the unit it was typed in (odometer span != distance;
+     * same rule and tolerance as TripUnits.isCanonical, docs/DECISIONS.md D7).
+     */
+    @Query("SELECT * FROM trip_records WHERE " + TripUnits.NOT_CANONICAL_SQL)
+    suspend fun getTripsWithoutCanonicalDistance(): List<TripRecord>
+
+    @Update
+    suspend fun updateTrips(trips: List<TripRecord>)
 }

@@ -26,7 +26,9 @@ import com.fearmikey.garage.R
 import com.fearmikey.garage.data.local.entity.TripCategory
 import com.fearmikey.garage.ui.util.label
 import com.fearmikey.garage.data.local.entity.TripRecord
-import com.fearmikey.garage.ui.settings.parseReimbursementRate
+import com.fearmikey.garage.data.trip.TripUnits
+import com.fearmikey.garage.ui.util.UnitSystem
+import com.fearmikey.garage.ui.util.saveIfChanged
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,14 +36,24 @@ fun AddTripDialog(
     initialTrip: TripRecord? = null,
     defaultRate: Double,
     currencySymbol: String,
-    distanceUnit: String,
+    unitSystem: UnitSystem,
     onDismiss: () -> Unit,
     onSave: (TripRecord) -> Unit
 ) {
+    val distanceUnit = unitSystem.distanceUnit
     var category by remember { mutableStateOf(initialTrip?.category ?: TripCategory.BUSINESS) }
-    var distance by remember { mutableStateOf(initialTrip?.calculatedDistance?.toString() ?: "") }
-    // New trips start from the user's configured default rate (Settings > Mileage reimbursement rate).
-    var rate by remember { mutableStateOf((initialTrip?.reimbursementRate ?: defaultRate).toString()) }
+    // Stored in miles and per mile (DECISIONS.md D7); shown and typed in the user's unit.
+    var distance by remember {
+        mutableStateOf(initialTrip?.let { TripUnits.distanceInputText(TripUnits.miles(it, unitSystem), unitSystem) } ?: "")
+    }
+    // New trips start from the user's configured default rate (Settings > Mileage reimbursement rate),
+    // which is already per displayed unit.
+    var rate by remember {
+        mutableStateOf(
+            initialTrip?.let { TripUnits.rateInputText(TripUnits.ratePerMile(it, unitSystem), unitSystem) }
+                ?: defaultRate.toString()
+        )
+    }
     var notes by remember { mutableStateOf(initialTrip?.notes ?: "") }
     var categoryDropdownExpanded by remember { mutableStateOf(false) }
 
@@ -107,23 +119,17 @@ fun AddTripDialog(
         },
         confirmButton = {
             Button(onClick = {
-                val dist = distance.trim().replace(',', '.').toDoubleOrNull() ?: 0.0
-                val trip = TripRecord(
-                    id = initialTrip?.id ?: 0,
-                    vehicleId = initialTrip?.vehicleId ?: 0, // Assigned by ViewModel
-                    startDate = initialTrip?.startDate ?: System.currentTimeMillis(),
-                    endDate = initialTrip?.endDate ?: System.currentTimeMillis(),
-                    startOdometer = 0.0,
-                    endOdometer = 0.0,
-                    calculatedDistance = dist,
+                val trip = tripFromDialog(
+                    initial = initialTrip,
                     category = category,
-                    reimbursementRate = parseReimbursementRate(rate) ?: 0.0,
-                    tollExpense = 0.0,
-                    parkingExpense = 0.0,
+                    distanceText = distance,
+                    rateText = rate,
                     notes = notes,
-                    isReimbursed = initialTrip?.isReimbursed ?: false
+                    unitSystem = unitSystem,
+                    nowMs = System.currentTimeMillis(),
                 )
-                onSave(trip)
+                // An untouched edit isn't saved: it would bump updatedAt and queue a sync.
+                saveIfChanged(initialTrip, trip, { it.copy(uuid = "", updatedAt = 0) }, onSave, onDismiss)
             }) {
                 Text(stringResource(R.string.common_save))
             }
@@ -134,4 +140,39 @@ fun AddTripDialog(
             }
         }
     )
+}
+
+/**
+ * The trip the dialog saves: distance and rate typed in [unitSystem]'s distance unit, stored in
+ * canonical miles and per mile ([TripUnits.withCanonical]). An edit keeps every field the dialog
+ * doesn't show (sync uuid, start odometer, tolls and parking from Garage Server, dates, reimbursed
+ * flag), and an untouched distance or rate field keeps its stored value exactly. Unparseable or
+ * negative numbers save as 0, as before.
+ */
+internal fun tripFromDialog(
+    initial: TripRecord?,
+    category: TripCategory,
+    distanceText: String,
+    rateText: String,
+    notes: String,
+    unitSystem: UnitSystem,
+    nowMs: Long,
+): TripRecord {
+    val miles = TripUnits.milesFromInput(distanceText, unitSystem, initial?.let { TripUnits.miles(it, unitSystem) }) ?: 0.0
+    val ratePerMile = TripUnits.ratePerMileFromInput(rateText, unitSystem, initial?.let { TripUnits.ratePerMile(it, unitSystem) }) ?: 0.0
+    val base = initial ?: TripRecord(
+        vehicleId = 0, // Assigned by the ViewModel
+        startDate = nowMs,
+        endDate = nowMs,
+        startOdometer = 0.0,
+        endOdometer = 0.0,
+        calculatedDistance = 0.0,
+        category = category,
+        reimbursementRate = 0.0,
+        tollExpense = 0.0,
+        parkingExpense = 0.0,
+        notes = notes,
+        isReimbursed = false,
+    )
+    return TripUnits.withCanonical(base.copy(category = category, notes = notes), miles, ratePerMile)
 }

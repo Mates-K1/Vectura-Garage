@@ -56,6 +56,8 @@ import androidx.core.content.ContextCompat
 import com.fearmikey.garage.service.TripTrackingService
 import com.fearmikey.garage.data.local.entity.TripRecord
 import com.fearmikey.garage.data.local.entity.TripCategory
+import com.fearmikey.garage.data.trip.TripUnits
+import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.components.EmptyState
 
 @Composable
@@ -94,7 +96,7 @@ fun TripLoggerScreen(
                 initialTrip = editingTrip,
                 defaultRate = defaultRate,
                 currencySymbol = currency.symbol,
-                distanceUnit = unitSystem.distanceUnit,
+                unitSystem = unitSystem,
                 onDismiss = { 
                     showAddDialog = false
                     editingTrip = null
@@ -153,7 +155,7 @@ fun TripLoggerScreen(
                     TripRecordCard(
                         trip = trip,
                         currencySymbol = currency.symbol,
-                        distanceUnit = unitSystem.distanceUnit,
+                        unitSystem = unitSystem,
                         onEdit = { editingTrip = trip },
                         onDelete = { viewModel.deleteTrip(trip) },
                     )
@@ -174,7 +176,7 @@ fun TripLoggerScreen(
 private fun TripRecordCard(
     trip: TripRecord,
     currencySymbol: String,
-    distanceUnit: String,
+    unitSystem: UnitSystem,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
 ) {
@@ -196,7 +198,8 @@ private fun TripRecordCard(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "${trip.startDate.toDisplayDate()} · ${trip.calculatedDistance} $distanceUnit",
+                        // Stored in miles (DECISIONS.md D7), shown in the current unit.
+                        text = "${trip.startDate.toDisplayDate()} · ${TripUnits.formatDistance(TripUnits.miles(trip, unitSystem), unitSystem)}",
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
@@ -236,7 +239,7 @@ private fun TripRecordCard(
                 Text(
                     text = stringResource(
                         R.string.trip_deduction,
-                        formatMoney(trip.calculatedDistance * trip.reimbursementRate, currencySymbol),
+                        formatMoney(TripUnits.amount(trip, unitSystem), currencySymbol),
                     ),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.secondary,

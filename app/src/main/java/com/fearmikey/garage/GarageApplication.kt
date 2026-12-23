@@ -6,6 +6,7 @@ import androidx.work.Configuration
 import com.fearmikey.garage.data.local.CloudBackupPreferencesManager
 import com.fearmikey.garage.data.repository.AutoBackupManager
 import com.fearmikey.garage.data.sync.GarageSyncEditTrigger
+import com.fearmikey.garage.data.trip.TripUnitNormalizer
 import com.fearmikey.garage.data.sync.GarageSyncPreferences
 import com.fearmikey.garage.di.ApplicationScope
 import com.fearmikey.garage.notification.CloudBackupScheduler
@@ -44,6 +45,9 @@ class GarageApplication : Application(), Configuration.Provider {
     lateinit var garageSyncEditTrigger: GarageSyncEditTrigger
 
     @Inject
+    lateinit var tripUnitNormalizer: TripUnitNormalizer
+
+    @Inject
     @ApplicationScope
     lateinit var applicationScope: CoroutineScope
 
@@ -61,6 +65,9 @@ class GarageApplication : Application(), Configuration.Provider {
         WorkScheduler.triggerImmediateLubeLoggerSync(this)
         // Reading DataStore does disk I/O; don't block cold start on it.
         applicationScope.launch {
+            // Older trips stored in the unit they were typed in become canonical miles, read in the
+            // unit active now (DECISIONS.md D7). Idempotent; also covers a restored older backup.
+            tripUnitNormalizer.normalizeLegacyTrips()
             val cloudSyncEnabled = cloudBackupPreferencesManager.cloudSyncEnabled.first()
             CloudBackupScheduler.scheduleOrCancel(this@GarageApplication, enabled = cloudSyncEnabled)
             val garageSync = garageSyncPreferences.current()
