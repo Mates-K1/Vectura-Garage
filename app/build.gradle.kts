@@ -44,6 +44,9 @@ android {
         release {
             optimization {
                 enable = true
+                keepRules {
+                    files.add(file("proguard-rules.pro"))
+                }
             }
             isShrinkResources = true
             vcsInfo {
