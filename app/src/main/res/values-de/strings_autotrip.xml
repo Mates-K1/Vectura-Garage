@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">Fahrten automatisch starten</string>
+    <string name="autotrip_off_summary">Eine Fahrt aufzeichnen, sobald sich dieses Telefon mit dem Bluetooth Ihres Autos verbindet, und beenden, wenn die Verbindung getrennt wird.</string>
+    <string name="autotrip_car_device">Auto: %1$s</string>
+    <string name="autotrip_your_car">Ihr Auto</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
+    <string name="autotrip_status_automatic">Startet, wenn sich das Auto verbindet, und endet %1$s nach dem Trennen, damit ein Tankstopp die Fahrt nicht teilt.</string>
+    <string name="autotrip_status_asks">Wenn sich das Auto verbindet, fragt eine Benachrichtigung, ob die Fahrt starten soll. Sie endet %1$s nach dem Trennen. Um ohne Tippen zu starten, erlauben Sie den Standortzugriff immer.</string>
+    <string name="autotrip_status_needs_bluetooth">Benötigt die Berechtigung „Geräte in der Nähe“, um zu erkennen, wann sich das Auto verbindet. Es wird nichts gesucht oder verbunden.</string>
+    <string name="autotrip_status_needs_location">Benötigt den genauen Standort, um Fahrten aufzuzeichnen.</string>
+    <string name="autotrip_status_needs_notifications">Benötigt Benachrichtigungen, um nach dem Start einer Fahrt zu fragen, oder Standortzugriff immer, um von selbst zu starten.</string>
+    <string name="autotrip_action_allow">Erlauben</string>
+    <string name="autotrip_action_allow_all_the_time">Immer erlauben</string>
+    <string name="autotrip_action_change_device">Gerät ändern</string>
+    <string name="autotrip_picker_title">Bluetooth Ihres Autos</string>
+    <string name="autotrip_picker_empty">Keine gekoppelten Geräte. Koppeln Sie Ihr Auto in den Bluetooth-Einstellungen von Android und kommen Sie dann hierher zurück.</string>
+    <string name="autotrip_picker_open_settings">Bluetooth-Einstellungen</string>
+    <string name="autotrip_picker_used_by">Verwendet von %1$s (wird zu diesem Fahrzeug verschoben)</string>
+    <string name="autotrip_picker_car_audio">Autoradio</string>
+    <string name="autotrip_bg_title">Fahrten ohne Tippen starten?</string>
+    <string name="autotrip_bg_body">Damit die Aufzeichnung von selbst startet, wenn sich Ihr Telefon mit %1$s verbindet, braucht Vectura Garage den Standortzugriff „%2$s“. Android erlaubt einer App, die nicht auf dem Bildschirm ist, GPS nur so zu nutzen.\n\nDer Standort wird nur verwendet, während eine Fahrt aufgezeichnet wird, die Fahrt-Benachrichtigung ist dann immer sichtbar, und nichts verlässt Ihr Telefon. Ohne diese Berechtigung fragt eine Benachrichtigung, ob Sie auf Start tippen möchten, wenn sich das Auto verbindet.</string>
+    <string name="autotrip_bg_ask_each_time">Jedes Mal fragen</string>
+    <string name="autotrip_channel_name">Automatische Fahrten</string>
+    <string name="autotrip_channel_description">Fragt, ob eine Fahrt starten soll, wenn sich Ihr Auto verbindet</string>
+    <string name="autotrip_ask_title">Verbunden mit %1$s</string>
+    <string name="autotrip_ask_text">Fahrt für %1$s aufzeichnen?</string>
+    <string name="autotrip_ask_hint">Erlauben Sie im Tab „Fahrten“ den Standortzugriff immer, um ohne Tippen zu starten.</string>
+    <string name="autotrip_ask_start">Fahrt starten</string>
+    <string name="autotrip_notif_started_by">Automatisch gestartet, als sich %1$s verbunden hat</string>
+    <string name="autotrip_notif_grace_title">Auto getrennt</string>
+    <string name="autotrip_notif_grace_text">Stoppt und speichert um %1$s, außer %2$s verbindet sich wieder</string>
+    <string name="autotrip_keep_recording">Weiter aufzeichnen</string>
+    <string name="autotrip_confirm_stop_title">Fahrt stoppen und speichern?</string>
+    <string name="autotrip_confirm_stop_body">Sie wird mit der bisher aufgezeichneten Strecke gespeichert.</string>
+    <string name="autotrip_confirm_stop_body_auto">Sie wurde automatisch gestartet, als sich %1$s verbunden hat. Sie wird mit der bisher aufgezeichneten Strecke gespeichert.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: simulate car Bluetooth events on the emulator (no real Bluetooth there).
+     #113 phase 3; usage in AutoTripDebugReceiver. DUMP: only adb shell can send it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name=".autotrip.AutoTripDebugReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.fearmikey.garage.debug.AUTOTRIP" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

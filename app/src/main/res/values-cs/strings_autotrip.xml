@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">Spouštět jízdy automaticky</string>
+    <string name="autotrip_off_summary">Zaznamenat jízdu pokaždé, když se tento telefon připojí k Bluetooth vašeho auta, a ukončit ji po odpojení.</string>
+    <string name="autotrip_car_device">Auto: %1$s</string>
+    <string name="autotrip_your_car">vaše auto</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="one">%d minutu</item>
+        <item quantity="few">%d minuty</item>
+        <item quantity="many">%d minuty</item>
+        <item quantity="other">%d minut</item>
+    </plurals>
+    <string name="autotrip_status_automatic">Spustí se, když se auto připojí, a skončí %1$s po odpojení, aby zastávka u pumpy jízdu nerozdělila.</string>
+    <string name="autotrip_status_asks">Když se auto připojí, oznámení se zeptá, zda jízdu spustit. Skončí %1$s po odpojení auta. Chcete-li ji spouštět bez klepnutí, povolte polohu vždy.</string>
+    <string name="autotrip_status_needs_bluetooth">Potřebuje oprávnění Zařízení v okolí, aby poznala, kdy se auto připojí. Nic nevyhledává ani nepřipojuje.</string>
+    <string name="autotrip_status_needs_location">Potřebuje přesnou polohu pro záznam jízd.</string>
+    <string name="autotrip_status_needs_notifications">Potřebuje oznámení, aby se mohla zeptat na spuštění jízdy, nebo přístup k poloze vždy, aby se spustila sama.</string>
+    <string name="autotrip_action_allow">Povolit</string>
+    <string name="autotrip_action_allow_all_the_time">Povolit vždy</string>
+    <string name="autotrip_action_change_device">Změnit zařízení</string>
+    <string name="autotrip_picker_title">Bluetooth vašeho auta</string>
+    <string name="autotrip_picker_empty">Žádná spárovaná zařízení. Spárujte auto v nastavení Bluetooth v Androidu a pak se sem vraťte.</string>
+    <string name="autotrip_picker_open_settings">Nastavení Bluetooth</string>
+    <string name="autotrip_picker_used_by">Používá %1$s (přesune se k tomuto vozidlu)</string>
+    <string name="autotrip_picker_car_audio">Autorádio</string>
+    <string name="autotrip_bg_title">Spouštět jízdy bez klepnutí?</string>
+    <string name="autotrip_bg_body">Aby se záznam spustil sám, když se telefon připojí k %1$s, potřebuje Vectura Garage přístup k poloze nastavený na „%2$s“. Android takto dovolí používat GPS jen aplikaci, která není na obrazovce.\n\nPoloha se používá jen během záznamu jízdy, oznámení o jízdě je přitom vždy zobrazené a nic neopouští váš telefon. Bez tohoto oprávnění vás při připojení auta oznámení požádá o klepnutí na Spustit.</string>
+    <string name="autotrip_bg_ask_each_time">Pokaždé se zeptat</string>
+    <string name="autotrip_channel_name">Automatické jízdy</string>
+    <string name="autotrip_channel_description">Zeptá se na spuštění jízdy, když se auto připojí</string>
+    <string name="autotrip_ask_title">Připojeno k %1$s</string>
+    <string name="autotrip_ask_text">Zaznamenat jízdu pro %1$s?</string>
+    <string name="autotrip_ask_hint">Povolte polohu vždy na kartě Jízdy, aby se jízdy spouštěly bez klepnutí.</string>
+    <string name="autotrip_ask_start">Spustit jízdu</string>
+    <string name="autotrip_notif_started_by">Spuštěno automaticky po připojení %1$s</string>
+    <string name="autotrip_notif_grace_title">Auto odpojeno</string>
+    <string name="autotrip_notif_grace_text">Zastaví se a uloží v %1$s, pokud se %2$s znovu nepřipojí</string>
+    <string name="autotrip_keep_recording">Pokračovat v záznamu</string>
+    <string name="autotrip_confirm_stop_title">Zastavit a uložit tuto jízdu?</string>
+    <string name="autotrip_confirm_stop_body">Uloží se se vzdáleností zaznamenanou dosud.</string>
+    <string name="autotrip_confirm_stop_body_auto">Spustila se automaticky po připojení %1$s. Uloží se se vzdáleností zaznamenanou dosud.</string>
+</resources>

@@ -316,7 +316,7 @@
       ]
     },
     "trip_logging": {
-      "description": "Manual and GPS service-assisted trip logging for mileage categorization (business vs. personal). TripTrackingService filters GPS drift (GPS-only, accuracy/anchor-distance/speed gating) and on Stop & Save inserts the TripRecord itself, exposing it via TripTrackingService.lastSavedTrip so TripLoggerScreen opens it in the edit dialog. Requires precise (fine) location: TripLoggerScreen shows a toast for approximate-only. A failed start (startForeground/location refused) goes through abortStart(), which saves nothing. The service is START_NOT_STICKY and ignores pause/resume/null intents when no trip is running.",
+      "description": "Manual and GPS service-assisted trip logging for mileage categorization (business vs. personal). TripTrackingService filters GPS drift (GPS-only, accuracy/anchor-distance/speed gating) and on Stop & Save inserts the TripRecord itself, exposing it via TripTrackingService.lastSavedTrip so TripLoggerScreen opens it in the edit dialog. Requires precise (fine) location: TripLoggerScreen shows a toast for approximate-only. A failed start (startForeground/location refused) goes through abortStart(), which saves nothing. The service is START_NOT_STICKY and ignores pause/resume/null intents when no trip is running. Automatic trips (#113 phase 3, opt-in per vehicle): the car's Bluetooth device is stored per vehicle uuid in AutoTripSettingsStore (own DataStore file auto_trip, excluded from sync/backup/device transfer). BluetoothConnectionReceiver (manifest, disabled until a device is chosen) gets ACL_CONNECTED/DISCONNECTED, whose Bluetooth-stack FGS temp allowlist permits the background start; AutoTripCoordinator runs the pure AutoTripMachine (which vehicle, 5-min disconnect grace with backdated end, switch cars, never touches hand-started trips) and persists its state. Without ACCESS_BACKGROUND_LOCATION it posts a Start trip? notification (AutoTripNotifications) instead. The trip notification's Stop opens TripStopConfirmActivity. Debug builds: AutoTripDebugReceiver (app/src/debug) simulates connect/disconnect over adb. Design: docs/DECISIONS.md D4-D6.",
       "entities": [
         "app/src/main/java/com/fearmikey/garage/data/local/entity/TripRecord.kt"
       ],
@@ -327,14 +327,33 @@
         "app/src/main/java/com/fearmikey/garage/data/repository/TripRepository.kt"
       ],
       "services": [
-        "app/src/main/java/com/fearmikey/garage/service/TripTrackingService.kt"
+        "app/src/main/java/com/fearmikey/garage/service/TripTrackingService.kt",
+        "app/src/main/java/com/fearmikey/garage/autotrip/AutoTripCoordinator.kt",
+        "app/src/main/java/com/fearmikey/garage/autotrip/BluetoothConnectionReceiver.kt",
+        "app/src/main/java/com/fearmikey/garage/autotrip/AutoTripNotifications.kt"
       ],
       "view_models": [
-        "app/src/main/java/com/fearmikey/garage/ui/trip/TripViewModel.kt"
+        "app/src/main/java/com/fearmikey/garage/ui/trip/TripViewModel.kt",
+        "app/src/main/java/com/fearmikey/garage/ui/trip/AutoTripViewModel.kt"
       ],
       "ui_components": [
         "app/src/main/java/com/fearmikey/garage/ui/trip/TripLoggerScreen.kt",
-        "app/src/main/java/com/fearmikey/garage/ui/trip/TripAddDialogs.kt"
+        "app/src/main/java/com/fearmikey/garage/ui/trip/TripAddDialogs.kt",
+        "app/src/main/java/com/fearmikey/garage/ui/trip/AutoTripCard.kt",
+        "app/src/main/java/com/fearmikey/garage/autotrip/TripStopConfirmActivity.kt"
+      ],
+      "core_logic": [
+        "app/src/main/java/com/fearmikey/garage/autotrip/AutoTripMachine.kt",
+        "app/src/main/java/com/fearmikey/garage/autotrip/AutoTripStatus.kt",
+        "app/src/main/java/com/fearmikey/garage/autotrip/AutoTripPermissions.kt",
+        "app/src/main/java/com/fearmikey/garage/autotrip/AutoTripSettingsStore.kt"
+      ],
+      "debug_tools": [
+        "app/src/debug/java/com/fearmikey/garage/autotrip/AutoTripDebugReceiver.kt"
+      ],
+      "tests": [
+        "app/src/test/java/com/fearmikey/garage/autotrip/AutoTripMachineTest.kt",
+        "app/src/androidTest/java/com/fearmikey/garage/autotrip/AutoTripSettingsStoreTest.kt"
       ]
     },
     "lubelogger_integration": {
@@ -543,6 +562,7 @@
     "data/repository": "Data repositories bridging DAOs, remote APIs, and UI ViewModels.",
     "data/schedule": "Maintenance schedule engine, rule evaluations, and default templates.",
     "di": "Hilt Dependency Injection modules (DatabaseModule, NetworkModule, RepositoryModule, CoroutineScopeModule providing the @ApplicationScope CoroutineScope).",
+    "autotrip": "Start trips automatically (#113 phase 3): pure AutoTripMachine (JVM-tested state machine), AutoTripCoordinator (runs it, persists state, drives TripTrackingService), BluetoothConnectionReceiver (ACL connect/disconnect), AutoTripSettingsStore (per-vehicle car device, device-local DataStore), AutoTripNotifications, TripStopConfirmActivity, AutoTripPermissions/PairedDevices.",
     "notification": "WorkManager workers and notification dispatchers for reminders and auto-backups. Reminder alerts (ReminderCheckWorker): only newly due items alert; a still-overdue item re-alerts once per the 'Remind me about overdue items' period (OverdueRemindFrequency, DataStore key overdue_remind_frequency) and only from the periodic check. Immediate checks (WorkScheduler.triggerImmediateReminderCheck sets KEY_IMMEDIATE) only refresh notifications still showing, silently (setOnlyAlertOnce). Decision logic: ReminderAlertPolicy (unit-tested); last alert time/status per reminder key: ReminderAlertStore (SharedPreferences reminder_alert_state), cleared when the item is no longer due.",
     "obd": "OBD-II Bluetooth & Wi-Fi communication, PID definitions, and response parsing.",
     "service": "Foreground services (TripTrackingService) and Quick Settings TileServices.",

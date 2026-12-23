@@ -1,5 +1,6 @@
 package com.fearmikey.garage.service
 
+import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -11,9 +12,15 @@ import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.os.IBinder
+import android.os.SystemClock
+import android.text.format.DateFormat
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.fearmikey.garage.R
+import com.fearmikey.garage.autotrip.AutoTripCoordinator
+import com.fearmikey.garage.autotrip.AutoTripEvent
+import com.fearmikey.garage.autotrip.AutoTripNotifications
+import com.fearmikey.garage.autotrip.TripStopConfirmActivity
 import com.fearmikey.garage.data.local.PreferencesManager
 import com.fearmikey.garage.data.local.entity.TripCategory
 import com.fearmikey.garage.data.local.entity.TripRecord
@@ -23,6 +30,8 @@ import com.fearmikey.garage.MainActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,6 +55,9 @@ class TripTrackingService : Service() {
     @Inject
     lateinit var tripRepository: TripRepository
 
+    @Inject
+    lateinit var autoTripCoordinator: AutoTripCoordinator
+
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private lateinit var locationManager: LocationManager
     private var isTracking = false
@@ -60,6 +72,17 @@ class TripTrackingService : Service() {
     
     private var startTimeMillis: Long = 0L
     private var vehicleId: Long? = null
+
+    /** Car device whose connection started this trip ("Start trips automatically"), else null. */
+    private var autoAddress: String? = null
+    private var autoDeviceName: String? = null
+
+    /**
+     * Set while the car is disconnected and the trip waits out its grace period: no distance is
+     * counted (the car is parked), and the trip stops at this time unless the car reconnects.
+     */
+    private var graceStopAt: Long? = null
+    private var graceJob: Job? = null
 
     // For simplicity, we expose a companion object state for the UI to observe instantly.
     // In a larger app, this might live in a Singleton Repository.
@@ -81,6 +104,22 @@ class TripTrackingService : Service() {
         const val ACTION_STOP = "ACTION_STOP"
         const val EXTRA_VEHICLE_ID = "EXTRA_VEHICLE_ID"
 
+        // "Start trips automatically" (#113 phase 3), sent by AutoTripCoordinator.
+        /** The car disconnected: wait until [EXTRA_STOP_AT], counting no distance. */
+        const val ACTION_AUTO_GRACE_BEGIN = "ACTION_AUTO_GRACE_BEGIN"
+        /** The car reconnected in time: carry on with the same trip. */
+        const val ACTION_AUTO_GRACE_END = "ACTION_AUTO_GRACE_END"
+        /** "Keep recording" on the notification: don't stop this trip automatically. */
+        const val ACTION_KEEP_RECORDING = "ACTION_KEEP_RECORDING"
+        /** Another car connected during the grace period: save this trip, record the next one. */
+        const val ACTION_SWITCH_VEHICLE = "ACTION_SWITCH_VEHICLE"
+        private const val ACTION_GRACE_CHECK = "ACTION_GRACE_CHECK"
+        const val EXTRA_AUTO_ADDRESS = "EXTRA_AUTO_ADDRESS"
+        const val EXTRA_AUTO_DEVICE_NAME = "EXTRA_AUTO_DEVICE_NAME"
+        const val EXTRA_STOP_AT = "EXTRA_STOP_AT"
+        /** With ACTION_STOP / ACTION_SWITCH_VEHICLE: the trip's end time (the car's disconnect). */
+        const val EXTRA_END_TIME = "EXTRA_END_TIME"
+
         private const val NOTIFICATION_ID = 1001
         private const val CHANNEL_ID = "trip_tracking_channel"
 
@@ -101,12 +140,19 @@ class TripTrackingService : Service() {
             val isPaused: Boolean,
             val startTime: Long,
             val vehicleId: Long?,
+            /** Name of the car device that started this trip automatically, else null. */
+            val autoDeviceName: String? = null,
+            /** While the car is disconnected: when the trip stops unless it reconnects. */
+            val autoStopAt: Long? = null,
         ) : TripState()
     }
 
     private val locationListener = object : LocationListener {
         override fun onLocationChanged(location: Location) {
             if (isPaused) return
+            // Parked with the car disconnected: keep the anchor, so if the car reconnects and
+            // drives on, the gap is counted from where it stopped.
+            if (graceStopAt != null) return
             if (!isUsableFix(location)) return
 
             val anchor = anchorLocation
@@ -156,20 +202,56 @@ class TripTrackingService : Service() {
         super.onCreate()
         locationManager = getSystemService(LOCATION_SERVICE) as LocationManager
         createNotificationChannel()
+        AutoTripNotifications.ensureChannel(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         Log.d("TripTrackingService", "onStartCommand action=${intent?.action}")
         when (intent?.action) {
             ACTION_START -> {
-                vehicleId = intent.getLongExtra(EXTRA_VEHICLE_ID, -1L).takeIf { it != -1L }
+                if (!isTracking) {
+                    vehicleId = intent.getLongExtra(EXTRA_VEHICLE_ID, -1L).takeIf { it != -1L }
+                    autoAddress = intent.getStringExtra(EXTRA_AUTO_ADDRESS)
+                    autoDeviceName = intent.getStringExtra(EXTRA_AUTO_DEVICE_NAME)
+                        ?.takeIf { it.isNotBlank() } ?: autoAddress
+                }
                 startTracking()
+            }
+            ACTION_AUTO_GRACE_BEGIN -> if (isTracking) {
+                beginGrace(intent.getLongExtra(EXTRA_STOP_AT, System.currentTimeMillis()))
+            } else {
+                stopIfIdle()
+            }
+            ACTION_AUTO_GRACE_END -> if (isTracking) endGrace() else stopIfIdle()
+            ACTION_GRACE_CHECK -> if (isTracking) {
+                autoTripCoordinator.post(AutoTripEvent.GraceTimer(System.currentTimeMillis()))
+            } else {
+                stopIfIdle()
+            }
+            ACTION_KEEP_RECORDING -> if (isTracking) {
+                endGrace()
+                autoTripCoordinator.post(AutoTripEvent.Detach)
+            } else {
+                stopIfIdle()
+            }
+            ACTION_SWITCH_VEHICLE -> {
+                val newVehicleId = intent.getLongExtra(EXTRA_VEHICLE_ID, -1L).takeIf { it != -1L }
+                if (isTracking && newVehicleId != null) {
+                    switchVehicle(
+                        newVehicleId,
+                        intent.getStringExtra(EXTRA_AUTO_ADDRESS),
+                        intent.getStringExtra(EXTRA_AUTO_DEVICE_NAME),
+                        intent.getLongExtra(EXTRA_END_TIME, System.currentTimeMillis()),
+                    )
+                } else {
+                    stopIfIdle()
+                }
             }
             // Pause/resume only make sense for a running trip (e.g. not for a stale notification
             // action delivered to a freshly created service), otherwise they'd fake an active trip.
             ACTION_PAUSE -> if (isTracking) pauseTracking() else stopIfIdle()
             ACTION_RESUME -> if (isTracking) resumeTracking() else stopIfIdle()
-            ACTION_STOP -> stopTracking()
+            ACTION_STOP -> stopTracking(intent.getLongExtra(EXTRA_END_TIME, 0L).takeIf { it > 0L })
             else -> stopIfIdle()
         }
         // Not sticky: a system restart would arrive with a null intent and no foreground
@@ -220,6 +302,7 @@ class TripTrackingService : Service() {
 
         isTracking = true
         publishState()
+        autoTripCoordinator.post(AutoTripEvent.TripStarted(vehicleId ?: -1L, autoAddress))
 
         serviceScope.launch {
             try {
@@ -251,6 +334,14 @@ class TripTrackingService : Service() {
      */
     private fun abortStart() {
         runCatching { locationManager.removeUpdates(locationListener) }
+        // An automatic start Android refused (no background location): ask with a notification.
+        val failedVehicle = vehicleId
+        val failedAddress = autoAddress
+        if (failedVehicle != null && failedAddress != null) {
+            autoTripCoordinator.post(AutoTripEvent.StartFailed(failedVehicle, failedAddress))
+        }
+        autoAddress = null
+        autoDeviceName = null
         isTracking = false
         _tripState.value = TripState.Stopped
         runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
@@ -276,13 +367,18 @@ class TripTrackingService : Service() {
         updateNotification()
     }
 
-    private fun stopTracking() {
+    private fun stopTracking(endTimeOverride: Long? = null) {
         locationManager.removeUpdates(locationListener)
+        cancelGrace()
         val wasTracking = isTracking
         isTracking = false
         _tripState.value = TripState.Stopped
+        autoAddress = null
+        autoDeviceName = null
+        if (wasTracking) autoTripCoordinator.post(AutoTripEvent.TripEnded)
 
-        val endTime = System.currentTimeMillis()
+        // An automatic stop ends the trip when the car disconnected, not when the grace ran out.
+        val endTime = endTimeOverride?.coerceAtLeast(startTimeMillis) ?: System.currentTimeMillis()
         val finalMeters = distanceMeters
         val startTime = startTimeMillis
         val tripVehicleId = vehicleId
@@ -300,6 +396,75 @@ class TripTrackingService : Service() {
             stopSelf()
         }
     }
+
+    /**
+     * Another car connected during the grace period: save the current trip (ending at the first
+     * car's disconnect) and keep recording for the new vehicle without leaving the foreground.
+     */
+    private fun switchVehicle(newVehicleId: Long, address: String?, deviceName: String?, endTime: Long) {
+        cancelGrace()
+        val finishedVehicle = vehicleId
+        val startTime = startTimeMillis
+        val meters = distanceMeters
+        val newStart = System.currentTimeMillis()
+        vehicleId = newVehicleId
+        autoAddress = address
+        autoDeviceName = deviceName?.takeIf { it.isNotBlank() } ?: address
+        distanceMeters = 0.0
+        anchorLocation = null
+        startTimeMillis = newStart
+        isPaused = false
+        publishState()
+        updateNotification()
+        serviceScope.launch {
+            withContext(NonCancellable) {
+                saveCompletedTrip(finishedVehicle, startTime, endTime.coerceAtLeast(startTime), meters)
+                preferencesManager.clearActiveTrip()
+                preferencesManager.setActiveTripStartTime(newStart)
+                preferencesManager.setActiveTripVehicleId(newVehicleId)
+            }
+        }
+        autoTripCoordinator.post(AutoTripEvent.TripStarted(newVehicleId, address))
+    }
+
+    private fun beginGrace(stopAt: Long) {
+        graceStopAt = stopAt
+        graceJob?.cancel()
+        graceJob = serviceScope.launch {
+            delay((stopAt - System.currentTimeMillis()).coerceAtLeast(0L))
+            autoTripCoordinator.handle(AutoTripEvent.GraceTimer(System.currentTimeMillis()))
+        }
+        // Backup wake-up in case the phone dozes through the coroutine's delay (inexact, no
+        // exact-alarm permission needed; the trip's end time is the disconnect either way).
+        val alarms = getSystemService(AlarmManager::class.java)
+        alarms?.setAndAllowWhileIdle(
+            AlarmManager.ELAPSED_REALTIME_WAKEUP,
+            SystemClock.elapsedRealtime() + (stopAt - System.currentTimeMillis()).coerceAtLeast(0L),
+            graceCheckIntent(),
+        )
+        publishState()
+        updateNotification()
+    }
+
+    private fun endGrace() {
+        cancelGrace()
+        publishState()
+        updateNotification()
+    }
+
+    private fun cancelGrace() {
+        graceStopAt = null
+        graceJob?.cancel()
+        graceJob = null
+        runCatching { getSystemService(AlarmManager::class.java)?.cancel(graceCheckIntent()) }
+    }
+
+    private fun graceCheckIntent(): PendingIntent = PendingIntent.getService(
+        this,
+        5,
+        Intent(this, TripTrackingService::class.java).setAction(ACTION_GRACE_CHECK),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
 
     private suspend fun saveCompletedTrip(
         tripVehicleId: Long?,
@@ -343,16 +508,33 @@ class TripTrackingService : Service() {
             isPaused = isPaused,
             startTime = startTimeMillis,
             vehicleId = vehicleId,
+            autoDeviceName = autoDeviceName,
+            autoStopAt = graceStopAt,
         )
     }
 
     private fun buildNotification(): Notification {
         val perUnit = if (unitSystem == UnitSystem.METRIC) METERS_PER_KM else METERS_PER_MILE
-        val title = getString(if (isPaused) R.string.trip_paused else R.string.trip_tracking)
+        val stopAt = graceStopAt
+        val deviceName = autoDeviceName
+        val title = when {
+            stopAt != null -> getString(R.string.autotrip_notif_grace_title)
+            isPaused -> getString(R.string.trip_paused)
+            else -> getString(R.string.trip_tracking)
+        }
         val content = getString(
             R.string.trip_notification_distance,
             String.format(Locale.getDefault(), "%.2f %s", distanceMeters / perUnit, unitSystem.distanceUnit),
         )
+        val autoLine = when {
+            stopAt != null -> getString(
+                R.string.autotrip_notif_grace_text,
+                DateFormat.getTimeFormat(this).format(java.util.Date(stopAt)),
+                deviceName.orEmpty(),
+            )
+            deviceName != null -> getString(R.string.autotrip_notif_started_by, deviceName)
+            else -> null
+        }
 
         val mainIntent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP
@@ -371,20 +553,30 @@ class TripTrackingService : Service() {
             NotificationCompat.Action(0, getString(R.string.trip_pause), pendingPause)
         }
 
-        val stopIntent = Intent(this, TripTrackingService::class.java).apply { action = ACTION_STOP }
-        val pendingStop = PendingIntent.getService(this, 3, stopIntent, PendingIntent.FLAG_IMMUTABLE)
+        // Owner's rule: stopping from outside the main screen asks first (TripStopConfirmActivity).
+        val confirmIntent = Intent(this, TripStopConfirmActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        val pendingStop = PendingIntent.getActivity(this, 3, confirmIntent, PendingIntent.FLAG_IMMUTABLE)
         val stopAction = NotificationCompat.Action(0, getString(R.string.trip_stop_save), pendingStop)
 
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        val builder = NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(title)
-            .setContentText(content)
+            .setContentText(autoLine ?: content)
             .setSmallIcon(R.drawable.ic_shortcut_odometer) // Using an existing drawable
             .setContentIntent(pendingMainIntent)
-            .addAction(pauseResumeAction)
-            .addAction(stopAction)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .build()
+        if (autoLine != null) {
+            builder.setStyle(NotificationCompat.BigTextStyle().bigText(autoLine + "\n" + content))
+        }
+        if (stopAt != null) {
+            val keepIntent = Intent(this, TripTrackingService::class.java).apply { action = ACTION_KEEP_RECORDING }
+            val pendingKeep = PendingIntent.getService(this, 4, keepIntent, PendingIntent.FLAG_IMMUTABLE)
+            builder.addAction(0, getString(R.string.autotrip_keep_recording), pendingKeep)
+        } else {
+            builder.addAction(pauseResumeAction)
+        }
+        return builder.addAction(stopAction).build()
     }
 
     private fun updateNotification() {
@@ -408,6 +600,7 @@ class TripTrackingService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
+        cancelGrace()
         locationManager.removeUpdates(locationListener)
         serviceScope.cancel()
     }
