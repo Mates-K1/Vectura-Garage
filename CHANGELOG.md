@@ -8,10 +8,15 @@
 
 ### Changed
 
+* **Personal Trips Show No Deduction:** Only Business, Medical and Charity trips show a "Deduction" amount; Personal, Commute and Other trips don't (and the trip dialog hides the rate for them). New trips start in the category of your previous trip instead of always Business.
+* **Date and Time on Logged Trips:** Log Trip has a date and an optional time, so a forgotten shift can be backdated. When several trips share a day, the list shows each one's time.
 * **Confirm Before Stopping a Trip from the Notification:** Stop & Save on the trip notification now asks "Stop and save this trip?" first, so a stray tap in the notification shade doesn't end a trip. Stop on the Trips tab still stops right away (#113).
 
 ### Fixed
 
+* **GPS Trip Lost When Android Closed the App:** If Android stops Vectura Garage while a trip is recording (low memory, force stop), the distance is no longer lost: the recording carries on when Android allows it, otherwise the trip is saved up to that point and a "Trip interrupted - saved X mi" message says so. A leftover trip is also no longer added to the next one you start.
+* **Undo for Deleted Trips:** Deleting a trip shows an Undo snackbar instead of deleting it on the spot.
+* **Keep or Discard After Stop & Save:** The Edit Trip dialog that opens after Stop & Save says Keep instead of Cancel (the trip is already saved) and has a Discard trip button that asks first.
 * **Trip Distances After Switching Units:** Trips are now stored the same way as odometer readings and converted when you switch between miles and kilometers, so a 46 mi trip shows as 74.03 km in metric instead of "46.0 km", and switching back shows 46.0 mi again. The reimbursement amount stays the same in both units, and GPS distance on fill-ups uses the converted distance. Trips logged before this update are read once in the unit you have set when you update (the same number you saw before), and phones syncing through Vectura Garage Server get the same converted trips.
 * **Blank Mileage on Service Records:** Leaving Mileage blank on a maintenance record now means "unknown" instead of 0 mi. The record still counts for date-based reminders, but it no longer shows "last done at 0 mi", sets off a false Overdue alert, or prints "0 mi" in the PDF report. Records saved this way before are read the same way, so their false alerts go away. The field says what blank does.
 * **Decimals in Trip Distance:** "Distance since last reading" on a fill-up takes decimals in your language (395.2 or 395,2). Before, the decimal point was dropped while typing and 395.2 became 3,952.

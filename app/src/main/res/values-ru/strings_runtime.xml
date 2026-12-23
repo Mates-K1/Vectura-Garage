@@ -16,6 +16,8 @@
     <string name="trip_channel_name">Запись поездок</string>
     <string name="trip_channel_description">Показывает текущее расстояние активных поездок</string>
     <string name="trip_notification_distance">Расстояние: %1$s</string>
+    <string name="trip_interrupted_saved">Поездка прервана – сохранено %1$s</string>
+    <string name="trip_interrupted_notif_text">Android остановил Vectura Garage во время записи. Пройденное расстояние сохранено как поездка.</string>
 
     <!-- Seller report screen -->
     <plurals name="export_records_logged">
