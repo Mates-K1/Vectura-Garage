@@ -64,4 +64,16 @@
     <string name="fuel_missed_chip">漏记加油之后</string>
     <string name="fuel_likely_missed">数值异常偏高。是否在此之前漏记了一次加油？</string>
     <string name="fuel_mark_missed">标记为漏记</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">加油记录的 GPS 里程</string>
+    <string name="prefs_fuel_gps_summary">累加“行程”标签页中两次加油之间的行程，与里程表对比，并显示基于 GPS 的油耗。</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · 里程表 %2$s（%3$s）</string>
+    <string name="fuel_gps_distance_only">距上次加油 GPS %1$s</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="other">%d 次行程</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">包含跨越一次加油的部分行程</string>
+    <string name="fuel_gps_large_difference">差异较大：所有行程都记录了吗？</string>
+    <string name="fuel_gps_economy">GPS：%1$s</string>
 </resources>

@@ -9,15 +9,19 @@ import com.fearmikey.garage.data.fuel.ChargingCalculator
 import com.fearmikey.garage.data.fuel.ChargingEfficiencyEntry
 import com.fearmikey.garage.data.fuel.FuelEconomyCalculator
 import com.fearmikey.garage.data.fuel.FuelEconomyEntry
+import com.fearmikey.garage.data.fuel.GpsDistanceCalculator
+import com.fearmikey.garage.data.fuel.GpsFuelSummary
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelRecord
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
+import com.fearmikey.garage.data.local.entity.TripRecord
 import com.fearmikey.garage.data.local.entity.Vehicle
 import com.fearmikey.garage.data.local.entity.VehicleSpecs
 import com.fearmikey.garage.data.repository.ChargingRepository
 import com.fearmikey.garage.data.repository.FuelRepository
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
+import com.fearmikey.garage.data.repository.TripRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.notification.WorkScheduler
 import com.fearmikey.garage.ui.navigation.Destinations
@@ -31,6 +35,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.ZoneId
 import javax.inject.Inject
 
 data class FuelUiState(
@@ -64,6 +69,10 @@ data class FuelUiState(
     val initialMileage: Double? = null,
     /** Last distance entry mode chosen in the fill-up sheet (true = trip distance). */
     val fuelTripDistanceMode: Boolean = false,
+    /** Issue #113: trip (GPS) distance between fill-ups is turned on in Settings (off by default). */
+    val gpsDistanceEnabled: Boolean = false,
+    /** Trip distance per fill-up interval and GPS consumption per segment; empty while [gpsDistanceEnabled] is off. */
+    val gps: GpsFuelSummary = GpsFuelSummary(),
     /** False only for the placeholder state shown before the database has emitted. */
     val isLoaded: Boolean = false,
 )
@@ -75,6 +84,7 @@ class FuelViewModel @Inject constructor(
     private val chargingRepository: ChargingRepository,
     vehicleRepository: VehicleRepository,
     maintenanceRepository: MaintenanceRepository,
+    tripRepository: TripRepository,
     private val preferencesRepository: PreferencesRepository,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
@@ -90,6 +100,8 @@ class FuelViewModel @Inject constructor(
         preferencesRepository.appCurrency,
         maintenanceRepository.getRecordsForVehicle(vehicleId),
         preferencesRepository.fuelTripDistanceMode,
+        tripRepository.getTripsForVehicle(vehicleId),
+        preferencesRepository.fuelGpsDistance,
     ) { array ->
         @Suppress("UNCHECKED_CAST")
         val fuelRecords = array[0] as List<FuelRecord>
@@ -102,6 +114,9 @@ class FuelViewModel @Inject constructor(
         @Suppress("UNCHECKED_CAST")
         val maintenanceRecords = array[6] as List<MaintenanceRecord>
         val fuelTripDistanceMode = array[7] as Boolean
+        @Suppress("UNCHECKED_CAST")
+        val trips = array[8] as List<TripRecord>
+        val gpsDistanceEnabled = array[9] as Boolean
 
         val isEvOrPhev = (specs?.isEvOrPhev() == true) || isVehicleEvByDetails(vehicle, specs)
         val isPureEv = vehicle?.isPureEv(specs) == true
@@ -133,6 +148,16 @@ class FuelViewModel @Inject constructor(
             odometerReadings = OdometerReading.fromRecords(maintenanceRecords, fuelRecords, chargingRecords),
             initialMileage = vehicle?.initialMileage,
             fuelTripDistanceMode = fuelTripDistanceMode,
+            gpsDistanceEnabled = gpsDistanceEnabled,
+            gps = if (gpsDistanceEnabled) {
+                GpsDistanceCalculator.summarize(
+                    fuelRecords,
+                    GpsDistanceCalculator.tripSpans(trips, unitSystem),
+                    ZoneId.systemDefault(),
+                )
+            } else {
+                GpsFuelSummary()
+            },
             isLoaded = true,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FuelUiState())

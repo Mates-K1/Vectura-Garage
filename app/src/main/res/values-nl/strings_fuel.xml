@@ -62,4 +62,17 @@
     <string name="fuel_missed_chip">Na een vergeten tankbeurt</string>
     <string name="fuel_likely_missed">Ongewoon hoog. Ben je een tankbeurt hiervoor vergeten in te voeren?</string>
     <string name="fuel_mark_missed">Markeren</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">GPS-afstand bij tankbeurten</string>
+    <string name="prefs_fuel_gps_summary">Telt de ritten op het tabblad Ritten tussen tankbeurten op, vergelijkt ze met de kilometerstand en toont een verbruik op basis van GPS.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · kilometerstand %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s sinds de laatste tankbeurt</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d rit</item>
+        <item quantity="other">%d ritten</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">bevat een deel van een rit over een tankbeurt heen</string>
+    <string name="fuel_gps_large_difference">groot verschil: zijn alle ritten vastgelegd?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
 </resources>

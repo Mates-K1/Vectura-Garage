@@ -51,6 +51,9 @@ interface PreferencesRepository {
     /** Fill-up sheet distance entry: true = trip distance, false = odometer reading (default). */
     val fuelTripDistanceMode: Flow<Boolean>
         get() = flowOf(false)
+    /** Issue #113: show trip (GPS) distance and consumption between fill-ups. Off by default. */
+    val fuelGpsDistance: Flow<Boolean>
+        get() = flowOf(false)
     val mileageReimbursementRate: Flow<Double>
         get() = flowOf(PreferencesManager.DEFAULT_MILEAGE_REIMBURSEMENT_RATE)
     val defaultHiddenTabs: Flow<String>
@@ -112,6 +115,7 @@ interface PreferencesRepository {
     suspend fun setShowFuelTrendGraph(enabled: Boolean) {}
     suspend fun setShowFleetOverview(enabled: Boolean) {}
     suspend fun setFuelTripDistanceMode(enabled: Boolean) {}
+    suspend fun setFuelGpsDistance(enabled: Boolean) {}
     suspend fun setMileageReimbursementRate(rate: Double) {}
     suspend fun setDefaultHiddenTabs(raw: String) {}
     suspend fun setDocumentExpirationRemindersEnabled(enabled: Boolean) {}
@@ -163,6 +167,7 @@ class PreferencesRepositoryImpl(private val preferencesManager: PreferencesManag
     override val showFuelTrendGraph: Flow<Boolean> = preferencesManager.showFuelTrendGraph
     override val showFleetOverview: Flow<Boolean> = preferencesManager.showFleetOverview
     override val fuelTripDistanceMode: Flow<Boolean> = preferencesManager.fuelTripDistanceMode
+    override val fuelGpsDistance: Flow<Boolean> = preferencesManager.fuelGpsDistance
     override val mileageReimbursementRate: Flow<Double> = preferencesManager.mileageReimbursementRate
     override val defaultHiddenTabs: Flow<String> = preferencesManager.defaultHiddenTabs
     override val activeTripDistance: Flow<Double> = preferencesManager.activeTripDistance
@@ -268,6 +273,10 @@ class PreferencesRepositoryImpl(private val preferencesManager: PreferencesManag
 
     override suspend fun setFuelTripDistanceMode(enabled: Boolean) {
         preferencesManager.setFuelTripDistanceMode(enabled)
+    }
+
+    override suspend fun setFuelGpsDistance(enabled: Boolean) {
+        preferencesManager.setFuelGpsDistance(enabled)
     }
 
     override suspend fun setShowFleetOverview(enabled: Boolean) {

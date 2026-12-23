@@ -62,6 +62,8 @@ class PreferencesManager(private val context: Context) {
         val SHOW_FLEET_OVERVIEW_KEY = booleanPreferencesKey("show_fleet_overview")
         /** True when the fill-up sheet was last used in "Trip distance" mode instead of "Odometer". */
         val FUEL_TRIP_DISTANCE_MODE_KEY = booleanPreferencesKey("fuel_trip_distance_mode")
+        /** Issue #113: compare recorded trip distance with the odometer between fill-ups (opt-in). */
+        val FUEL_GPS_DISTANCE_KEY = booleanPreferencesKey("fuel_gps_distance")
 
         // Active Trip State
         val ACTIVE_TRIP_DISTANCE_KEY = doublePreferencesKey("active_trip_distance")
@@ -316,6 +318,11 @@ class PreferencesManager(private val context: Context) {
             preferences[FUEL_TRIP_DISTANCE_MODE_KEY] ?: false
         }
 
+    val fuelGpsDistance: Flow<Boolean> = context.dataStore.data
+        .map { preferences ->
+            preferences[FUEL_GPS_DISTANCE_KEY] ?: false
+        }
+
     val showFleetOverview: Flow<Boolean> = context.dataStore.data
         .map { preferences ->
             preferences[SHOW_FLEET_OVERVIEW_KEY] ?: false
@@ -518,6 +525,12 @@ class PreferencesManager(private val context: Context) {
     suspend fun setFuelTripDistanceMode(enabled: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[FUEL_TRIP_DISTANCE_MODE_KEY] = enabled
+        }
+    }
+
+    suspend fun setFuelGpsDistance(enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[FUEL_GPS_DISTANCE_KEY] = enabled
         }
     }
 

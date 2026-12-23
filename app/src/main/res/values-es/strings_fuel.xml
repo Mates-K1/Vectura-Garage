@@ -62,4 +62,18 @@
     <string name="fuel_missed_chip">Tras un repostaje sin registrar</string>
     <string name="fuel_likely_missed">Inusualmente alto. ¿Olvidaste registrar un repostaje antes de este?</string>
     <string name="fuel_mark_missed">Marcar</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">Distancia GPS en repostajes</string>
+    <string name="prefs_fuel_gps_summary">Suma los viajes de la pestaña Viajes entre repostajes, los compara con el cuentakilómetros y muestra un consumo basado en GPS.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · cuentakilómetros %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s desde el último repostaje</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d viaje</item>
+        <item quantity="many">%d viajes</item>
+        <item quantity="other">%d viajes</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">incluye parte de un viaje que cruza un repostaje</string>
+    <string name="fuel_gps_large_difference">diferencia grande: ¿se registraron todos los viajes?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
 </resources>
