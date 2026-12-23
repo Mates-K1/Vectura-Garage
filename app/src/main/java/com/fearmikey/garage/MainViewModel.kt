@@ -3,9 +3,8 @@ package com.fearmikey.garage
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fearmikey.garage.data.local.entity.MaintenanceCategory
-import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.Vehicle
+import com.fearmikey.garage.data.remote.lubelogger.odometerCheckInRecord
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
@@ -232,14 +231,11 @@ class MainViewModel @Inject constructor(
     ) {
         viewModelScope.launch {
             maintenanceRepository.saveRecord(
-                MaintenanceRecord(
+                odometerCheckInRecord(
                     vehicleId = vehicleId,
                     date = date,
                     mileage = canonicalMileage,
-                    description = notes.ifBlank { "Odometer check-in" },
-                    cost = 0.0,
-                    category = MaintenanceCategory.INSPECTION,
-                    taskName = "Odometer Check-in",
+                    notes = notes,
                 )
             )
             WidgetRefresher.refresh(context)
