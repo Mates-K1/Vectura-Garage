@@ -25,6 +25,7 @@ import com.fearmikey.garage.data.local.PreferencesManager
 import com.fearmikey.garage.data.local.entity.TripCategory
 import com.fearmikey.garage.data.local.entity.TripRecord
 import com.fearmikey.garage.data.repository.TripRepository
+import com.fearmikey.garage.data.trip.TripUnits
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.MainActivity
 import dagger.hilt.android.AndroidEntryPoint
@@ -44,7 +45,6 @@ import kotlinx.coroutines.NonCancellable
 import java.util.Locale
 import javax.inject.Inject
 import kotlin.math.max
-import kotlin.math.roundToLong
 
 @AndroidEntryPoint
 class TripTrackingService : Service() {
@@ -478,22 +478,28 @@ class TripTrackingService : Service() {
             return
         }
         try {
+            // Stored in canonical miles with the rate per mile, whatever the units (DECISIONS.md D7);
+            // the Settings rate is per displayed unit, so it is converted here.
             val units = preferencesManager.unitSystem.first()
-            val perUnit = if (units == UnitSystem.METRIC) METERS_PER_KM else METERS_PER_MILE
-            val distance = (meters / perUnit * 100).roundToLong() / 100.0
-            val trip = TripRecord(
-                vehicleId = vid,
-                startDate = if (startTime > 0) startTime else endTime,
-                endDate = endTime,
-                startOdometer = 0.0,
-                endOdometer = 0.0,
-                calculatedDistance = distance,
-                category = TripCategory.BUSINESS,
-                reimbursementRate = preferencesManager.mileageReimbursementRate.first(),
-                tollExpense = 0.0,
-                parkingExpense = 0.0,
-                notes = "",
-                isReimbursed = false,
+            val miles = meters / METERS_PER_MILE
+            val ratePerMile = TripUnits.ratePerMileFromDisplay(preferencesManager.mileageReimbursementRate.first(), units)
+            val trip = TripUnits.withCanonical(
+                TripRecord(
+                    vehicleId = vid,
+                    startDate = if (startTime > 0) startTime else endTime,
+                    endDate = endTime,
+                    startOdometer = 0.0,
+                    endOdometer = 0.0,
+                    calculatedDistance = 0.0,
+                    category = TripCategory.BUSINESS,
+                    reimbursementRate = 0.0,
+                    tollExpense = 0.0,
+                    parkingExpense = 0.0,
+                    notes = "",
+                    isReimbursed = false,
+                ),
+                miles = miles,
+                ratePerMile = ratePerMile,
             )
             val id = tripRepository.insertTrip(trip)
             _lastSavedTrip.value = trip.copy(id = id)

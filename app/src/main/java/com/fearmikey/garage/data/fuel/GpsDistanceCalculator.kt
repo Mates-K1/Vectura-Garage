@@ -2,7 +2,7 @@ package com.fearmikey.garage.data.fuel
 
 import com.fearmikey.garage.data.local.entity.FuelRecord
 import com.fearmikey.garage.data.local.entity.TripRecord
-import com.fearmikey.garage.ui.util.UnitConverter
+import com.fearmikey.garage.data.trip.TripUnits
 import com.fearmikey.garage.ui.util.UnitSystem
 import java.time.Instant
 import java.time.ZoneId
@@ -123,13 +123,12 @@ object GpsDistanceCalculator {
     }
 
     /**
-     * [TripSpan]s for trip records. TripRecord.calculatedDistance is stored in the distance unit
-     * that was active when the trip was saved (TripTrackingService and the Trip Logger dialog both
-     * save the displayed number, and the Trip Logger shows it unconverted), so it is read in the
-     * current [unitSystem], the same way the Trip Logger lists it.
+     * [TripSpan]s for trip records. TripRecord.calculatedDistance is stored in canonical miles
+     * ([TripUnits], DECISIONS.md D7), so switching units never changes the GPS figures; [unitSystem]
+     * only reads an older row that hasn't been converted yet, the same way the Trip Logger lists it.
      */
     fun tripSpans(trips: List<TripRecord>, unitSystem: UnitSystem): List<TripSpan> =
-        trips.map { TripSpan(it.startDate, it.endDate, UnitConverter.canonicalMilesFromInput(it.calculatedDistance, unitSystem)) }
+        trips.map { TripSpan(it.startDate, it.endDate, TripUnits.miles(it, unitSystem)) }
 
     /** Trip distance in the window ([fromExclusive], [toInclusive]]; see the class doc for the rules. */
     fun tripMilesIn(trips: List<TripSpan>, fromExclusive: Long, toInclusive: Long): TripWindowDistance {
