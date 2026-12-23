@@ -14,6 +14,7 @@
     <string name="sugg_due_at">na řadě při %1$s</string>
     <string name="sugg_due_by">na řadě do %1$s</string>
     <string name="sugg_ignore">Ignorovat</string>
+    <string name="sugg_ignored_snackbar">„%1$s“ se ignoruje. Obnovit ho můžete v Ignorovaných úkonech.</string>
     <string name="sugg_log_now">Zaznamenat</string>
     <string name="sugg_ignored_for_vehicle">Ignorováno u tohoto vozidla</string>
     <string name="sugg_restore">Obnovit</string>

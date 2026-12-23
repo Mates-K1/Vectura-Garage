@@ -9,6 +9,7 @@
     <string name="common_copied_to_clipboard">Skopiowano do schowka: %1$s</string>
 
     <string name="doc_edit_title">Edytuj dokumenty</string>
+    <string name="doc_add_title">Dodaj dokumenty</string>
     <string name="doc_tab_registration">Rejestracja</string>
     <string name="doc_tab_insurance">Ubezpieczenie</string>
     <string name="doc_tab_inspection">Przegląd</string>

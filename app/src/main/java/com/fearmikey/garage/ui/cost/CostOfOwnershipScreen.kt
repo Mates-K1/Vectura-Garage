@@ -1,14 +1,18 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.fearmikey.garage.ui.cost
 
 import com.fearmikey.garage.ui.util.formatMoney
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -23,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import com.fearmikey.garage.ui.components.ChipLabel
 import com.fearmikey.garage.ui.components.verticalScrollbar
 import com.fearmikey.garage.ui.vehicle.EvWording
 import androidx.compose.foundation.shape.CircleShape
@@ -75,7 +80,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.res.pluralStringResource
@@ -122,7 +129,11 @@ private fun CostOfOwnershipContent(
                 onFilterSelected = onTimeFilterSelected,
             )
             EmptyState(
-                message = stringResource(R.string.cost_empty_message),
+                message = if (uiState.hasRecordsOutsidePeriod) {
+                    stringResource(R.string.cost_empty_period, timeFilterLabel(uiState.selectedTimeFilter))
+                } else {
+                    stringResource(R.string.cost_empty_message)
+                },
                 icon = Icons.Outlined.Calculate,
             )
         }
@@ -185,69 +196,72 @@ private fun TotalCostCard(
                 .fillMaxWidth()
                 .padding(20.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top,
+            // Title and amount get the full card width (at large font sizes the amount was split
+            // as "$4 / 27." next to the checkboxes); the checkboxes wrap underneath.
+            Text(
+                text = stringResource(R.string.cost_total_title),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            BasicText(
+                text = formatMoney(uiState.totalCost, uiState.currencySymbol),
+                style = MaterialTheme.typography.headlineLarge.copy(
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                ),
+                maxLines = 1,
+                softWrap = false,
+                // One line, never split mid-number: shrinks only when the amount can't fit.
+                autoSize = TextAutoSize.StepBased(
+                    minFontSize = 14.sp,
+                    maxFontSize = MaterialTheme.typography.headlineLarge.fontSize,
+                ),
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Text(
-                        text = stringResource(R.string.cost_total_title),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = formatMoney(uiState.totalCost, uiState.currencySymbol),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-
-                Column(
-                    horizontalAlignment = Alignment.Start,
-                ) {
-                    // Only offered once a purchase price has been entered in Documents.
-                    if (uiState.purchasePrice != null) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .clickable { onIncludePurchaseToggled(!uiState.includePurchaseInCost) }
-                                .padding(horizontal = 4.dp, vertical = 2.dp),
-                        ) {
-                            Checkbox(
-                                checked = uiState.includePurchaseInCost,
-                                onCheckedChange = null,
-                            )
-                            Text(
-                                text = stringResource(R.string.cost_include_purchase),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-
+                // Only offered once a purchase price has been entered in Documents.
+                if (uiState.purchasePrice != null) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
-                            .clickable { onIncludeModsToggled(!uiState.includeModsInCost) }
-                            .padding(horizontal = 4.dp, vertical = 2.dp),
+                            .clickable { onIncludePurchaseToggled(!uiState.includePurchaseInCost) }
+                            .padding(end = 4.dp, top = 2.dp, bottom = 2.dp),
                     ) {
                         Checkbox(
-                            checked = uiState.includeModsInCost,
+                            checked = uiState.includePurchaseInCost,
                             onCheckedChange = null,
                         )
+                        Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = stringResource(R.string.cost_include_mods),
+                            text = stringResource(R.string.cost_include_purchase),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { onIncludeModsToggled(!uiState.includeModsInCost) }
+                        .padding(end = 4.dp, top = 2.dp, bottom = 2.dp),
+                ) {
+                    Checkbox(
+                        checked = uiState.includeModsInCost,
+                        onCheckedChange = null,
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = stringResource(R.string.cost_include_mods),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
 
@@ -264,50 +278,58 @@ private fun TotalCostCard(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
             Spacer(modifier = Modifier.height(16.dp))
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
+            val chargingWording = EvWording.usesChargingWording(
+                isPureEv = isPureEv,
+                fuelFillUps = uiState.fuelRecordCount - uiState.chargingRecordCount,
+                chargingSessions = uiState.chargingRecordCount,
+            )
+            val maintenanceStat = @Composable { modifier: Modifier ->
                 CostSubStat(
                     title = stringResource(if (uiState.includeModsInCost) R.string.cost_maintenance else R.string.cost_maintenance_repairs),
                     amount = uiState.maintenanceCost,
                     countText = pluralStringResource(R.plurals.cost_records, uiState.maintenanceRecordCount, uiState.maintenanceRecordCount),
                     icon = Icons.Default.Handyman,
                     currencySymbol = uiState.currencySymbol,
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
+                    modifier = modifier,
                 )
-
-                val chargingWording = EvWording.usesChargingWording(
-                    isPureEv = isPureEv,
-                    fuelFillUps = uiState.fuelRecordCount - uiState.chargingRecordCount,
-                    chargingSessions = uiState.chargingRecordCount,
-                )
+            }
+            val energyStat = @Composable { modifier: Modifier ->
                 CostSubStat(
                     title = stringResource(EvWording.energySpentTitleRes(chargingWording)),
                     amount = uiState.fuelCost,
                     countText = pluralStringResource(EvWording.energyCountRes(chargingWording), uiState.fuelRecordCount, uiState.fuelRecordCount),
                     icon = Icons.Default.LocalGasStation,
                     currencySymbol = uiState.currencySymbol,
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
+                    modifier = modifier,
                 )
-
-                if (uiState.includeModsInCost) {
-                    CostSubStat(
-                        title = stringResource(R.string.tab_mods),
-                        amount = uiState.modCost,
-                        countText = pluralStringResource(R.plurals.mods_count, uiState.modRecordCount, uiState.modRecordCount),
-                        icon = Icons.Default.Build,
-                        currencySymbol = uiState.currencySymbol,
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
-                    )
+            }
+            val modsStat = @Composable { modifier: Modifier ->
+                CostSubStat(
+                    title = stringResource(R.string.tab_mods),
+                    amount = uiState.modCost,
+                    countText = pluralStringResource(R.plurals.mods_count, uiState.modRecordCount, uiState.modRecordCount),
+                    icon = Icons.Default.Build,
+                    currencySymbol = uiState.currencySymbol,
+                    modifier = modifier,
+                )
+            }
+            // Large font sizes: one stat per row, so "Maintenance & Repairs" isn't broken mid-word.
+            if (LocalDensity.current.fontScale >= LARGE_FONT_SCALE) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    maintenanceStat(Modifier.fillMaxWidth())
+                    energyStat(Modifier.fillMaxWidth())
+                    if (uiState.includeModsInCost) modsStat(Modifier.fillMaxWidth())
+                }
+            } else {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Max),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    maintenanceStat(Modifier.weight(1f).fillMaxHeight())
+                    energyStat(Modifier.weight(1f).fillMaxHeight())
+                    if (uiState.includeModsInCost) modsStat(Modifier.weight(1f).fillMaxHeight())
                 }
             }
 
@@ -325,6 +347,9 @@ private fun TotalCostCard(
         }
     }
 }
+
+/** Font scale from which the cost stats stack instead of sitting side by side. */
+private const val LARGE_FONT_SCALE = 1.5f
 
 @Composable
 private fun CostSubStat(
@@ -392,29 +417,33 @@ private fun CostSubStat(
 }
 
 @Composable
+private fun timeFilterLabel(filter: TimeFilter): String = when (filter) {
+    TimeFilter.ALL_TIME -> stringResource(R.string.time_filter_all_time)
+    TimeFilter.THIS_YEAR -> stringResource(R.string.time_filter_this_year)
+    TimeFilter.LAST_YEAR -> stringResource(R.string.time_filter_last_year)
+    TimeFilter.PAST_12_MONTHS -> stringResource(R.string.time_filter_12_months)
+    TimeFilter.PAST_6_MONTHS -> stringResource(R.string.time_filter_6_months)
+}
+
+@Composable
 private fun TimeFilterRow(
     selectedFilter: TimeFilter,
     onFilterSelected: (TimeFilter) -> Unit,
 ) {
-    Row(
+    // FlowRow: every period stays reachable at large font sizes (the scrolling row cut "Last Year" off
+    // with no hint that more chips followed).
+    FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
             .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         TimeFilter.entries.forEach { filter ->
-            val filterName = when (filter) {
-                TimeFilter.ALL_TIME -> stringResource(R.string.time_filter_all_time)
-                TimeFilter.THIS_YEAR -> stringResource(R.string.time_filter_this_year)
-                TimeFilter.LAST_YEAR -> stringResource(R.string.time_filter_last_year)
-                TimeFilter.PAST_12_MONTHS -> stringResource(R.string.time_filter_12_months)
-                TimeFilter.PAST_6_MONTHS -> stringResource(R.string.time_filter_6_months)
-            }
+            val filterName = timeFilterLabel(filter)
             FilterChip(
                 selected = selectedFilter == filter,
                 onClick = { onFilterSelected(filter) },
-                label = { Text(filterName) },
+                label = { ChipLabel(filterName) },
             )
         }
     }

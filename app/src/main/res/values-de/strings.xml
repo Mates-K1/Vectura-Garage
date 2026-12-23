@@ -351,6 +351,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">Noch keine Kosten erfasst.\nFügen Sie Wartungen oder Tankvorgänge hinzu, um die Gesamtkosten zu verfolgen.</string>
+    <string name="cost_empty_period">Keine Kosten im Zeitraum „%1$s“.\nWählen Sie „Gesamt“, um alle Einträge zu sehen.</string>
     <string name="cost_category_breakdown">Kosten nach Kategorie</string>
     <string name="cost_total_title">Gesamtkosten (Cost of Ownership)</string>
     <string name="cost_include_mods">Umbauten einbeziehen</string>
@@ -368,7 +369,8 @@
     <string name="fuel_est_range_100" formatted="false">Aktuell geschätzte 100% Reichweite</string>
     <string name="fuel_initial_range_100" formatted="false">Ursprünglich geschätzte 100% Reichweite</string>
     <string name="fuel_delete_charging_title">Ladevorgang löschen?</string>
-    <string name="fuel_delete_charging_msg">Möchten Sie diesen Ladeeintrag wirklich löschen?</string>
+    <string name="fuel_delete_charging_named">Ladevorgang vom %1$s (%2$s) löschen?</string>
+    <string name="fuel_charging_deleted_snackbar">Ladevorgang vom %1$s gelöscht</string>
     <string name="fuel_log_charging">Ladevorgang erfassen</string>
     <string name="fuel_edit_charging">Ladevorgang bearbeiten</string>
     <string name="fuel_kwh_added">Geladene kWh</string>
@@ -385,7 +387,8 @@
     <string name="fuel_auto_calculate">Automatisch berechnen</string>
     <string name="fuel_save_charging">Ladevorgang speichern</string>
     <string name="fuel_delete_fillup_title">Tankbeurt löschen?</string>
-    <string name="fuel_delete_fillup_msg">Möchten Sie diesen Tankeintrag wirklich löschen?</string>
+    <string name="fuel_delete_fillup_named">Tankvorgang vom %1$s (%2$s) löschen?</string>
+    <string name="fuel_fillup_deleted_snackbar">Tankvorgang vom %1$s gelöscht</string>
     <string name="fuel_log_fillup">Tankvorgang erfassen</string>
     <string name="fuel_edit_fillup">Tankvorgang bearbeiten</string>
     <string name="fuel_liters">Liter</string>

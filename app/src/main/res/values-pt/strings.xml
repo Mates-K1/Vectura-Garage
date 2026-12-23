@@ -353,6 +353,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">Nenhum custo registrado ainda.\nAdicione registros de manutenção ou combustível para acompanhar o custo de propriedade.</string>
+    <string name="cost_empty_period">Nenhum gasto em “%1$s”.\nEscolha Todo o período para ver todos os registros.</string>
     <string name="cost_category_breakdown">Detalhamento por categoria</string>
     <string name="cost_total_title">Custo total de propriedade</string>
     <string name="cost_include_mods">Incluir modificações</string>
@@ -370,7 +371,8 @@
     <string name="fuel_est_range_100" formatted="false">Autonomia est. atual a 100%</string>
     <string name="fuel_initial_range_100" formatted="false">Autonomia est. inicial a 100%</string>
     <string name="fuel_delete_charging_title">Excluir sessão de recarga?</string>
-    <string name="fuel_delete_charging_msg">Tem certeza de que deseja excluir este registro de recarga?</string>
+    <string name="fuel_delete_charging_named">Excluir a recarga de %1$s (%2$s)?</string>
+    <string name="fuel_charging_deleted_snackbar">Recarga de %1$s excluída</string>
     <string name="fuel_log_charging">Registrar recarga</string>
     <string name="fuel_edit_charging">Editar recarga</string>
     <string name="fuel_kwh_added">kWh adicionados</string>
@@ -387,7 +389,8 @@
     <string name="fuel_auto_calculate">Cálculo automático</string>
     <string name="fuel_save_charging">Salvar sessão de recarga</string>
     <string name="fuel_delete_fillup_title">Excluir abastecimento?</string>
-    <string name="fuel_delete_fillup_msg">Tem certeza de que deseja excluir este registro de combustível?</string>
+    <string name="fuel_delete_fillup_named">Excluir o abastecimento de %1$s (%2$s)?</string>
+    <string name="fuel_fillup_deleted_snackbar">Abastecimento de %1$s excluído</string>
     <string name="fuel_log_fillup">Registrar abastecimento</string>
     <string name="fuel_edit_fillup">Editar abastecimento</string>
     <string name="fuel_liters">Litros</string>

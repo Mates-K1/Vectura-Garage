@@ -35,6 +35,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import com.fearmikey.garage.di.ApplicationScope
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import java.time.ZoneId
 import javax.inject.Inject
@@ -90,6 +92,8 @@ class FuelViewModel @Inject constructor(
     tripRepository: TripRepository,
     private val preferencesRepository: PreferencesRepository,
     @ApplicationContext private val context: Context,
+    /** Deletes run after an Undo window and may land as the screen closes, so they outlive the ViewModel. */
+    @ApplicationScope private val appScope: CoroutineScope,
 ) : ViewModel() {
 
     val vehicleId: Long = checkNotNull(savedStateHandle[Destinations.VEHICLE_ID_ARG])
@@ -196,7 +200,7 @@ class FuelViewModel @Inject constructor(
     }
 
     fun deleteRecord(record: FuelRecord) {
-        viewModelScope.launch {
+        appScope.launch {
             fuelRepository.deleteRecord(record)
             WidgetRefresher.refresh(context)
             WorkScheduler.triggerImmediateReminderCheck(context)
@@ -214,7 +218,7 @@ class FuelViewModel @Inject constructor(
     }
 
     fun deleteChargingRecord(record: ChargingRecord) {
-        viewModelScope.launch {
+        appScope.launch {
             chargingRepository.deleteRecord(record)
             WidgetRefresher.refresh(context)
             WorkScheduler.triggerImmediateReminderCheck(context)

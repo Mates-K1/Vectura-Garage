@@ -8,7 +8,8 @@
     <string name="maint_no_matches">Geen records komen overeen met je filters.</string>
     <string name="maint_clear_filters">Filters wissen</string>
     <string name="maint_delete_title">Record verwijderen</string>
-    <string name="maint_delete_message">Weet je zeker dat je dit record wilt verwijderen?</string>
+    <string name="maint_delete_message_named">‘%1$s’ van %2$s verwijderen?</string>
+    <string name="maint_deleted_snackbar">‘%1$s’ verwijderd</string>
     <string name="maint_receipt_invoice">Bon / Factuur</string>
     <string name="maint_receipt_image">Afbeelding van bon</string>
     <string name="maint_pdf_receipt">PDF-bon</string>

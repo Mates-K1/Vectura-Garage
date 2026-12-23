@@ -9,6 +9,7 @@
     <string name="common_copied_to_clipboard">%1$s copiato negli appunti</string>
 
     <string name="doc_edit_title">Modifica documenti</string>
+    <string name="doc_add_title">Aggiungi documenti</string>
     <string name="doc_tab_registration">Targa e libretto</string>
     <string name="doc_tab_insurance">Assicurazione</string>
     <string name="doc_tab_inspection">Revisione</string>

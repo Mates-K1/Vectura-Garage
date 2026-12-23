@@ -40,6 +40,9 @@ object Destinations {
     )
 
     const val VEHICLE_DETAIL_TAB_ARG = "tab"
+
+    /** Tab argument meaning "the tab this vehicle showed last" (a plain open from the dashboard). */
+    const val VEHICLE_DETAIL_LAST_TAB = -1
     const val VEHICLE_DETAIL_OPEN_ADD_ARG = "openAdd"
     const val VEHICLE_DETAIL_ROUTE =
         "vehicle/{$VEHICLE_ID_ARG}?$VEHICLE_DETAIL_TAB_ARG={$VEHICLE_DETAIL_TAB_ARG}&$VEHICLE_DETAIL_OPEN_ADD_ARG={$VEHICLE_DETAIL_OPEN_ADD_ARG}"

@@ -104,6 +104,11 @@ data class CostOfOwnershipUiState(
     val selectedTimeFilter: TimeFilter = TimeFilter.ALL_TIME,
     val unitSystem: UnitSystem = UnitSystem.IMPERIAL,
     val currencySymbol: String = "$",
+    /**
+     * The vehicle has cost entries, just none in the selected period (not "All Time"): the empty
+     * screen then says "Nothing spent in <period>" instead of "No cost records logged yet".
+     */
+    val hasRecordsOutsidePeriod: Boolean = false,
 )
 
 @HiltViewModel
@@ -414,6 +419,10 @@ class CostOfOwnershipViewModel @Inject constructor(
             selectedTimeFilter = filter,
             unitSystem = unitSystem,
             currencySymbol = currency.symbol,
+            hasRecordsOutsidePeriod = (filter != TimeFilter.ALL_TIME) && (
+                maintenanceRecords.isNotEmpty() || fuelRecords.isNotEmpty() || chargingRecords.isNotEmpty() ||
+                    modRecords.isNotEmpty() || recurringCosts.isNotEmpty() || (purchasePrice != null)
+                ),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CostOfOwnershipUiState())
 

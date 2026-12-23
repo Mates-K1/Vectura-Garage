@@ -4,6 +4,30 @@ import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -93,8 +117,11 @@ fun VehicleDetailScreen(
     val tabAlerts by viewModel.tabAlerts.collectAsStateWithLifecycle()
     val tabOrder by viewModel.tabOrder.collectAsStateWithLifecycle()
     val isPureEv by viewModel.isPureEv.collectAsStateWithLifecycle()
-    var selectedTab by rememberSaveable { mutableStateOf(VehicleTab.fromOrdinal(viewModel.initialTab)) }
+    var selectedTab by rememberSaveable { mutableStateOf(VehicleTab.fromOrdinal(viewModel.startTab)) }
     var showCustomizeTabs by rememberSaveable { mutableStateOf(false) }
+    val headerState = remember { CollapsingHeaderState() }
+    // A tab whose content doesn't scroll could never expand the header again: show it on each switch.
+    LaunchedEffect(selectedTab) { headerState.expand() }
     val visibleTabs = remember(tabOrder, hiddenTabs, selectedTab) {
         tabOrder.filter { it !in hiddenTabs || it == selectedTab }
     }
@@ -138,7 +165,14 @@ fun VehicleDetailScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .then(if (isLandscape) Modifier.fillMaxSize() else Modifier.aspectRatio(21f / 9f))
+                    .then(
+                        when {
+                            isLandscape -> Modifier.fillMaxSize()
+                            // No photo: a short band, not a tall empty box that eats the list's space.
+                            imageFiles.isEmpty() -> Modifier.heightIn(min = NO_PHOTO_HEADER_HEIGHT)
+                            else -> Modifier.aspectRatio(21f / 9f)
+                        },
+                    )
                     .background(MaterialTheme.colorScheme.surfaceVariant)
                     .sharedElement(
                         rememberSharedContentState(key = "vehicle-image-${viewModel.vehicleId}"),
@@ -198,15 +232,34 @@ fun VehicleDetailScreen(
                         }
                     }
                 } else {
-                    Icon(
-                        imageVector = if (vehicle?.isMotorcycle == true) {
-                            Icons.Outlined.TwoWheeler
-                        } else {
-                            Icons.Outlined.DirectionsCar
-                        },
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    // No photo: the band shows the full name next to the car icon (the app bar title
+                    // may be shortened at large font sizes).
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = if (vehicle?.isMotorcycle == true) {
+                                Icons.Outlined.TwoWheeler
+                            } else {
+                                Icons.Outlined.DirectionsCar
+                            },
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        if (!isLandscape) {
+                            vehicle?.let { v ->
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Text(
+                                    text = "${v.year ?: ""} ${v.make} ${v.model}".trim(),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -220,9 +273,17 @@ fun VehicleDetailScreen(
                     .background(TabRowDefaults.secondaryContainerColor),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                val tabScrollState = rememberScrollState()
+                val fadeColor = TabRowDefaults.secondaryContainerColor
                 SecondaryScrollableTabRow(
                     selectedTabIndex = visibleTabs.indexOf(selectedTab).coerceAtLeast(0),
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        // Fades the edge where more tabs are scrolled out of view, so a tab cut off
+                        // next to the tab-settings icon reads as "scroll for more" (it looked hidden).
+                        .scrollFadeEdges(tabScrollState, fadeColor),
+                    scrollState = tabScrollState,
+                    edgePadding = 16.dp,
                     divider = {},
                 ) {
                     visibleTabs.forEach { tab ->
@@ -235,7 +296,10 @@ fun VehicleDetailScreen(
                         }
                         Tab(
                             selected = selectedTab == tab,
-                            onClick = { selectedTab = tab },
+                            onClick = {
+                                selectedTab = tab
+                                viewModel.onTabSelected(tab)
+                            },
                             modifier = if (alertDescription != null) {
                                 Modifier.semantics { contentDescription = alertDescription }
                             } else {
@@ -294,7 +358,18 @@ fun VehicleDetailScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(vehicle?.let { "${it.year ?: ""} ${it.make} ${it.model}".trim() } ?: stringResource(R.string.odo_vehicle))
+                    // At most two lines, shrinking to fit: at large font sizes the name wrapped to four
+                    // lines and ran up into the status bar.
+                    BasicText(
+                        text = vehicle?.let { "${it.year ?: ""} ${it.make} ${it.model}".trim() } ?: stringResource(R.string.odo_vehicle),
+                        style = LocalTextStyle.current.copy(color = LocalContentColor.current),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        autoSize = TextAutoSize.StepBased(
+                            minFontSize = 12.sp,
+                            maxFontSize = MaterialTheme.typography.titleLarge.fontSize,
+                        ),
+                    )
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
@@ -327,8 +402,15 @@ fun VehicleDetailScreen(
                 }
             }
         } else {
-            Column(modifier = Modifier.padding(innerPadding).fillMaxSize()) {
-                vehicleImageHeader()
+            Column(
+                modifier = Modifier
+                    .padding(innerPadding)
+                    .fillMaxSize()
+                    .nestedScroll(headerState.connection),
+            ) {
+                Box(modifier = Modifier.collapsingHeader(headerState)) {
+                    vehicleImageHeader()
+                }
                 vehicleTabsAndContent()
             }
         }
@@ -344,3 +426,73 @@ fun VehicleDetailScreen(
         content()
     }
 }
+
+/** Height of the header band shown when the vehicle has no photo. */
+private val NO_PHOTO_HEADER_HEIGHT = 72.dp
+
+/**
+ * How far the vehicle photo header is collapsed, driven by the tab content's scrolling: scrolling
+ * the list up first collapses the header, pulling down at the top of the list expands it again.
+ */
+internal class CollapsingHeaderState {
+    var headerHeight by mutableIntStateOf(0)
+    var collapsed by mutableFloatStateOf(0f)
+        private set
+
+    /** Applies a vertical scroll delta (negative = content moves up); returns the part it consumed. */
+    fun consume(delta: Float, contentAtTop: Boolean): Float {
+        val target = when {
+            delta < 0f -> (collapsed - delta).coerceAtMost(headerHeight.toFloat())
+            delta > 0f && contentAtTop -> (collapsed - delta).coerceAtLeast(0f)
+            else -> collapsed
+        }
+        val consumed = collapsed - target
+        collapsed = target
+        return consumed
+    }
+
+    fun expand() {
+        collapsed = 0f
+    }
+
+    val connection = object : NestedScrollConnection {
+        // Collapse before the list scrolls.
+        override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset =
+            if (available.y < 0f) Offset(0f, consume(available.y, contentAtTop = false)) else Offset.Zero
+
+        // Expand only with what the list didn't use (it is back at its top).
+        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset =
+            if (available.y > 0f) Offset(0f, consume(available.y, contentAtTop = true)) else Offset.Zero
+    }
+}
+
+private fun Modifier.collapsingHeader(state: CollapsingHeaderState): Modifier = this
+    .clipToBounds()
+    .layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        state.headerHeight = placeable.height
+        val offset = state.collapsed.roundToInt().coerceIn(0, placeable.height)
+        layout(placeable.width, placeable.height - offset) {
+            placeable.place(0, -offset)
+        }
+    }
+
+/** Fades whichever horizontal edge has more content scrolled out of view. */
+private fun Modifier.scrollFadeEdges(state: ScrollState, color: Color, width: Dp = 32.dp): Modifier = this
+    .drawWithContent {
+        drawContent()
+        val fade = width.toPx()
+        if (state.canScrollBackward) {
+            drawRect(
+                brush = Brush.horizontalGradient(listOf(color, Color.Transparent), startX = 0f, endX = fade),
+                size = Size(fade, size.height),
+            )
+        }
+        if (state.canScrollForward) {
+            drawRect(
+                brush = Brush.horizontalGradient(listOf(Color.Transparent, color), startX = size.width - fade, endX = size.width),
+                topLeft = Offset(size.width - fade, 0f),
+                size = Size(fade, size.height),
+            )
+        }
+    }

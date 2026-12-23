@@ -14,7 +14,11 @@ import com.fearmikey.garage.data.sync.ConnectLink
 import com.fearmikey.garage.data.sync.ConnectLinkInbox
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.ui.components.BuyMeACoffeeDialog
+import com.fearmikey.garage.ui.navigation.Destinations
 import com.fearmikey.garage.ui.navigation.GarageNavHost
+import androidx.compose.runtime.LaunchedEffect
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import com.fearmikey.garage.ui.theme.GarageTheme
 import com.fearmikey.garage.ui.util.AppLanguage
 import dagger.hilt.android.AndroidEntryPoint
@@ -45,7 +49,16 @@ class MainActivity : ComponentActivity() {
             val isOnboardingCompleted by mainViewModel.isOnboardingCompleted.collectAsStateWithLifecycle()
             val showBuyMeACoffeePrompt by mainViewModel.showBuyMeACoffeePrompt.collectAsStateWithLifecycle()
             val whatsNew by mainViewModel.whatsNew.collectAsStateWithLifecycle()
+            val supportPromptEligible by mainViewModel.supportPromptEligible.collectAsStateWithLifecycle()
             val uriHandler = rememberSafeUriHandler()
+            val navController = rememberNavController()
+            val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+            // The support prompt is decided once per launch, and only while the dashboard is showing.
+            LaunchedEffect(supportPromptEligible, currentRoute) {
+                if (currentRoute != null) {
+                    mainViewModel.onSupportPromptCheckpoint(onDashboard = currentRoute == Destinations.DASHBOARD)
+                }
+            }
 
             val isDarkTheme = when (themeType) {
                 "light" -> false
@@ -60,14 +73,15 @@ class MainActivity : ComponentActivity() {
                 paletteId = appPalette,
             ) {
                 GarageNavHost(
+                    navController = navController,
                     mainViewModel = mainViewModel,
                     pendingDeepLink = pendingDeepLink,
                     onDeepLinkHandled = mainViewModel::clearPendingDeepLink,
                     isOnboardingCompleted = isOnboardingCompleted,
                 )
 
-                // Never stack the support prompt on top of the "What's new" dialog.
-                if (showBuyMeACoffeePrompt && whatsNew == null) {
+                // Never stack the support prompt on top of the "What's new" dialog or over another screen.
+                if (showBuyMeACoffeePrompt && whatsNew == null && currentRoute == Destinations.DASHBOARD) {
                     BuyMeACoffeeDialog(
                         onSupportClicked = {
                             mainViewModel.onBuyMeACoffeeClicked()

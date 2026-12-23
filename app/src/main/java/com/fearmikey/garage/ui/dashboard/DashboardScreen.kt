@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.fearmikey.garage.ui.dashboard
 
 import androidx.compose.ui.text.style.TextOverflow
@@ -20,6 +22,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,7 +42,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import com.fearmikey.garage.ui.components.FabListBottomPadding
 import com.fearmikey.garage.ui.components.verticalScrollbar
+import com.fearmikey.garage.ui.navigation.Destinations
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.Add
@@ -55,7 +61,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -260,7 +266,7 @@ private fun DashboardContent(
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .verticalScrollbar(listState),
-                                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 88.dp),
+                                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = FabListBottomPadding),
                                 verticalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
                                 if (showFleetOverview) {
@@ -288,7 +294,7 @@ private fun DashboardContent(
                                         upcomingReminderCount = item.upcomingReminderCount,
                                         sharedTransitionScope = sharedTransitionScope,
                                         animatedVisibilityScope = animatedVisibilityScope,
-                                        onClick = { onOpenVehicle(item.vehicle.id, 0, false) },
+                                        onClick = { onOpenVehicle(item.vehicle.id, Destinations.VEHICLE_DETAIL_LAST_TAB, false) },
                                         onOpenReminders = { onOpenVehicle(item.vehicle.id, VehicleTab.SCHEDULE.ordinal, false) },
                                         onFuelGraphClick = { onOpenVehicle(item.vehicle.id, VehicleTab.FUEL.ordinal, false) },
                                         onUpdateMileage = { onUpdateMileage(item.vehicle.id) },
@@ -375,14 +381,14 @@ private fun DriversLicenseTab(
                             .fillMaxWidth()
                             .padding(16.dp),
                     ) {
-                        Row(
+                        FlowRow(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                            itemVerticalAlignment = Alignment.CenterVertically,
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.weight(1f),
                             ) {
                                 Box(
                                     modifier = Modifier
@@ -749,7 +755,7 @@ private fun EditDriversLicenseSheet(
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = expiration?.toUtcDatePickerMillis(),
         )
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(

@@ -119,6 +119,21 @@ data class EditRegistrationInsuranceUiState(
     val hasPurchaseData: Boolean
         get() = purchasePrice.isNotBlank() || (purchaseDate != null) || purchaseSeller.isNotBlank() ||
             purchaseNotes.isNotBlank() || (purchaseImageFilename != null) || (pickedPurchaseImageUri != null)
+
+    /** No documents stored yet for this vehicle: the screen is "Add", not "Edit" (A15). */
+    val isNew: Boolean
+        get() = record == null
+
+    /**
+     * The stored documents as the form would show them. Section Delete buttons follow this, not the
+     * typed fields, so nothing offers to delete what was never saved (A15).
+     */
+    val saved: EditRegistrationInsuranceUiState
+        get() = EditRegistrationInsuranceUiState().withFormFrom(record)
+
+    /** Something typed or picked differs from the stored documents (A10: ask before discarding). */
+    val hasUnsavedChanges: Boolean
+        get() = !isLoading && isSheetOpen && (formFieldsOnly() != saved.formFieldsOnly())
 }
 
 @HiltViewModel
@@ -189,53 +204,7 @@ class EditRegistrationInsuranceViewModel @Inject constructor(
 
     private fun populateForm(currentRecord: VehicleRegistrationInsurance?) {
         _sheetState.update { state ->
-            state.copy(
-                isSheetOpen = true,
-                isLoading = false,
-                licensePlate = currentRecord?.licensePlate.orEmpty(),
-                registrationState = currentRecord?.registrationState.orEmpty(),
-                registrationExpiration = currentRecord?.registrationExpiration,
-                registrationFee = currentRecord?.registrationFee?.let { "%.2f".format(it) }.orEmpty(),
-                registrationNotes = currentRecord?.registrationNotes.orEmpty(),
-                registrationImageFilename = currentRecord?.registrationImageUri,
-                pickedRegistrationImageUri = null,
-                registrationImageFilename2 = currentRecord?.registrationImageUri2,
-                pickedRegistrationImageUri2 = null,
-
-                inspectionExpiration = currentRecord?.inspectionExpiration,
-                inspectionDate = currentRecord?.inspectionDate,
-                inspectionResult = currentRecord?.inspectionResult.orEmpty(),
-                inspectionNotes = currentRecord?.inspectionNotes.orEmpty(),
-
-                emissionsExpiration = currentRecord?.emissionsExpiration,
-                emissionsDate = currentRecord?.emissionsDate,
-                emissionsResult = currentRecord?.emissionsResult.orEmpty(),
-                emissionsNotes = currentRecord?.emissionsNotes.orEmpty(),
-
-                inspectionStickerExpiration = currentRecord?.inspectionStickerExpiration,
-                inspectionStickerNumber = currentRecord?.inspectionStickerNumber.orEmpty(),
-                inspectionStickerNotes = currentRecord?.inspectionStickerNotes.orEmpty(),
-
-                insuranceProvider = currentRecord?.insuranceProvider.orEmpty(),
-                policyNumber = currentRecord?.policyNumber.orEmpty(),
-                insuranceExpiration = currentRecord?.insuranceExpiration,
-                insurancePremium = currentRecord?.insurancePremium?.let { "%.2f".format(it) }.orEmpty(),
-                insuranceAgentContact = currentRecord?.insuranceAgentContact.orEmpty(),
-                insuranceNotes = currentRecord?.insuranceNotes.orEmpty(),
-                insuranceImageFilename = currentRecord?.insuranceImageUri,
-                pickedInsuranceImageUri = null,
-
-                tollPassParkingExpiration = currentRecord?.tollPassParkingExpiration,
-                tollPassParkingAccount = currentRecord?.tollPassParkingAccount.orEmpty(),
-                tollPassParkingNotes = currentRecord?.tollPassParkingNotes.orEmpty(),
-
-                purchasePrice = currentRecord?.purchasePrice?.let { "%.2f".format(it) }.orEmpty(),
-                purchaseDate = currentRecord?.purchaseDate,
-                purchaseSeller = currentRecord?.purchaseSeller.orEmpty(),
-                purchaseNotes = currentRecord?.purchaseNotes.orEmpty(),
-                purchaseImageFilename = currentRecord?.purchaseImageUri,
-                pickedPurchaseImageUri = null,
-            )
+            state.withFormFrom(currentRecord).copy(isSheetOpen = true, isLoading = false)
         }
     }
 
@@ -608,3 +577,62 @@ class EditRegistrationInsuranceViewModel @Inject constructor(
         }
     }
 }
+
+/** This state with every form field set from [currentRecord] (blank when there is no stored record). */
+internal fun EditRegistrationInsuranceUiState.withFormFrom(currentRecord: VehicleRegistrationInsurance?): EditRegistrationInsuranceUiState =
+    copy(
+        licensePlate = currentRecord?.licensePlate.orEmpty(),
+        registrationState = currentRecord?.registrationState.orEmpty(),
+        registrationExpiration = currentRecord?.registrationExpiration,
+        registrationFee = currentRecord?.registrationFee?.let { "%.2f".format(it) }.orEmpty(),
+        registrationNotes = currentRecord?.registrationNotes.orEmpty(),
+        registrationImageFilename = currentRecord?.registrationImageUri,
+        pickedRegistrationImageUri = null,
+        registrationImageFilename2 = currentRecord?.registrationImageUri2,
+        pickedRegistrationImageUri2 = null,
+
+        inspectionExpiration = currentRecord?.inspectionExpiration,
+        inspectionDate = currentRecord?.inspectionDate,
+        inspectionResult = currentRecord?.inspectionResult.orEmpty(),
+        inspectionNotes = currentRecord?.inspectionNotes.orEmpty(),
+
+        emissionsExpiration = currentRecord?.emissionsExpiration,
+        emissionsDate = currentRecord?.emissionsDate,
+        emissionsResult = currentRecord?.emissionsResult.orEmpty(),
+        emissionsNotes = currentRecord?.emissionsNotes.orEmpty(),
+
+        inspectionStickerExpiration = currentRecord?.inspectionStickerExpiration,
+        inspectionStickerNumber = currentRecord?.inspectionStickerNumber.orEmpty(),
+        inspectionStickerNotes = currentRecord?.inspectionStickerNotes.orEmpty(),
+
+        insuranceProvider = currentRecord?.insuranceProvider.orEmpty(),
+        policyNumber = currentRecord?.policyNumber.orEmpty(),
+        insuranceExpiration = currentRecord?.insuranceExpiration,
+        insurancePremium = currentRecord?.insurancePremium?.let { "%.2f".format(it) }.orEmpty(),
+        insuranceAgentContact = currentRecord?.insuranceAgentContact.orEmpty(),
+        insuranceNotes = currentRecord?.insuranceNotes.orEmpty(),
+        insuranceImageFilename = currentRecord?.insuranceImageUri,
+        pickedInsuranceImageUri = null,
+
+        tollPassParkingExpiration = currentRecord?.tollPassParkingExpiration,
+        tollPassParkingAccount = currentRecord?.tollPassParkingAccount.orEmpty(),
+        tollPassParkingNotes = currentRecord?.tollPassParkingNotes.orEmpty(),
+
+        purchasePrice = currentRecord?.purchasePrice?.let { "%.2f".format(it) }.orEmpty(),
+        purchaseDate = currentRecord?.purchaseDate,
+        purchaseSeller = currentRecord?.purchaseSeller.orEmpty(),
+        purchaseNotes = currentRecord?.purchaseNotes.orEmpty(),
+        purchaseImageFilename = currentRecord?.purchaseImageUri,
+        pickedPurchaseImageUri = null,
+    )
+
+/** Only the form fields, for comparing what's typed with what's stored. */
+private fun EditRegistrationInsuranceUiState.formFieldsOnly(): EditRegistrationInsuranceUiState = copy(
+    record = null,
+    currencySymbol = "",
+    isSheetOpen = false,
+    isSaving = false,
+    isLoading = false,
+    obdReadiness = null,
+    obdReadinessDate = null,
+)

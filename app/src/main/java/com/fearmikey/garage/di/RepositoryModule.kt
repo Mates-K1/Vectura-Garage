@@ -4,6 +4,8 @@ import android.content.Context
 import com.fearmikey.garage.data.local.PreferencesManager
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.PreferencesRepositoryImpl
+import com.fearmikey.garage.ui.components.AppSupportPromptFacts
+import com.fearmikey.garage.ui.components.SupportPromptFacts
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,4 +27,7 @@ object RepositoryModule {
     fun providePreferencesRepository(
         preferencesManager: PreferencesManager
     ): PreferencesRepository = PreferencesRepositoryImpl(preferencesManager)
+
+    @Provides
+    fun provideSupportPromptFacts(facts: AppSupportPromptFacts): SupportPromptFacts = facts
 }

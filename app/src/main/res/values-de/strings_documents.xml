@@ -9,6 +9,7 @@
     <string name="common_copied_to_clipboard">%1$s in die Zwischenablage kopiert</string>
 
     <string name="doc_edit_title">Dokumente bearbeiten</string>
+    <string name="doc_add_title">Dokumente hinzufügen</string>
     <string name="doc_tab_registration">Kennz. &amp; Zulassung</string>
     <string name="doc_tab_insurance">Versicherung</string>
     <string name="doc_tab_inspection">Hauptuntersuchung</string>

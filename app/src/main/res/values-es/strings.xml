@@ -353,6 +353,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">No hay registros de costos aún.\nAñade mantenimientos o repostajes para rastrear el costo de propiedad.</string>
+    <string name="cost_empty_period">Sin gastos en «%1$s».\nElige Todo el tiempo para ver todos los registros.</string>
     <string name="cost_category_breakdown">Desglose por categoría</string>
     <string name="cost_total_title">Costo total de propiedad</string>
     <string name="cost_include_mods">Incluir modificaciones</string>
@@ -370,7 +371,8 @@
     <string name="fuel_est_range_100" formatted="false">Autonomía est. actual al 100%</string>
     <string name="fuel_initial_range_100" formatted="false">Autonomía est. inicial al 100%</string>
     <string name="fuel_delete_charging_title">¿Eliminar sesión de carga?</string>
-    <string name="fuel_delete_charging_msg">¿Seguro que deseas eliminar este registro de carga?</string>
+    <string name="fuel_delete_charging_named">¿Eliminar la carga del %1$s (%2$s)?</string>
+    <string name="fuel_charging_deleted_snackbar">Carga del %1$s eliminada</string>
     <string name="fuel_log_charging">Registrar carga</string>
     <string name="fuel_edit_charging">Editar carga</string>
     <string name="fuel_kwh_added">kWh añadidos</string>
@@ -387,7 +389,8 @@
     <string name="fuel_auto_calculate">Cálculo automático</string>
     <string name="fuel_save_charging">Guardar sesión de carga</string>
     <string name="fuel_delete_fillup_title">¿Eliminar repostaje?</string>
-    <string name="fuel_delete_fillup_msg">¿Seguro que deseas eliminar este registro de combustible?</string>
+    <string name="fuel_delete_fillup_named">¿Eliminar el repostaje del %1$s (%2$s)?</string>
+    <string name="fuel_fillup_deleted_snackbar">Repostaje del %1$s eliminado</string>
     <string name="fuel_log_fillup">Registrar repostaje</string>
     <string name="fuel_edit_fillup">Editar repostaje</string>
     <string name="fuel_liters">Litros</string>

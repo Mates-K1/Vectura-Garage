@@ -6,6 +6,10 @@
     <string name="common_ok">ОК</string>
     <string name="common_back">Назад</string>
     <string name="common_discard">Не сохранять</string>
+    <string name="common_discard_changes_title">Отменить изменения?</string>
+    <string name="common_discard_changes_message">Введённые здесь данные ещё не сохранены.</string>
+    <string name="common_keep_editing">Продолжить</string>
+    <string name="common_undo">Отменить</string>
     <string name="common_edit">Изменить</string>
     <string name="common_close">Закрыть</string>
     <string name="common_saving">Сохранение…</string>

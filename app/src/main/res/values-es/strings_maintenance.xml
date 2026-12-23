@@ -8,7 +8,8 @@
     <string name="maint_no_matches">Ningún registro coincide con los filtros.</string>
     <string name="maint_clear_filters">Borrar filtros</string>
     <string name="maint_delete_title">Eliminar registro</string>
-    <string name="maint_delete_message">¿Seguro que quieres eliminar este registro?</string>
+    <string name="maint_delete_message_named">¿Eliminar «%1$s» del %2$s?</string>
+    <string name="maint_deleted_snackbar">«%1$s» eliminado</string>
     <string name="maint_receipt_invoice">Recibo / Factura</string>
     <string name="maint_receipt_image">Imagen del recibo</string>
     <string name="maint_pdf_receipt">Recibo PDF</string>

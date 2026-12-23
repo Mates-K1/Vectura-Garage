@@ -8,7 +8,8 @@
     <string name="maint_no_matches">Filtrelerinizle eşleşen kayıt yok.</string>
     <string name="maint_clear_filters">Filtreleri temizle</string>
     <string name="maint_delete_title">Kaydı sil</string>
-    <string name="maint_delete_message">Bu kaydı silmek istediğinizden emin misiniz?</string>
+    <string name="maint_delete_message_named">%2$s tarihli “%1$s” silinsin mi?</string>
+    <string name="maint_deleted_snackbar">“%1$s” silindi</string>
     <string name="maint_receipt_invoice">Fiş / Fatura</string>
     <string name="maint_receipt_image">Fiş görüntüsü</string>
     <string name="maint_pdf_receipt">PDF fiş</string>

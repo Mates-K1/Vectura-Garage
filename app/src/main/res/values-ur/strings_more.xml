@@ -14,6 +14,7 @@
     <string name="sugg_due_at">%1$s پر واجب</string>
     <string name="sugg_due_by">%1$s تک واجب</string>
     <string name="sugg_ignore">نظر انداز کریں</string>
+    <string name="sugg_ignored_snackbar">“%1$s” نظرانداز کر دیا گیا۔ نظرانداز کردہ کاموں میں کسی بھی وقت بحال کریں۔</string>
     <string name="sugg_log_now">ابھی درج کریں</string>
     <string name="sugg_ignored_for_vehicle">اس گاڑی کے لیے نظر انداز شدہ</string>
     <string name="sugg_restore">بحال کریں</string>

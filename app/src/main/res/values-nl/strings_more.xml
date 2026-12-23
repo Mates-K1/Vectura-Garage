@@ -13,6 +13,7 @@
     <string name="sugg_due_at">nodig bij %1$s</string>
     <string name="sugg_due_by">uiterlijk %1$s</string>
     <string name="sugg_ignore">Negeren</string>
+    <string name="sugg_ignored_snackbar">‘%1$s’ genegeerd. Herstel het altijd onder Genegeerde taken.</string>
     <string name="sugg_log_now">Nu vastleggen</string>
     <string name="sugg_ignored_for_vehicle">Genegeerd voor dit voertuig</string>
     <string name="sugg_restore">Herstellen</string>

@@ -9,6 +9,7 @@
     <string name="common_copied_to_clipboard">%1$s gekopieerd naar klembord</string>
 
     <string name="doc_edit_title">Documenten bewerken</string>
+    <string name="doc_add_title">Documenten toevoegen</string>
     <string name="doc_tab_registration">Kenteken</string>
     <string name="doc_tab_insurance">Verzekering</string>
     <string name="doc_tab_inspection">Keuring</string>

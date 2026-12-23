@@ -6,6 +6,10 @@
     <string name="common_ok">Tamam</string>
     <string name="common_back">Geri</string>
     <string name="common_discard">Vazgeç</string>
+    <string name="common_discard_changes_title">Değişiklikler silinsin mi?</string>
+    <string name="common_discard_changes_message">Buraya girdikleriniz henüz kaydedilmedi.</string>
+    <string name="common_keep_editing">Düzenlemeye devam et</string>
+    <string name="common_undo">Geri al</string>
     <string name="common_edit">Düzenle</string>
     <string name="common_close">Kapat</string>
     <string name="common_saving">Kaydediliyor…</string>

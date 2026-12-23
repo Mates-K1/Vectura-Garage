@@ -13,6 +13,7 @@
     <string name="sugg_due_at">gereken: %1$s</string>
     <string name="sugg_due_by">son tarih: %1$s</string>
     <string name="sugg_ignore">Yok say</string>
+    <string name="sugg_ignored_snackbar">“%1$s” yok sayıldı. Yok sayılan işlemler bölümünden geri alabilirsiniz.</string>
     <string name="sugg_log_now">Şimdi kaydet</string>
     <string name="sugg_ignored_for_vehicle">Bu araç için yok sayıldı</string>
     <string name="sugg_restore">Geri yükle</string>

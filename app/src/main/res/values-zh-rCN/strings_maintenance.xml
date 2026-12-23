@@ -9,7 +9,8 @@
     <string name="maint_no_matches">没有符合筛选条件的条目。</string>
     <string name="maint_clear_filters">清除筛选</string>
     <string name="maint_delete_title">删除记录</string>
-    <string name="maint_delete_message">确定要删除此条目吗？</string>
+    <string name="maint_delete_message_named">删除 %2$s 的“%1$s”？</string>
+    <string name="maint_deleted_snackbar">已删除“%1$s”</string>
     <string name="maint_receipt_invoice">收据 / 发票</string>
     <string name="maint_receipt_image">收据图片</string>
     <string name="maint_pdf_receipt">PDF 收据</string>
