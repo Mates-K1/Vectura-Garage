@@ -7,6 +7,8 @@ data class ObdScanResult(
     val permanentDtcs: List<String> = emptyList(),
     val monitorStatus: MonitorStatus? = null,
     val odometerKm: Int? = null,
+    /** Whether the car reports its odometer (PID A6); null until that step ran. */
+    val odometerSupport: OdometerSupport? = null,
     val distanceSinceClearedKm: Int? = null,
     val vin: String? = null,
     val readings: List<ObdReading> = emptyList(),

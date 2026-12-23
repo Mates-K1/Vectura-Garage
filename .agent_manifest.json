@@ -225,7 +225,7 @@
       ]
     },
     "obd2_diagnostics": {
-      "description": "Bluetooth/Wi-Fi OBD-II scanner integration for reading real-time PID data, clearing DTC diagnostic trouble codes. ELM327 only: ObdParser.init() sends ATZ twice and, if neither gets a '>' prompt, throws ObdAdapterException(NOT_ELM327), shown as R.string.obd_error_not_elm327 (tells Deep OBD adapter owners to flash the ELM327 firmware from the Deep OBD app). There is no Deep OBD / ediabaslib protocol support.",
+      "description": "Bluetooth/Wi-Fi OBD-II scanner integration for reading real-time PID data, clearing DTC diagnostic trouble codes. ELM327 only: ObdParser.init() sends ATZ twice and, if neither gets a '>' prompt, throws ObdAdapterException(NOT_ELM327), shown as R.string.obd_error_not_elm327 (tells Deep OBD adapter owners to flash the ELM327 firmware from the Deep OBD app). There is no Deep OBD / ediabaslib protocol support. Odometer over OBD2 (issue #113 phase 4): obd/ObdOdometer.kt decides support from the supported-PID bitmaps (ObdParser.supportedPidBitmaps records which of 0100/0120/.../01A0 answered; OdometerSupport SUPPORTED when A6 is advertised, NOT_SUPPORTED when the chain ends before 01A0 or A6's bit is clear, UNKNOWN when a bitmap went unanswered: then 01A6 is just tried) and decodes 01 A6 (4 bytes / 10 km; 0, short and implausible replies = no data). ObdParser.readOdometer() returns OdometerReading (Km / NotSupported / NoData). obd/ObdOdometerReader.read(config) is the one-shot path for the Update-odometer dialog: refuses while ObdConnectionManager.isConnected (the scanner holds the link), connects, init, reads A6 and the VIN, always disconnects, maps failures to OdometerReadResult. ui/obd/ObdOdometerViewModel (Hilt, activity-scoped through the dialog's hiltViewModel()) + ObdOdometerReadRow show 'Read from OBD' in components/UpdateOdometerDialog.kt only when an adapter is saved; a reading only prefills the field (ObdOdometer.displayValue converts to km/mi) and the user saves it; a VIN that differs from the vehicle's shows a warning. The scanner's Distance card shows 'not supported'/'no data' text and an 'Update odometer' button that hands the scanned km to the dialog through obd/ObdOdometerHandoff (in-memory, same vehicle, 10 min) and opens it with MainActivity.ACTION_UPDATE_ODOMETER (hidden on a VIN mismatch). The scan's timeline record still stores the scanned odometer as its mileage (pre-existing behavior). JVM tests: app/src/test/.../obd/ObdOdometerTest.kt (byte strings, FakeElm327 sessions, reader, handoff).",
       "core_logic": [
         "app/src/main/java/com/fearmikey/garage/obd/ObdConnectionManager.kt",
         "app/src/main/java/com/fearmikey/garage/obd/ObdParser.kt",
@@ -233,14 +233,19 @@
         "app/src/main/java/com/fearmikey/garage/obd/ObdPid.kt",
         "app/src/main/java/com/fearmikey/garage/obd/ObdTransports.kt",
         "app/src/main/java/com/fearmikey/garage/obd/DtcDescriptions.kt",
-        "app/src/main/java/com/fearmikey/garage/obd/ObdScanResult.kt"
+        "app/src/main/java/com/fearmikey/garage/obd/ObdScanResult.kt",
+        "app/src/main/java/com/fearmikey/garage/obd/ObdOdometer.kt",
+        "app/src/main/java/com/fearmikey/garage/obd/ObdOdometerReader.kt",
+        "app/src/main/java/com/fearmikey/garage/obd/ObdOdometerHandoff.kt"
       ],
       "view_models": [
-        "app/src/main/java/com/fearmikey/garage/ui/obd/ObdViewModel.kt"
+        "app/src/main/java/com/fearmikey/garage/ui/obd/ObdViewModel.kt",
+        "app/src/main/java/com/fearmikey/garage/ui/obd/ObdOdometerViewModel.kt"
       ],
       "ui_components": [
         "app/src/main/java/com/fearmikey/garage/ui/obd/ObdScannerScreen.kt",
-        "app/src/main/java/com/fearmikey/garage/ui/obd/ObdDevicePickerDialog.kt"
+        "app/src/main/java/com/fearmikey/garage/ui/obd/ObdDevicePickerDialog.kt",
+        "app/src/main/java/com/fearmikey/garage/ui/obd/ObdOdometerReadRow.kt"
       ]
     },
     "recalls": {
@@ -546,7 +551,7 @@
     "ui/maintenance": "Maintenance timeline, suggestion engine screen, and PDF exporter.",
     "ui/mod": "Aftermarket modifications screen and ViewModel.",
     "ui/navigation": "Navigation host and destination routes.",
-    "ui/obd": "OBD-II scanner screen and device picker dialog.",
+    "ui/obd": "OBD-II scanner screen, device picker dialog, and the 'Read from OBD' odometer row/ViewModel used by the Update-odometer dialog.",
     "ui/recall": "Safety recall check screen and ViewModel.",
     "ui/settings": "Settings sub-screens, LubeLogger sync dialogs, and ViewModel.",
     "ui/startup": "Onboarding/startup flow screen and ViewModel.",

@@ -76,4 +76,16 @@
     <string name="obd_pid_ambient_air_temp">Temp. extérieure</string>
     <string name="obd_pid_hybrid_battery">Charge batterie hybride</string>
     <string name="obd_pid_oil_temp">Temp. huile moteur</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">Lire via OBD</string>
+    <string name="obd_odo_reading">Lecture du compteur…</string>
+    <string name="obd_odo_read_result">Lu dans la voiture : %1$s. Vérifiez la valeur, puis appuyez sur Enregistrer.</string>
+    <string name="obd_odo_not_supported">Cette voiture ne transmet pas son kilométrage via OBD2 (la plupart des voitures construites avant 2019 ne le font pas). Saisissez la valeur affichée au tableau de bord.</string>
+    <string name="obd_odo_no_data">La voiture n\'a pas envoyé de kilométrage. Mettez le contact et réessayez, ou saisissez la valeur affichée au tableau de bord.</string>
+    <string name="obd_odo_no_adapter">Configurez d\'abord un adaptateur dans le scanner OBD2.</string>
+    <string name="obd_odo_busy">Le scanner OBD2 utilise l\'adaptateur en ce moment. Fermez-le, puis réessayez.</string>
+    <string name="obd_odo_permission_needed">Autorisez « Appareils à proximité » pour lire le compteur via votre adaptateur Bluetooth.</string>
+    <string name="obd_odo_vin_mismatch">Le VIN de la voiture (%1$s) ne correspond pas à ce véhicule. Vérifiez que vous êtes connecté à la bonne voiture.</string>
+    <string name="obd_odo_update_button">Mettre à jour le compteur</string>
 </resources>

@@ -77,4 +77,19 @@
     <string name="obd_pid_ambient_air_temp">Ambient Air Temp</string>
     <string name="obd_pid_hybrid_battery">Hybrid Battery Charge</string>
     <string name="obd_pid_oil_temp">Engine Oil Temp</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <!-- Button in the Update-odometer dialog -->
+    <string name="obd_odo_read_button">Read from OBD</string>
+    <string name="obd_odo_reading">Reading the odometer…</string>
+    <!-- %1$s: the reading with its unit, e.g. "123,457 km" -->
+    <string name="obd_odo_read_result">Read from the car: %1$s. Check it, then tap Save.</string>
+    <string name="obd_odo_not_supported">This car doesn\'t report its odometer over OBD2 (most cars built before 2019 don\'t). Enter the reading from the dashboard.</string>
+    <string name="obd_odo_no_data">The car didn\'t send an odometer reading. Turn the ignition on and try again, or enter the reading from the dashboard.</string>
+    <string name="obd_odo_no_adapter">Set up an adapter in the OBD2 scanner first.</string>
+    <string name="obd_odo_busy">The OBD2 scanner is using the adapter right now. Close it, then try again.</string>
+    <string name="obd_odo_permission_needed">Allow Nearby devices to read the odometer from your Bluetooth adapter.</string>
+    <!-- %1$s: the 17-character VIN the car reported -->
+    <string name="obd_odo_vin_mismatch">The car\'s VIN (%1$s) doesn\'t match this vehicle. Make sure you\'re connected to the right car.</string>
+    <string name="obd_odo_update_button">Update odometer</string>
 </resources>

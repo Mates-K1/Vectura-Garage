@@ -22,6 +22,10 @@ import com.fearmikey.garage.obd.ObdAdapterConfig
 import com.fearmikey.garage.obd.ObdAdapterType
 import com.fearmikey.garage.obd.ObdConnectionManager
 import com.fearmikey.garage.obd.ObdDevice
+import com.fearmikey.garage.obd.ObdOdometerHandoff
+import com.fearmikey.garage.obd.ObdOdometerReader
+import com.fearmikey.garage.obd.OdometerReadResult
+import com.fearmikey.garage.obd.OdometerSupport
 import com.fearmikey.garage.obd.ObdParser
 import com.fearmikey.garage.obd.ObdPid
 import com.fearmikey.garage.obd.ObdScanSummary
@@ -52,6 +56,7 @@ import org.junit.Test
 class ObdViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
+    private val handoff = ObdOdometerHandoff()
 
     private class FakeObdConnectionManager(
         private val dispatcher: CoroutineDispatcher,
@@ -180,7 +185,7 @@ class ObdViewModelTest {
         val dao = FakeMaintenanceDao()
         val vehicleDao = FakeVehicleDao(vehicleVin)
         val prefs = FakePreferencesRepository(adapter)
-        val viewModel = ObdViewModel(manager, MaintenanceRepository(dao), prefs, vehicleRepository(vehicleDao), ContextWrapper(null))
+        val viewModel = ObdViewModel(manager, MaintenanceRepository(dao), prefs, vehicleRepository(vehicleDao), ContextWrapper(null), handoff)
         viewModel.setVehicleId(VEHICLE_ID)
         return Harness(manager, dao, vehicleDao, prefs, viewModel)
     }
@@ -502,6 +507,110 @@ class ObdViewModelTest {
         assertNull(h.viewModel.uiState.value.savedAdapter)
         assertEquals(ObdViewModel.ConnectionStatus.IDLE, h.viewModel.uiState.value.connectionStatus)
     }
+
+    // region #113 phase 4: odometer over OBD2
+
+    private class FakeOdometerReader(var result: OdometerReadResult) :
+        ObdOdometerReader(ObdConnectionManager(ContextWrapper(null))) {
+        var reads = 0
+        override suspend fun read(config: ObdAdapterConfig): OdometerReadResult {
+            reads++
+            return result
+        }
+    }
+
+    @Test
+    fun `scan of a pre 2019 car says the odometer is not supported`() = runTest(testDispatcher) {
+        val h = harness()
+        h.viewModel.onPermissionsGranted()
+        idle()
+
+        val result = h.viewModel.uiState.value.scanResult!!
+        assertNull(result.odometerKm)
+        assertEquals(OdometerSupport.NOT_SUPPORTED, result.odometerSupport)
+        assertFalse(h.viewModel.offerOdometerForUpdate())
+    }
+
+    @Test
+    fun `scanned odometer is handed to the update dialog once`() = runTest(testDispatcher) {
+        val elm = FakeElm327.canCar().apply {
+            responses["0140"] = "41 40 44 00 00 01"
+            responses["0160"] = "41 60 00 00 00 01"
+            responses["0180"] = "41 80 00 00 00 01"
+            responses["01A0"] = "41 A0 04 00 00 00"
+            responses["01A6"] = "41 A6 00 01 D4 C0"
+        }
+        val h = harness(elm = elm)
+        h.viewModel.onPermissionsGranted()
+        idle()
+
+        assertEquals(OdometerSupport.SUPPORTED, h.viewModel.uiState.value.scanResult!!.odometerSupport)
+        assertTrue(h.viewModel.offerOdometerForUpdate())
+        val dialog = ObdOdometerViewModel(FakeOdometerReader(OdometerReadResult.NotSupported), handoff, FakePreferencesRepository(CLASSIC_ADAPTER))
+        dialog.onVehicleSelected(VEHICLE_ID)
+        assertEquals(
+            ObdOdometerViewModel.State.Done(OdometerReadResult.Success(12000.0, CAR_VIN), fromScan = true),
+            dialog.state.value,
+        )
+        // Taken once: reopening the dialog starts empty.
+        dialog.onVehicleSelected(VEHICLE_ID)
+        assertEquals(ObdOdometerViewModel.State.Idle, dialog.state.value)
+    }
+
+    @Test
+    fun `read from obd only reports the value`() = runTest(testDispatcher) {
+        val reader = FakeOdometerReader(OdometerReadResult.Success(123_456.7, CAR_VIN))
+        val prefs = FakePreferencesRepository(WIFI_ADAPTER)
+        val vm = ObdOdometerViewModel(reader, handoff, prefs)
+        idle()
+        vm.read()
+        idle()
+
+        assertEquals(ObdOdometerViewModel.State.Done(OdometerReadResult.Success(123_456.7, CAR_VIN)), vm.state.value)
+        assertEquals(1, reader.reads)
+        vm.reset()
+        assertEquals(ObdOdometerViewModel.State.Idle, vm.state.value)
+    }
+
+    @Test
+    fun `read from obd without an adapter`() = runTest(testDispatcher) {
+        val reader = FakeOdometerReader(OdometerReadResult.Success(1.0, null))
+        val vm = ObdOdometerViewModel(reader, handoff, FakePreferencesRepository(null))
+        idle()
+        vm.read()
+        idle()
+
+        assertEquals(ObdOdometerViewModel.State.Done(OdometerReadResult.NoAdapter), vm.state.value)
+        assertEquals(0, reader.reads)
+        vm.onPermissionDenied()
+        assertEquals(ObdOdometerViewModel.State.PermissionDenied, vm.state.value)
+    }
+
+    @Test
+    fun `odometer read messages are plain language resources`() {
+        assertNull(odometerReadMessage(OdometerReadResult.Success(1.0, null)))
+        assertEquals(UiText.res(R.string.obd_odo_not_supported), odometerReadMessage(OdometerReadResult.NotSupported))
+        assertEquals(UiText.res(R.string.obd_odo_no_data), odometerReadMessage(OdometerReadResult.NoData(advertised = true)))
+        assertEquals(UiText.res(R.string.obd_odo_busy), odometerReadMessage(OdometerReadResult.AdapterBusy))
+        assertEquals(
+            UiText.res(R.string.obd_error_connect_wifi, "192.168.0.10:35000"),
+            odometerReadMessage(OdometerReadResult.ConnectFailed(WIFI_ADAPTER)),
+        )
+        assertEquals(
+            UiText.res(R.string.obd_error_unable_to_connect),
+            odometerReadMessage(OdometerReadResult.AdapterError(com.fearmikey.garage.obd.ObdAdapterError.UNABLE_TO_CONNECT, null)),
+        )
+    }
+
+    @Test
+    fun `vin warning only for a different known vin`() {
+        assertFalse(isOtherCar(null, CAR_VIN))
+        assertFalse(isOtherCar(CAR_VIN, ""))
+        assertFalse(isOtherCar(CAR_VIN.lowercase(), " $CAR_VIN "))
+        assertTrue(isOtherCar("2HGCM82633A004352", CAR_VIN))
+    }
+
+    // endregion
 
     private companion object {
         const val VEHICLE_ID = 7L

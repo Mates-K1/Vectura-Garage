@@ -131,6 +131,9 @@ open class ObdConnectionManager @Inject constructor(
         return opened != null
     }
 
+    /** True while a transport is open (the OBD2 scanner screen holds one while it's connected). */
+    open val isConnected: Boolean get() = transport != null
+
     open fun getInputStream(): InputStream? = transport?.input
     open fun getOutputStream(): OutputStream? = transport?.output
 

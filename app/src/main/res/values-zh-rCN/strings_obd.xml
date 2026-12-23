@@ -76,4 +76,16 @@
     <string name="obd_pid_ambient_air_temp">环境温度</string>
     <string name="obd_pid_hybrid_battery">混动电池电量</string>
     <string name="obd_pid_oil_temp">机油温度</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">从 OBD 读取</string>
+    <string name="obd_odo_reading">正在读取里程表…</string>
+    <string name="obd_odo_read_result">从车辆读取：%1$s。请您核对后点按“保存”。</string>
+    <string name="obd_odo_not_supported">这辆车不通过 OBD2 提供里程数（大多数 2019 年以前生产的车辆都不提供）。请您输入仪表盘上的读数。</string>
+    <string name="obd_odo_no_data">车辆没有发送里程读数。请打开点火开关后重试，或输入仪表盘上的读数。</string>
+    <string name="obd_odo_no_adapter">请先在 OBD2 扫描仪中设置适配器。</string>
+    <string name="obd_odo_busy">OBD2 扫描仪正在使用适配器。请关闭后重试。</string>
+    <string name="obd_odo_permission_needed">请允许“附近的设备”权限，以便通过您的蓝牙适配器读取里程表。</string>
+    <string name="obd_odo_vin_mismatch">车辆的 VIN（%1$s）与此车辆不符。请确认您连接的是正确的车辆。</string>
+    <string name="obd_odo_update_button">更新里程表</string>
 </resources>

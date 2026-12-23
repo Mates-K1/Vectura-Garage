@@ -76,4 +76,16 @@
     <string name="obd_pid_ambient_air_temp">Темп. наружного воздуха</string>
     <string name="obd_pid_hybrid_battery">Заряд гибридной батареи</string>
     <string name="obd_pid_oil_temp">Темп. моторного масла</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">Считать через OBD</string>
+    <string name="obd_odo_reading">Чтение одометра…</string>
+    <string name="obd_odo_read_result">Считано с машины: %1$s. Проверьте значение и нажмите «Сохранить».</string>
+    <string name="obd_odo_not_supported">Эта машина не передаёт показания одометра по OBD2 (большинство машин до 2019 года выпуска этого не умеют). Введите показания с приборной панели.</string>
+    <string name="obd_odo_no_data">Машина не прислала показания одометра. Включите зажигание и попробуйте снова или введите показания с приборной панели.</string>
+    <string name="obd_odo_no_adapter">Сначала настройте адаптер в сканере OBD2.</string>
+    <string name="obd_odo_busy">Сканер OBD2 сейчас использует адаптер. Закройте его и попробуйте снова.</string>
+    <string name="obd_odo_permission_needed">Разрешите доступ к «Устройствам поблизости», чтобы считать одометр через Bluetooth-адаптер.</string>
+    <string name="obd_odo_vin_mismatch">VIN машины (%1$s) не совпадает с этим автомобилем. Проверьте, что вы подключены к нужной машине.</string>
+    <string name="obd_odo_update_button">Обновить одометр</string>
 </resources>

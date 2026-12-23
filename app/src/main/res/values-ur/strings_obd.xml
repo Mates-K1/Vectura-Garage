@@ -77,4 +77,16 @@
     <string name="obd_pid_ambient_air_temp">بیرونی ہوا کا درجہ حرارت</string>
     <string name="obd_pid_hybrid_battery">ہائبرڈ بیٹری چارج</string>
     <string name="obd_pid_oil_temp">انجن آئل درجہ حرارت</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">OBD سے پڑھیں</string>
+    <string name="obd_odo_reading">اوڈومیٹر پڑھا جا رہا ہے…</string>
+    <string name="obd_odo_read_result">گاڑی سے پڑھا گیا: %1$s۔ اسے چیک کریں، پھر محفوظ کریں پر ٹیپ کریں۔</string>
+    <string name="obd_odo_not_supported">یہ گاڑی OBD2 پر اپنا اوڈومیٹر نہیں بتاتی (2019 سے پہلے بنی زیادہ تر گاڑیاں نہیں بتاتیں)۔ ڈیش بورڈ سے ریڈنگ درج کریں۔</string>
+    <string name="obd_odo_no_data">گاڑی نے اوڈومیٹر ریڈنگ نہیں بھیجی۔ اگنیشن آن کر کے دوبارہ کوشش کریں، یا ڈیش بورڈ سے ریڈنگ درج کریں۔</string>
+    <string name="obd_odo_no_adapter">پہلے OBD2 اسکینر میں اڈاپٹر سیٹ اپ کریں۔</string>
+    <string name="obd_odo_busy">OBD2 اسکینر اس وقت اڈاپٹر استعمال کر رہا ہے۔ اسے بند کر کے دوبارہ کوشش کریں۔</string>
+    <string name="obd_odo_permission_needed">بلوٹوتھ اڈاپٹر سے اوڈومیٹر پڑھنے کے لیے قریبی آلات کی اجازت دیں۔</string>
+    <string name="obd_odo_vin_mismatch">گاڑی کا VIN (%1$s) اس گاڑی سے میل نہیں کھاتا۔ یقینی بنائیں کہ آپ صحیح گاڑی سے جڑے ہیں۔</string>
+    <string name="obd_odo_update_button">اوڈومیٹر اپ ڈیٹ کریں</string>
 </resources>
