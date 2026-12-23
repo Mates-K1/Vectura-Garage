@@ -62,4 +62,19 @@
     <string name="fuel_missed_chip">После пропущенной заправки</string>
     <string name="fuel_likely_missed">Необычно высокое значение. Вы не забыли записать заправку перед этой?</string>
     <string name="fuel_mark_missed">Отметить</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">GPS-пробег между заправками</string>
+    <string name="prefs_fuel_gps_summary">Суммирует поездки с вкладки «Поездки» между заправками, сравнивает их с одометром и показывает расход по GPS.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · одометр %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s с последней заправки</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d поездка</item>
+        <item quantity="few">%d поездки</item>
+        <item quantity="many">%d поездок</item>
+        <item quantity="other">%d поездки</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">включает часть поездки, во время которой была заправка</string>
+    <string name="fuel_gps_large_difference">большая разница: все ли поездки были записаны?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
 </resources>

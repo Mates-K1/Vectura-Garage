@@ -62,4 +62,18 @@
     <string name="fuel_missed_chip">Dopo un rifornimento non registrato</string>
     <string name="fuel_likely_missed">Valore insolitamente alto. Hai dimenticato di registrare un rifornimento prima di questo?</string>
     <string name="fuel_mark_missed">Segna</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">Distanza GPS nei rifornimenti</string>
+    <string name="prefs_fuel_gps_summary">Somma i viaggi della scheda Viaggi tra un rifornimento e l\'altro, li confronta con il contachilometri e mostra un consumo basato sul GPS.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · contachilometri %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s dall\'ultimo rifornimento</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d viaggio</item>
+        <item quantity="many">%d viaggi</item>
+        <item quantity="other">%d viaggi</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">include parte di un viaggio a cavallo di un rifornimento</string>
+    <string name="fuel_gps_large_difference">differenza grande: hai registrato tutti i viaggi?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
 </resources>

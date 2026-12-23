@@ -64,4 +64,17 @@
     <string name="fuel_missed_chip">After a missed fill-up</string>
     <string name="fuel_likely_missed">Unusually high. Did you forget to log a fill-up before this one?</string>
     <string name="fuel_mark_missed">Mark missed</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">GPS distance on fill-ups</string>
+    <string name="prefs_fuel_gps_summary">Adds up the trips on the Trips tab between fill-ups, compares them with the odometer and shows a GPS-based consumption.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · odometer %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s since the last fill-up</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d trip</item>
+        <item quantity="other">%d trips</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">includes part of a trip across a fill-up</string>
+    <string name="fuel_gps_large_difference">large difference: were all trips recorded?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
 </resources>

@@ -64,4 +64,19 @@
     <string name="fuel_missed_chip">Po nezapsaném tankování</string>
     <string name="fuel_likely_missed">Neobvykle vysoká hodnota. Nezapomněli jste předtím zapsat tankování?</string>
     <string name="fuel_mark_missed">Označit</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">Vzdálenost GPS u tankování</string>
+    <string name="prefs_fuel_gps_summary">Sečte jízdy z karty Jízdy mezi tankováními, porovná je s tachometrem a ukáže spotřebu podle GPS.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · tachometr %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s od posledního tankování</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d jízda</item>
+        <item quantity="few">%d jízdy</item>
+        <item quantity="many">%d jízdy</item>
+        <item quantity="other">%d jízd</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">zahrnuje část jízdy, během níž jste tankovali</string>
+    <string name="fuel_gps_large_difference">velký rozdíl: zaznamenali jste všechny jízdy?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
 </resources>

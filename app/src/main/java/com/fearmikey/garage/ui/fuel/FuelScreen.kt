@@ -90,6 +90,8 @@ import com.fearmikey.garage.data.fuel.BatteryHealthSummary
 import com.fearmikey.garage.data.local.entity.ChargerSpeed
 import com.fearmikey.garage.data.local.entity.ChargerVendorType
 import com.fearmikey.garage.data.fuel.ChargingCalculator
+import com.fearmikey.garage.data.fuel.GpsEconomyEntry
+import com.fearmikey.garage.data.fuel.GpsInterval
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelGrade
 import com.fearmikey.garage.data.local.entity.FuelRecord
@@ -398,6 +400,8 @@ private fun FuelContent(
                                 segmentMpg = uiState.mpgByRecordId[record.id],
                                 isLikelyMissed = record.id in uiState.likelyMissedIds,
                                 onMarkMissed = { onMarkMissed(record) },
+                                gpsInterval = uiState.gps.intervals[record.id],
+                                gpsEconomy = uiState.gps.economy[record.id],
                                 unitSystem = uiState.unitSystem,
                                 currencySymbol = uiState.currencySymbol,
                                 bestMpg = uiState.bestMpg,
@@ -1196,6 +1200,8 @@ private fun FuelRecordRow(
     worstMpg: Double? = null,
     isLikelyMissed: Boolean = false,
     onMarkMissed: () -> Unit = {},
+    gpsInterval: GpsInterval? = null,
+    gpsEconomy: GpsEconomyEntry? = null,
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
 
@@ -1303,6 +1309,7 @@ private fun FuelRecordRow(
                         )
                     }
                 }
+                GpsDistanceInfo(interval = gpsInterval, economy = gpsEconomy, unitSystem = unitSystem)
                 if (isLikelyMissed && !record.missedFuelUp) {
                     LikelyMissedHint(onMarkMissed = onMarkMissed)
                 }

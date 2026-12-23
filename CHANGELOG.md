@@ -3,6 +3,7 @@
 ### Added
 
 * **Read the Odometer over OBD2:** The Update odometer dialog has a "Read from OBD" button when an OBD2 adapter is set up. It reads the odometer from the car (standard PID A6, which most cars built since 2019 support) and fills it in, converted to your units; you check it and tap Save, nothing is saved on its own. The OBD2 scanner's Distance card has an "Update odometer" button that opens the same dialog with the scanned reading. Cars that don't report their odometer get a plain message instead (the app checks the car's supported-PID list first), and a warning shows if the car's VIN doesn't match the vehicle (#113).
+* **GPS Distance Between Fill-Ups:** Turn on Settings › User Preferences › GPS distance on fill-ups to see, on each fill-up, the distance of the trips on the Trips tab since the previous fill-up next to the odometer distance, with the difference in %, and a GPS-based consumption (mpg or L/100 km) for each full-tank segment the trips cover. A trip that runs across a fill-up is split by time, and partial and missed fill-ups follow the same rules as the regular fuel economy. Off by default (part of #113).
 
 ## [1.7.0] - 2026-12-16
 
