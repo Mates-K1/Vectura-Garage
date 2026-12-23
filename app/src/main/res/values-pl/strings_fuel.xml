@@ -65,7 +65,7 @@
 
     <!-- #113 phase 1 -->
     <string name="prefs_fuel_gps_title">Dystans GPS przy tankowaniach</string>
-    <string name="prefs_fuel_gps_summary">Sumuje przejazdy z karty Przejazdy między tankowaniami, porównuje je z licznikiem i pokazuje spalanie wyliczone z GPS.</string>
+    <string name="prefs_fuel_gps_summary">Sumuje przejazdy z karty Przejazdy między tankowaniami, porównuje je z licznikiem i pokazuje spalanie wyliczone z GPS. Tankowanie można wtedy zapisać bez stanu licznika, gdy przejazdy obejmują czas od poprzedniego.</string>
     <string name="fuel_gps_vs_odometer">GPS %1$s · licznik %2$s (%3$s)</string>
     <string name="fuel_gps_distance_only">GPS %1$s od ostatniego tankowania</string>
     <plurals name="fuel_gps_trip_count">
@@ -77,4 +77,15 @@
     <string name="fuel_gps_split_trip">obejmuje część przejazdu w trakcie tankowania</string>
     <string name="fuel_gps_large_difference">duża różnica: czy wszystkie przejazdy zostały zapisane?</string>
     <string name="fuel_gps_economy">GPS: %1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">Wpisz ilość paliwa, aby zapisać.</string>
+    <string name="fuel_save_needs_cost">Wpisz poprawny koszt całkowity albo zostaw pole puste.</string>
+    <string name="fuel_save_needs_odometer">Wpisz stan licznika, aby zapisać.</string>
+    <string name="fuel_save_needs_odometer_trip_running">Wpisz stan licznika albo zatrzymaj wciąż nagrywany przejazd GPS, żeby jego dystans się liczył.</string>
+    <string name="fuel_save_needs_odometer_no_fillup">Wpisz stan licznika: nie ma wcześniejszego tankowania, do którego można dodać dystans przejazdów.</string>
+    <string name="fuel_save_needs_odometer_no_trips">Wpisz stan licznika: od ostatniego tankowania nie zapisano żadnych przejazdów.</string>
+    <string name="fuel_gps_estimate_hint">Zostaw puste, aby zapisać %1$s, oszacowane z GPS (ostatnie tankowanie %2$s + %3$s, %4$s).</string>
+    <string name="fuel_odometer_estimated_edit_hint">Oszacowano z przejazdów GPS. Wpisz prawdziwy stan, żeby go poprawić.</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (szacunek GPS)</string>
 </resources>

@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.fearmikey.garage.R
 import com.fearmikey.garage.data.fuel.GpsEconomyEntry
 import com.fearmikey.garage.data.fuel.GpsInterval
+import com.fearmikey.garage.data.fuel.GpsOdometerEstimate
 import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.UnitSystem
 import java.util.Locale
@@ -113,3 +114,17 @@ internal fun GpsDistanceInfo(
 
 /** A difference this large (either way) usually means trips weren't recorded or a reading is off. */
 internal const val LARGE_DIFFERENCE_PERCENT = 15.0
+
+/** Odometer field hint: a blank odometer will be saved as this GPS estimate (issue #113 phase 2). */
+@Composable
+internal fun GpsEstimateHint(estimate: GpsOdometerEstimate, unitSystem: UnitSystem) {
+    Text(
+        stringResource(
+            R.string.fuel_gps_estimate_hint,
+            UnitConverter.formatDistance(estimate.miles, unitSystem),
+            UnitConverter.formatDistance(estimate.previous.mileage, unitSystem),
+            formatTripDistance(estimate.trips.miles, unitSystem),
+            pluralStringResource(R.plurals.fuel_gps_trip_count, estimate.trips.tripCount, estimate.trips.tripCount),
+        ),
+    )
+}

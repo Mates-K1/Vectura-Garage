@@ -95,6 +95,8 @@ import com.fearmikey.garage.data.fuel.GpsInterval
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelGrade
 import com.fearmikey.garage.data.local.entity.FuelRecord
+import com.fearmikey.garage.data.local.entity.OdometerSource
+import com.fearmikey.garage.service.TripTrackingService
 import com.fearmikey.garage.ui.components.EmptyState
 import com.fearmikey.garage.ui.components.TrendChart
 import com.fearmikey.garage.ui.components.OdometerConflictDialog
@@ -156,6 +158,11 @@ fun FuelScreen(
         }
     }
 
+    // Issue #113 phase 2: a running GPS trip of this vehicle isn't saved yet, so it can't feed an estimate.
+    val tripState by TripTrackingService.tripState.collectAsStateWithLifecycle()
+    val tripRecording = (tripState as? TripTrackingService.TripState.Active)
+        ?.let { it.vehicleId == null || it.vehicleId == viewModel.vehicleId } == true
+
     FuelContent(
         uiState = uiState,
         onAddFuelClicked = { showAddFuelSheet = true },
@@ -177,6 +184,7 @@ fun FuelScreen(
                 initialMileage = uiState.initialMileage,
                 tripDistanceMode = uiState.fuelTripDistanceMode,
                 onTripDistanceModeChange = viewModel::setFuelTripDistanceMode,
+                gpsOdometer = { date -> viewModel.gpsOdometerState(uiState, date, record.id, tripRecording) },
                 onDismiss = { editingFuelRecord = null },
                 onSave = { updated ->
                     viewModel.saveRecord(updated)
@@ -213,6 +221,7 @@ fun FuelScreen(
             initialMileage = uiState.initialMileage,
             tripDistanceMode = uiState.fuelTripDistanceMode,
             onTripDistanceModeChange = viewModel::setFuelTripDistanceMode,
+            gpsOdometer = { date -> viewModel.gpsOdometerState(uiState, date, null, tripRecording) },
             onDismiss = { showAddFuelSheet = false },
             onSave = { record ->
                 viewModel.saveRecord(record)
@@ -1260,7 +1269,16 @@ private fun FuelRecordRow(
                     )
                 }
                 Text(
-                    "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)}",
+                    if (record.isOdometerEstimated) {
+                        // Issue #113 phase 2: a reading estimated from trips is marked wherever it's listed.
+                        stringResource(
+                            R.string.fuel_odometer_estimated_line,
+                            record.date.toDisplayDate(),
+                            UnitConverter.formatDistance(record.mileage, unitSystem),
+                        )
+                    } else {
+                        "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)}"
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -1344,11 +1362,8 @@ private fun LikelyMissedHint(onMarkMissed: () -> Unit) {
  * total cost is optional (blank or 0 saves as 0), so free or unknown-cost fill-ups and imported
  * records with no cost can be logged and edited.
  */
-internal fun canSaveFuelRecord(mileage: String, volume: String, totalCost: String): Boolean {
-    val volumeValue = volume.parseToDoubleOrNull()
-    val costValid = totalCost.isBlank() || ((totalCost.parseToDoubleOrNull() ?: -1.0) >= 0.0)
-    return (mileage.parseToIntOrNull() != null) && (volumeValue != null) && (volumeValue > 0.0) && costValid
-}
+internal fun canSaveFuelRecord(mileage: String, volume: String, totalCost: String): Boolean =
+    fuelSaveBlock(mileage, volume, totalCost) == null
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -1367,6 +1382,8 @@ internal fun AddEditFuelRecordSheet(
     /** Distance entry mode to start in (true = trip distance), i.e. the last one chosen. */
     tripDistanceMode: Boolean = false,
     onTripDistanceModeChange: (Boolean) -> Unit = {},
+    /** Issue #113 phase 2: estimating a blank odometer from trips, for the sheet's date. */
+    gpsOdometer: (date: Long) -> GpsOdometerState = { GpsOdometerState() },
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var mileage by remember {
@@ -1412,11 +1429,17 @@ internal fun AddEditFuelRecordSheet(
 
     val gallonsValue = gallons.parseToDoubleOrNull()
     val totalCostValue = totalCost.parseToDoubleOrNull()
-    val canSave = canSaveFuelRecord(effectiveMileage, gallons, totalCost)
+    // Issue #113 phase 2: a blank odometer is filled in from trips when they cover the interval.
+    val gpsState = gpsOdometer(date)
+    val gpsEstimate = gpsState.estimate?.takeIf { effectiveMileage.isBlank() && gpsState.canEstimate }
+    val saveBlock = fuelSaveBlock(effectiveMileage, gallons, totalCost, gpsState)
+    val canSave = saveBlock == null
 
     // Out-of-order odometer check (issue #118): warn, but let the user save anyway.
-    val canonicalInput = effectiveMileage.parseToIntOrNull()
+    val canonicalInput = gpsEstimate?.miles ?: effectiveMileage.parseToIntOrNull()
         ?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, initial?.mileage) }
+    // An estimated reading the user didn't touch stays an estimate; any typed change makes it real.
+    val keepsStoredEstimate = (initial != null) && initial.isOdometerEstimated && (canonicalInput == initial.mileage)
     val odometerConflict = canonicalInput?.let { miles ->
         OdometerReadings.findConflict(
             newMiles = miles,
@@ -1601,6 +1624,8 @@ internal fun AddEditFuelRecordSheet(
                                 unitSystem,
                             )
                             Text(stringResource(R.string.fuel_trip_resulting_odometer, resultText, baseText))
+                        } else if (gpsEstimate != null) {
+                            GpsEstimateHint(gpsEstimate, unitSystem)
                         } else {
                             Text(stringResource(R.string.fuel_trip_last_reading, baseText))
                         }
@@ -1621,8 +1646,17 @@ internal fun AddEditFuelRecordSheet(
                     keyboardActions = KeyboardActions(
                         onDone = { focusManager.clearFocus() },
                     ),
-                    supportingText = odometerConflict?.let { conflict ->
-                        { OdometerConflictHint(conflict, unitSystem) }
+                    supportingText = when {
+                        odometerConflict != null -> {
+                            { OdometerConflictHint(odometerConflict, unitSystem) }
+                        }
+                        gpsEstimate != null -> {
+                            { GpsEstimateHint(gpsEstimate, unitSystem) }
+                        }
+                        keepsStoredEstimate -> {
+                            { Text(stringResource(R.string.fuel_odometer_estimated_edit_hint)) }
+                        }
+                        else -> null
                     },
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -1717,8 +1751,11 @@ internal fun AddEditFuelRecordSheet(
 
             val saveRecord = {
                 val inputMileage = effectiveMileage.parseToIntOrNull() ?: 0
-                // Unchanged fields keep their stored values (no unit-rounding drift).
-                val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, initial?.mileage)
+                // Unchanged fields keep their stored values (no unit-rounding drift). A blank
+                // odometer takes the GPS estimate (previous fill-up + trips since), flagged as such.
+                val canonicalMileage = gpsEstimate?.miles
+                    ?: UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, initial?.mileage)
+                val odometerSource = if ((gpsEstimate != null) || keepsStoredEstimate) OdometerSource.GPS_ESTIMATE else OdometerSource.MANUAL
                 val inputGallons = gallonsValue ?: 0.0
                 val canonicalGallons = UnitConverter.canonicalGallonsFromInput(inputGallons, unitSystem, initial?.gallons)
                 val finalTotalCost = totalCostValue ?: 0.0
@@ -1752,6 +1789,7 @@ internal fun AddEditFuelRecordSheet(
                             else -> selectedGrade?.name
                         },
                         notes = notes.trim(),
+                        odometerSource = odometerSource,
                     ),
                 )
             }
@@ -1775,6 +1813,15 @@ internal fun AddEditFuelRecordSheet(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.common_save))
+            }
+            // A disabled Save button says why (issue #113: it used to grey out silently).
+            saveBlock?.let { block ->
+                Text(
+                    stringResource(block.messageRes),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
     }

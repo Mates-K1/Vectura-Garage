@@ -40,12 +40,20 @@ data class GpsInterval(
 ) {
     val gpsMiles: Double get() = trips.miles
 
+    /** Either reading was estimated from trips (phase 2), so the odometer distance isn't an independent measurement. */
+    val odometerEstimated: Boolean get() = previous.isOdometerEstimated || record.isOdometerEstimated
+
     /**
      * (GPS - odometer) / odometer in percent: negative when the trips add up to less than the
-     * odometer moved. Null when the interval isn't covered or the odometer didn't move forward.
+     * odometer moved. Null when the interval isn't covered, the odometer didn't move forward, or
+     * either reading is a GPS estimate (comparing GPS with itself means nothing).
      */
     val differencePercent: Double?
-        get() = if (trips.isCovered && (odometerMiles > 0.0)) (gpsMiles - odometerMiles) / odometerMiles * 100.0 else null
+        get() = if (trips.isCovered && (odometerMiles > 0.0) && !odometerEstimated) {
+            (gpsMiles - odometerMiles) / odometerMiles * 100.0
+        } else {
+            null
+        }
 }
 
 /** Consumption of one full-to-full segment measured with trip distance instead of the odometer. */
@@ -62,6 +70,14 @@ data class GpsFuelSummary(
     val intervals: Map<Long, GpsInterval> = emptyMap(),
     val economy: Map<Long, GpsEconomyEntry> = emptyMap(),
 )
+
+/** An odometer reading estimated as the previous fill-up's reading + trip distance since then (phase 2). */
+data class GpsOdometerEstimate(
+    val previous: FuelRecord,
+    val trips: TripWindowDistance,
+) {
+    val miles: Double get() = previous.mileage + trips.miles
+}
 
 /**
  * Trip distance between fill-ups (issue #113, phase 1).
@@ -87,6 +103,10 @@ data class GpsFuelSummary(
  * missed fill-up drops its segment, odometer gaps are skipped. A segment gets a GPS figure only when
  * every fill-up interval inside it is covered. The distance comparison itself is shown for missed
  * fill-ups too (both distances are still real; only the fuel is unknown).
+ *
+ * **Estimated odometers (phase 2).** A fill-up saved without an odometer stores the previous
+ * fill-up's reading + the trip distance since then ([estimateOdometer]) and is flagged
+ * OdometerSource.GPS_ESTIMATE. Intervals touching such a reading show no difference in %.
  */
 object GpsDistanceCalculator {
 
@@ -164,5 +184,36 @@ object GpsDistanceCalculator {
             }
         }
         return GpsFuelSummary(intervals, economy)
+    }
+
+    /**
+     * The fill-up a new reading at [date] follows: the latest one (by [boundaryTime], ties broken by
+     * odometer) strictly before this fill-up's time, ignoring [editingId] (the record being edited).
+     */
+    fun previousFillUp(records: List<FuelRecord>, date: Long, zone: ZoneId, editingId: Long? = null): FuelRecord? {
+        val end = boundaryTime(date, zone)
+        return records
+            .filter { editingId == null || it.id != editingId }
+            .map { it to boundaryTime(it.date, zone) }
+            .filter { (_, t) -> t < end }
+            .maxWithOrNull(compareBy<Pair<FuelRecord, Long>> { it.second }.thenBy { it.first.mileage })
+            ?.first
+    }
+
+    /**
+     * Issue #113 phase 2: the odometer for a fill-up at [date] estimated from trips, i.e. the
+     * [previousFillUp]'s reading plus the trip distance since it. Null when there is no earlier
+     * fill-up or no trip covers the window (see [TripWindowDistance.isCovered]).
+     */
+    fun estimateOdometer(
+        records: List<FuelRecord>,
+        trips: List<TripSpan>,
+        date: Long,
+        zone: ZoneId,
+        editingId: Long? = null,
+    ): GpsOdometerEstimate? {
+        val previous = previousFillUp(records, date, zone, editingId) ?: return null
+        val window = tripMilesIn(trips, boundaryTime(previous.date, zone), boundaryTime(date, zone))
+        return GpsOdometerEstimate(previous, window).takeIf { window.isCovered }
     }
 }
