@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">Araç muayenesi</string>
+    <string name="insp_done_button">Muayene yapıldı</string>
+    <string name="insp_done_title">Muayene yapıldı</string>
+    <string name="insp_past_title">Geçmiş bir muayene ekle</string>
+    <string name="insp_past_hint">Belgesiyle birlikte geçmişe ekler. Mevcut muayene tarihleri değişmez.</string>
+    <string name="insp_add_past">Geçmiş muayene ekle</string>
+    <string name="insp_date_label">Muayene tarihi</string>
+    <string name="insp_odometer_label">Kilometre (%1$s)</string>
+    <string name="insp_odometer_hint">Son okumayla dolduruldu. Belgedeki değerle değiştirin.</string>
+    <string name="insp_outcome_passed">Geçti</string>
+    <string name="insp_outcome_failed">Kaldı</string>
+    <string name="insp_result_label">Sonuç</string>
+    <string name="insp_result_hint">Belgedeki gibi, ör. Geçti veya hafif kusurlu</string>
+    <string name="insp_failed_note">Kalınan muayene geçmişe kaydedilir. Son tarih %1$s olarak kalır.</string>
+    <string name="insp_failed_note_no_date">Kalınan muayene geçmişe kaydedilir. Son tarih değişmez.</string>
+    <string name="insp_next_title">Sonraki muayene</string>
+    <string name="insp_next_due">Sonraki son tarih: %1$s</string>
+    <string name="insp_source_records">Son iki muayeneniz arasındaki süreye göre.</string>
+    <string name="insp_source_section">Son muayene ve geçerlilik tarihlerine göre.</string>
+    <string name="insp_source_default">Olağan aralık. Sizinki farklıysa değiştirin.</string>
+    <string name="insp_due_month_end">Muayene tarihinden itibaren, mevcut son tarih gibi ay sonuna kadar sayılır.</string>
+    <string name="insp_due_from_date">Muayene tarihinden itibaren sayılır.</string>
+    <string name="insp_pick_due">Son tarihi seç</string>
+    <string name="insp_current_dates">Şu an: son %1$s, geçerli %2$s tarihine kadar</string>
+    <string name="insp_certificate">Muayene belgesi</string>
+    <string name="insp_no_certificate">Ekli belge yok.</string>
+    <string name="insp_attach_certificate">Belge ekle</string>
+    <string name="insp_history">Geçmiş</string>
+    <string name="insp_history_empty">Önceki muayeneler burada görünür. Her biri zaman çizelgesinde de yer alır.</string>
+    <string name="insp_save">Muayeneyi kaydet</string>
+    <string name="insp_task_locked">Muayene kayıtları bu görevi korur, böylece Belgeler\'deki muayene geçmişinde kalırlar.</string>
+    <plurals name="insp_every_years">
+        <item quantity="one">Her %1$d yılda</item>
+        <item quantity="other">Her %1$d yılda</item>
+    </plurals>
+</resources>

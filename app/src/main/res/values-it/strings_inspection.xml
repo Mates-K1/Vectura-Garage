@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">Revisione del veicolo</string>
+    <string name="insp_done_button">Revisione fatta</string>
+    <string name="insp_done_title">Revisione fatta</string>
+    <string name="insp_past_title">Aggiungi una revisione passata</string>
+    <string name="insp_past_hint">La aggiunge allo storico con il certificato. Le date della revisione attuale restano invariate.</string>
+    <string name="insp_add_past">Aggiungi revisione passata</string>
+    <string name="insp_date_label">Data della revisione</string>
+    <string name="insp_odometer_label">Contachilometri (%1$s)</string>
+    <string name="insp_odometer_hint">Precompilato con l\'ultima lettura. Cambialo con quello del certificato.</string>
+    <string name="insp_outcome_passed">Superata</string>
+    <string name="insp_outcome_failed">Non superata</string>
+    <string name="insp_result_label">Esito</string>
+    <string name="insp_result_hint">Come sul certificato, ad es. Regolare o difetti lievi</string>
+    <string name="insp_failed_note">Una revisione non superata viene salvata nello storico. La scadenza resta il %1$s.</string>
+    <string name="insp_failed_note_no_date">Una revisione non superata viene salvata nello storico. La scadenza non cambia.</string>
+    <string name="insp_next_title">Prossima revisione</string>
+    <string name="insp_next_due">Prossima scadenza: %1$s</string>
+    <string name="insp_source_records">Dall\'intervallo tra le ultime due revisioni.</string>
+    <string name="insp_source_section">Dalle date dell\'ultima revisione e della scadenza.</string>
+    <string name="insp_source_default">L\'intervallo abituale. Cambialo se il tuo è diverso.</string>
+    <string name="insp_due_month_end">Contata dalla data della revisione, fino a fine mese come la scadenza attuale.</string>
+    <string name="insp_due_from_date">Contata dalla data della revisione.</string>
+    <string name="insp_pick_due">Scegli la scadenza</string>
+    <string name="insp_current_dates">Ora: ultima %1$s, scadenza %2$s</string>
+    <string name="insp_certificate">Certificato</string>
+    <string name="insp_no_certificate">Nessun certificato allegato.</string>
+    <string name="insp_attach_certificate">Allega certificato</string>
+    <string name="insp_history">Storico</string>
+    <string name="insp_history_empty">Qui compaiono le revisioni precedenti. Ognuna è anche nella cronologia.</string>
+    <string name="insp_save">Salva revisione</string>
+    <string name="insp_task_locked">I record di revisione mantengono questa attività, così restano nello storico delle revisioni in Documenti.</string>
+    <plurals name="insp_every_years">
+        <item quantity="one">Ogni %1$d anno</item>
+        <item quantity="many">Ogni %1$d anni</item>
+        <item quantity="other">Ogni %1$d anni</item>
+    </plurals>
+</resources>

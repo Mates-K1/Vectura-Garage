@@ -67,6 +67,10 @@ import androidx.compose.material.icons.filled.Store
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.foundation.lazy.items
 import com.fearmikey.garage.data.local.entity.CustomDocument
+import com.fearmikey.garage.data.inspection.InspectionDraft
+import com.fearmikey.garage.data.local.entity.MaintenanceRecord
+import com.fearmikey.garage.ui.maintenance.AddEditMaintenanceRecordSheet
+import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.RecurringCost
 import androidx.compose.material.icons.filled.Shield
@@ -150,6 +154,9 @@ fun RegistrationInsuranceScreen(
         onDeleteCustomDocument = viewModel::deleteCustomDocument,
         onSaveRecurringCost = viewModel::saveRecurringCost,
         onDeleteRecurringCost = viewModel::deleteRecurringCost,
+        vehicleId = viewModel.vehicleId,
+        onSaveInspection = viewModel::saveInspection,
+        onSaveInspectionRecord = viewModel::saveInspectionRecord,
     )
 }
 
@@ -163,8 +170,14 @@ private fun RegistrationInsuranceContent(
     onDeleteCustomDocument: (CustomDocument) -> Unit = {},
     onSaveRecurringCost: (RecurringCost) -> Unit = {},
     onDeleteRecurringCost: (RecurringCost) -> Unit = {},
+    vehicleId: Long = 0L,
+    onSaveInspection: (InspectionDraft, List<Uri>) -> Unit = { _, _ -> },
+    onSaveInspectionRecord: (MaintenanceRecord, List<Uri>, List<MaintenanceAttachment>) -> Unit = { _, _, _ -> },
 ) {
     var previewImageFile by remember { mutableStateOf<File?>(null) }
+    // "Inspection done" / "Add a past inspection" sheet, and the timeline editor for an inspection record (Garage Server #53).
+    var inspectionSheet by remember { mutableStateOf<InspectionSheetRequest?>(null) }
+    var editingInspection by remember { mutableStateOf<MaintenanceRecord?>(null) }
     var showCustomDocumentSheet by remember { mutableStateOf(false) }
     var editingCustomDocument by remember { mutableStateOf<CustomDocument?>(null) }
     var showRecurringCostSheet by remember { mutableStateOf(false) }
@@ -172,7 +185,18 @@ private fun RegistrationInsuranceContent(
 
     val record = uiState.record
     val hasRecordData = (record != null) && !record.isEmpty()
-    val hasData = hasRecordData || uiState.customDocuments.isNotEmpty() || uiState.recurringCosts.isNotEmpty()
+    val hasData = hasRecordData || uiState.customDocuments.isNotEmpty() || uiState.recurringCosts.isNotEmpty() || uiState.inspections.isNotEmpty()
+    val inspectionCard: @Composable () -> Unit = {
+        InspectionCard(
+            record = record,
+            inspections = uiState.inspections,
+            currencySymbol = uiState.currencySymbol,
+            unitSystem = uiState.inspectionOdometer.unitSystem,
+            fileProvider = imageFileProvider,
+            onInspectionDone = { inspectionSheet = it },
+            onOpenRecord = { editingInspection = it },
+        )
+    }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -251,9 +275,7 @@ private fun RegistrationInsuranceContent(
                             )
                         }
 
-                        item {
-                            InspectionCard(record = record)
-                        }
+                        item { inspectionCard() }
 
                         item {
                             EmissionsCard(
@@ -281,6 +303,10 @@ private fun RegistrationInsuranceContent(
                                 )
                             }
                         }
+                    }
+
+                    if (record == null && uiState.inspections.isNotEmpty()) {
+                        item { inspectionCard() }
                     }
 
                     if (uiState.recurringCosts.isNotEmpty()) {
@@ -355,6 +381,41 @@ private fun RegistrationInsuranceContent(
                 showRecurringCostSheet = false
                 editingRecurringCost = null
             },
+        )
+    }
+
+    inspectionSheet?.let { request ->
+        InspectionDoneSheet(
+            vehicleId = vehicleId,
+            pastOnly = request.pastOnly,
+            record = record,
+            inspections = uiState.inspections,
+            odometer = uiState.inspectionOdometer,
+            currencySymbol = uiState.currencySymbol,
+            fileProvider = imageFileProvider,
+            onDismiss = { inspectionSheet = null },
+            onSave = { draft, files ->
+                onSaveInspection(draft, files)
+                inspectionSheet = null
+            },
+        )
+    }
+
+    editingInspection?.let { editing ->
+        val odometer = uiState.inspectionOdometer
+        AddEditMaintenanceRecordSheet(
+            onDismiss = { editingInspection = null },
+            onSave = { updated, picked, removed ->
+                onSaveInspectionRecord(updated, picked, removed)
+                editingInspection = null
+            },
+            initial = editing,
+            latestMileage = odometer.latestMileage,
+            odometerReadings = odometer.readings,
+            initialMileage = odometer.initialMileage,
+            unitSystem = odometer.unitSystem,
+            currencySymbol = uiState.currencySymbol,
+            receiptFileProvider = imageFileProvider,
         )
     }
 
@@ -576,14 +637,21 @@ private fun RegistrationCard(
 
 @Composable
 private fun InspectionCard(
-    record: VehicleRegistrationInsurance,
+    record: VehicleRegistrationInsurance?,
+    inspections: List<MaintenanceRecord> = emptyList(),
+    currencySymbol: String = "$",
+    unitSystem: UnitSystem = UnitSystem.IMPERIAL,
+    fileProvider: (String) -> File = { File(it) },
+    onInspectionDone: (InspectionSheetRequest) -> Unit = {},
+    onOpenRecord: (MaintenanceRecord) -> Unit = {},
 ) {
-    val hasInspectionData = (record.inspectionExpiration != null) ||
-        (record.inspectionDate != null) ||
-        !record.inspectionResult.isNullOrBlank() ||
-        !record.inspectionNotes.isNullOrBlank()
+    val hasInspectionData = (record?.inspectionExpiration != null) ||
+        (record?.inspectionDate != null) ||
+        !record?.inspectionResult.isNullOrBlank() ||
+        !record?.inspectionNotes.isNullOrBlank()
 
-    if (!hasInspectionData) return
+    // Inspection records keep the card (and "Inspection done") even before any date is saved.
+    if (!hasInspectionData && inspections.isEmpty()) return
 
     ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
@@ -625,14 +693,14 @@ private fun InspectionCard(
                     )
                 }
 
-                ExpirationStatusChip(expirationDate = record.inspectionExpiration)
+                ExpirationStatusChip(expirationDate = record?.inspectionExpiration)
             }
 
             Spacer(modifier = Modifier.height(12.dp))
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Spacer(modifier = Modifier.height(12.dp))
 
-            record.inspectionExpiration?.let { exp ->
+            record?.inspectionExpiration?.let { exp ->
                 InfoRow(
                     icon = Icons.Default.CalendarToday,
                     label = stringResource(R.string.doc_insp_exp_label),
@@ -641,7 +709,7 @@ private fun InspectionCard(
                 )
             }
 
-            record.inspectionDate?.let { date ->
+            record?.inspectionDate?.let { date ->
                 InfoRow(
                     icon = Icons.Default.CalendarToday,
                     label = stringResource(R.string.doc_last_inspected_label),
@@ -650,21 +718,31 @@ private fun InspectionCard(
                 )
             }
 
-            if (!record.inspectionResult.isNullOrBlank()) {
+            if (!record?.inspectionResult.isNullOrBlank()) {
                 InfoRow(
                     icon = Icons.AutoMirrored.Filled.Assignment,
                     label = stringResource(R.string.doc_insp_result_label),
-                    value = record.inspectionResult,
+                    value = record?.inspectionResult.orEmpty(),
                 )
             }
 
-            if (!record.inspectionNotes.isNullOrBlank()) {
+            if (!record?.inspectionNotes.isNullOrBlank()) {
                 InfoRow(
                     icon = Icons.AutoMirrored.Filled.Notes,
                     label = stringResource(R.string.doc_station_notes),
-                    value = record.inspectionNotes,
+                    value = record?.inspectionNotes.orEmpty(),
                 )
             }
+
+            InspectionRecordsSection(
+                record = record,
+                inspections = inspections,
+                currencySymbol = currencySymbol,
+                unitSystem = unitSystem,
+                fileProvider = fileProvider,
+                onInspectionDone = onInspectionDone,
+                onOpenRecord = onOpenRecord,
+            )
         }
     }
 }

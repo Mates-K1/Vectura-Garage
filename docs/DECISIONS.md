@@ -204,3 +204,35 @@ exactly. The list adds the time to trips that share a day with another timed tri
 snackbar goes away without Undo (or the screen closes), so Undo never re-creates a row that sync has
 already tombstoned. "Discard trip" in the dialog after Stop & Save asks first, then goes through the
 same Undo path; its dismiss button reads Keep instead of Cancel, since the trip is already saved.
+
+## D12. Inspection records, "Inspection done" and the inspection history (Garage Server #53)
+
+Owner-approved design: Vectura Garage Server `docs/INSPECTION-DESIGN.md`, option C, all recommended answers
+accepted (Dec 23, 2026). The server PR ships the same feature on the web.
+
+**An inspection is a timeline record.** Category Inspection, the fixed English task name "Vehicle Inspection"
+(translated only for display, like "Odometer Check-in"), the result as the description, the fee as the cost,
+the odometer reading, notes, and the certificate as attachments. No schema change, so no DB bump and no lockstep
+release: older apps and the server already sync, show and keep these records with their files, and LubeLogger
+gets a service record with Garage Category/Task and the documents. The registration's inspection date,
+expiration and result stay the current state and the one renewal reminder (`DocumentExpirationEngine`), so
+reminders don't change and records never remind.
+
+**Inspection done** writes the record and, for a passed inspection, only those three registration fields, in
+one Room transaction. The next due date is computed from the inspection date (inspecting early moves it
+earlier) by the interval from the gap between the two newest inspection records, else expiration year minus
+last inspection year, else 2 years; a month-end due date stays at the month end. It is always on screen with
+1-4 year chips and a date picker before Save. The odometer is required, prefilled from every log (with the
+#118 order check), and "Read from OBD" from #141 is offered when an adapter is saved.
+
+**Failed inspections** are an explicit Passed / Failed choice next to the free-text result (text can't be
+matched across languages). Failed writes only the record; the registration keeps describing the inspection
+that is still valid. The interval rule only counts records up to the last inspection date (a later one is
+a failed inspection), and a gap that rounds to 0 years (a re-test weeks after a failure) is skipped.
+
+**Current certificate** = the record dated on the registration's last inspection day (the newest when none
+is saved); the history lists the others, newest first. A missing certificate is attached by editing that
+record, or by "Add past inspection" for a saved date with no record (back-fill); that sheet never changes the
+registration. The timeline editor keeps category and task read-only on inspection records, so they can't drop
+out of the history by accident.
+

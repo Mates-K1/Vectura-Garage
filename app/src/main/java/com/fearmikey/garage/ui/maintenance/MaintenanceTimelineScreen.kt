@@ -69,6 +69,7 @@ import com.fearmikey.garage.ui.components.rememberDiscardGuardedSheetState
 import com.fearmikey.garage.ui.components.rememberUndoableDelete
 import com.fearmikey.garage.ui.util.labelRes
 import com.fearmikey.garage.ui.util.taskNameRes
+import com.fearmikey.garage.data.inspection.InspectionRecords
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -436,6 +437,8 @@ internal fun AddEditMaintenanceRecordSheet(
     var categoryMenuExpanded by remember { mutableStateOf(value = false) }
     var taskName by remember { mutableStateOf(initial?.taskName) }
     var taskMenuExpanded by remember { mutableStateOf(value = false) }
+    // Inspection records keep their category and task, so they stay in the Documents inspection history (Garage Server #53).
+    val inspectionLocked = initial?.let(InspectionRecords::isInspection) == true
     var date by remember { mutableLongStateOf(initial?.date ?: System.currentTimeMillis()) }
     var showDatePicker by remember { mutableStateOf(value = false) }
 
@@ -596,7 +599,7 @@ internal fun AddEditMaintenanceRecordSheet(
 
             ExposedDropdownMenuBox(
                 expanded = categoryMenuExpanded,
-                onExpandedChange = { categoryMenuExpanded = it },
+                onExpandedChange = { if (!inspectionLocked) categoryMenuExpanded = it },
             ) {
                 OutlinedTextField(
                     value = category?.label() ?: "",
@@ -631,7 +634,7 @@ internal fun AddEditMaintenanceRecordSheet(
             if (category != null) {
                 ExposedDropdownMenuBox(
                     expanded = taskMenuExpanded,
-                    onExpandedChange = { taskMenuExpanded = it },
+                    onExpandedChange = { if (!inspectionLocked) taskMenuExpanded = it },
                 ) {
                     OutlinedTextField(
                         value = taskName?.let { formatTaskName(it) } ?: stringResource(R.string.maint_task_other),
@@ -639,7 +642,12 @@ internal fun AddEditMaintenanceRecordSheet(
                         readOnly = true,
                         singleLine = true,
                         label = { Text(stringResource(R.string.maint_specific_task)) },
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = taskMenuExpanded) },
+                        supportingText = if (inspectionLocked) {
+                            { Text(stringResource(R.string.insp_task_locked)) }
+                        } else {
+                            null
+                        },
+                        trailingIcon = { if (!inspectionLocked) ExposedDropdownMenuDefaults.TrailingIcon(expanded = taskMenuExpanded) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
@@ -894,6 +902,9 @@ internal fun AddEditMaintenanceRecordSheet(
 internal fun MaintenanceRecord.displayTitle(resources: Resources): String =
     if (description == ODOMETER_UPDATE_DESCRIPTION) {
         resources.getString(R.string.maint_odometer_update)
+    } else if (InspectionRecords.isInspection(this)) {
+        // "Vehicle inspection · Passed": the stored English task name, translated, with the result (Garage Server #53).
+        listOf(resources.getString(R.string.task_vehicle_inspection), description.trim()).filter { it.isNotEmpty() }.joinToString(" · ")
     } else {
         taskNameRes(description)?.let(resources::getString) ?: description
     }

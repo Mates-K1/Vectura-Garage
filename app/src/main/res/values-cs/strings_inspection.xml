@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">Technická kontrola</string>
+    <string name="insp_done_button">Kontrola hotová</string>
+    <string name="insp_done_title">Kontrola hotová</string>
+    <string name="insp_past_title">Přidat starší kontrolu</string>
+    <string name="insp_past_hint">Přidá ji do historie i s protokolem. Současná data kontroly zůstanou beze změny.</string>
+    <string name="insp_add_past">Přidat starší kontrolu</string>
+    <string name="insp_date_label">Datum kontroly</string>
+    <string name="insp_odometer_label">Stav tachometru (%1$s)</string>
+    <string name="insp_odometer_hint">Předvyplněno posledním stavem. Změňte ho na hodnotu z protokolu.</string>
+    <string name="insp_outcome_passed">Prošlo</string>
+    <string name="insp_outcome_failed">Neprošlo</string>
+    <string name="insp_result_label">Výsledek</string>
+    <string name="insp_result_hint">Jako v protokolu, např. Prošlo nebo drobné závady</string>
+    <string name="insp_failed_note">Neúspěšná kontrola se uloží do historie. Termín zůstává %1$s.</string>
+    <string name="insp_failed_note_no_date">Neúspěšná kontrola se uloží do historie. Termín se nemění.</string>
+    <string name="insp_next_title">Příští kontrola</string>
+    <string name="insp_next_due">Příští termín: %1$s</string>
+    <string name="insp_source_records">Podle odstupu posledních dvou kontrol.</string>
+    <string name="insp_source_section">Podle data poslední kontroly a platnosti.</string>
+    <string name="insp_source_default">Obvyklý interval. Změňte ho, pokud máte jiný.</string>
+    <string name="insp_due_month_end">Počítáno od data kontroly, do konce měsíce jako současný termín.</string>
+    <string name="insp_due_from_date">Počítáno od data kontroly.</string>
+    <string name="insp_pick_due">Vybrat termín</string>
+    <string name="insp_current_dates">Nyní: poslední %1$s, platí do %2$s</string>
+    <string name="insp_certificate">Protokol</string>
+    <string name="insp_no_certificate">Protokol není přiložen.</string>
+    <string name="insp_attach_certificate">Přiložit protokol</string>
+    <string name="insp_history">Historie</string>
+    <string name="insp_history_empty">Zde se zobrazí dřívější kontroly. Každá je také na časové ose.</string>
+    <string name="insp_save">Uložit kontrolu</string>
+    <string name="insp_task_locked">Záznamy kontrol si tento úkon ponechají, aby zůstaly v historii kontrol v Dokladech.</string>
+    <plurals name="insp_every_years">
+        <item quantity="one">Každý %1$d rok</item>
+        <item quantity="few">Každé %1$d roky</item>
+        <item quantity="many">Každých %1$d roku</item>
+        <item quantity="other">Každých %1$d let</item>
+    </plurals>
+</resources>

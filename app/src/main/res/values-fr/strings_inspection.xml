@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">Contrôle technique</string>
+    <string name="insp_done_button">Contrôle effectué</string>
+    <string name="insp_done_title">Contrôle effectué</string>
+    <string name="insp_past_title">Ajouter un contrôle passé</string>
+    <string name="insp_past_hint">L\'ajoute à l\'historique avec son procès-verbal. Les dates du contrôle actuel ne changent pas.</string>
+    <string name="insp_add_past">Ajouter un contrôle passé</string>
+    <string name="insp_date_label">Date du contrôle</string>
+    <string name="insp_odometer_label">Compteur (%1$s)</string>
+    <string name="insp_odometer_hint">Prérempli avec le dernier relevé. Remplacez-le par celui du procès-verbal.</string>
+    <string name="insp_outcome_passed">Favorable</string>
+    <string name="insp_outcome_failed">Défavorable</string>
+    <string name="insp_result_label">Résultat</string>
+    <string name="insp_result_hint">Comme sur le procès-verbal, p. ex. Favorable ou défaillances mineures</string>
+    <string name="insp_failed_note">Un contrôle défavorable est enregistré dans l\'historique. L\'échéance reste le %1$s.</string>
+    <string name="insp_failed_note_no_date">Un contrôle défavorable est enregistré dans l\'historique. L\'échéance ne change pas.</string>
+    <string name="insp_next_title">Prochain contrôle</string>
+    <string name="insp_next_due">Prochaine échéance : %1$s</string>
+    <string name="insp_source_records">D\'après l\'écart entre vos deux derniers contrôles.</string>
+    <string name="insp_source_section">D\'après les dates du dernier contrôle et de l\'échéance.</string>
+    <string name="insp_source_default">L\'intervalle habituel. Modifiez-le si le vôtre diffère.</string>
+    <string name="insp_due_month_end">Compté à partir de la date du contrôle, jusqu\'à la fin du mois comme l\'échéance actuelle.</string>
+    <string name="insp_due_from_date">Compté à partir de la date du contrôle.</string>
+    <string name="insp_pick_due">Choisir l\'échéance</string>
+    <string name="insp_current_dates">Actuel : dernier %1$s, échéance %2$s</string>
+    <string name="insp_certificate">Procès-verbal</string>
+    <string name="insp_no_certificate">Aucun procès-verbal joint.</string>
+    <string name="insp_attach_certificate">Joindre le procès-verbal</string>
+    <string name="insp_history">Historique</string>
+    <string name="insp_history_empty">Les contrôles précédents s\'affichent ici. Chacun figure aussi dans la chronologie.</string>
+    <string name="insp_save">Enregistrer le contrôle</string>
+    <string name="insp_task_locked">Les contrôles gardent cette tâche pour rester dans l\'historique des contrôles des Documents.</string>
+    <plurals name="insp_every_years">
+        <item quantity="one">Tous les %1$d an</item>
+        <item quantity="many">Tous les %1$d ans</item>
+        <item quantity="other">Tous les %1$d ans</item>
+    </plurals>
+</resources>
