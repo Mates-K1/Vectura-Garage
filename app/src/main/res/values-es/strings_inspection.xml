@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">Inspección del vehículo</string>
+    <string name="insp_done_button">Inspección hecha</string>
+    <string name="insp_done_title">Inspección hecha</string>
+    <string name="insp_past_title">Añadir una inspección anterior</string>
+    <string name="insp_past_hint">La añade al historial con su certificado. Las fechas de la inspección actual no cambian.</string>
+    <string name="insp_add_past">Añadir inspección anterior</string>
+    <string name="insp_date_label">Fecha de la inspección</string>
+    <string name="insp_odometer_label">Odómetro (%1$s)</string>
+    <string name="insp_odometer_hint">Rellenado con la última lectura. Cámbiala por la del certificado.</string>
+    <string name="insp_outcome_passed">Aprobada</string>
+    <string name="insp_outcome_failed">No aprobada</string>
+    <string name="insp_result_label">Resultado</string>
+    <string name="insp_result_hint">Como en el certificado, p. ej. Aprobada o defectos leves</string>
+    <string name="insp_failed_note">Una inspección no aprobada se guarda en el historial. La fecha límite sigue siendo %1$s.</string>
+    <string name="insp_failed_note_no_date">Una inspección no aprobada se guarda en el historial. La fecha límite no cambia.</string>
+    <string name="insp_next_title">Próxima inspección</string>
+    <string name="insp_next_due">Próximo vencimiento: %1$s</string>
+    <string name="insp_source_records">Según el intervalo entre tus dos últimas inspecciones.</string>
+    <string name="insp_source_section">Según las fechas de la última inspección y de vencimiento.</string>
+    <string name="insp_source_default">El intervalo habitual. Cámbialo si el tuyo es distinto.</string>
+    <string name="insp_due_month_end">Contado desde la fecha de la inspección, hasta fin de mes como el vencimiento actual.</string>
+    <string name="insp_due_from_date">Contado desde la fecha de la inspección.</string>
+    <string name="insp_pick_due">Elegir el vencimiento</string>
+    <string name="insp_current_dates">Ahora: última %1$s, vence %2$s</string>
+    <string name="insp_certificate">Certificado</string>
+    <string name="insp_no_certificate">No hay certificado adjunto.</string>
+    <string name="insp_attach_certificate">Adjuntar certificado</string>
+    <string name="insp_history">Historial</string>
+    <string name="insp_history_empty">Aquí aparecen las inspecciones anteriores. Cada una está también en la cronología.</string>
+    <string name="insp_save">Guardar inspección</string>
+    <string name="insp_task_locked">Los registros de inspección conservan esta tarea para seguir en el historial de inspecciones de Documentos.</string>
+    <plurals name="insp_every_years">
+        <item quantity="one">Cada %1$d año</item>
+        <item quantity="many">Cada %1$d años</item>
+        <item quantity="other">Cada %1$d años</item>
+    </plurals>
+</resources>

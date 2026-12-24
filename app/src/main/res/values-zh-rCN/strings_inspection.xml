@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">车辆年检</string>
+    <string name="insp_done_button">已完成年检</string>
+    <string name="insp_done_title">已完成年检</string>
+    <string name="insp_past_title">添加以往年检</string>
+    <string name="insp_past_hint">连同合格证明添加到历史记录。当前年检日期保持不变。</string>
+    <string name="insp_add_past">添加以往年检</string>
+    <string name="insp_date_label">年检日期</string>
+    <string name="insp_odometer_label">里程表（%1$s）</string>
+    <string name="insp_odometer_hint">已填入最新读数。请改为证明上的读数。</string>
+    <string name="insp_outcome_passed">通过</string>
+    <string name="insp_outcome_failed">未通过</string>
+    <string name="insp_result_label">结果</string>
+    <string name="insp_result_hint">按证明填写，例如 通过 或 轻微缺陷</string>
+    <string name="insp_failed_note">未通过的年检会保存到历史记录。到期日仍为 %1$s。</string>
+    <string name="insp_failed_note_no_date">未通过的年检会保存到历史记录。到期日不变。</string>
+    <string name="insp_next_title">下次年检</string>
+    <string name="insp_next_due">下次到期：%1$s</string>
+    <string name="insp_source_records">根据最近两次年检的间隔。</string>
+    <string name="insp_source_section">根据上次年检日期和到期日。</string>
+    <string name="insp_source_default">常用间隔。如有不同请修改。</string>
+    <string name="insp_due_month_end">从年检日期起算，与当前到期日一样算到月底。</string>
+    <string name="insp_due_from_date">从年检日期起算。</string>
+    <string name="insp_pick_due">选择到期日</string>
+    <string name="insp_current_dates">当前：上次 %1$s，到期 %2$s</string>
+    <string name="insp_certificate">合格证明</string>
+    <string name="insp_no_certificate">未附合格证明。</string>
+    <string name="insp_attach_certificate">附加合格证明</string>
+    <string name="insp_history">历史记录</string>
+    <string name="insp_history_empty">以往的年检显示在这里。每一条也在时间线上。</string>
+    <string name="insp_save">保存年检</string>
+    <string name="insp_task_locked">年检记录保留此项目，以便留在“文档”中的年检历史里。</string>
+    <plurals name="insp_every_years">
+        <item quantity="other">每 %1$d 年</item>
+    </plurals>
+</resources>

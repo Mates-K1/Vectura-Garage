@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">Hauptuntersuchung</string>
+    <string name="insp_done_button">Untersuchung erledigt</string>
+    <string name="insp_done_title">Untersuchung erledigt</string>
+    <string name="insp_past_title">Frühere Untersuchung hinzufügen</string>
+    <string name="insp_past_hint">Fügt sie mit dem Prüfbericht zum Verlauf hinzu. Die aktuellen Untersuchungsdaten bleiben unverändert.</string>
+    <string name="insp_add_past">Frühere Untersuchung hinzufügen</string>
+    <string name="insp_date_label">Datum der Untersuchung</string>
+    <string name="insp_odometer_label">Kilometerstand (%1$s)</string>
+    <string name="insp_odometer_hint">Mit dem letzten Stand vorausgefüllt. Ändere ihn auf den Wert im Prüfbericht.</string>
+    <string name="insp_outcome_passed">Bestanden</string>
+    <string name="insp_outcome_failed">Nicht bestanden</string>
+    <string name="insp_result_label">Ergebnis</string>
+    <string name="insp_result_hint">Wie im Prüfbericht, z. B. Bestanden oder geringe Mängel</string>
+    <string name="insp_failed_note">Eine nicht bestandene Untersuchung wird im Verlauf gespeichert. Die Fälligkeit bleibt %1$s.</string>
+    <string name="insp_failed_note_no_date">Eine nicht bestandene Untersuchung wird im Verlauf gespeichert. Die Fälligkeit ändert sich nicht.</string>
+    <string name="insp_next_title">Nächste Untersuchung</string>
+    <string name="insp_next_due">Nächste Fälligkeit: %1$s</string>
+    <string name="insp_source_records">Aus dem Abstand der letzten beiden Untersuchungen.</string>
+    <string name="insp_source_section">Aus dem Datum der letzten Untersuchung und der Fälligkeit.</string>
+    <string name="insp_source_default">Das übliche Intervall. Ändere es, falls deines abweicht.</string>
+    <string name="insp_due_month_end">Ab dem Untersuchungsdatum gezählt, bis zum Monatsende wie die aktuelle Fälligkeit.</string>
+    <string name="insp_due_from_date">Ab dem Untersuchungsdatum gezählt.</string>
+    <string name="insp_pick_due">Fälligkeit wählen</string>
+    <string name="insp_current_dates">Jetzt: zuletzt %1$s, fällig %2$s</string>
+    <string name="insp_certificate">Prüfbericht</string>
+    <string name="insp_no_certificate">Kein Prüfbericht angehängt.</string>
+    <string name="insp_attach_certificate">Prüfbericht anhängen</string>
+    <string name="insp_history">Verlauf</string>
+    <string name="insp_history_empty">Frühere Untersuchungen erscheinen hier. Jede steht auch in der Zeitleiste.</string>
+    <string name="insp_save">Untersuchung speichern</string>
+    <string name="insp_task_locked">Untersuchungseinträge behalten diese Aufgabe, damit sie im Untersuchungsverlauf unter Dokumente bleiben.</string>
+    <plurals name="insp_every_years">
+        <item quantity="one">Alle %1$d Jahr</item>
+        <item quantity="other">Alle %1$d Jahre</item>
+    </plurals>
+</resources>

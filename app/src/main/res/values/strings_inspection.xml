@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">Vehicle inspection</string>
+    <string name="insp_done_button">Inspection done</string>
+    <string name="insp_done_title">Inspection done</string>
+    <string name="insp_past_title">Add a past inspection</string>
+    <string name="insp_past_hint">Adds it to the history with its certificate. The current inspection dates stay as they are.</string>
+    <string name="insp_add_past">Add past inspection</string>
+    <string name="insp_date_label">Inspection date</string>
+    <string name="insp_odometer_label">Odometer (%1$s)</string>
+    <string name="insp_odometer_hint">Prefilled with the latest reading. Change it to the one on the certificate.</string>
+    <string name="insp_outcome_passed">Passed</string>
+    <string name="insp_outcome_failed">Failed</string>
+    <string name="insp_result_label">Result</string>
+    <string name="insp_result_hint">As on the certificate, e.g. Passed or minor defects</string>
+    <string name="insp_failed_note">A failed inspection is saved to the history. The due date stays %1$s.</string>
+    <string name="insp_failed_note_no_date">A failed inspection is saved to the history. The due date doesn\'t change.</string>
+    <string name="insp_next_title">Next inspection</string>
+    <string name="insp_next_due">Next due: %1$s</string>
+    <string name="insp_source_records">From the gap between your last two inspections.</string>
+    <string name="insp_source_section">From the last inspection and expiration dates.</string>
+    <string name="insp_source_default">The usual interval. Change it if yours differs.</string>
+    <string name="insp_due_month_end">Counted from the inspection date, to the end of the month like the current due date.</string>
+    <string name="insp_due_from_date">Counted from the inspection date.</string>
+    <string name="insp_pick_due">Pick the due date</string>
+    <string name="insp_current_dates">Now: last %1$s, due %2$s</string>
+    <string name="insp_certificate">Certificate</string>
+    <string name="insp_no_certificate">No certificate attached.</string>
+    <string name="insp_attach_certificate">Attach certificate</string>
+    <string name="insp_history">History</string>
+    <string name="insp_history_empty">Earlier inspections show here. Each one is also on the Timeline.</string>
+    <string name="insp_save">Save inspection</string>
+    <string name="insp_task_locked">Inspection records keep this task, so they stay in the inspection history on Documents.</string>
+    <plurals name="insp_every_years">
+        <item quantity="one">Every %1$d year</item>
+        <item quantity="other">Every %1$d years</item>
+    </plurals>
+</resources>

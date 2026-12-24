@@ -64,6 +64,8 @@ fun taskNameRes(taskName: String?): Int? = when (taskName?.trim()) {
     "Ignition, Spark Plugs & Distributer" -> R.string.tpl_task_ignition
     "V-Belts & Tensioner Check" -> R.string.tpl_task_v_belts
     "Chassis & Steering Greasing" -> R.string.tpl_task_steering_grease
+    // Inspection records (Garage Server #53): stored in English, shown translated.
+    "Vehicle Inspection" -> R.string.task_vehicle_inspection
     else -> null
 }
 
