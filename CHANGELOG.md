@@ -9,6 +9,7 @@
 
 ### Changed
 
+* **Tolls and Parking on Trips:** Log Trip and Edit Trip have optional Tolls and Parking fields. On Business, Medical and Charity trips they're added to the Deduction (distance × rate + tolls + parking), the same amount Vectura Garage Server shows; Personal, Commute and Other trips still show no deduction.
 * **Personal Trips Show No Deduction:** Only Business, Medical and Charity trips show a "Deduction" amount; Personal, Commute and Other trips don't (and the trip dialog hides the rate for them). New trips start in the category of your previous trip instead of always Business.
 * **Date and Time on Logged Trips:** Log Trip has a date and an optional time, so a forgotten shift can be backdated. When several trips share a day, the list shows each one's time.
 * **Undo After Deleting:** Deleting a service record, fill-up or charging session now names the entry in the confirmation ("Delete “Oil change” from Mar 3, 2026?") and shows an Undo snackbar for a few seconds before the entry is really deleted. Ignoring a task on the Schedule tab shows the same Undo.

@@ -78,6 +78,8 @@
     <string name="trip_date">Datum</string>
     <string name="trip_time_optional">Uhrzeit (optional)</string>
     <string name="trip_time_clear">Uhrzeit entfernen</string>
+    <string name="trip_tolls_optional">Maut (optional)</string>
+    <string name="trip_parking_optional">Parken (optional)</string>
     <string name="trip_not_deductible_hint">Diese Kategorie ist nicht absetzbar.</string>
     <string name="trip_keep">Behalten</string>
     <string name="trip_discard">Fahrt verwerfen</string>

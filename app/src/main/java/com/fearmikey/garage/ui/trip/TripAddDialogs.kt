@@ -50,8 +50,10 @@ import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.fromUtcDatePickerMillis
 import com.fearmikey.garage.ui.util.label
+import com.fearmikey.garage.ui.util.parseToDoubleOrNull
 import com.fearmikey.garage.ui.util.saveIfChanged
 import com.fearmikey.garage.ui.util.toDisplayDate
+import com.fearmikey.garage.ui.util.toMoneyInputText
 import com.fearmikey.garage.ui.util.toUtcDatePickerMillis
 import java.time.LocalDate
 import java.time.LocalTime
@@ -89,6 +91,9 @@ fun AddTripDialog(
                 ?: defaultRate.toString()
         )
     }
+    // Tolls and parking (money, blank = none), counted in a deductible trip's amount like Garage Server.
+    var tolls by remember { mutableStateOf(tripExpenseInputText(initialTrip?.tollExpense)) }
+    var parking by remember { mutableStateOf(tripExpenseInputText(initialTrip?.parkingExpense)) }
     var notes by remember { mutableStateOf(initialTrip?.notes ?: "") }
     var categoryDropdownExpanded by remember { mutableStateOf(false) }
 
@@ -270,6 +275,24 @@ fun AddTripDialog(
                     )
                 }
                 OutlinedTextField(
+                    value = tolls,
+                    onValueChange = { tolls = it },
+                    label = { Text(stringResource(R.string.trip_tolls_optional)) },
+                    prefix = { Text(currencySymbol) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                )
+                OutlinedTextField(
+                    value = parking,
+                    onValueChange = { parking = it },
+                    label = { Text(stringResource(R.string.trip_parking_optional)) },
+                    prefix = { Text(currencySymbol) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                )
+                OutlinedTextField(
                     value = notes,
                     onValueChange = { notes = it },
                     label = { Text(stringResource(R.string.trip_notes)) },
@@ -294,6 +317,8 @@ fun AddTripDialog(
                     distanceText = distance,
                     rateText = rate,
                     notes = notes,
+                    tollsText = tolls,
+                    parkingText = parking,
                     unitSystem = unitSystem,
                     startMs = start,
                     endMs = end,
@@ -355,9 +380,10 @@ internal fun tripWhenText(startMillis: Long, context: android.content.Context): 
  * The trip the dialog saves: distance and rate typed in [unitSystem]'s distance unit, stored in
  * canonical miles and per mile ([TripUnits.withCanonical]), starting at [startMs] and ending at
  * [endMs] (TripDates.dialogTimes). An edit keeps every field the dialog doesn't show (sync uuid,
- * start odometer, tolls and parking from Garage Server, reimbursed flag), and an untouched
- * distance or rate field keeps its stored value exactly. Unparseable or negative numbers save as
- * 0, as before.
+ * start odometer, reimbursed flag), and an untouched distance, rate, tolls or parking field keeps
+ * its stored value exactly. Unparseable or negative numbers save as 0, as before; blank tolls or
+ * parking are 0. A null [tollsText] / [parkingText] keeps the stored value (callers without the
+ * fields).
  */
 internal fun tripFromDialog(
     initial: TripRecord?,
@@ -368,6 +394,8 @@ internal fun tripFromDialog(
     unitSystem: UnitSystem,
     startMs: Long,
     endMs: Long = startMs,
+    tollsText: String? = null,
+    parkingText: String? = null,
 ): TripRecord {
     val miles = TripUnits.milesFromInput(distanceText, unitSystem, initial?.let { TripUnits.miles(it, unitSystem) }) ?: 0.0
     val ratePerMile = TripUnits.ratePerMileFromInput(rateText, unitSystem, initial?.let { TripUnits.ratePerMile(it, unitSystem) }) ?: 0.0
@@ -385,9 +413,32 @@ internal fun tripFromDialog(
         notes = notes,
         isReimbursed = false,
     )
+    val tolls = tollsText?.let { tripExpenseFromInput(it, initial?.tollExpense) } ?: base.tollExpense
+    val parking = parkingText?.let { tripExpenseFromInput(it, initial?.parkingExpense) } ?: base.parkingExpense
     return TripUnits.withCanonical(
-        base.copy(category = category, notes = notes, startDate = startMs, endDate = endMs),
+        base.copy(
+            category = category, notes = notes, startDate = startMs, endDate = endMs,
+            tollExpense = tolls, parkingExpense = parking,
+        ),
         miles,
         ratePerMile,
     )
+}
+
+/**
+ * Text the Tolls / Parking fields show for a stored amount: blank for none (0 or a new trip),
+ * otherwise two decimals in the app language like the other money fields ([toMoneyInputText]).
+ */
+internal fun tripExpenseInputText(stored: Double?): String =
+    if ((stored == null) || (stored == 0.0)) "" else stored.toMoneyInputText()
+
+/**
+ * Typed tolls / parking -> amount: blank is 0, "3,50" and "3.50" both read as 3.5, and unparseable
+ * or negative text is 0 (like the distance and rate fields). Returns [stored] as-is while the text is
+ * still what [tripExpenseInputText] showed for it, so an untouched field never changes the row.
+ */
+internal fun tripExpenseFromInput(text: String, stored: Double?): Double {
+    if ((stored != null) && (text == tripExpenseInputText(stored))) return stored
+    if (text.isBlank()) return 0.0
+    return text.parseToDoubleOrNull()?.takeIf { it.isFinite() && (it >= 0.0) } ?: 0.0
 }

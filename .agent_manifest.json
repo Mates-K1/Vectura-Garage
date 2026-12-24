@@ -370,6 +370,7 @@
         "app/src/test/java/com/fearmikey/garage/data/trip/TripUnitsTest.kt",
         "app/src/test/java/com/fearmikey/garage/data/trip/TripRecoveryTest.kt",
         "app/src/test/java/com/fearmikey/garage/data/trip/TripDeductionAndDatesTest.kt",
+        "app/src/test/java/com/fearmikey/garage/data/trip/TripTollsParkingTest.kt",
         "app/src/test/java/com/fearmikey/garage/data/sync/TripUnitsSyncTest.kt"
       ]
     },
@@ -578,7 +579,7 @@
     "data/remote/lubelogger": "LubeLogger REST API client, DTOs, mappers, and sync engine.",
     "data/repository": "Data repositories bridging DAOs, remote APIs, and UI ViewModels.",
     "data/schedule": "Maintenance schedule engine, rule evaluations, and default templates.",
-    "data/trip": "Trip units (DECISIONS.md D7): TripUnits (canonical miles/per-mile rules, dialog text, odometer-span marker) and TripUnitNormalizer (one-time rewrite of older rows); TripRecovery (crash-recovery plan for a killed recording, D10), TripDeduction (deductible categories), TripDates (trip date/time rules, default category).",
+    "data/trip": "Trip units (DECISIONS.md D7): TripUnits (canonical miles/per-mile rules, dialog text, odometer-span marker) and TripUnitNormalizer (one-time rewrite of older rows); TripRecovery (crash-recovery plan for a killed recording, D10), TripDeduction (deductible categories; amount = distance x rate + tolls + parking, same rule as Garage Server), TripDates (trip date/time rules, default category).",
     "di": "Hilt Dependency Injection modules (DatabaseModule, NetworkModule, RepositoryModule, CoroutineScopeModule providing the @ApplicationScope CoroutineScope).",
     "autotrip": "Start trips automatically (#113 phase 3): pure AutoTripMachine (JVM-tested state machine), AutoTripCoordinator (runs it, persists state, drives TripTrackingService), BluetoothConnectionReceiver (ACL connect/disconnect), AutoTripSettingsStore (per-vehicle car device, device-local DataStore), AutoTripNotifications, TripStopConfirmActivity, AutoTripPermissions/PairedDevices.",
     "notification": "WorkManager workers and notification dispatchers for reminders and auto-backups. Reminder alerts (ReminderCheckWorker): only newly due items alert; a still-overdue item re-alerts once per the 'Remind me about overdue items' period (OverdueRemindFrequency, DataStore key overdue_remind_frequency) and only from the periodic check. Immediate checks (WorkScheduler.triggerImmediateReminderCheck sets KEY_IMMEDIATE) only refresh notifications still showing, silently (setOnlyAlertOnce). Decision logic: ReminderAlertPolicy (unit-tested); last alert time/status per reminder key: ReminderAlertStore (SharedPreferences reminder_alert_state), cleared when the item is no longer due.",

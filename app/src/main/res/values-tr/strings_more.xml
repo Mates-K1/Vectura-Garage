@@ -78,6 +78,8 @@
     <string name="trip_date">Tarih</string>
     <string name="trip_time_optional">Saat (isteğe bağlı)</string>
     <string name="trip_time_clear">Saati temizle</string>
+    <string name="trip_tolls_optional">Geçiş ücretleri (isteğe bağlı)</string>
+    <string name="trip_parking_optional">Otopark (isteğe bağlı)</string>
     <string name="trip_not_deductible_hint">Bu kategori kilometre indirimi sağlamaz.</string>
     <string name="trip_keep">Tut</string>
     <string name="trip_discard">Yolculuğu sil</string>

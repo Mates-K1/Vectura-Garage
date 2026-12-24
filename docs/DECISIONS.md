@@ -188,7 +188,17 @@ the rest of the active-trip state.
 total (`TripDeduction`); Personal, Commute and Other never do, whatever rate the row stores (the rate
 is kept so switching back restores the amount, and the dialog hides the rate field for them). These
 are the categories US standard mileage rates cover; Other is excluded because it's a catch-all.
-Garage Server shows its own trip pages and isn't changed here (parity follow-up).
+Vectura Garage Server applies the same rule on its trip pages (server PR #67).
+
+**Tolls and parking count (owner decision, Dec 24 2026: "make the app match the server").** A
+deductible trip's amount is distance x rate + `tollExpense` + `parkingExpense`, exactly the server's
+`TripDeduction.amount`: no rate means no mileage part (tolls and parking still count), and an amount
+of 0 shows no "Deduction" line. Non-deductible trips show nothing even with tolls stored. Log Trip
+and Edit Trip (including the one after Stop & Save) have optional Tolls and Parking money fields for
+every category (blank = 0, decimals in the app language, `tripExpenseInputText` /
+`tripExpenseFromInput`); an untouched field keeps its stored value exactly, so an unchanged edit
+still saves nothing. The columns already existed and synced, so there is no schema or wire change.
+`TripTollsParkingTest` repeats the server's `TripsMileageParityTest` cases with the same numbers.
 
 **Default category (E15).** A new trip (typed, or recorded by GPS / automatically) takes the category
 of the vehicle's most recent trip, Business for the first. A rideshare driver keeps getting Business

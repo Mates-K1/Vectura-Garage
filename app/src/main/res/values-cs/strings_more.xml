@@ -91,6 +91,8 @@
     <string name="trip_date">Datum</string>
     <string name="trip_time_optional">Čas (volitelné)</string>
     <string name="trip_time_clear">Vymazat čas</string>
+    <string name="trip_tolls_optional">Mýtné (volitelné)</string>
+    <string name="trip_parking_optional">Parkování (volitelné)</string>
     <string name="trip_not_deductible_hint">Tato kategorie nezakládá odpočet za kilometry.</string>
     <string name="trip_keep">Ponechat</string>
     <string name="trip_discard">Zahodit jízdu</string>
