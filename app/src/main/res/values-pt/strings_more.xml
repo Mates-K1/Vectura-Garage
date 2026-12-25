@@ -82,6 +82,8 @@
     <string name="trip_date">Data</string>
     <string name="trip_time_optional">Hora (opcional)</string>
     <string name="trip_time_clear">Limpar hora</string>
+    <string name="trip_tolls_optional">Pedágios (opcional)</string>
+    <string name="trip_parking_optional">Estacionamento (opcional)</string>
     <string name="trip_not_deductible_hint">Esta categoria não gera dedução de quilometragem.</string>
     <string name="trip_keep">Manter</string>
     <string name="trip_discard">Descartar viagem</string>

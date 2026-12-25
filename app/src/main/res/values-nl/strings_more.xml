@@ -78,6 +78,8 @@
     <string name="trip_date">Datum</string>
     <string name="trip_time_optional">Tijd (optioneel)</string>
     <string name="trip_time_clear">Tijd wissen</string>
+    <string name="trip_tolls_optional">Tol (optioneel)</string>
+    <string name="trip_parking_optional">Parkeren (optioneel)</string>
     <string name="trip_not_deductible_hint">Deze categorie levert geen kilometeraftrek op.</string>
     <string name="trip_keep">Behouden</string>
     <string name="trip_discard">Rit verwijderen</string>

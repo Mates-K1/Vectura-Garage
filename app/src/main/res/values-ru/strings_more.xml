@@ -86,6 +86,8 @@
     <string name="trip_date">Дата</string>
     <string name="trip_time_optional">Время (необязательно)</string>
     <string name="trip_time_clear">Очистить время</string>
+    <string name="trip_tolls_optional">Платные дороги (необязательно)</string>
+    <string name="trip_parking_optional">Парковка (необязательно)</string>
     <string name="trip_not_deductible_hint">Эта категория не даёт вычета за пробег.</string>
     <string name="trip_keep">Оставить</string>
     <string name="trip_discard">Удалить поездку</string>

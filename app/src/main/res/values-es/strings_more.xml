@@ -82,6 +82,8 @@
     <string name="trip_date">Fecha</string>
     <string name="trip_time_optional">Hora (opcional)</string>
     <string name="trip_time_clear">Borrar hora</string>
+    <string name="trip_tolls_optional">Peajes (opcional)</string>
+    <string name="trip_parking_optional">Estacionamiento (opcional)</string>
     <string name="trip_not_deductible_hint">Esta categoría no genera deducción por kilometraje.</string>
     <string name="trip_keep">Conservar</string>
     <string name="trip_discard">Descartar viaje</string>

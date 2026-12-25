@@ -83,6 +83,8 @@
     <string name="trip_date">تاریخ</string>
     <string name="trip_time_optional">وقت (اختیاری)</string>
     <string name="trip_time_clear">وقت صاف کریں</string>
+    <string name="trip_tolls_optional">ٹول (اختیاری)</string>
+    <string name="trip_parking_optional">پارکنگ (اختیاری)</string>
     <string name="trip_not_deductible_hint">اس زمرے پر مائلیج کٹوتی نہیں ملتی۔</string>
     <string name="trip_keep">رکھیں</string>
     <string name="trip_discard">سفر رد کریں</string>

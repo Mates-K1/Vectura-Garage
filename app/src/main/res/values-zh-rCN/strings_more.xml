@@ -79,6 +79,8 @@
     <string name="trip_date">日期</string>
     <string name="trip_time_optional">时间（可选）</string>
     <string name="trip_time_clear">清除时间</string>
+    <string name="trip_tolls_optional">过路费（可选）</string>
+    <string name="trip_parking_optional">停车费（可选）</string>
     <string name="trip_not_deductible_hint">此类别不享受里程扣除。</string>
     <string name="trip_keep">保留</string>
     <string name="trip_discard">放弃行程</string>

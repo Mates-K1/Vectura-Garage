@@ -82,6 +82,8 @@
     <string name="trip_date">Date</string>
     <string name="trip_time_optional">Heure (facultatif)</string>
     <string name="trip_time_clear">Effacer l\'heure</string>
+    <string name="trip_tolls_optional">Péages (facultatif)</string>
+    <string name="trip_parking_optional">Stationnement (facultatif)</string>
     <string name="trip_not_deductible_hint">Cette catégorie ne donne pas droit à une déduction kilométrique.</string>
     <string name="trip_keep">Garder</string>
     <string name="trip_discard">Supprimer le trajet</string>

@@ -82,6 +82,8 @@
     <string name="trip_date">Data</string>
     <string name="trip_time_optional">Ora (facoltativa)</string>
     <string name="trip_time_clear">Cancella l\'ora</string>
+    <string name="trip_tolls_optional">Pedaggi (facoltativo)</string>
+    <string name="trip_parking_optional">Parcheggio (facoltativo)</string>
     <string name="trip_not_deductible_hint">Questa categoria non dà diritto a deduzioni chilometriche.</string>
     <string name="trip_keep">Mantieni</string>
     <string name="trip_discard">Elimina viaggio</string>

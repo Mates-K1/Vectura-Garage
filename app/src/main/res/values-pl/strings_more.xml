@@ -86,6 +86,8 @@
     <string name="trip_date">Data</string>
     <string name="trip_time_optional">Godzina (opcjonalnie)</string>
     <string name="trip_time_clear">Wyczyść godzinę</string>
+    <string name="trip_tolls_optional">Opłaty drogowe (opcjonalnie)</string>
+    <string name="trip_parking_optional">Parking (opcjonalnie)</string>
     <string name="trip_not_deductible_hint">Ta kategoria nie daje odliczenia za kilometry.</string>
     <string name="trip_keep">Zachowaj</string>
     <string name="trip_discard">Odrzuć przejazd</string>
