@@ -290,7 +290,6 @@ who fitted those lamps learns nothing about the car from it.
 
 **Mileage.** 0 means not recorded (D11): the logged-range card prints "Not recorded" and fuel rows
 a dash. No schema change, no new permission or dependency.
-## D15. Trip widget and the "Start trip" shortcut (persona round 2)
 ## D16. Trip widget and the "Start trip" shortcut (persona round 2)
 
 D-number taken at PR time; renumber at merge if taken (D14 is #155, D15 the Service history PR #156). Owner-approved
@@ -365,3 +364,43 @@ apps and the server show them as plain "Other" records with that title.
 * Rejected: a new `expenses` table or an expense-type column (DB v50 + a server schema PR + sync for older phones) for
   what the existing table already carries.
 
+## D13. Mileage report: periods, totals, CSV and sharing (owner-approved feature 1)
+
+Approved by the owner in chat (feature batch from persona testing, "All"). D-number taken at PR time; renumber at
+merge if taken.
+
+**Totals reuse the trip rules, no schema change.** The report reads `trip_records` only. Deductible = Business,
+Medical, Charity with `TripDeduction.amount` (distance x rate + tolls + parking, D10), so every number matches the
+trip cards and Vectura Garage Server's trip pages. Personal, Commute and Other show distance only (with a note that
+they never count). Distances go through `TripUnits.miles` (canonical miles, D7; a legacy row is read in the current
+unit like everywhere else) and are converted for display; UK mixed shows miles.
+
+**Periods are local calendar days.** A trip belongs to the local day of its start (a day-only trip, stored at local
+midnight, to that day), the same rule as the trip list. This week/month/year run to their last day (a trip logged
+ahead for Friday still counts on Wednesday); weeks start on the locale's first day of the week (`WeekFields`), so US
+weeks start Sunday and most of Europe Monday. Custom ranges include both end days. Boundaries are local midnights,
+so DST days are 23/25 hours long and nothing is lost or double counted. `MileageReport` is pure and JVM-tested.
+
+**CSV for spreadsheets and accountants.** One row per trip, oldest first: date (ISO), time (24 h, blank for day-only
+trips), vehicle, category, purpose/notes, start and end odometer, distance, rate, tolls, parking, amount, reimbursed.
+Headers are in the app language with the unit and currency code in them ("Distance (km)", "Amount (USD)"); numbers
+are plain with a dot so any spreadsheet reads them as numbers. Odometers are filled only when the trip has a real
+start reading (entered on the server): app trips store start 0 and end = distance as the D7 marker, which is not a
+reading. Rate and amount are blank for non-deductible trips (the trip dialog hides the rate for them too); tolls and
+parking are listed for every trip. RFC 4180 quoting, CRLF, UTF-8 with a BOM (Excel otherwise garbles non-ASCII
+notes), and a leading apostrophe on text cells starting with = + - @ so a note can't run as a spreadsheet formula.
+
+**PDF and sharing.** The PDF is drawn with `PdfDocument` on Letter pages in the service book's style (banner, summary,
+trip table with page x of y); fixed row heights give the page count up front. Files go to `filesDir/shared_reports/`
+(already covered by the FileProvider's `files-path`, outside the backup's `images/`), emptied before each export, and
+are shared with ACTION_SEND + a read grant (ClipData) or sent to Android's print service (Print, or Save as PDF there).
+No new permission or dependency. If the Service history Print/Share PR lands first, both keep their own small helper;
+merging them into one is a follow-up, not a blocker.
+
+**Entry points.** A "Business trips" card at the top of each vehicle's Trips tab (this week / this month, this vehicle,
+shown once the vehicle has a trip) opens the report for that vehicle; Settings > Data, Backup & Sync > Reports opens it
+for all vehicles. The period, vehicle and custom dates are kept in the screen's saved state, so coming back from the
+share sheet keeps them.
+
+**Server follow-up (not in this PR).** A matching download on Vectura Garage Server's trip pages (same columns and
+rules) so the report can be pulled from a browser.

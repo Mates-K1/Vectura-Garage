@@ -8,6 +8,8 @@ import com.fearmikey.garage.data.local.entity.TripCategory
 import com.fearmikey.garage.data.local.entity.TripRecord
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.TripRepository
+import com.fearmikey.garage.data.trip.MileageReport
+import com.fearmikey.garage.data.trip.ReportPeriod
 import com.fearmikey.garage.data.trip.TripDates
 import com.fearmikey.garage.di.ApplicationScope
 import com.fearmikey.garage.service.TripRecoveryManager
@@ -25,7 +27,19 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.temporal.WeekFields
+import java.util.Locale
 import javax.inject.Inject
+
+/** Business trips this week and this month, for the Trips tab card (DECISIONS D13). Canonical miles. */
+data class BusinessSummary(
+    val weekMiles: Double = 0.0,
+    val weekAmount: Double = 0.0,
+    val monthMiles: Double = 0.0,
+    val monthAmount: Double = 0.0,
+)
 
 @HiltViewModel
 class TripViewModel @Inject constructor(
@@ -66,6 +80,15 @@ class TripViewModel @Inject constructor(
 
     val unitSystem: StateFlow<UnitSystem> = preferencesRepository.unitSystem
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UnitSystem.IMPERIAL)
+
+    val businessSummary: StateFlow<BusinessSummary> = combine(trips, unitSystem) { list, units ->
+        val zone = ZoneId.systemDefault()
+        val today = LocalDate.now(zone)
+        val firstDay = WeekFields.of(Locale.getDefault()).firstDayOfWeek
+        val week = MileageReport.businessTotals(list, ReportPeriod.THIS_WEEK, today, firstDay, vehicleId, units, zone)
+        val month = MileageReport.businessTotals(list, ReportPeriod.THIS_MONTH, today, firstDay, vehicleId, units, zone)
+        BusinessSummary(week.first, week.second, month.first, month.second)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), BusinessSummary())
 
     val tripState = TripTrackingService.tripState
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TripTrackingService.TripState.Stopped)

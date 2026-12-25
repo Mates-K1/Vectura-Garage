@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mileage report (DECISIONS D13). -->
+<resources>
+    <string name="mileage_report_title">Kilometre raporu</string>
+    <string name="mileage_report_settings_header">Raporlar</string>
+    <string name="mileage_report_settings_summary">Herhangi bir dönem için vergiden düşülebilir yolculuklar ve tutarlar, CSV veya PDF olarak</string>
+    <string name="mileage_report_period_week">Bu hafta</string>
+    <string name="mileage_report_period_month">Bu ay</string>
+    <string name="mileage_report_period_year">Bu yıl</string>
+    <string name="mileage_report_period_last_year">Geçen yıl</string>
+    <string name="mileage_report_period_custom">Özel…</string>
+    <string name="mileage_report_pick_range">Tarihleri seçin</string>
+    <string name="mileage_report_range">%1$s – %2$s</string>
+    <string name="mileage_report_all_vehicles">Tüm araçlar</string>
+    <string name="mileage_report_vehicle">Araç</string>
+    <string name="mileage_report_deductible">Düşülebilir</string>
+    <string name="mileage_report_non_deductible">Düşülemez</string>
+    <string name="mileage_report_total_deductible">Toplam düşülebilir</string>
+    <string name="mileage_report_total_non_deductible">Toplam düşülemez</string>
+    <string name="mileage_report_non_deductible_note">Kişisel, işe gidiş ve diğer yolculuklar hiçbir zaman indirime sayılmaz.</string>
+    <plurals name="mileage_report_trips">
+        <item quantity="one">%d yolculuk</item>
+        <item quantity="other">%d yolculuk</item>
+    </plurals>
+    <string name="mileage_report_tolls_parking">%1$s otoyol ve otopark dahil</string>
+    <string name="mileage_report_trip_list">Yolculuklar</string>
+    <string name="mileage_report_empty">Bu dönemde yolculuk yok.</string>
+    <string name="mileage_report_export_csv">CSV paylaş</string>
+    <string name="mileage_report_export_pdf">PDF paylaş</string>
+    <string name="mileage_report_print">Yazdır</string>
+    <string name="mileage_report_share_chooser">Kilometre raporunu paylaş</string>
+    <string name="mileage_report_export_failed">Rapor dosyası oluşturulamadı.</string>
+    <string name="mileage_report_col_trips">Yolculuk</string>
+    <string name="mileage_report_col_tolls_parking">Otoyol ve otopark</string>
+    <string name="mileage_report_col_amount">Tutar</string>
+    <string name="mileage_pdf_footer">Vectura Garage — Kilometre raporu</string>
+    <string name="mileage_csv_date">Tarih</string>
+    <string name="mileage_csv_time">Saat</string>
+    <string name="mileage_csv_vehicle">Araç</string>
+    <string name="mileage_csv_category">Kategori</string>
+    <string name="mileage_csv_notes">Amaç / notlar</string>
+    <string name="mileage_csv_start_odometer">Başlangıç kilometresi (%1$s)</string>
+    <string name="mileage_csv_end_odometer">Bitiş kilometresi (%1$s)</string>
+    <string name="mileage_csv_distance">Mesafe (%1$s)</string>
+    <string name="mileage_csv_rate">Ücret (%2$s başına %1$s)</string>
+    <string name="mileage_csv_tolls">Otoyol (%1$s)</string>
+    <string name="mileage_csv_parking">Otopark (%1$s)</string>
+    <string name="mileage_csv_amount">Tutar (%1$s)</string>
+    <string name="mileage_csv_reimbursed">Geri ödendi</string>
+    <string name="mileage_csv_yes">Evet</string>
+    <string name="mileage_csv_no">Hayır</string>
+    <string name="trip_business_summary_title">İş yolculukları</string>
+    <string name="trip_open_mileage_report">Kilometre raporu</string>
+</resources>

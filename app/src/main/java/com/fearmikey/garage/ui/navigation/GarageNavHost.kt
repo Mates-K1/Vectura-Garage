@@ -31,6 +31,7 @@ import com.fearmikey.garage.PendingDeepLink
 import com.fearmikey.garage.ui.components.UpdateOdometerDialog
 import com.fearmikey.garage.ui.dashboard.DashboardScreen
 import com.fearmikey.garage.ui.maintenance.export.MaintenanceExportScreen
+import com.fearmikey.garage.ui.trip.report.MileageReportScreen
 import com.fearmikey.garage.ui.knowledge.VehicleKnowledgeScreen
 import com.fearmikey.garage.ui.settings.AppearanceSettingsScreen
 import com.fearmikey.garage.ui.settings.BackupSettingsScreen
@@ -197,6 +198,7 @@ fun GarageNavHost(
                     onEditDocuments = { vehicleId -> navController.navigate(Destinations.editDocumentsRoute(vehicleId)) },
                     onExportMaintenance = { vehicleId -> navController.navigate(Destinations.exportMaintenanceRoute(vehicleId)) },
                     onOpenObd = { vehicleId -> navController.navigate("obd_scanner/$vehicleId") },
+                    onOpenMileageReport = { vehicleId -> navController.navigate(Destinations.mileageReportRoute(vehicleId)) },
                     sharedTransitionScope = this@SharedTransitionLayout,
                     animatedVisibilityScope = this@composable,
                 )
@@ -206,6 +208,14 @@ fun GarageNavHost(
                 arguments = Destinations.exportMaintenanceArgs,
             ) {
                 MaintenanceExportScreen(
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(
+                route = Destinations.MILEAGE_REPORT_ROUTE,
+                arguments = Destinations.mileageReportArgs,
+            ) {
+                MileageReportScreen(
                     onBack = { navController.popBackStack() },
                 )
             }
@@ -285,6 +295,7 @@ fun GarageNavHost(
                     onOpenDuplicates = { navController.navigate(Destinations.LUBE_LOGGER_DUPLICATES) },
                     onOpenImport = { navController.navigate(Destinations.SETTINGS_IMPORT) },
                     onOpenGarageSync = { navController.navigate(Destinations.SETTINGS_GARAGE_SYNC) },
+                    onOpenMileageReport = { navController.navigate(Destinations.mileageReportRoute()) },
                 )
             }
             composable(Destinations.SETTINGS_GARAGE_SYNC) {
