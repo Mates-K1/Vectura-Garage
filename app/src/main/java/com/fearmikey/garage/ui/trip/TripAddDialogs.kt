@@ -47,6 +47,8 @@ import com.fearmikey.garage.data.trip.TripDates
 import com.fearmikey.garage.data.trip.TripDeduction
 import com.fearmikey.garage.data.trip.TripUnits
 import com.fearmikey.garage.ui.components.GarageDatePickerDialog
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.fromUtcDatePickerMillis
 import com.fearmikey.garage.ui.util.label
@@ -262,7 +264,8 @@ fun AddTripDialog(
                         value = rate,
                         onValueChange = { rate = it },
                         label = { Text(stringResource(R.string.trip_rate, currencySymbol, distanceUnit)) },
-                        prefix = { Text(currencySymbol) },
+                        prefix = moneyPrefix(currencySymbol),
+                        suffix = moneySuffix(currencySymbol),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     )
@@ -278,7 +281,8 @@ fun AddTripDialog(
                     value = tolls,
                     onValueChange = { tolls = it },
                     label = { Text(stringResource(R.string.trip_tolls_optional)) },
-                    prefix = { Text(currencySymbol) },
+                    prefix = moneyPrefix(currencySymbol),
+                    suffix = moneySuffix(currencySymbol),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
@@ -287,7 +291,8 @@ fun AddTripDialog(
                     value = parking,
                     onValueChange = { parking = it },
                     label = { Text(stringResource(R.string.trip_parking_optional)) },
-                    prefix = { Text(currencySymbol) },
+                    prefix = moneyPrefix(currencySymbol),
+                    suffix = moneySuffix(currencySymbol),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp)

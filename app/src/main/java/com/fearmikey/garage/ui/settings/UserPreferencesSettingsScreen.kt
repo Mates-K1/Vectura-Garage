@@ -1,5 +1,7 @@
 package com.fearmikey.garage.ui.settings
 
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.ui.util.formatMoneyPerUnit
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -339,8 +341,8 @@ internal fun MileageRateDialog(
                     value = text,
                     onValueChange = { text = it },
                     label = { Text(stringResource(R.string.prefs_rate_label, currencySymbol, distanceUnit)) },
-                    prefix = { Text(currencySymbol) },
-                    suffix = { Text("/$distanceUnit") },
+                    prefix = moneyPrefix(currencySymbol),
+                    suffix = moneySuffix(currencySymbol, perUnit = distanceUnit),
                     isError = parsed == null,
                     supportingText = if (parsed == null) {
                         { Text(stringResource(R.string.prefs_rate_invalid)) }

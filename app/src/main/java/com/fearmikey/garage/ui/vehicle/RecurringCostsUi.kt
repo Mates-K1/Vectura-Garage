@@ -1,5 +1,7 @@
 package com.fearmikey.garage.ui.vehicle
 
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.ui.util.formatMoney
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -261,7 +263,8 @@ internal fun AddEditRecurringCostSheet(
                 value = amount,
                 onValueChange = { value -> amount = value.filter { it.isDigit() || it == '.' || it == ',' } },
                 label = { Text(stringResource(R.string.recurring_cost_amount_label)) },
-                prefix = { Text(currencySymbol) },
+                prefix = moneyPrefix(currencySymbol),
+                suffix = moneySuffix(currencySymbol),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth(),

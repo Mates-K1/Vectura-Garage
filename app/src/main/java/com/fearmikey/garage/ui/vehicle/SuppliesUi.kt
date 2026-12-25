@@ -1,5 +1,7 @@
 package com.fearmikey.garage.ui.vehicle
 
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.ui.util.formatMoney
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -225,7 +227,8 @@ internal fun SupplyEditDialog(
                         value = cost,
                         onValueChange = { cost = it },
                         label = { Text(stringResource(R.string.supplies_cost_label)) },
-                        prefix = { Text(currencySymbol) },
+                        prefix = moneyPrefix(currencySymbol),
+                        suffix = moneySuffix(currencySymbol),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f),

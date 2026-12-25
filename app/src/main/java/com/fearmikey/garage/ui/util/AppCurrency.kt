@@ -55,6 +55,19 @@ data class AppCurrency(
             PHP, IDR, CZK, HUF, ILS, THB, AED, SAR
         )
 
+        /**
+         * Currencies written after the amount in every app language: "138.00 zł", never "zł138.00"
+         * (issue #150). All others keep the placement of the app language.
+         */
+        private val SYMBOL_AFTER_AMOUNT = listOf(PLN, CZK, HUF, SEK, NOK, DKK)
+
+        /**
+         * Whether [symbol] belongs to a [SYMBOL_AFTER_AMOUNT] currency. The symbol is enough: no other
+         * supported currency uses zł, Kč or Ft, and "kr" is shared only by SEK, NOK and DKK, which all
+         * follow the rule. Currencies outside the list show their ISO code or own symbol.
+         */
+        fun isSymbolAfterAmount(symbol: String): Boolean = SYMBOL_AFTER_AMOUNT.any { it.symbol == symbol.trim() }
+
         fun fromCode(code: String?): AppCurrency {
             if (code.isNullOrBlank()) return USD
             val match = SUPPORTED_CURRENCIES.find { it.code.equals(code, ignoreCase = true) }

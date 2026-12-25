@@ -12,11 +12,16 @@ import kotlin.math.roundToInt
 /** Formats a raw mileage value for display with thousands separators, e.g. "15,230". */
 fun Int.toDisplayMileage(): String = "%,d".format(this)
 
+/** The number part of a currency pattern such as "¤#,##0.00". */
+private val CURRENCY_PATTERN_NUMBER = Regex("[#0,.]+")
+
 /**
  * Money for display in the app's language, with the user's chosen currency symbol placed and
  * separated the way that language does it: "$1,560.00" (English), "1.560,00 €" (German),
  * "1 560,00 €" (French). Display only: stored values, CSV/PDF data exports and sync keep plain
- * numbers. [locale] defaults to the current app language (read on every call).
+ * numbers. Currencies written after the amount in their own countries (PLN, CZK, HUF, SEK, NOK, DKK;
+ * see [AppCurrency.isSymbolAfterAmount]) are always shown that way, with the language's separators:
+ * "138.00 zł" (English), "138,00 zł" (Polish). [locale] defaults to the current app language (read on every call).
  */
 fun formatMoney(
     amount: Double,
@@ -28,11 +33,18 @@ fun formatMoney(
     // No symbol (e.g. a chart axis): just the number, without a dangling separator space.
     if (currencySymbol.isBlank()) return formatDecimal(amount, minFractionDigits, maxFractionDigits, locale)
     val format = NumberFormat.getCurrencyInstance(locale)
+    if (format !is DecimalFormat) {
+        val number = formatDecimal(amount, minFractionDigits, maxFractionDigits, locale)
+        return if (AppCurrency.isSymbolAfterAmount(currencySymbol)) "$number\u00A0$currencySymbol" else currencySymbol + number
+    }
+    if (AppCurrency.isSymbolAfterAmount(currencySymbol)) {
+        // Keep the language's digits and separators, but put the symbol (¤) after the number.
+        val number = CURRENCY_PATTERN_NUMBER.find(format.toPattern())?.value ?: "#,##0.00"
+        format.applyPattern("$number\u00A0¤")
+    }
+    // After applyPattern, which resets them.
     format.minimumFractionDigits = minFractionDigits
     format.maximumFractionDigits = maxOf(minFractionDigits, maxFractionDigits)
-    if (format !is DecimalFormat) {
-        return currencySymbol + formatDecimal(amount, minFractionDigits, maxFractionDigits, locale)
-    }
     val symbols = format.decimalFormatSymbols
     symbols.currencySymbol = currencySymbol
     format.decimalFormatSymbols = symbols

@@ -14,10 +14,13 @@ import com.fearmikey.garage.data.repository.FuelRepository
 import com.fearmikey.garage.data.repository.ImageStorageManager
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.ModificationRepository
+import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
+import com.fearmikey.garage.ui.util.AppCurrency
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -82,6 +85,10 @@ class LubeLoggerDuplicatesViewModelTest {
         }
     }
 
+    private class FakePreferencesRepository : PreferencesRepository by mockDummy() {
+        override val appCurrency = MutableStateFlow(AppCurrency.PLN)
+    }
+
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
@@ -115,10 +122,13 @@ class LubeLoggerDuplicatesViewModelTest {
             MaintenanceRecord(id = 102L, vehicleId = 1L, date = date, mileage = 80000.0, description = "Oil Change", cost = 65.0, category = MaintenanceCategory.FLUIDS, lubeLoggerId = 13),
         )
 
-        val viewModel = LubeLoggerDuplicatesViewModel(vehicleRepo, fuelRepo, maintRepo, modRepo)
+        val viewModel = LubeLoggerDuplicatesViewModel(vehicleRepo, fuelRepo, maintRepo, modRepo, FakePreferencesRepository())
         testDispatcher.scheduler.advanceUntilIdle()
 
         val state = viewModel.uiState.value
+        // Costs are shown in the user's currency, not a fixed "$" (issue #150).
+        assertEquals("zł", viewModel.currencySymbol.first { it != "$" })
+
         assertFalse(state.isLoading)
         assertEquals(1, state.groups.size)
 
@@ -139,10 +149,10 @@ class LubeLoggerDuplicatesViewModelTest {
         assertEquals(1, maintDao.recordsFlow.value.size)
         assertEquals(101L, maintDao.recordsFlow.value.single().id)
     }
-
-    private inline fun <reified T : Any> mockDummy(): T =
-        java.lang.reflect.Proxy.newProxyInstance(
-            T::class.java.classLoader,
-            arrayOf(T::class.java),
-        ) { _, _, _ -> null } as T
 }
+
+private inline fun <reified T : Any> mockDummy(): T =
+    java.lang.reflect.Proxy.newProxyInstance(
+        T::class.java.classLoader,
+        arrayOf(T::class.java),
+    ) { _, _, _ -> null } as T

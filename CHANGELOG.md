@@ -25,6 +25,7 @@
 
 ### Fixed
 
+* **Currency Symbol After the Amount for PLN, CZK, HUF, SEK, NOK and DKK:** Amounts in these currencies now read "138.00 zł" or "2 299,00 Kč" in every app language, including English, instead of "zł138.00": in lists, totals, unit prices, charts, widgets and the PDF reports, and next to the money input fields. The service history list now also uses your language's decimal and thousands separators, and the LubeLogger duplicates screen shows your currency instead of always "$". Other currencies look the same as before (#150).
 * **Recall List Showed Accessory Campaigns:** A 2006 WRX listed an aftermarket lamp campaign (06E060000) as one of its recalls. Equipment, tire and child-seat campaigns, which cover parts sold for a model rather than the car itself, are no longer listed, and only campaigns NHTSA files under the vehicle's own year, make and model are shown. (A campaign whose text starts with another model, like "2009-2013 Forester ..., 2004-2014 WRX", does cover the WRX.)
 * **No "0 mi" in the Service History Report:** A vehicle with no logged readings shows "Not recorded" for the logged range, and fill-ups without an odometer show a dash, instead of "0 mi".
 * **Quick Actions Odometer Button:** The middle Quick Actions button opens Update odometer but its icon looked like a record button; it is a gauge now (also on the Update odometer shortcut, tile and widget), and on a 3x1 widget each button shows a one-word label under its icon.

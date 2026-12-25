@@ -60,6 +60,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.R
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.ui.components.verticalScrollbar
 import com.fearmikey.garage.ui.util.fromUtcDatePickerMillis
 import com.fearmikey.garage.ui.util.toDisplayDate
@@ -343,7 +345,8 @@ fun EditRegistrationInsuranceScreenContent(
                         value = uiState.registrationFee,
                         onValueChange = onRegistrationFeeChanged,
                         label = { Text(stringResource(R.string.doc_renewal_fee_label)) },
-                        prefix = { Text(uiState.currencySymbol) },
+                        prefix = moneyPrefix(uiState.currencySymbol),
+                        suffix = moneySuffix(uiState.currencySymbol),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth(),
@@ -627,7 +630,8 @@ fun EditRegistrationInsuranceScreenContent(
                         value = uiState.insurancePremium,
                         onValueChange = onInsurancePremiumChanged,
                         label = { Text(stringResource(R.string.doc_insur_premium_label)) },
-                        prefix = { Text(uiState.currencySymbol) },
+                        prefix = moneyPrefix(uiState.currencySymbol),
+                        suffix = moneySuffix(uiState.currencySymbol),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth(),
@@ -737,7 +741,8 @@ fun EditRegistrationInsuranceScreenContent(
                         value = uiState.purchasePrice,
                         onValueChange = onPurchasePriceChanged,
                         label = { Text(stringResource(R.string.vehicle_purchase_price)) },
-                        prefix = { Text(uiState.currencySymbol) },
+                        prefix = moneyPrefix(uiState.currencySymbol),
+                        suffix = moneySuffix(uiState.currencySymbol),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth(),

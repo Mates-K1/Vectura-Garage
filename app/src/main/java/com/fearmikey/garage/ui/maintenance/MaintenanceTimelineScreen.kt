@@ -67,6 +67,7 @@ import com.fearmikey.garage.ui.components.DiscardGuardBackHandler
 import com.fearmikey.garage.ui.components.discardGuardSheetProperties
 import com.fearmikey.garage.ui.components.rememberDiscardGuardedSheetState
 import com.fearmikey.garage.ui.components.rememberUndoableDelete
+import com.fearmikey.garage.ui.util.formatMoney
 import com.fearmikey.garage.ui.util.labelRes
 import com.fearmikey.garage.ui.util.taskNameRes
 import com.fearmikey.garage.data.inspection.InspectionRecords
@@ -356,7 +357,7 @@ private fun MaintenanceRecordRow(
                         listOfNotNull(
                             record.date.toDisplayDate(),
                             mileageText,
-                            "%s%s".format(currencySymbol, "%.2f".format(record.cost)),
+                            formatMoney(record.cost, currencySymbol),
                         ).joinToString(" · ")
                     },
                     style = MaterialTheme.typography.bodyMedium,

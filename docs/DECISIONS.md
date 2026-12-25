@@ -404,3 +404,23 @@ share sheet keeps them.
 
 **Server follow-up (not in this PR).** A matching download on Vectura Garage Server's trip pages (same columns and
 rules) so the report can be pulled from a browser.
+
+## D17. Currency symbol after the amount for PLN, CZK, HUF, SEK, NOK and DKK (#150)
+
+Approved by the owner in chat (Dec 25, 2026).
+
+**Rule.** `formatMoney` puts the symbol after the number, with a no-break space, for these six currencies in every app
+language. Decimal and thousands separators still follow the language: "138.00 zł" in English, "138,00 zł" in Polish.
+Every other currency keeps the placement of the app language ("€12.50" in English, "12,50 €" in German).
+Unit prices ("6.500 zł/L"), the service history PDF and the mileage report go through the same functions.
+
+**Matched by symbol, not code.** Callers pass only the symbol, and zł, Kč and Ft are unique in `AppCurrency`. "kr" is
+shared by SEK, NOK and DKK, but all three follow the rule, so telling them apart doesn't matter.
+`MoneyFormattingTest` fails if a new currency reuses one of these symbols. An ISO code outside the list (ISK, for
+example) keeps the language's placement.
+
+**Input fields** use `moneyPrefix`/`moneySuffix` (`ui/components/MoneyFieldAffixes.kt`), so the symbol sits on the same
+side as in the formatted amount. CSV, sync and stored values are plain numbers and don't change.
+
+Rejected: a setting for the symbol position (one more option for something the currency already decides), and fixing
+only the service history card (an English app with PLN would still show "zł138.00" everywhere).

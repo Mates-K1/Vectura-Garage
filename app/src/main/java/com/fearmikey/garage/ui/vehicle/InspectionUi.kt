@@ -77,6 +77,8 @@ import com.fearmikey.garage.ui.components.OdometerConflictDialog
 import com.fearmikey.garage.ui.components.OdometerConflictHint
 import com.fearmikey.garage.ui.components.OdometerReadings
 import com.fearmikey.garage.ui.components.discardGuardSheetProperties
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.ui.components.rememberDiscardGuardedSheetState
 import com.fearmikey.garage.ui.maintenance.ATTACHMENT_PICKER_TYPES
 import com.fearmikey.garage.ui.maintenance.MaintenanceAttachmentChips
@@ -439,7 +441,8 @@ internal fun InspectionDoneSheet(
                 value = cost,
                 onValueChange = { value -> cost = value.filter { it.isDigit() || it == '.' || it == ',' } },
                 label = { Text(stringResource(R.string.common_cost_optional)) },
-                prefix = { Text(currencySymbol) },
+                prefix = moneyPrefix(currencySymbol),
+                suffix = moneySuffix(currencySymbol),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth(),
