@@ -103,7 +103,11 @@ class MaintenanceSuggestionsViewModelTest {
     private class FakeCustomRuleDao : CustomMaintenanceRuleDao {
         val rulesFlow = MutableStateFlow<List<CustomMaintenanceRule>>(emptyList())
         override fun getForVehicle(vehicleId: Long): Flow<List<CustomMaintenanceRule>> = rulesFlow
-        override suspend fun upsert(rule: CustomMaintenanceRule): Long = 1L
+        val saved = mutableListOf<CustomMaintenanceRule>()
+        override suspend fun upsert(rule: CustomMaintenanceRule): Long {
+            saved.add(rule)
+            return 1L
+        }
         override suspend fun delete(rule: CustomMaintenanceRule) {}
     }
 
@@ -194,5 +198,44 @@ class MaintenanceSuggestionsViewModelTest {
 
         collectJob1.cancel()
         collectJob2.cancel()
+    }
+
+    @Test
+    fun `saving a rule whose stored name has stray spaces updates it instead of adding a second one`() = runTest {
+        // Issue #151: 1.7.0 stored names as typed; opening and saving such a rule cleans the name.
+        val customRuleDao = FakeCustomRuleDao()
+        val stored = CustomMaintenanceRule(
+            id = 7,
+            vehicleId = 1L,
+            taskName = "Winch service ",
+            category = MaintenanceCategory.OTHER,
+            intervalMiles = 3_000.0,
+            intervalMonths = null,
+        )
+        customRuleDao.rulesFlow.value = listOf(stored)
+        val viewModel = MaintenanceSuggestionsViewModel(
+            savedStateHandle = SavedStateHandle(mapOf(Destinations.VEHICLE_ID_ARG to 1L)),
+            vehicleRepository = VehicleRepository(
+                vehicleDao = FakeVehicleDao(),
+                vehicleSpecsDao = FakeVehicleSpecsDao(),
+                vehiclePartsDao = FakeVehiclePartsDao(),
+                vehicleRegistrationDao = FakeVehicleRegistrationDao(),
+                vinDecoderApi = FakeVinDecoderApi(),
+            ),
+            maintenanceRepository = MaintenanceRepository(FakeMaintenanceDao()),
+            customMaintenanceRuleRepository = CustomMaintenanceRuleRepository(customRuleDao),
+            preferencesRepository = FakePreferencesRepository(),
+        )
+        val collectJob = backgroundScope.launch { viewModel.customRules.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.saveCustomRule(stored.copy(id = 0, vehicleId = 0, taskName = "Winch service", intervalMiles = 4_000.0))
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val saved = customRuleDao.saved.single()
+        assertEquals(7L, saved.id)
+        assertEquals("Winch service", saved.taskName)
+        assertEquals(4_000.0, saved.intervalMiles)
+        collectJob.cancel()
     }
 }
