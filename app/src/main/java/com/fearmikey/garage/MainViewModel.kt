@@ -9,6 +9,7 @@ import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.notification.WorkScheduler
+import com.fearmikey.garage.service.TripLaunch
 import com.fearmikey.garage.ui.components.SupportPromptFacts
 import com.fearmikey.garage.ui.components.SupportPromptPolicy
 import com.fearmikey.garage.ui.util.UnitSystem
@@ -42,6 +43,10 @@ data class PendingDeepLink(
     val openOdometerDialog: Boolean = false,
     /** Scan to connect link: open Settings > Data, Backup & Sync > Vectura Garage Server sync. */
     val openGarageSync: Boolean = false,
+    /** "Start trip" shortcut / Trip widget: start GPS recording, asking for the vehicle or location first if needed. */
+    val startTrip: Boolean = false,
+    /** With [startTrip]: several vehicles and none chosen, so ask ([vehicleId] is preselected). */
+    val chooseVehicle: Boolean = false,
 )
 
 @HiltViewModel
@@ -213,6 +218,25 @@ class MainViewModel @Inject constructor(
     }
 
     fun handleDeepLinkIntent(action: String?, vehicleIdExtra: Long) {
+        if (action == MainActivity.ACTION_START_TRIP) {
+            viewModelScope.launch {
+                val ids = vehicleRepository.getAllVehicles().first().map { it.id }
+                val requested = vehicleIdExtra.takeIf { it != MainActivity.NO_VEHICLE_ID_EXTRA }
+                // Several vehicles and none requested: StartTripFlow asks, preselecting the default.
+                val chosen = TripLaunch.vehicleFor(requested, ids)
+                val preselected = chosen
+                    ?: preferencesRepository.defaultVehicleId.first()?.takeIf { it in ids }
+                    ?: ids.firstOrNull()
+                _pendingDeepLink.value = PendingDeepLink(
+                    vehicleId = preselected ?: MainActivity.NO_VEHICLE_ID_EXTRA,
+                    tab = VehicleTab.TRIPS.ordinal,
+                    startTrip = true,
+                    chooseVehicle = (chosen == null) && (ids.size > 1),
+                )
+            }
+            return
+        }
+
         if (action == MainActivity.ACTION_OPEN_DRIVERS_LICENSE) {
             _pendingDeepLink.value = PendingDeepLink(
                 vehicleId = MainActivity.NO_VEHICLE_ID_EXTRA,

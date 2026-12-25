@@ -91,4 +91,17 @@
     <string name="trip_discard_confirm_text">A viagem de %1$s de %2$s será excluída.</string>
     <string name="trip_deleted">Viagem excluída (%1$s)</string>
     <string name="trip_undo">Desfazer</string>
+    <string name="trip_start_choose_title">Iniciar viagem para</string>
+    <string name="trip_start_action">Iniciar</string>
+    <string name="trip_start_started">Gravação da viagem iniciada</string>
+    <string name="trip_start_already_recording">Uma viagem já está sendo gravada</string>
+    <string name="trip_start_no_vehicle">Adicione um veículo primeiro para gravar viagens</string>
+    <string name="trip_start_not_started">Viagem não iniciada: é necessária a permissão de localização</string>
+    <string name="trip_location_title">Permitir localização para viagens</string>
+    <string name="trip_location_text">Gravar uma viagem usa o GPS para medir a distância percorrida, apenas durante a gravação. O Android precisa da localização precisa para isso. Só a distância é salva, não o trajeto.</string>
+    <string name="trip_location_allow">Permitir</string>
+    <string name="trip_location_not_now">Agora não</string>
+    <string name="trip_location_off_title">A localização está desativada para o Vectura Garage</string>
+    <string name="trip_location_off_text">O Android não vai perguntar de novo. Em Informações do app, abra Permissões &gt; Localização, escolha \"Permitir apenas durante o uso do app\" e ative \"Usar local exato\".</string>
+    <string name="trip_location_open_settings">Abrir informações do app</string>
 </resources>

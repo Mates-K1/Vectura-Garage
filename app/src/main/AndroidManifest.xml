@@ -155,6 +155,18 @@
                 android:resource="@xml/update_odometer_widget_info" />
         </receiver>
 
+        <receiver
+            android:name=".widget.TripWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_label_trip">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/trip_widget_info" />
+        </receiver>
+
         <service
             android:name=".service.LogFuelTileService"
             android:icon="@drawable/ic_shortcut_fuel"
@@ -205,6 +217,16 @@
             android:name=".autotrip.TripStopConfirmActivity"
             android:excludeFromRecents="true"
             android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Garage.Translucent" />
+
+        <!-- Trip widget's Start: invisible, so the trip starts as if the app were opened (location
+             FGS allowed); without permission or a vehicle it hands over to the app's explanation. -->
+        <activity
+            android:name=".widget.TripStartActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
             android:taskAffinity=""
             android:theme="@style/Theme.Garage.Translucent" />
     </application>

@@ -80,4 +80,19 @@
         <item quantity="many">%d dni po terminie</item>
         <item quantity="other">%d dnia po terminie</item>
     </plurals>
+    <string name="widget_label_trip">Trasa</string>
+    <string name="widget_trip_description">Uruchamiaj i zatrzymuj zapis trasy GPS dla pojazdu</string>
+    <string name="widget_trip_start">Rozpocznij trasę</string>
+    <string name="widget_trip_stop">Zakończ trasę</string>
+    <string name="widget_trip_start_short">Start</string>
+    <string name="widget_trip_stop_short">Stop</string>
+    <string name="widget_trip_ready">Gotowe do zapisu</string>
+    <string name="widget_trip_needs_location">Potrzebna lokalizacja: dotknij Start</string>
+    <string name="widget_trip_recording">Zapis · %1$s</string>
+    <string name="widget_trip_paused">Wstrzymano · %1$s</string>
+    <string name="widget_action_fuel_short">Paliwo</string>
+    <string name="widget_action_service_short">Serwis</string>
+    <string name="shortcut_start_trip_short">Nowa trasa</string>
+    <string name="shortcut_start_trip_long">Rozpocznij trasę GPS</string>
+    <string name="widget_action_odometer_short">Licznik</string>
 </resources>

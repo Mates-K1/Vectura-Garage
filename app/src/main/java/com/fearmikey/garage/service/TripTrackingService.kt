@@ -31,6 +31,7 @@ import com.fearmikey.garage.data.trip.TripRecovery
 import com.fearmikey.garage.data.trip.TripRecoveryPlan
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.MainActivity
+import com.fearmikey.garage.widget.TripWidgetUpdater
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -183,7 +184,7 @@ class TripTrackingService : Service() {
             distanceMeters += segment
             anchorLocation = location
             updateNotification()
-            publishState()
+            publishState(widgetForce = false)
 
             // Saved for crash recovery (TripRecoveryManager): a killed process loses no distance.
             saveProgress(location)
@@ -462,6 +463,7 @@ class TripTrackingService : Service() {
         autoDeviceName = null
         isTracking = false
         _tripState.value = TripState.Stopped
+        refreshTripWidget(force = true)
         runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
         stopSelf()
     }
@@ -512,6 +514,7 @@ class TripTrackingService : Service() {
                     _tripState.value = TripState.Stopped
                 }
                 if (wasTracking) autoTripCoordinator.post(AutoTripEvent.TripEnded)
+                TripWidgetUpdater.update(applicationContext, force = true)
             }
             distanceMeters = 0.0
             anchorLocation = null
@@ -601,7 +604,14 @@ class TripTrackingService : Service() {
         tripRecovery.saveRecordedTrip(tripVehicleId, startTime, endTime, meters)?.let { _lastSavedTrip.value = it }
     }
 
-    private fun publishState() {
+    /** Wakes the Trip widget; distance-only changes ([widgetForce] false) are throttled there. */
+    private fun refreshTripWidget(force: Boolean) {
+        val context = applicationContext
+        serviceScope.launch { TripWidgetUpdater.update(context, force) }
+    }
+
+    private fun publishState(widgetForce: Boolean = true) {
+        refreshTripWidget(widgetForce)
         _tripState.value = TripState.Active(
             distanceMeters = distanceMeters,
             isPaused = isPaused,
@@ -661,7 +671,7 @@ class TripTrackingService : Service() {
         val builder = NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(title)
             .setContentText(autoLine ?: content)
-            .setSmallIcon(R.drawable.ic_shortcut_odometer) // Using an existing drawable
+            .setSmallIcon(R.drawable.ic_widget_trip)
             .setContentIntent(pendingMainIntent)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

@@ -87,4 +87,17 @@
     <string name="trip_discard_confirm_text">Die Fahrt über %1$s vom %2$s wird gelöscht.</string>
     <string name="trip_deleted">Fahrt gelöscht (%1$s)</string>
     <string name="trip_undo">Rückgängig</string>
+    <string name="trip_start_choose_title">Fahrt starten für</string>
+    <string name="trip_start_action">Starten</string>
+    <string name="trip_start_started">Fahrtaufzeichnung gestartet</string>
+    <string name="trip_start_already_recording">Es wird bereits eine Fahrt aufgezeichnet</string>
+    <string name="trip_start_no_vehicle">Fügen Sie zuerst ein Fahrzeug hinzu, um Fahrten aufzuzeichnen</string>
+    <string name="trip_start_not_started">Fahrt nicht gestartet: Standortberechtigung erforderlich</string>
+    <string name="trip_location_title">Standort für Fahrten erlauben</string>
+    <string name="trip_location_text">Die Fahrtaufzeichnung misst die gefahrene Strecke per GPS, nur solange die Fahrt aufgezeichnet wird. Android benötigt dafür den genauen Standort. Gespeichert wird nur die Strecke, nicht die Route.</string>
+    <string name="trip_location_allow">Erlauben</string>
+    <string name="trip_location_not_now">Nicht jetzt</string>
+    <string name="trip_location_off_title">Standort ist für Vectura Garage aus</string>
+    <string name="trip_location_off_text">Android fragt nicht noch einmal. Öffnen Sie in den App-Infos Berechtigungen &gt; Standort, wählen Sie „Nur während der Nutzung der App zulassen“ und aktivieren Sie „Genauen Standort verwenden“.</string>
+    <string name="trip_location_open_settings">App-Infos öffnen</string>
 </resources>

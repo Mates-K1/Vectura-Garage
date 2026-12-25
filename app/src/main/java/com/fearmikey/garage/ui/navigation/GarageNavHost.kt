@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.navigation
 
+import com.fearmikey.garage.ui.trip.StartTripFlow
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.tween
@@ -74,7 +75,7 @@ fun GarageNavHost(
 
     LaunchedEffect(pendingDeepLink) {
         pendingDeepLink?.let {
-            if (!it.openOdometerDialog) {
+            if (!it.openOdometerDialog && !it.startTrip) {
                 if (it.openGarageSync) {
                     navController.navigate(Destinations.SETTINGS_GARAGE_SYNC) { launchSingleTop = true }
                 } else if (it.openDriversLicenseTab) {
@@ -87,6 +88,18 @@ fun GarageNavHost(
                 onDeepLinkHandled()
             }
         }
+    }
+
+    if (pendingDeepLink?.startTrip == true) {
+        StartTripFlow(
+            preselectedVehicleId = pendingDeepLink.vehicleId,
+            chooseVehicle = pendingDeepLink.chooseVehicle,
+            vehicles = allVehicles,
+            onShowTrips = { vehicleId ->
+                navController.navigate(Destinations.vehicleDetailRoute(vehicleId, pendingDeepLink.tab, false)) { launchSingleTop = true }
+            },
+            onDone = onDeepLinkHandled,
+        )
     }
 
     if (pendingDeepLink?.openOdometerDialog == true) {

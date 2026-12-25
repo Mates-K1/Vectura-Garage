@@ -91,4 +91,17 @@
     <string name="trip_discard_confirm_text">Il viaggio di %1$s del %2$s verrà eliminato.</string>
     <string name="trip_deleted">Viaggio eliminato (%1$s)</string>
     <string name="trip_undo">Annulla</string>
+    <string name="trip_start_choose_title">Avvia un viaggio per</string>
+    <string name="trip_start_action">Avvia</string>
+    <string name="trip_start_started">Registrazione del viaggio avviata</string>
+    <string name="trip_start_already_recording">È già in registrazione un viaggio</string>
+    <string name="trip_start_no_vehicle">Aggiungi prima un veicolo per registrare i viaggi</string>
+    <string name="trip_start_not_started">Viaggio non avviato: serve l\'autorizzazione alla posizione</string>
+    <string name="trip_location_title">Consenti la posizione per i viaggi</string>
+    <string name="trip_location_text">La registrazione di un viaggio usa il GPS per misurare la distanza percorsa, solo durante la registrazione. Android richiede la posizione precisa. Viene salvata solo la distanza, non il percorso.</string>
+    <string name="trip_location_allow">Consenti</string>
+    <string name="trip_location_not_now">Non ora</string>
+    <string name="trip_location_off_title">La posizione è disattivata per Vectura Garage</string>
+    <string name="trip_location_off_text">Android non lo chiederà più. In Info app apri Autorizzazioni &gt; Posizione, scegli \"Consenti solo mentre l\'app è in uso\" e attiva \"Usa posizione esatta\".</string>
+    <string name="trip_location_open_settings">Apri Info app</string>
 </resources>

@@ -8,7 +8,7 @@ import androidx.glance.appwidget.state.updateAppWidgetState
 
 /**
  * Shared helper to force an immediate refresh of any placed Garage widget instances
- * ([GarageWidget], [LogFuelWidget], [QuickActionsWidget], [UpdateOdometerWidget]),
+ * ([GarageWidget], [LogFuelWidget], [QuickActionsWidget], [UpdateOdometerWidget], [TripWidget]),
  * e.g. after data changes like fuel logs, odometer updates, or vehicle settings edits.
  */
 object WidgetRefresher {
@@ -20,7 +20,7 @@ object WidgetRefresher {
         try {
             val manager = GlanceAppWidgetManager(context)
             val tick = System.currentTimeMillis()
-            listOf<GlanceAppWidget>(GarageWidget(), LogFuelWidget(), QuickActionsWidget(), UpdateOdometerWidget())
+            listOf<GlanceAppWidget>(GarageWidget(), LogFuelWidget(), QuickActionsWidget(), UpdateOdometerWidget(), TripWidget())
                 .forEach { widget ->
                     manager.getGlanceIds(widget.javaClass).forEach { id ->
                         // A running Glance session only recomposes on update(); bumping the state

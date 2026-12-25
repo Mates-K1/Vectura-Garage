@@ -290,4 +290,42 @@ who fitted those lamps learns nothing about the car from it.
 
 **Mileage.** 0 means not recorded (D11): the logged-range card prints "Not recorded" and fuel rows
 a dash. No schema change, no new permission or dependency.
+## D15. Trip widget and the "Start trip" shortcut (persona round 2)
+## D16. Trip widget and the "Start trip" shortcut (persona round 2)
+
+D-number taken at PR time; renumber at merge if taken (D14 is #155, D15 the Service history PR #156). Owner-approved
+in chat (Dec 25, 2026, feature 5). Glance, like the other four widgets; no new permission or dependency.
+
+**Start goes through an invisible activity.** The widget's Start opens `TripStartActivity`
+(translucent, no history, own task affinity), which checks precise location and the vehicle and
+calls `startForegroundService` itself. A start from a visible activity is allowed to start a
+`location` foreground service on Android 12+ and gets while-in-use location on Android 14+ (D4's
+rule 2); the logcat on the Android 14 emulator shows `Background started FGS: Allowed ... uidState:
+TOP`. A service started from Glance's action broadcast would depend on the launcher's
+PendingIntent options instead. Anything the activity can't do on its own (no permission, the
+vehicle was deleted, a trip already running) hands over to `MainActivity.ACTION_START_TRIP`.
+
+**`ACTION_START_TRIP` (shortcut and hand-over).** `StartTripFlow` decides with the pure
+`TripLaunch.decide` (`TripLaunchTest`): a running trip is shown, never restarted; no vehicle says
+so; several vehicles and none requested asks which (the default vehicle preselected); missing
+precise location shows "Allow location for trips" with Allow / Not now, and when Android no longer
+shows its dialog, "Location is off" with Open App info. Otherwise it starts and opens the
+vehicle's Trips tab (shown even when the tab is hidden, like other deep links). Notifications are
+asked in the same request, as the Trips tab already does.
+
+**Stop asks first.** The widget's Stop opens the existing `TripStopConfirmActivity` (D6), so one
+tap on the home screen never ends a trip. Pause/resume stay on the notification and the Trips tab.
+
+**Live state.** The widget collects `TripTrackingService.tripState` while its Glance session runs,
+and the service wakes it (`TripWidgetUpdater.updateAll`) on start, pause, resume and stop, and at
+most every 10 s for distance. While recording, the widget shows the trip's vehicle, not the one
+picked on the widget, and hides the vehicle switch.
+
+**Quick Actions.** The odometer action's icon (also the Update odometer shortcut, tile and widget)
+is a gauge instead of a dial with a dot that read as "record"; the trip notification gets its own
+navigation-arrow icon. A 3x1 Quick Actions widget (a new 180 x 70 dp size bucket) shows icon-over-
+label buttons; shorter rows keep icons only.
+
+**Not done.** The widget doesn't re-read the permission when it is granted in system settings; it
+says "Location needed: tap Start" until the next widget update, and Start works anyway.
 
