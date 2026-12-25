@@ -59,6 +59,17 @@ class ScheduleCustomRulesTest {
     }
 
     @Test
+    fun `names that differ only in spacing share one card backed by the rule it shows`() {
+        val clean = custom(1, "Winch service")
+        val spaced = custom(2, "Winch  service ")
+        val card = suggestion("Winch service", isCustom = true)
+        val split = splitCustomRules(listOf(clean, spaced), listOf(card))
+
+        assertEquals(emptyList<CustomMaintenanceRule>(), split.standalone)
+        assertSame(clean, split.ruleFor(card))
+    }
+
+    @Test
     fun `no suggestions keeps every custom rule in the list`() {
         val rules = listOf(custom(1, "A"), custom(2, "B"))
         assertEquals(rules, splitCustomRules(rules, emptyList()).standalone)

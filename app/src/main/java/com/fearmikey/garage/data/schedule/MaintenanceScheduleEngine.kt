@@ -31,17 +31,17 @@ object MaintenanceScheduleEngine {
         upcomingWindowDays: Int = DEFAULT_UPCOMING_WINDOW_DAYS,
     ): List<MaintenanceSuggestion> {
         val builtInMatching = MaintenanceScheduleRules.rules.filter { it.matches(vehicle, isPureEv) }
-        val ignoredLower = ignoredTaskNames.map { it.lowercase() }.toSet()
-        val builtInLower = builtInMatching.map { it.taskName.lowercase() }.toSet()
+        val ignoredKeys = ignoredTaskNames.map { CustomTaskNames.key(it) }.toSet()
+        val builtInKeys = builtInMatching.map { CustomTaskNames.key(it.taskName) }.toSet()
         val applicableRules = (builtInMatching + customRules)
             .mostSpecificPerTask()
-            .filter { rule -> rule.taskName.lowercase() !in ignoredLower }
+            .filter { rule -> CustomTaskNames.key(rule.taskName) !in ignoredKeys }
 
         return applicableRules
             .asSequence()
             .map { rule ->
                 toSuggestion(rule, latestMileage, records, now, upcomingWindowMiles, upcomingWindowDays)
-                    .copy(overridesBuiltIn = rule.isCustom && (rule.taskName.lowercase() in builtInLower))
+                    .copy(overridesBuiltIn = rule.isCustom && (CustomTaskNames.key(rule.taskName) in builtInKeys))
             }
             .sortedWith(
                 compareBy(
@@ -71,7 +71,7 @@ object MaintenanceScheduleEngine {
      * built-in rules, the more specific (make/model/drivetrain-matched) one wins.
      */
     private fun List<MaintenanceRule>.mostSpecificPerTask(): List<MaintenanceRule> =
-        groupBy { it.taskName.lowercase() }
+        groupBy { CustomTaskNames.key(it.taskName) }
             .values
             .map { rulesForTask -> rulesForTask.maxWith(compareBy({ it.isCustom }, { it.specificity })) }
 
@@ -226,8 +226,9 @@ object MaintenanceScheduleEngine {
      *
      * When the record has a [taskName] (set by the "Add maintenance"
      * UI whenever the user picks one of the built-in tasks), it must match the rule's
-     * task name exactly -- this is what lets e.g. a "Brake fluid flush" record leave the
-     * separate "Coolant flush" rule alone, even though both share [MaintenanceCategory.FLUIDS].
+     * task name (ignoring case and spacing, see [CustomTaskNames.key]: rules saved by 1.7.0 and
+     * earlier can carry the stray space a phone keyboard adds, issue #151) -- this is what lets e.g.
+     * a "Brake fluid flush" record leave the separate "Coolant flush" rule alone, even though both share [MaintenanceCategory.FLUIDS].
      *
      * Records with no explicit task name (e.g. an "Other / custom" entry like "Daytime running lights")
      * fall back to matching by [category] AND checking if the record's description matches the rule's
@@ -236,7 +237,7 @@ object MaintenanceScheduleEngine {
      */
     private fun MaintenanceRecord.satisfies(rule: MaintenanceRule): Boolean {
         if (taskName != null) {
-            if (taskName.equals(rule.taskName, ignoreCase = true)) {
+            if (CustomTaskNames.key(taskName) == CustomTaskNames.key(rule.taskName)) {
                 return true
             }
             val ruleNameLower = rule.taskName.lowercase()

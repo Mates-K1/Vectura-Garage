@@ -18,6 +18,7 @@ import com.fearmikey.garage.data.repository.FuelRepository
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
+import com.fearmikey.garage.data.schedule.CustomTaskNames
 import com.fearmikey.garage.data.schedule.MaintenanceScheduleEngine
 import com.fearmikey.garage.data.schedule.MaintenanceSuggestion
 import com.fearmikey.garage.data.schedule.MaintenanceTemplate
@@ -161,7 +162,7 @@ class MaintenanceSuggestionsViewModel @Inject constructor(
 
     fun saveCustomRule(rule: CustomMaintenanceRule) {
         viewModelScope.launch {
-            val existing = customRules.value.find { it.taskName.equals(rule.taskName, ignoreCase = true) }
+            val existing = customRules.value.find { CustomTaskNames.key(it.taskName) == CustomTaskNames.key(rule.taskName) }
             val ruleToSave = if (existing != null) {
                 rule.copy(id = existing.id, vehicleId = vehicleId)
             } else {
@@ -175,10 +176,10 @@ class MaintenanceSuggestionsViewModel @Inject constructor(
     fun applyTemplate(template: MaintenanceTemplate) {
         viewModelScope.launch {
             val existing = customMaintenanceRuleRepository.getRulesForVehicle(vehicleId).first()
-            val existingTaskNames = existing.asSequence().map { it.taskName.lowercase() }.toSet()
+            val existingTaskNames = existing.asSequence().map { CustomTaskNames.key(it.taskName) }.toSet()
 
             for (rule in template.rules) {
-                if (rule.taskName.lowercase() !in existingTaskNames) {
+                if (CustomTaskNames.key(rule.taskName) !in existingTaskNames) {
                     customMaintenanceRuleRepository.saveRule(
                         CustomMaintenanceRule(
                             vehicleId = vehicleId,

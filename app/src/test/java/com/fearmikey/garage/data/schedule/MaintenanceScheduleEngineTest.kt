@@ -344,6 +344,52 @@ class MaintenanceScheduleEngineTest {
         assertEquals(ReminderStatus.UPCOMING, winch.status)
     }
 
+    @Test
+    fun `custom rule saved with stray spaces still finds its records`() {
+        // Issue #151: 1.7.0 stored the rule name as typed, with the space a phone keyboard adds after a
+        // word, while Timeline trims task names, so the record never counted for the rule.
+        val rule = MaintenanceRule(
+            taskName = "Wymiana oleju  silnikowego z filtrem ",
+            category = MaintenanceCategory.FLUIDS,
+            intervalMiles = 6_214.0,
+            intervalMonths = 12,
+            isCustom = true,
+        )
+        val done = record(
+            date = daysAgo(5 * 365),
+            mileage = 68_351.0,
+            taskName = "Wymiana oleju silnikowego z filtrem",
+            category = MaintenanceCategory.FLUIDS,
+        )
+        val oil = MaintenanceScheduleEngine.suggestionsFor(
+            fwdCivic, latestMileage = 109_361.0, records = listOf(done), customRules = listOf(rule),
+        ).single { it.rule.isCustom }
+        assertEquals(false, oil.neverLogged)
+        assertEquals(74_565.0, oil.nextDueMileage)
+        assertEquals(ReminderStatus.OVERDUE, oil.status)
+    }
+
+    @Test
+    fun `stray spaces do not split a task into two cards or undo an ignore`() {
+        fun rule(name: String) = MaintenanceRule(
+            taskName = name, category = MaintenanceCategory.FLUIDS, intervalMiles = 5_000.0, isCustom = true,
+        )
+        val rules = listOf(rule("Engine oil change "), rule("Winch service"), rule("Winch service "))
+        val shown = MaintenanceScheduleEngine.suggestionsFor(
+            fwdCivic, latestMileage = 10_000.0, records = emptyList(), customRules = rules,
+        )
+        val oil = shown.single { it.rule.taskName.trim() == "Engine oil change" }
+        assertTrue(oil.rule.isCustom)
+        assertTrue(oil.overridesBuiltIn)
+        assertEquals(1, shown.count { it.rule.taskName.trim() == "Winch service" })
+
+        val afterIgnore = MaintenanceScheduleEngine.suggestionsFor(
+            fwdCivic, latestMileage = 10_000.0, records = emptyList(), customRules = rules,
+            ignoredTaskNames = setOf("Winch service "),
+        )
+        assertTrue(afterIgnore.none { it.rule.taskName.trim() == "Winch service" })
+    }
+
     private fun daysAgo(days: Long): Long = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(days)
 
     private fun record(
