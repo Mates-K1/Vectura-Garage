@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.maintenance
 
+import com.fearmikey.garage.data.cost.OneOffExpenses
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
@@ -63,7 +64,9 @@ class MaintenanceTimelineViewModel @Inject constructor(
         .map { it?.vehicleType ?: VehicleType.CAR }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), VehicleType.CAR)
 
+    // One-off expenses (car wash, tolls...; D14) live on the Expenses tab, not on the Timeline.
     val records: StateFlow<List<MaintenanceRecord>> = maintenanceRepository.getRecordsForVehicle(vehicleId)
+        .map(OneOffExpenses::withoutExpenses)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val _filter = MutableStateFlow(TimelineFilter())

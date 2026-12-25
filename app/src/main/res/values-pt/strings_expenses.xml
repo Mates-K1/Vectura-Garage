@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">Adicionar despesa</string>
+    <string name="expense_add_title">Adicionar despesa</string>
+    <string name="expense_edit_title">Editar despesa</string>
+    <string name="expense_type_label">Para que foi?</string>
+    <string name="expense_type_car_wash">Lavagem</string>
+    <string name="expense_type_tolls">Pedágios</string>
+    <string name="expense_type_parking">Estacionamento</string>
+    <string name="expense_type_event_fee">Pista ou evento</string>
+    <string name="expense_type_fees">Licenciamento e taxas</string>
+    <string name="expense_type_other">Outra</string>
+    <string name="expense_amount">Valor (%1$s)</string>
+    <string name="expense_note">Nota (opcional)</string>
+    <string name="expense_pick_type_hint">Escolha para que foi a despesa.</string>
+    <string name="expense_amount_hint">Informe o valor.</string>
+    <string name="expense_counts_hint">Conta em Despesas. Despesas avulsas não aparecem na linha do tempo nem no histórico de manutenção.</string>
+    <string name="expense_group_title">Despesas avulsas</string>
+    <string name="expense_delete_title">Excluir esta despesa?</string>
+    <string name="expense_delete_message">A despesa “%1$s” de %2$s será excluída.</string>
+</resources>

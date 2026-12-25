@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">添加支出</string>
+    <string name="expense_add_title">添加支出</string>
+    <string name="expense_edit_title">编辑支出</string>
+    <string name="expense_type_label">用途是什么？</string>
+    <string name="expense_type_car_wash">洗车</string>
+    <string name="expense_type_tolls">过路费</string>
+    <string name="expense_type_parking">停车费</string>
+    <string name="expense_type_event_fee">赛道或活动费</string>
+    <string name="expense_type_fees">登记和规费</string>
+    <string name="expense_type_other">其他</string>
+    <string name="expense_amount">金额 (%1$s)</string>
+    <string name="expense_note">备注（可选）</string>
+    <string name="expense_pick_type_hint">请选择这笔支出的用途。</string>
+    <string name="expense_amount_hint">请输入金额。</string>
+    <string name="expense_counts_hint">计入支出。一次性支出不会显示在时间线和保养历史中。</string>
+    <string name="expense_group_title">一次性支出</string>
+    <string name="expense_delete_title">删除这笔支出？</string>
+    <string name="expense_delete_message">将删除 %2$s 的“%1$s”支出。</string>
+</resources>

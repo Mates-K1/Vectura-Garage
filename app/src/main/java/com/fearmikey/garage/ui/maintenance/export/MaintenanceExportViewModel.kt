@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.maintenance.export
 
+import com.fearmikey.garage.data.cost.OneOffExpenses
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -142,7 +143,9 @@ class MaintenanceExportViewModel @Inject constructor(
     val vehicle: StateFlow<Vehicle?> = vehicleRepository.getVehicleById(vehicleId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    // One-off expenses (car wash, tolls...; D14) aren't service work: the service book leaves them out.
     val records: StateFlow<List<MaintenanceRecord>> = maintenanceRepository.getRecordsForVehicle(vehicleId)
+        .map(OneOffExpenses::withoutExpenses)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val currencySymbol: StateFlow<String> = preferencesRepository.appCurrency
@@ -167,7 +170,7 @@ class MaintenanceExportViewModel @Inject constructor(
         fuelRepository.getRecordsForVehicle(vehicleId),
         chargingRepository.getRecordsForVehicle(vehicleId),
     ) { m, mods, f, c ->
-        RecordDetails(m, mods, f, c)
+        RecordDetails(OneOffExpenses.withoutExpenses(m), mods, f, c)
     }
 
     private val optionsFlow = combine(

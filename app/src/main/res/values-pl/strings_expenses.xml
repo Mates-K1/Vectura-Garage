@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">Dodaj wydatek</string>
+    <string name="expense_add_title">Dodaj wydatek</string>
+    <string name="expense_edit_title">Edytuj wydatek</string>
+    <string name="expense_type_label">Na co to było?</string>
+    <string name="expense_type_car_wash">Myjnia</string>
+    <string name="expense_type_tolls">Opłaty drogowe</string>
+    <string name="expense_type_parking">Parkowanie</string>
+    <string name="expense_type_event_fee">Tor lub wydarzenie</string>
+    <string name="expense_type_fees">Rejestracja i opłaty</string>
+    <string name="expense_type_other">Inne</string>
+    <string name="expense_amount">Kwota (%1$s)</string>
+    <string name="expense_note">Notatka (opcjonalnie)</string>
+    <string name="expense_pick_type_hint">Wybierz, na co był wydatek.</string>
+    <string name="expense_amount_hint">Wpisz kwotę.</string>
+    <string name="expense_counts_hint">Liczy się w Wydatkach. Jednorazowe wydatki nie pojawiają się na osi czasu ani w historii serwisowej.</string>
+    <string name="expense_group_title">Jednorazowe wydatki</string>
+    <string name="expense_delete_title">Usunąć ten wydatek?</string>
+    <string name="expense_delete_message">Wydatek „%1$s” z %2$s zostanie usunięty.</string>
+</resources>

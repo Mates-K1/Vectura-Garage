@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">خرچ شامل کریں</string>
+    <string name="expense_add_title">خرچ شامل کریں</string>
+    <string name="expense_edit_title">خرچ میں ترمیم</string>
+    <string name="expense_type_label">یہ کس لیے تھا؟</string>
+    <string name="expense_type_car_wash">گاڑی دھلائی</string>
+    <string name="expense_type_tolls">ٹول</string>
+    <string name="expense_type_parking">پارکنگ</string>
+    <string name="expense_type_event_fee">ٹریک یا ایونٹ فیس</string>
+    <string name="expense_type_fees">رجسٹریشن اور فیس</string>
+    <string name="expense_type_other">دیگر</string>
+    <string name="expense_amount">رقم (%1$s)</string>
+    <string name="expense_note">نوٹ (اختیاری)</string>
+    <string name="expense_pick_type_hint">منتخب کریں کہ خرچ کس لیے تھا۔</string>
+    <string name="expense_amount_hint">رقم درج کریں۔</string>
+    <string name="expense_counts_hint">اخراجات میں شمار ہوتا ہے۔ ایک بار کے اخراجات ٹائم لائن اور سروس ہسٹری میں نہیں دکھائے جاتے۔</string>
+    <string name="expense_group_title">ایک بار کے اخراجات</string>
+    <string name="expense_delete_title">یہ خرچ حذف کریں؟</string>
+    <string name="expense_delete_message">%2$s کا \"%1$s\" خرچ حذف ہو جائے گا۔</string>
+</resources>
