@@ -2,6 +2,8 @@
 
 package com.fearmikey.garage.ui.vehicle
 
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.ui.util.formatMoney
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -421,7 +423,8 @@ internal fun AddEditCustomDocumentSheet(
                 value = cost,
                 onValueChange = { value -> cost = value.filter { it.isDigit() || it == '.' || it == ',' } },
                 label = { Text(stringResource(R.string.common_cost_optional)) },
-                prefix = { Text(currencySymbol) },
+                prefix = moneyPrefix(currencySymbol),
+                suffix = moneySuffix(currencySymbol),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth(),

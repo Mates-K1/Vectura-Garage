@@ -40,11 +40,11 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.fearmikey.garage.R
+import com.fearmikey.garage.ui.util.formatMoney
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,6 +53,7 @@ fun LubeLoggerDuplicatesScreen(
     viewModel: LubeLoggerDuplicatesViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val currencySymbol by viewModel.currencySymbol.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
     val resources = LocalResources.current
@@ -182,7 +183,7 @@ fun LubeLoggerDuplicatesScreen(
                                                     }
                                                     val meta = buildString {
                                                         if (item.mileage > 0) append("${kotlin.math.round(item.mileage).toLong()} mi · ")
-                                                        append("$${"%.2f".format(Locale.US, item.cost)}")
+                                                        append(formatMoney(item.cost, currencySymbol))
                                                         if (syncedLabel != null) append(" · $syncedLabel")
                                                     }
                                                     Text(

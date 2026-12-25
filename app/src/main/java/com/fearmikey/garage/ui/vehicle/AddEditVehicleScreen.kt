@@ -26,6 +26,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.util.VinValidator
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.RadioButton
@@ -771,7 +773,8 @@ private fun AddEditVehicleContent(
                 value = uiState.purchasePrice,
                 onValueChange = onPurchasePriceChanged,
                 label = { Text(stringResource(R.string.vehicle_purchase_price)) },
-                prefix = { Text(uiState.currencySymbol) },
+                prefix = moneyPrefix(uiState.currencySymbol),
+                suffix = moneySuffix(uiState.currencySymbol),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth(),
