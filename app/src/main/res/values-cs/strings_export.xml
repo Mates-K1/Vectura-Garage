@@ -1,33 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Seller report (PDF export) screen. The PDF body text lives in strings_pdf.xml. -->
-    <string name="export_title">Generátor zprávy pro prodej</string>
-    <string name="export_book_title">Servisní knížka a historie vozidla</string>
-    <string name="export_book_desc">Vytvořte podrobnou a přehledně formátovanou zprávu, která zdůrazní investice do péče o vozidlo, záznamy o údržbě, vyměněné díly a stav bezpečnosti, a pomůže tak maximalizovat jeho prodejní cenu.</string>
+    <string name="export_title">Servisní historie</string>
+    <string name="export_book_title">Zpráva o servisní historii</string>
+    <string name="export_book_desc">PDF se servisním záznamem, náklady, díly a svolávacími akcemi tohoto vozidla. Sdílejte ho s mechanikem nebo kupujícím, vytiskněte ho nebo si ho uložte.</string>
     <string name="export_summary_preview">NÁHLED SOUHRNU ZPRÁVY</string>
     <string name="export_vin">VIN: %1$s</string>
     <string name="export_total_investment">Celková investice do péče:</string>
     <string name="export_service_records">Servisní záznamy:</string>
     <string name="export_upgrades_colon">Vylepšení a úpravy:</string>
-    <string name="export_recall_status">Stav svolávacích akcí:</string>
+    <string name="export_recall_status">Svolávací akce:</string>
     <string name="export_checking">Kontrola…</string>
-    <string name="export_clear_serviced">V pořádku (0 otevřených / %1$d vyřízených)</string>
-    <string name="export_clear">V pořádku (0 otevřených)</string>
-    <string name="export_open_total">%1$d otevřených / %2$d celkem</string>
     <string name="export_included_sections">ZAHRNUTÉ SEKCE</string>
     <string name="export_upgrades">Vylepšení a úpravy</string>
     <string name="export_upgrades_desc">Zahrnout seznam vlastních dílů, vylepšení a příslušenství</string>
     <string name="export_parts">Specifikace dílů a kapalin</string>
     <string name="export_parts_desc">Zahrnout přehled viskozity oleje, zapalovacích svíček, rozměru pneumatik a stěračů</string>
-    <string name="export_recalls">Stav svolávacích akcí</string>
-    <string name="export_recalls_desc">Zahrnout oficiální stav ověření svolávacích akcí NHTSA</string>
-    <string name="export_select_open">Vyberte otevřené / aktivní akce (celkem %1$d):</string>
-    <string name="export_all_serviced">Vše vyřízeno</string>
-    <string name="export_all_open">Vše otevřené</string>
-    <string name="export_open_unaddressed">OTEVŘENÉ / NEVYŘÍZENÉ</string>
-    <string name="export_serviced_clear">VYŘÍZENÉ / V POŘÁDKU</string>
+    <string name="export_recalls">Svolávací akce</string>
+    <string name="export_recalls_desc">Akce NHTSA pro tento rok, značku a model a to, co jste u tohoto vozidla ověřili</string>
     <string name="export_component">Komponenta: %1$s</string>
     <string name="export_fuel">Záznamy o tankování a nabíjení</string>
     <string name="export_fuel_desc">Zahrnout záznamy o tankování a nabíjecích relacích</string>
-    <string name="export_generate">Vytvořit servisní knížku vozidla (PDF)</string>
+    <string name="export_generate">Vytvořit zprávu (PDF)</string>
+    <string name="export_recalls_none">Žádné nenalezeny</string>
+    <string name="export_recalls_failed">Nelze ověřit</string>
+    <string name="export_recall_mark_hint">NHTSA je uvádí pro model a rok, ne pro váš VIN. Ověřili jste některou podle VIN nebo u dealera? Nastavte zde její stav; obrazovka Svolávací akce ukazuje totéž.</string>
+    <string name="export_recall_state_unchecked">Neověřeno</string>
+    <string name="export_recall_change_status">Změnit stav</string>
+    <string name="export_resale">Zahrnout souhrn pro prodej</string>
+    <string name="export_resale_desc">Přidá kartu s celkovými náklady na péči pro kupujícího</string>
+    <string name="export_ready_title">Zpráva je připravena</string>
+    <string name="export_ready_snackbar">Zpráva je připravena. Níže ji můžete sdílet, vytisknout, otevřít nebo uložit.</string>
+    <string name="export_generate_failed">Zprávu se nepodařilo vytvořit</string>
+    <string name="export_share">Sdílet</string>
+    <string name="export_print">Tisk</string>
+    <string name="export_open">Otevřít</string>
+    <string name="export_save_downloads">Uložit do Stažených</string>
+    <string name="export_saved_downloads">Uloženo do Stažených: %1$s</string>
+    <string name="export_save_failed">Do Stažených se nepodařilo uložit</string>
+    <string name="export_no_pdf_app">Není nainstalována žádná aplikace pro PDF. Použijte Sdílet nebo Uložit do Stažených.</string>
+    <string name="export_no_share_app">Žádná aplikace nemůže PDF přijmout</string>
+    <string name="export_print_unavailable">Tisk není na tomto zařízení dostupný</string>
+    <string name="export_share_chooser">Sdílet servisní historii</string>
+    <string name="export_print_job">%1$s – servisní historie</string>
+    <plurals name="export_recalls_found">
+        <item quantity="one">%d pro tento model/rok</item>
+        <item quantity="few">%d pro tento model/rok</item>
+        <item quantity="many">%d pro tento model/rok</item>
+        <item quantity="other">%d pro tento model/rok</item>
+    </plurals>
+    <plurals name="export_recalls_check_hint">
+        <item quantity="one">Pro tento model/rok nalezena %d svolávací akce – u dealera nebo podle VIN ověřte, zda se vás týká.</item>
+        <item quantity="few">Pro tento model/rok nalezeny %d svolávací akce – u dealera nebo podle VIN ověřte, zda se vás týkají.</item>
+        <item quantity="many">Pro tento model/rok nalezeno %d svolávací akce – u dealera nebo podle VIN ověřte, zda se vás týkají.</item>
+        <item quantity="other">Pro tento model/rok nalezeno %d svolávacích akcí – u dealera nebo podle VIN ověřte, zda se vás týkají.</item>
+    </plurals>
+    <plurals name="export_recall_count_open">
+        <item quantity="one">%d otevřená</item>
+        <item quantity="few">%d otevřené</item>
+        <item quantity="many">%d otevřené</item>
+        <item quantity="other">%d otevřených</item>
+    </plurals>
+    <plurals name="export_recall_count_unchecked">
+        <item quantity="one">%d neověřená</item>
+        <item quantity="few">%d neověřené</item>
+        <item quantity="many">%d neověřené</item>
+        <item quantity="other">%d neověřených</item>
+    </plurals>
+    <plurals name="export_recall_count_repaired">
+        <item quantity="one">%d opravená</item>
+        <item quantity="few">%d opravené</item>
+        <item quantity="many">%d opravené</item>
+        <item quantity="other">%d opravených</item>
+    </plurals>
+    <plurals name="export_recall_count_not_affected">
+        <item quantity="one">%d se netýká</item>
+        <item quantity="few">%d se netýkají</item>
+        <item quantity="many">%d se netýká</item>
+        <item quantity="other">%d se netýká</item>
+    </plurals>
 </resources>

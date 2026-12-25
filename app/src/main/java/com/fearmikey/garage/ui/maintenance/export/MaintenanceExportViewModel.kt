@@ -7,8 +7,10 @@ import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelRecord
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.ModificationRecord
+import com.fearmikey.garage.data.local.entity.RecallState
 import com.fearmikey.garage.data.local.entity.Vehicle
 import com.fearmikey.garage.data.local.entity.VehiclePartsInfo
+import com.fearmikey.garage.data.local.entity.VehicleRegistrationInsurance
 import com.fearmikey.garage.data.local.entity.VehicleSpecs
 import com.fearmikey.garage.data.repository.ChargingRepository
 import com.fearmikey.garage.data.repository.FuelRepository
@@ -30,7 +32,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -46,18 +47,28 @@ data class ExportUiState(
     val fuelRecords: List<FuelRecord> = emptyList(),
     val chargingRecords: List<ChargingRecord> = emptyList(),
     val recalls: List<VehicleRecall> = emptyList(),
-    val openRecallCampaignNumbers: Set<String> = emptySet(),
+    /** Saved per-campaign states (shared with the Recalls screen): what the owner confirmed by VIN or with a dealer. */
+    val recallStates: Map<String, RecallState> = emptyMap(),
     val isCheckingRecalls: Boolean = false,
+    /** NHTSA couldn't be reached: the report says recalls weren't checked instead of "none found". */
+    val recallLookupFailed: Boolean = false,
+    /** Registration/insurance expiration dates for the report's documents line. */
+    val documents: VehicleRegistrationInsurance? = null,
     val currencySymbol: String = "$",
     val unitSystem: UnitSystem = UnitSystem.IMPERIAL,
     val includeMods: Boolean = true,
     val includePartsSpecs: Boolean = true,
     val includeRecalls: Boolean = true,
     val includeFuel: Boolean = false,
+    /** Resale extras (care investment card, resale subtitle); off for a plain service history. */
+    val includeResaleSummary: Boolean = false,
     val vehiclePhotoFile: File? = null,
 ) {
-    val openRecalls: List<VehicleRecall>
-        get() = recalls.filter { it.campaignNumber in openRecallCampaignNumbers }
+    val recallItems: List<RecallReportItem>
+        get() = ServiceHistoryReport.recallItems(recalls, recallStates)
+
+    val recallSummary: RecallReportSummary
+        get() = ServiceHistoryReport.summary(recallItems)
 
     val totalMaintenanceCost: Double
         get() = maintenanceRecords.sumOf { it.cost }
@@ -76,6 +87,13 @@ private data class VehicleDetails(
     val vehicle: Vehicle?,
     val specs: VehicleSpecs?,
     val parts: VehiclePartsInfo?,
+    val documents: VehicleRegistrationInsurance?,
+)
+
+private data class RecallLookup(
+    val recalls: List<VehicleRecall> = emptyList(),
+    val checking: Boolean = false,
+    val failed: Boolean = false,
 )
 
 private data class RecordDetails(
@@ -92,6 +110,7 @@ private data class OptionDetails(
     val includePartsSpecs: Boolean,
     val includeRecalls: Boolean,
     val includeFuel: Boolean,
+    val includeResaleSummary: Boolean,
 )
 
 @HiltViewModel
@@ -115,10 +134,9 @@ class MaintenanceExportViewModel @Inject constructor(
     private val _includePartsSpecs = MutableStateFlow(true)
     private val _includeRecalls = MutableStateFlow(true)
     private val _includeFuel = MutableStateFlow(false)
+    private val _includeResaleSummary = MutableStateFlow(false)
 
-    private val _recallsState = MutableStateFlow<List<VehicleRecall>>(emptyList())
-    private val _unaddressedCampaigns = MutableStateFlow<Set<String>>(emptySet())
-    private val _isCheckingRecalls = MutableStateFlow(false)
+    private val _recallLookup = MutableStateFlow(RecallLookup())
     private var recallCheckAttempted = false
 
     val vehicle: StateFlow<Vehicle?> = vehicleRepository.getVehicleById(vehicleId)
@@ -135,9 +153,13 @@ class MaintenanceExportViewModel @Inject constructor(
         vehicleRepository.getVehicleById(vehicleId),
         vehicleRepository.getVehicleSpecs(vehicleId),
         vehicleRepository.getVehicleParts(vehicleId),
-    ) { v, s, p ->
-        VehicleDetails(v, s, p)
+        vehicleRepository.getRegistrationInsurance(vehicleId),
+    ) { v, s, p, d ->
+        VehicleDetails(v, s, p, d)
     }
+
+    private val recallStatesFlow = recallStateRepository.getStatesForVehicle(vehicleId)
+        .map { states -> states.associateBy({ it.campaignNumber }, { it.state }) }
 
     private val recordDetailsFlow = combine(
         maintenanceRepository.getRecordsForVehicle(vehicleId),
@@ -155,6 +177,7 @@ class MaintenanceExportViewModel @Inject constructor(
         _includePartsSpecs,
         _includeRecalls,
         _includeFuel,
+        _includeResaleSummary,
     ) { array ->
         OptionDetails(
             currency = array[0] as AppCurrency,
@@ -163,6 +186,7 @@ class MaintenanceExportViewModel @Inject constructor(
             includePartsSpecs = array[3] as Boolean,
             includeRecalls = array[4] as Boolean,
             includeFuel = array[5] as Boolean,
+            includeResaleSummary = array[6] as Boolean,
         )
     }
 
@@ -170,19 +194,9 @@ class MaintenanceExportViewModel @Inject constructor(
         vehicleDetailsFlow,
         recordDetailsFlow,
         optionsFlow,
-        _recallsState,
-        _unaddressedCampaigns,
-        _isCheckingRecalls,
-    ) { array ->
-        val vDetails = array[0] as VehicleDetails
-        val rDetails = array[1] as RecordDetails
-        val options = array[2] as OptionDetails
-        @Suppress("UNCHECKED_CAST")
-        val recalls = array[3] as List<VehicleRecall>
-        @Suppress("UNCHECKED_CAST")
-        val unaddressed = array[4] as Set<String>
-        val isCheckingRecalls = array[5] as Boolean
-
+        _recallLookup,
+        recallStatesFlow,
+    ) { vDetails, rDetails, options, lookup, recallStates ->
         val v = vDetails.vehicle
         if ((v != null) && !recallCheckAttempted && (v.year != null) && v.make.isNotBlank() && v.model.isNotBlank()) {
             recallCheckAttempted = true
@@ -199,15 +213,18 @@ class MaintenanceExportViewModel @Inject constructor(
             modificationRecords = rDetails.mods,
             fuelRecords = rDetails.fuel,
             chargingRecords = rDetails.charging,
-            recalls = recalls,
-            openRecallCampaignNumbers = unaddressed,
-            isCheckingRecalls = isCheckingRecalls,
+            recalls = lookup.recalls,
+            recallStates = recallStates,
+            isCheckingRecalls = lookup.checking,
+            recallLookupFailed = lookup.failed,
+            documents = vDetails.documents,
             currencySymbol = options.currency.symbol,
             unitSystem = options.unitSystem,
             includeMods = options.includeMods,
             includePartsSpecs = options.includePartsSpecs,
             includeRecalls = options.includeRecalls,
             includeFuel = options.includeFuel,
+            includeResaleSummary = options.includeResaleSummary,
             vehiclePhotoFile = photoFile,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ExportUiState())
@@ -228,47 +245,31 @@ class MaintenanceExportViewModel @Inject constructor(
         _includeFuel.value = enabled
     }
 
-    fun toggleRecallCampaignOpen(campaignNumber: String, isOpen: Boolean) {
-        _unaddressedCampaigns.value = if (isOpen) {
-            _unaddressedCampaigns.value + campaignNumber
-        } else {
-            _unaddressedCampaigns.value - campaignNumber
+    fun toggleIncludeResaleSummary(enabled: Boolean) {
+        _includeResaleSummary.value = enabled
+    }
+
+    /**
+     * Saves what the owner confirmed for a campaign (the Recalls screen shows the same state).
+     * null clears it back to "not checked".
+     */
+    fun setRecallState(campaignNumber: String, state: RecallState?) {
+        viewModelScope.launch {
+            if (state == null) {
+                recallStateRepository.clearState(vehicleId, campaignNumber)
+            } else {
+                recallStateRepository.saveState(vehicleId, campaignNumber, state)
+            }
         }
-    }
-
-    fun markAllRecallsResolved() {
-        _unaddressedCampaigns.value = emptySet()
-    }
-
-    fun markAllRecallsOpen() {
-        _unaddressedCampaigns.value = _recallsState.value.map { it.campaignNumber }.toSet()
     }
 
     private fun fetchRecalls(year: Int, make: String, model: String) {
         viewModelScope.launch {
-            _isCheckingRecalls.value = true
-            when (val result = recallRepository.getRecalls(year, make, model)) {
-                is RecallLookupResult.Success -> {
-                    val savedStates = recallStateRepository.getStatesForVehicle(vehicleId).first()
-                    val stateMap = savedStates.associateBy({ it.campaignNumber }, { it.state })
-                    
-                    val sortedRecalls = result.recalls.sortedBy { 
-                        (stateMap[it.campaignNumber] ?: com.fearmikey.garage.data.local.entity.RecallState.OPEN) != com.fearmikey.garage.data.local.entity.RecallState.OPEN
-                    }
-                    _recallsState.value = sortedRecalls
-                    
-                    val openCampaigns = sortedRecalls.filter {
-                        (stateMap[it.campaignNumber] ?: com.fearmikey.garage.data.local.entity.RecallState.OPEN) == com.fearmikey.garage.data.local.entity.RecallState.OPEN
-                    }.map { it.campaignNumber }.toSet()
-                    
-                    _unaddressedCampaigns.value = openCampaigns
-                }
-                is RecallLookupResult.Error -> {
-                    _recallsState.value = emptyList()
-                    _unaddressedCampaigns.value = emptySet()
-                }
+            _recallLookup.value = RecallLookup(checking = true)
+            _recallLookup.value = when (val result = recallRepository.getRecalls(year, make, model)) {
+                is RecallLookupResult.Success -> RecallLookup(recalls = result.recalls)
+                is RecallLookupResult.Error -> RecallLookup(failed = true)
             }
-            _isCheckingRecalls.value = false
         }
     }
 }

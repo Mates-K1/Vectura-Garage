@@ -8,7 +8,7 @@
 
     <!-- Vehicle detail toolbar -->
     <string name="vehicle_cd_obd">OBD2 اسکینر</string>
-    <string name="vehicle_cd_export">دیکھ بھال کا ریکارڈ برآمد کریں</string>
+    <string name="vehicle_cd_export">سروس کی تاریخ کی رپورٹ</string>
     <string name="vehicle_unnamed">بے نام گاڑی</string>
     <string name="tabs_cd_reorder">ٹیب کی ترتیب بدلیں</string>
 

@@ -5,7 +5,7 @@
     <string name="parts_autofill_msg">Automatisch ingevulde vloeistofinhouden en onderdeelgegevens worden geschat op basis van het gedecodeerde VIN en motorgegevens.\n\nControleer alle waarden in het instructieboekje voordat je vloeistoffen koopt of onderhoud uitvoert.</string>
     <string name="parts_apply_understand">Begrepen, toepassen</string>
     <string name="vehicle_cd_obd">OBD2-scanner</string>
-    <string name="vehicle_cd_export">Onderhoudslog exporteren</string>
+    <string name="vehicle_cd_export">Rapport onderhoudshistorie</string>
     <string name="vehicle_unnamed">Naamloos voertuig</string>
     <string name="tabs_cd_reorder">Tabblad verplaatsen</string>
     <string name="currency_select_title">Valuta kiezen</string>

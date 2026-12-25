@@ -1,32 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="export_title">Verkooprapport maken</string>
-    <string name="export_book_title">Onderhoudsboekje &amp; historie</string>
-    <string name="export_book_desc">Maak een volledig, verzorgd rapport dat de onderhoudsinvestering, het onderhoudslog, vervangen onderdelen en de veiligheidsstatus van je voertuig laat zien voor een betere verkoopwaarde.</string>
+    <string name="export_title">Onderhoudshistorie</string>
+    <string name="export_book_title">Rapport onderhoudshistorie</string>
+    <string name="export_book_desc">Een pdf met het onderhoudslogboek, de kosten, onderdelen en terugroepacties van dit voertuig. Deel het met een monteur of koper, print het of bewaar het.</string>
     <string name="export_summary_preview">VOORBEELD SAMENVATTING</string>
     <string name="export_vin">VIN: %1$s</string>
     <string name="export_total_investment">Totale onderhoudsinvestering:</string>
     <string name="export_service_records">Onderhoudsrecords:</string>
     <string name="export_upgrades_colon">Upgrades &amp; modificaties:</string>
-    <string name="export_recall_status">Terugroepstatus:</string>
+    <string name="export_recall_status">Terugroepacties:</string>
     <string name="export_checking">Controleren…</string>
-    <string name="export_clear_serviced">Niets open (0 open / %1$d uitgevoerd)</string>
-    <string name="export_clear">Niets open</string>
-    <string name="export_open_total">%1$d open / %2$d totaal</string>
     <string name="export_included_sections">OPGENOMEN ONDERDELEN</string>
     <string name="export_upgrades">Upgrades &amp; modificaties</string>
     <string name="export_upgrades_desc">Lijst met eigen onderdelen, upgrades en accessoires opnemen</string>
     <string name="export_parts">Onderdelen &amp; vloeistoffen</string>
     <string name="export_parts_desc">Olieviscositeit, bougies, bandenmaat &amp; ruitenwissers opnemen</string>
-    <string name="export_recalls">Terugroepstatus</string>
-    <string name="export_recalls_desc">Officiële NHTSA-terugroepcontrole opnemen</string>
-    <string name="export_select_open">Kies open acties (%1$d totaal):</string>
-    <string name="export_all_serviced">Alles uitgevoerd</string>
-    <string name="export_all_open">Alles open</string>
-    <string name="export_open_unaddressed">OPEN / NIET UITGEVOERD</string>
-    <string name="export_serviced_clear">UITGEVOERD</string>
+    <string name="export_recalls">Terugroepacties</string>
+    <string name="export_recalls_desc">NHTSA-acties voor dit bouwjaar, merk en model, met wat je voor dit voertuig hebt nagekeken</string>
     <string name="export_component">Onderdeel: %1$s</string>
     <string name="export_fuel">Tank- &amp; laadlogs</string>
     <string name="export_fuel_desc">Tankbeurten en laadsessies opnemen</string>
-    <string name="export_generate">Onderhoudsboekje maken (PDF)</string>
+    <string name="export_generate">Rapport maken (pdf)</string>
+    <string name="export_recalls_none">Geen gevonden</string>
+    <string name="export_recalls_failed">Kon niet controleren</string>
+    <string name="export_recall_mark_hint">NHTSA vermeldt deze voor het model en bouwjaar, niet voor je VIN. Eentje nagekeken via het VIN of bij de dealer? Stel hier de status in; het scherm Terugroepacties toont hetzelfde.</string>
+    <string name="export_recall_state_unchecked">Niet nagekeken</string>
+    <string name="export_recall_change_status">Status wijzigen</string>
+    <string name="export_resale">Verkoopoverzicht toevoegen</string>
+    <string name="export_resale_desc">Voegt de kaart met de totale onderhoudsinvestering toe voor een koper</string>
+    <string name="export_ready_title">Rapport klaar</string>
+    <string name="export_ready_snackbar">Rapport klaar. Deel, print, open of bewaar het hieronder.</string>
+    <string name="export_generate_failed">Kon het rapport niet maken</string>
+    <string name="export_share">Delen</string>
+    <string name="export_print">Printen</string>
+    <string name="export_open">Openen</string>
+    <string name="export_save_downloads">Opslaan in Downloads</string>
+    <string name="export_saved_downloads">Opgeslagen in Downloads: %1$s</string>
+    <string name="export_save_failed">Kon niet opslaan in Downloads</string>
+    <string name="export_no_pdf_app">Geen app geïnstalleerd om pdf\'s te openen. Gebruik Delen of Opslaan in Downloads.</string>
+    <string name="export_no_share_app">Geen app kan de pdf ontvangen</string>
+    <string name="export_print_unavailable">Printen is niet beschikbaar op dit apparaat</string>
+    <string name="export_share_chooser">Onderhoudshistorie delen</string>
+    <string name="export_print_job">%1$s – onderhoudshistorie</string>
+    <plurals name="export_recalls_found">
+        <item quantity="one">%d voor dit model/bouwjaar</item>
+        <item quantity="other">%d voor dit model/bouwjaar</item>
+    </plurals>
+    <plurals name="export_recalls_check_hint">
+        <item quantity="one">%d terugroepactie gevonden voor dit model/bouwjaar – vraag de dealer of controleer via het VIN of die van toepassing is.</item>
+        <item quantity="other">%d terugroepacties gevonden voor dit model/bouwjaar – vraag de dealer of controleer via het VIN of ze van toepassing zijn.</item>
+    </plurals>
+    <plurals name="export_recall_count_open">
+        <item quantity="one">%d open</item>
+        <item quantity="other">%d open</item>
+    </plurals>
+    <plurals name="export_recall_count_unchecked">
+        <item quantity="one">%d niet nagekeken</item>
+        <item quantity="other">%d niet nagekeken</item>
+    </plurals>
+    <plurals name="export_recall_count_repaired">
+        <item quantity="one">%d gerepareerd</item>
+        <item quantity="other">%d gerepareerd</item>
+    </plurals>
+    <plurals name="export_recall_count_not_affected">
+        <item quantity="one">%d niet van toepassing</item>
+        <item quantity="other">%d niet van toepassing</item>
+    </plurals>
 </resources>

@@ -1,32 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="export_title">Report per la vendita</string>
-    <string name="export_book_title">Libretto di manutenzione e storico</string>
-    <string name="export_book_desc">Genera un report completo e ben impaginato che evidenzia l\'investimento in manutenzione, il registro interventi, i ricambi sostituiti e lo stato di sicurezza del veicolo per massimizzarne il valore di rivendita.</string>
+    <string name="export_title">Storico manutenzione</string>
+    <string name="export_book_title">Report storico manutenzione</string>
+    <string name="export_book_desc">Un PDF con registro manutenzione, costi, ricambi e campagne di richiamo di questo veicolo. Condividilo con un meccanico o un acquirente, stampalo o conservalo.</string>
     <string name="export_summary_preview">ANTEPRIMA DEL RIEPILOGO</string>
     <string name="export_vin">VIN: %1$s</string>
     <string name="export_total_investment">Investimento totale:</string>
     <string name="export_service_records">Interventi registrati:</string>
     <string name="export_upgrades_colon">Migliorie e modifiche:</string>
-    <string name="export_recall_status">Richiami di sicurezza:</string>
+    <string name="export_recall_status">Campagne di richiamo:</string>
     <string name="export_checking">Verifica in corso…</string>
-    <string name="export_clear_serviced">Nessuno aperto (0 aperti / %1$d eseguiti)</string>
-    <string name="export_clear">Nessuno aperto</string>
-    <string name="export_open_total">%1$d aperti / %2$d totali</string>
     <string name="export_included_sections">SEZIONI INCLUSE</string>
     <string name="export_upgrades">Migliorie e modifiche</string>
     <string name="export_upgrades_desc">Includi ricambi, migliorie e accessori personalizzati</string>
     <string name="export_parts">Ricambi e fluidi</string>
     <string name="export_parts_desc">Includi viscosità olio, candele, misure pneumatici e spazzole</string>
-    <string name="export_recalls">Richiami di sicurezza</string>
-    <string name="export_recalls_desc">Includi la verifica ufficiale NHTSA dei richiami</string>
-    <string name="export_select_open">Seleziona le campagne aperte (%1$d totali):</string>
-    <string name="export_all_serviced">Tutti eseguiti</string>
-    <string name="export_all_open">Tutti aperti</string>
-    <string name="export_open_unaddressed">APERTO / DA ESEGUIRE</string>
-    <string name="export_serviced_clear">ESEGUITO</string>
+    <string name="export_recalls">Campagne di richiamo</string>
+    <string name="export_recalls_desc">Campagne NHTSA per questo anno, marca e modello, con ciò che hai verificato per questo veicolo</string>
     <string name="export_component">Componente: %1$s</string>
     <string name="export_fuel">Rifornimenti e ricariche</string>
     <string name="export_fuel_desc">Includi rifornimenti e ricariche</string>
-    <string name="export_generate">Genera libretto di manutenzione (PDF)</string>
+    <string name="export_generate">Crea report (PDF)</string>
+    <string name="export_recalls_none">Nessuna trovata</string>
+    <string name="export_recalls_failed">Verifica non riuscita</string>
+    <string name="export_recall_mark_hint">La NHTSA le elenca per modello e anno, non per il tuo VIN. Ne hai verificata una tramite VIN o dal concessionario? Impostane qui lo stato; la schermata Richiami mostra lo stesso.</string>
+    <string name="export_recall_state_unchecked">Non verificata</string>
+    <string name="export_recall_change_status">Cambia stato</string>
+    <string name="export_resale">Includi riepilogo per la vendita</string>
+    <string name="export_resale_desc">Aggiunge la scheda dell\'investimento totale in manutenzione per un acquirente</string>
+    <string name="export_ready_title">Report pronto</string>
+    <string name="export_ready_snackbar">Report pronto. Condividilo, stampalo, aprilo o salvalo qui sotto.</string>
+    <string name="export_generate_failed">Impossibile creare il report</string>
+    <string name="export_share">Condividi</string>
+    <string name="export_print">Stampa</string>
+    <string name="export_open">Apri</string>
+    <string name="export_save_downloads">Salva in Download</string>
+    <string name="export_saved_downloads">Salvato in Download: %1$s</string>
+    <string name="export_save_failed">Impossibile salvare in Download</string>
+    <string name="export_no_pdf_app">Nessuna app installata per aprire i PDF. Usa Condividi o Salva in Download.</string>
+    <string name="export_no_share_app">Nessuna app può ricevere il PDF</string>
+    <string name="export_print_unavailable">La stampa non è disponibile su questo dispositivo</string>
+    <string name="export_share_chooser">Condividi storico manutenzione</string>
+    <string name="export_print_job">%1$s – storico manutenzione</string>
+    <plurals name="export_recalls_found">
+        <item quantity="one">%d per questo modello/anno</item>
+        <item quantity="many">%d per questo modello/anno</item>
+        <item quantity="other">%d per questo modello/anno</item>
+    </plurals>
+    <plurals name="export_recalls_check_hint">
+        <item quantity="one">%d campagna di richiamo trovata per questo modello/anno: verifica dal concessionario o tramite VIN se ti riguarda.</item>
+        <item quantity="many">%d campagne di richiamo trovate per questo modello/anno: verifica dal concessionario o tramite VIN se ti riguardano.</item>
+        <item quantity="other">%d campagne di richiamo trovate per questo modello/anno: verifica dal concessionario o tramite VIN se ti riguardano.</item>
+    </plurals>
+    <plurals name="export_recall_count_open">
+        <item quantity="one">%d aperta</item>
+        <item quantity="many">%d aperte</item>
+        <item quantity="other">%d aperte</item>
+    </plurals>
+    <plurals name="export_recall_count_unchecked">
+        <item quantity="one">%d non verificata</item>
+        <item quantity="many">%d non verificate</item>
+        <item quantity="other">%d non verificate</item>
+    </plurals>
+    <plurals name="export_recall_count_repaired">
+        <item quantity="one">%d riparata</item>
+        <item quantity="many">%d riparate</item>
+        <item quantity="other">%d riparate</item>
+    </plurals>
+    <plurals name="export_recall_count_not_affected">
+        <item quantity="one">%d non pertinente</item>
+        <item quantity="many">%d non pertinenti</item>
+        <item quantity="other">%d non pertinenti</item>
+    </plurals>
 </resources>

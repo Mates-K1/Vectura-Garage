@@ -5,7 +5,7 @@
     <string name="parts_autofill_msg">Otomatik doldurulan sıvı kapasiteleri ve parça bilgileri, çözülen VIN ve motor verilerine göre tahmin edilir.\n\nSıvı satın almadan veya bakım yapmadan önce tüm değerleri kullanım kılavuzundan kontrol edin.</string>
     <string name="parts_apply_understand">Anladım, uygula</string>
     <string name="vehicle_cd_obd">OBD2 tarayıcı</string>
-    <string name="vehicle_cd_export">Bakım kaydını dışa aktar</string>
+    <string name="vehicle_cd_export">Servis geçmişi raporu</string>
     <string name="vehicle_unnamed">Adsız araç</string>
     <string name="tabs_cd_reorder">Sekmeyi yeniden sırala</string>
     <string name="currency_select_title">Para birimi seç</string>

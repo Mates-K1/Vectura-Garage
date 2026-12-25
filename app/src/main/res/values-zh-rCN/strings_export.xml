@@ -1,33 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Seller report (PDF export) screen. The PDF itself is still generated in English. -->
-    <string name="export_title">卖车报告生成器</string>
-    <string name="export_book_title">车辆保养与历史手册</string>
-    <string name="export_book_desc">生成一份内容全面、排版精美的报告，突出展示您在车辆养护上的投入、保养记录、更换的配件和安全状况，帮助您卖出更好的价格。</string>
+    <string name="export_title">保养记录</string>
+    <string name="export_book_title">保养记录报告</string>
+    <string name="export_book_desc">包含本车保养记录、费用、零件和召回活动的 PDF。您可以分享给维修师傅或买家、打印，或自行保存。</string>
     <string name="export_summary_preview">报告摘要预览</string>
     <string name="export_vin">VIN：%1$s</string>
     <string name="export_total_investment">养护总投入：</string>
     <string name="export_service_records">保养记录：</string>
     <string name="export_upgrades_colon">升级与改装：</string>
-    <string name="export_recall_status">安全召回状态：</string>
+    <string name="export_recall_status">召回活动：</string>
     <string name="export_checking">正在查询…</string>
-    <string name="export_clear_serviced">无问题（0 项未处理 / %1$d 项已处理）</string>
-    <string name="export_clear">无问题（0 项未处理）</string>
-    <string name="export_open_total">%1$d 项未处理 / 共 %2$d 项</string>
     <string name="export_included_sections">包含的部分</string>
     <string name="export_upgrades">升级与改装</string>
     <string name="export_upgrades_desc">包含个性化配件、升级和附件列表</string>
     <string name="export_parts">配件与油液规格</string>
     <string name="export_parts_desc">包含机油粘度、火花塞、轮胎规格和雨刮速查表</string>
-    <string name="export_recalls">安全召回状态</string>
-    <string name="export_recalls_desc">包含 NHTSA 官方安全召回核实状态</string>
-    <string name="export_select_open">选择未处理 / 进行中的召回活动（共 %1$d 项）：</string>
-    <string name="export_all_serviced">全部已处理</string>
-    <string name="export_all_open">全部未处理</string>
-    <string name="export_open_unaddressed">未处理 / 未解决</string>
-    <string name="export_serviced_clear">已处理 / 无问题</string>
+    <string name="export_recalls">召回活动</string>
+    <string name="export_recalls_desc">NHTSA 针对该年份、品牌和车型的召回活动，以及您已为本车确认的情况</string>
     <string name="export_component">部件：%1$s</string>
     <string name="export_fuel">加油与充电记录</string>
     <string name="export_fuel_desc">包含加油和充电记录</string>
-    <string name="export_generate">生成车辆保养手册 (PDF)</string>
+    <string name="export_generate">生成报告（PDF）</string>
+    <string name="export_recalls_none">未发现</string>
+    <string name="export_recalls_failed">无法检查</string>
+    <string name="export_recall_mark_hint">NHTSA 按车型和年份列出这些活动，并非针对您的 VIN。已通过 VIN 或经销商核实过某项？请在此设置其状态；召回页面显示相同内容。</string>
+    <string name="export_recall_state_unchecked">未核实</string>
+    <string name="export_recall_change_status">更改状态</string>
+    <string name="export_resale">包含转售摘要</string>
+    <string name="export_resale_desc">为买家添加养护总投入卡片</string>
+    <string name="export_ready_title">报告已生成</string>
+    <string name="export_ready_snackbar">报告已生成。您可以在下方分享、打印、打开或保存。</string>
+    <string name="export_generate_failed">无法生成报告</string>
+    <string name="export_share">分享</string>
+    <string name="export_print">打印</string>
+    <string name="export_open">打开</string>
+    <string name="export_save_downloads">保存到下载</string>
+    <string name="export_saved_downloads">已保存到下载：%1$s</string>
+    <string name="export_save_failed">无法保存到下载</string>
+    <string name="export_no_pdf_app">未安装可打开 PDF 的应用。请使用分享或保存到下载。</string>
+    <string name="export_no_share_app">没有可接收该 PDF 的应用</string>
+    <string name="export_print_unavailable">此设备不支持打印</string>
+    <string name="export_share_chooser">分享保养记录</string>
+    <string name="export_print_job">%1$s 保养记录</string>
+    <plurals name="export_recalls_found">
+        <item quantity="other">该车型/年份 %d 项</item>
+    </plurals>
+    <plurals name="export_recalls_check_hint">
+        <item quantity="other">该车型/年份共发现 %d 项召回活动——请向经销商咨询或通过 VIN 核实是否适用于您的车辆。</item>
+    </plurals>
+    <plurals name="export_recall_count_open">
+        <item quantity="other">%d 项未处理</item>
+    </plurals>
+    <plurals name="export_recall_count_unchecked">
+        <item quantity="other">%d 项未核实</item>
+    </plurals>
+    <plurals name="export_recall_count_repaired">
+        <item quantity="other">%d 项已维修</item>
+    </plurals>
+    <plurals name="export_recall_count_not_affected">
+        <item quantity="other">%d 项不适用</item>
+    </plurals>
 </resources>

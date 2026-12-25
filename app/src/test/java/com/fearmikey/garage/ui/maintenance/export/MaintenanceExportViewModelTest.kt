@@ -198,6 +198,9 @@ class MaintenanceExportViewModelTest {
         override suspend fun saveState(state: RecallCampaignState) {
             states.value = states.value.filterNot { it.campaignNumber == state.campaignNumber && it.vehicleId == state.vehicleId } + state
         }
+        override suspend fun clearState(vehicleId: Long, campaignNumber: String) {
+            states.value = states.value.filterNot { it.campaignNumber == campaignNumber && it.vehicleId == vehicleId }
+        }
     }
 
     private open class FakePreferencesRepository : PreferencesRepository {
@@ -330,8 +333,11 @@ class MaintenanceExportViewModelTest {
         assertTrue(viewModel.uiState.value.includeMods)
         assertEquals(725.0, viewModel.uiState.value.totalCareInvestment, 0.01)
 
+        assertFalse(viewModel.uiState.value.includeResaleSummary)
+        viewModel.toggleIncludeResaleSummary(true)
         viewModel.toggleIncludeMods(false)
         advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.includeResaleSummary)
 
         assertFalse(viewModel.uiState.value.includeMods)
         assertEquals(0.0, viewModel.uiState.value.totalModificationCost, 0.01)
@@ -341,7 +347,7 @@ class MaintenanceExportViewModelTest {
     }
 
     @Test
-    fun `toggling and resolving recall campaign updates openRecalls list`() = runTest {
+    fun `recall statuses come from the saved per-campaign states and can be changed`() = runTest {
         val savedStateHandle = SavedStateHandle(mapOf(Destinations.VEHICLE_ID_ARG to 1L))
         val vehicleRepository = VehicleRepository(
             vehicleDao = FakeVehicleDao(),
@@ -381,22 +387,22 @@ class MaintenanceExportViewModelTest {
         val job = backgroundScope.launch { viewModel.uiState.collect {} }
         advanceUntilIdle()
 
+        // The saved Serviced state (a VIN/dealer check) is what the report uses.
         assertEquals(1, viewModel.uiState.value.recalls.size)
-        // By default, recalls are unchecked (0 open / serviced)
-        assertEquals(0, viewModel.uiState.value.openRecalls.size)
+        assertEquals(RecallReportStatus.REPAIRED, viewModel.uiState.value.recallItems.single().status)
+        assertFalse(viewModel.uiState.value.recallSummary.nothingChecked)
 
-        // Mark recall campaign as open / unaddressed
-        viewModel.toggleRecallCampaignOpen("20V123000", true)
+        // Back to "not checked": the report then says the campaign is only listed for the model/year.
+        viewModel.setRecallState("20V123000", null)
         advanceUntilIdle()
+        assertEquals(RecallReportStatus.UNCHECKED, viewModel.uiState.value.recallItems.single().status)
+        assertTrue(viewModel.uiState.value.recallSummary.nothingChecked)
 
-        assertEquals(1, viewModel.uiState.value.recalls.size)
-        assertEquals(1, viewModel.uiState.value.openRecalls.size)
-
-        // Mark all resolved
-        viewModel.markAllRecallsResolved()
+        // Confirmed open is saved and shown as open.
+        viewModel.setRecallState("20V123000", com.fearmikey.garage.data.local.entity.RecallState.OPEN)
         advanceUntilIdle()
-
-        assertEquals(0, viewModel.uiState.value.openRecalls.size)
+        assertEquals(RecallReportStatus.OPEN, viewModel.uiState.value.recallItems.single().status)
+        assertEquals(1, viewModel.uiState.value.recallSummary.open)
 
         job.cancel()
     }

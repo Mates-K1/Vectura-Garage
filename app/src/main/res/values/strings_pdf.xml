@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Seller report PDF body (drawn in MaintenanceExportScreen.generatePdf). Long text is ellipsized
+    <!-- Service history PDF body (drawn in MaintenanceExportScreen.generatePdf). Long text is ellipsized
          to fit fixed-width columns, so keep table headers and labels short. -->
-    <string name="pdf_footer">Vectura Garage — Vehicle Service &amp; History Book</string>
+    <string name="pdf_footer">Vectura Garage — Service history</string>
     <string name="pdf_page_of">Page %1$d of %2$d</string>
     <!-- %1$s: vehicle, e.g. "2023 Toyota Tacoma SR5" -->
-    <string name="pdf_header_continued_title">VEHICLE SERVICE &amp; HISTORY BOOK — %1$s</string>
+    <string name="pdf_header_continued_title">SERVICE HISTORY — %1$s</string>
     <string name="pdf_continued">Continued</string>
-    <string name="pdf_banner_title">VEHICLE SERVICE &amp; HISTORY BOOK</string>
-    <string name="pdf_banner_subtitle">Official Resale &amp; Continuous Care Report</string>
+    <string name="pdf_banner_title">SERVICE HISTORY</string>
+    <string name="pdf_banner_subtitle">Service, cost and recall record</string>
     <string name="pdf_generated">Generated %1$s</string>
 
     <!-- Vehicle overview -->
@@ -50,17 +50,9 @@
     <string name="pdf_range_to">to %1$s</string>
 
     <!-- Safety recalls -->
-    <string name="pdf_recalls_clear">OFFICIAL SAFETY RECALL STATUS: CLEAR (0 OPEN RECALLS)</string>
+    <string name="pdf_recalls_clear">RECALL CAMPAIGNS: NONE FOUND</string>
     <!-- %1$s: year make model; %2$d: campaigns checked -->
-    <plurals name="pdf_recalls_verified_count">
-        <item quantity="one">Verified via NHTSA database for %1$s (%2$d campaign checked — 0 active open recalls).</item>
-        <item quantity="other">Verified via NHTSA database for %1$s (%2$d campaigns checked — 0 active open recalls).</item>
-    </plurals>
-    <string name="pdf_recalls_verified_none">Verified via NHTSA database for %1$s. No active safety recall campaigns found.</string>
-    <plurals name="pdf_recalls_open">
-        <item quantity="one">SAFETY RECALL STATUS: %d OPEN RECALL</item>
-        <item quantity="other">SAFETY RECALL STATUS: %d OPEN RECALLS</item>
-    </plurals>
+    <string name="pdf_recalls_verified_none">NHTSA lists no recall campaigns for %1$s.</string>
     <!-- %1$s: campaign number; %2$s: affected component -->
     <string name="pdf_recall_item">• Campaign #%1$s — Component: %2$s</string>
     <string name="pdf_no_summary">No summary details provided.</string>
@@ -85,5 +77,23 @@
     <plurals name="pdf_attachments">
         <item quantity="one">%d attachment</item>
         <item quantity="other">%d attachments</item>
+    </plurals>
+    <string name="pdf_banner_subtitle_resale">Resale &amp; continuous care report</string>
+    <string name="pdf_recalls_not_checked">RECALL CAMPAIGNS: NOT CHECKED</string>
+    <string name="pdf_recalls_not_checked_detail">NHTSA couldn\'t be reached when this report was made. Check %1$s by VIN at nhtsa.gov/recalls.</string>
+    <string name="pdf_recalls_status_note">NHTSA lists these campaigns for %1$s. Status confirmed by the owner (by VIN or with a dealer): %2$s.</string>
+    <string name="pdf_recall_status_unchecked">NOT CHECKED BY VIN</string>
+    <string name="pdf_recall_status_open">OPEN</string>
+    <string name="pdf_recall_status_repaired">REPAIRED</string>
+    <string name="pdf_recall_status_not_affected">DOESN\'T APPLY</string>
+    <string name="pdf_registration_expires">Registration expires %1$s</string>
+    <string name="pdf_insurance_expires">Insurance expires %1$s</string>
+    <plurals name="pdf_recalls_found_title">
+        <item quantity="one">RECALL CAMPAIGNS: %d FOUND FOR THIS MODEL/YEAR</item>
+        <item quantity="other">RECALL CAMPAIGNS: %d FOUND FOR THIS MODEL/YEAR</item>
+    </plurals>
+    <plurals name="pdf_recalls_check_note">
+        <item quantity="one">NHTSA lists %1$d recall campaign for %2$s. It was not checked against this vehicle\'s VIN: check with a dealer or by VIN (nhtsa.gov/recalls) whether it applies.</item>
+        <item quantity="other">NHTSA lists %1$d recall campaigns for %2$s. They were not checked against this vehicle\'s VIN: check with a dealer or by VIN (nhtsa.gov/recalls) whether they apply.</item>
     </plurals>
 </resources>

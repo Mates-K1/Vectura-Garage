@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Vectura Garage — Carnet d\'entretien et d\'historique</string>
+    <string name="pdf_footer">Vectura Garage — Historique d\'entretien</string>
     <string name="pdf_page_of">Page %1$d sur %2$d</string>
-    <string name="pdf_header_continued_title">CARNET D\'ENTRETIEN ET D\'HISTORIQUE — %1$s</string>
+    <string name="pdf_header_continued_title">HISTORIQUE D\'ENTRETIEN — %1$s</string>
     <string name="pdf_continued">Suite</string>
-    <string name="pdf_banner_title">CARNET D\'ENTRETIEN ET D\'HISTORIQUE</string>
-    <string name="pdf_banner_subtitle">Rapport officiel de revente et de suivi d\'entretien</string>
+    <string name="pdf_banner_title">HISTORIQUE D\'ENTRETIEN</string>
+    <string name="pdf_banner_subtitle">Relevé d\'entretien, de coûts et de rappels</string>
     <string name="pdf_generated">Généré le %1$s</string>
 
     <string name="pdf_not_recorded">Non renseigné</string>
@@ -43,18 +43,8 @@
     <string name="pdf_logged_range">PLAGE ENREGISTRÉE</string>
     <string name="pdf_range_to">à %1$s</string>
 
-    <string name="pdf_recalls_clear">STATUT OFFICIEL DES RAPPELS : AUCUN (0 RAPPEL OUVERT)</string>
-    <plurals name="pdf_recalls_verified_count">
-        <item quantity="one">Vérifié dans la base NHTSA pour %1$s (%2$d campagne vérifiée — 0 rappel ouvert).</item>
-        <item quantity="many">Vérifié dans la base NHTSA pour %1$s (%2$d campagnes vérifiées — 0 rappel ouvert).</item>
-        <item quantity="other">Vérifié dans la base NHTSA pour %1$s (%2$d campagnes vérifiées — 0 rappel ouvert).</item>
-    </plurals>
-    <string name="pdf_recalls_verified_none">Vérifié dans la base NHTSA pour %1$s. Aucune campagne de rappel de sécurité en cours.</string>
-    <plurals name="pdf_recalls_open">
-        <item quantity="one">STATUT DES RAPPELS : %d RAPPEL OUVERT</item>
-        <item quantity="many">STATUT DES RAPPELS : %d RAPPELS OUVERTS</item>
-        <item quantity="other">STATUT DES RAPPELS : %d RAPPELS OUVERTS</item>
-    </plurals>
+    <string name="pdf_recalls_clear">CAMPAGNES DE RAPPEL : AUCUNE TROUVÉE</string>
+    <string name="pdf_recalls_verified_none">La NHTSA ne liste aucune campagne de rappel pour %1$s.</string>
     <string name="pdf_recall_item">• Campagne n° %1$s — Composant : %2$s</string>
     <string name="pdf_no_summary">Aucun résumé disponible.</string>
 
@@ -77,5 +67,25 @@
         <item quantity="one">%d pièce jointe</item>
         <item quantity="many">%d pièces jointes</item>
         <item quantity="other">%d pièces jointes</item>
+    </plurals>
+    <string name="pdf_banner_subtitle_resale">Rapport de revente et d\'entretien suivi</string>
+    <string name="pdf_recalls_not_checked">CAMPAGNES DE RAPPEL : NON VÉRIFIÉES</string>
+    <string name="pdf_recalls_not_checked_detail">La NHTSA était injoignable lors de la création. Vérifiez %1$s par VIN sur nhtsa.gov/recalls.</string>
+    <string name="pdf_recalls_status_note">La NHTSA liste ces campagnes pour %1$s. Statut confirmé par le propriétaire (par VIN ou chez un concessionnaire) : %2$s.</string>
+    <string name="pdf_recall_status_unchecked">NON VÉRIFIÉE PAR VIN</string>
+    <string name="pdf_recall_status_open">OUVERTE</string>
+    <string name="pdf_recall_status_repaired">RÉPARÉE</string>
+    <string name="pdf_recall_status_not_affected">NE S\'APPLIQUE PAS</string>
+    <string name="pdf_registration_expires">Immatriculation expire le %1$s</string>
+    <string name="pdf_insurance_expires">Assurance expire le %1$s</string>
+    <plurals name="pdf_recalls_found_title">
+        <item quantity="one">CAMPAGNES DE RAPPEL : %d POUR CE MODÈLE/CETTE ANNÉE</item>
+        <item quantity="many">CAMPAGNES DE RAPPEL : %d POUR CE MODÈLE/CETTE ANNÉE</item>
+        <item quantity="other">CAMPAGNES DE RAPPEL : %d POUR CE MODÈLE/CETTE ANNÉE</item>
+    </plurals>
+    <plurals name="pdf_recalls_check_note">
+        <item quantity="one">La NHTSA liste %1$d campagne de rappel pour %2$s. Elle n\'a pas été vérifiée avec le VIN de ce véhicule : vérifiez chez un concessionnaire ou par VIN (nhtsa.gov/recalls) si elle s\'applique.</item>
+        <item quantity="many">La NHTSA liste %1$d campagnes de rappel pour %2$s. Elles n\'ont pas été vérifiées avec le VIN de ce véhicule : vérifiez chez un concessionnaire ou par VIN (nhtsa.gov/recalls) si elles s\'appliquent.</item>
+        <item quantity="other">La NHTSA liste %1$d campagnes de rappel pour %2$s. Elles n\'ont pas été vérifiées avec le VIN de ce véhicule : vérifiez chez un concessionnaire ou par VIN (nhtsa.gov/recalls) si elles s\'appliquent.</item>
     </plurals>
 </resources>

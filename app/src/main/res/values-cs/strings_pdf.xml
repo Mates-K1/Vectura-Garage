@@ -2,13 +2,13 @@
 <resources>
     <!-- Seller report PDF body (drawn in MaintenanceExportScreen.generatePdf). Long text is ellipsized
          to fit fixed-width columns, so keep table headers and labels short. -->
-    <string name="pdf_footer">Vectura Garage – servisní kniha a historie vozidla</string>
+    <string name="pdf_footer">Vectura Garage — Servisní historie</string>
     <string name="pdf_page_of">Strana %1$d z %2$d</string>
     <!-- %1$s: vehicle, e.g. "2023 Toyota Tacoma SR5" -->
-    <string name="pdf_header_continued_title">SERVISNÍ KNIHA A HISTORIE VOZIDLA – %1$s</string>
+    <string name="pdf_header_continued_title">SERVISNÍ HISTORIE — %1$s</string>
     <string name="pdf_continued">Pokračování</string>
-    <string name="pdf_banner_title">SERVISNÍ KNIHA A HISTORIE VOZIDLA</string>
-    <string name="pdf_banner_subtitle">Oficiální zpráva o prodeji a průběžné péči</string>
+    <string name="pdf_banner_title">SERVISNÍ HISTORIE</string>
+    <string name="pdf_banner_subtitle">Záznam servisu, nákladů a svolávacích akcí</string>
     <string name="pdf_generated">Vytvořeno %1$s</string>
 
     <!-- Vehicle overview -->
@@ -54,21 +54,9 @@
     <string name="pdf_range_to">do %1$s</string>
 
     <!-- Safety recalls -->
-    <string name="pdf_recalls_clear">OFICIÁLNÍ STAV SVOLÁVACÍCH AKCÍ: BEZ ZÁVAD (0 OTEVŘENÝCH AKCÍ)</string>
+    <string name="pdf_recalls_clear">SVOLÁVACÍ AKCE: ŽÁDNÉ NENALEZENY</string>
     <!-- %1$s: year make model; %2$d: campaigns checked -->
-    <plurals name="pdf_recalls_verified_count">
-        <item quantity="one">Ověřeno v databázi NHTSA pro %1$s (zkontrolována %2$d akce – 0 aktivních otevřených svolávacích akcí).</item>
-        <item quantity="few">Ověřeno v databázi NHTSA pro %1$s (zkontrolovány %2$d akce – 0 aktivních otevřených svolávacích akcí).</item>
-        <item quantity="many">Ověřeno v databázi NHTSA pro %1$s (zkontrolováno %2$d akce – 0 aktivních otevřených svolávacích akcí).</item>
-        <item quantity="other">Ověřeno v databázi NHTSA pro %1$s (zkontrolováno %2$d akcí – 0 aktivních otevřených svolávacích akcí).</item>
-    </plurals>
-    <string name="pdf_recalls_verified_none">Ověřeno v databázi NHTSA pro %1$s. Nebyly nalezeny žádné aktivní svolávací akce.</string>
-    <plurals name="pdf_recalls_open">
-        <item quantity="one">STAV SVOLÁVACÍCH AKCÍ: %d OTEVŘENÁ AKCE</item>
-        <item quantity="few">STAV SVOLÁVACÍCH AKCÍ: %d OTEVŘENÉ AKCE</item>
-        <item quantity="many">STAV SVOLÁVACÍCH AKCÍ: %d OTEVŘENÉ AKCE</item>
-        <item quantity="other">STAV SVOLÁVACÍCH AKCÍ: %d OTEVŘENÝCH AKCÍ</item>
-    </plurals>
+    <string name="pdf_recalls_verified_none">NHTSA neuvádí pro %1$s žádné svolávací akce.</string>
     <!-- %1$s: campaign number; %2$s: affected component -->
     <string name="pdf_recall_item">• Akce č. %1$s – součást: %2$s</string>
     <string name="pdf_no_summary">Popis není k dispozici.</string>
@@ -95,5 +83,27 @@
         <item quantity="few">%d přílohy</item>
         <item quantity="many">%d přílohy</item>
         <item quantity="other">%d příloh</item>
+    </plurals>
+    <string name="pdf_banner_subtitle_resale">Zpráva pro prodej a o průběžné péči</string>
+    <string name="pdf_recalls_not_checked">SVOLÁVACÍ AKCE: NEOVĚŘENO</string>
+    <string name="pdf_recalls_not_checked_detail">Při vytváření zprávy nebyla NHTSA dostupná. Ověřte %1$s podle VIN na nhtsa.gov/recalls.</string>
+    <string name="pdf_recalls_status_note">NHTSA uvádí tyto akce pro %1$s. Stav ověřený majitelem (podle VIN nebo u dealera): %2$s.</string>
+    <string name="pdf_recall_status_unchecked">NEOVĚŘENO PODLE VIN</string>
+    <string name="pdf_recall_status_open">OTEVŘENÁ</string>
+    <string name="pdf_recall_status_repaired">OPRAVENO</string>
+    <string name="pdf_recall_status_not_affected">NETÝKÁ SE</string>
+    <string name="pdf_registration_expires">Registrace vyprší %1$s</string>
+    <string name="pdf_insurance_expires">Pojištění vyprší %1$s</string>
+    <plurals name="pdf_recalls_found_title">
+        <item quantity="one">SVOLÁVACÍ AKCE: %d PRO TENTO MODEL/ROK</item>
+        <item quantity="few">SVOLÁVACÍ AKCE: %d PRO TENTO MODEL/ROK</item>
+        <item quantity="many">SVOLÁVACÍ AKCE: %d PRO TENTO MODEL/ROK</item>
+        <item quantity="other">SVOLÁVACÍ AKCE: %d PRO TENTO MODEL/ROK</item>
+    </plurals>
+    <plurals name="pdf_recalls_check_note">
+        <item quantity="one">NHTSA uvádí pro %2$s %1$d svolávací akci. Nebyla ověřena podle VIN tohoto vozidla: u dealera nebo podle VIN (nhtsa.gov/recalls) ověřte, zda se ho týká.</item>
+        <item quantity="few">NHTSA uvádí pro %2$s %1$d svolávací akce. Nebyly ověřeny podle VIN tohoto vozidla: u dealera nebo podle VIN (nhtsa.gov/recalls) ověřte, zda se ho týkají.</item>
+        <item quantity="many">NHTSA uvádí pro %2$s %1$d svolávací akce. Nebyly ověřeny podle VIN tohoto vozidla: u dealera nebo podle VIN (nhtsa.gov/recalls) ověřte, zda se ho týkají.</item>
+        <item quantity="other">NHTSA uvádí pro %2$s %1$d svolávacích akcí. Nebyly ověřeny podle VIN tohoto vozidla: u dealera nebo podle VIN (nhtsa.gov/recalls) ověřte, zda se ho týkají.</item>
     </plurals>
 </resources>
