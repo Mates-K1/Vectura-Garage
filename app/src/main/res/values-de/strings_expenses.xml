@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">Ausgabe hinzufügen</string>
+    <string name="expense_add_title">Ausgabe hinzufügen</string>
+    <string name="expense_edit_title">Ausgabe bearbeiten</string>
+    <string name="expense_type_label">Wofür war es?</string>
+    <string name="expense_type_car_wash">Autowäsche</string>
+    <string name="expense_type_tolls">Maut</string>
+    <string name="expense_type_parking">Parken</string>
+    <string name="expense_type_event_fee">Rennstrecke oder Veranstaltung</string>
+    <string name="expense_type_fees">Zulassung &amp; Gebühren</string>
+    <string name="expense_type_other">Sonstiges</string>
+    <string name="expense_amount">Betrag (%1$s)</string>
+    <string name="expense_note">Notiz (optional)</string>
+    <string name="expense_pick_type_hint">Wähle, wofür die Ausgabe war.</string>
+    <string name="expense_amount_hint">Gib den Betrag ein.</string>
+    <string name="expense_counts_hint">Zählt bei den Ausgaben. Einzelausgaben erscheinen nicht in der Chronik und nicht im Servicenachweis.</string>
+    <string name="expense_group_title">Einzelausgaben</string>
+    <string name="expense_delete_title">Diese Ausgabe löschen?</string>
+    <string name="expense_delete_message">Die Ausgabe „%1$s“ vom %2$s wird gelöscht.</string>
+</resources>

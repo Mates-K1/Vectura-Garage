@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">Uitgave toevoegen</string>
+    <string name="expense_add_title">Uitgave toevoegen</string>
+    <string name="expense_edit_title">Uitgave bewerken</string>
+    <string name="expense_type_label">Waarvoor was het?</string>
+    <string name="expense_type_car_wash">Autowassen</string>
+    <string name="expense_type_tolls">Tol</string>
+    <string name="expense_type_parking">Parkeren</string>
+    <string name="expense_type_event_fee">Circuit of evenement</string>
+    <string name="expense_type_fees">Registratie en kosten</string>
+    <string name="expense_type_other">Overig</string>
+    <string name="expense_amount">Bedrag (%1$s)</string>
+    <string name="expense_note">Notitie (optioneel)</string>
+    <string name="expense_pick_type_hint">Kies waarvoor de uitgave was.</string>
+    <string name="expense_amount_hint">Vul het bedrag in.</string>
+    <string name="expense_counts_hint">Telt mee bij Uitgaven. Losse uitgaven staan niet in de tijdlijn of de onderhoudshistorie.</string>
+    <string name="expense_group_title">Losse uitgaven</string>
+    <string name="expense_delete_title">Deze uitgave verwijderen?</string>
+    <string name="expense_delete_message">De uitgave ‘%1$s’ van %2$s wordt verwijderd.</string>
+</resources>

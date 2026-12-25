@@ -62,4 +62,30 @@
     <string name="fuel_missed_chip">После пропущенной заправки</string>
     <string name="fuel_likely_missed">Необычно высокое значение. Вы не забыли записать заправку перед этой?</string>
     <string name="fuel_mark_missed">Отметить</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">GPS-пробег между заправками</string>
+    <string name="prefs_fuel_gps_summary">Суммирует поездки с вкладки «Поездки» между заправками, сравнивает их с одометром и показывает расход по GPS. Тогда заправку можно сохранить без одометра, если поездки покрывают время с предыдущей.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · одометр %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s с последней заправки</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d поездка</item>
+        <item quantity="few">%d поездки</item>
+        <item quantity="many">%d поездок</item>
+        <item quantity="other">%d поездки</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">включает часть поездки, во время которой была заправка</string>
+    <string name="fuel_gps_large_difference">большая разница: все ли поездки были записаны?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">Введите количество топлива, чтобы сохранить.</string>
+    <string name="fuel_save_needs_cost">Введите правильную общую стоимость или оставьте поле пустым.</string>
+    <string name="fuel_save_needs_odometer">Введите показания одометра, чтобы сохранить.</string>
+    <string name="fuel_save_needs_odometer_trip_running">Введите показания одометра или остановите ещё записываемую GPS-поездку, чтобы её пробег учёлся.</string>
+    <string name="fuel_save_needs_odometer_no_reading">Введите показания одометра: нет более раннего показания, к которому можно прибавить пробег поездок.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Введите показания одометра: с последнего показания не записано ни одной поездки.</string>
+    <string name="fuel_gps_estimate_hint_reading">Оставьте пустым, чтобы сохранить %1$s по оценке GPS (последнее показание %2$s + %3$s, %4$s).</string>
+    <string name="fuel_odometer_estimated_edit_hint">Оценено по GPS-поездкам. Введите реальные показания, чтобы исправить.</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (оценка GPS)</string>
 </resources>

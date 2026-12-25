@@ -72,4 +72,19 @@
         <item quantity="one">%d gün gecikti</item>
         <item quantity="other">%d gün gecikti</item>
     </plurals>
+    <string name="widget_label_trip">Yolculuk</string>
+    <string name="widget_trip_description">Bir araç için GPS yolculuk kaydını başlatın ve durdurun</string>
+    <string name="widget_trip_start">Yolculuğu başlat</string>
+    <string name="widget_trip_stop">Yolculuğu durdur</string>
+    <string name="widget_trip_start_short">Başlat</string>
+    <string name="widget_trip_stop_short">Durdur</string>
+    <string name="widget_trip_ready">Kayda hazır</string>
+    <string name="widget_trip_needs_location">Konum gerekli: Başlat\'a dokunun</string>
+    <string name="widget_trip_recording">Kaydediliyor · %1$s</string>
+    <string name="widget_trip_paused">Duraklatıldı · %1$s</string>
+    <string name="widget_action_fuel_short">Yakıt</string>
+    <string name="widget_action_service_short">Bakım</string>
+    <string name="shortcut_start_trip_short">Yolculuk başlat</string>
+    <string name="shortcut_start_trip_long">GPS yolculuğu başlat</string>
+    <string name="widget_action_odometer_short">km</string>
 </resources>

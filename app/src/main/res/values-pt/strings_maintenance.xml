@@ -8,7 +8,8 @@
     <string name="maint_no_matches">Nenhum registro corresponde aos filtros.</string>
     <string name="maint_clear_filters">Limpar filtros</string>
     <string name="maint_delete_title">Excluir registro</string>
-    <string name="maint_delete_message">Tem certeza de que deseja excluir este registro?</string>
+    <string name="maint_delete_message_named">Excluir “%1$s” de %2$s?</string>
+    <string name="maint_deleted_snackbar">“%1$s” excluído</string>
     <string name="maint_receipt_invoice">Recibo / Nota fiscal</string>
     <string name="maint_receipt_image">Imagem do recibo</string>
     <string name="maint_pdf_receipt">Recibo em PDF</string>
@@ -19,6 +20,7 @@
     <string name="maint_specific_task">Serviço específico</string>
     <string name="maint_description">Descrição</string>
     <string name="maint_mileage_unit">Quilometragem (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Não sabe? Deixe em branco. Os lembretes usarão a data deste registro.</string>
     <string name="maint_cost_unit">Custo (%1$s)</string>
     <string name="maint_inspected_only">Apenas inspecionado (adiar troca)</string>
     <string name="maint_remind_in_distance">Lembrar em (%1$s) *</string>

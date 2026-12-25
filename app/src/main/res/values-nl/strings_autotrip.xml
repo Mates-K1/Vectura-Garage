@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">Ritten automatisch starten</string>
+    <string name="autotrip_off_summary">Een rit vastleggen zodra deze telefoon verbinding maakt met de Bluetooth van je auto, en stoppen als de verbinding wegvalt.</string>
+    <string name="autotrip_car_device">Auto: %1$s</string>
+    <string name="autotrip_your_car">je auto</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="one">%d minuut</item>
+        <item quantity="other">%d minuten</item>
+    </plurals>
+    <string name="autotrip_status_automatic">Start als de auto verbinding maakt en stopt %1$s nadat de verbinding wegvalt, zodat tanken de rit niet splitst.</string>
+    <string name="autotrip_status_asks">Als de auto verbinding maakt, vraagt een melding of de rit moet starten. Hij stopt %1$s nadat de verbinding met de auto wegvalt. Sta locatie altijd toe om zonder tikken te starten.</string>
+    <string name="autotrip_status_needs_bluetooth">Heeft de toestemming Apparaten in de buurt nodig om te merken wanneer de auto verbinding maakt. Er wordt niets gezocht of verbonden.</string>
+    <string name="autotrip_status_needs_location">Heeft precieze locatie nodig om ritten vast te leggen.</string>
+    <string name="autotrip_status_needs_notifications">Heeft meldingen nodig om te vragen of een rit moet starten, of altijd locatietoegang om vanzelf te starten.</string>
+    <string name="autotrip_action_allow">Toestaan</string>
+    <string name="autotrip_action_allow_all_the_time">Altijd toestaan</string>
+    <string name="autotrip_action_change_device">Apparaat wijzigen</string>
+    <string name="autotrip_picker_title">Bluetooth van je auto</string>
+    <string name="autotrip_picker_empty">Geen gekoppelde apparaten. Koppel je auto in de Bluetooth-instellingen van Android en kom dan hier terug.</string>
+    <string name="autotrip_picker_open_settings">Bluetooth-instellingen</string>
+    <string name="autotrip_picker_used_by">Gebruikt door %1$s (gaat naar dit voertuig)</string>
+    <string name="autotrip_picker_car_audio">Autoradio</string>
+    <string name="autotrip_bg_title">Ritten starten zonder te tikken?</string>
+    <string name="autotrip_bg_body">Om vanzelf te gaan vastleggen als je telefoon verbinding maakt met %1$s, heeft Vectura Garage locatietoegang “%2$s” nodig. Android laat een app die niet op het scherm staat alleen zo gps gebruiken.\n\nDe locatie wordt alleen gebruikt terwijl een rit wordt vastgelegd, de ritmelding is dan altijd zichtbaar en er verlaat niets je telefoon. Zonder deze toestemming vraagt een melding je op Starten te tikken als de auto verbinding maakt.</string>
+    <string name="autotrip_bg_ask_each_time">Elke keer vragen</string>
+    <string name="autotrip_channel_name">Automatische ritten</string>
+    <string name="autotrip_channel_description">Vraagt of een rit moet starten als je auto verbinding maakt</string>
+    <string name="autotrip_ask_title">Verbonden met %1$s</string>
+    <string name="autotrip_ask_text">Een rit vastleggen voor %1$s?</string>
+    <string name="autotrip_ask_hint">Sta locatie altijd toe op het tabblad Ritten om zonder tikken te starten.</string>
+    <string name="autotrip_ask_start">Rit starten</string>
+    <string name="autotrip_notif_started_by">Automatisch gestart toen %1$s verbinding maakte</string>
+    <string name="autotrip_notif_grace_title">Auto losgekoppeld</string>
+    <string name="autotrip_notif_grace_text">Stopt en slaat op om %1$s, tenzij %2$s opnieuw verbinding maakt</string>
+    <string name="autotrip_keep_recording">Blijven vastleggen</string>
+    <string name="autotrip_confirm_stop_title">Deze rit stoppen en opslaan?</string>
+    <string name="autotrip_confirm_stop_body">Hij wordt opgeslagen met de afstand die tot nu toe is vastgelegd.</string>
+    <string name="autotrip_confirm_stop_body_auto">Hij is automatisch gestart toen %1$s verbinding maakte. Hij wordt opgeslagen met de afstand die tot nu toe is vastgelegd.</string>
+</resources>

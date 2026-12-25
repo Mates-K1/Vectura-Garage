@@ -37,7 +37,8 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import com.fearmikey.garage.ui.components.FabListBottomPadding
+import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
@@ -56,7 +57,13 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import com.fearmikey.garage.ui.components.DiscardChangesDialog
+import com.fearmikey.garage.ui.components.DiscardGuardBackHandler
+import com.fearmikey.garage.ui.components.discardGuardSheetProperties
+import com.fearmikey.garage.ui.components.rememberDiscardGuardedSheetState
+import com.fearmikey.garage.ui.components.rememberUndoableDelete
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -73,6 +80,7 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -90,9 +98,13 @@ import com.fearmikey.garage.data.fuel.BatteryHealthSummary
 import com.fearmikey.garage.data.local.entity.ChargerSpeed
 import com.fearmikey.garage.data.local.entity.ChargerVendorType
 import com.fearmikey.garage.data.fuel.ChargingCalculator
+import com.fearmikey.garage.data.fuel.GpsEconomyEntry
+import com.fearmikey.garage.data.fuel.GpsInterval
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelGrade
 import com.fearmikey.garage.data.local.entity.FuelRecord
+import com.fearmikey.garage.data.local.entity.OdometerSource
+import com.fearmikey.garage.service.TripTrackingService
 import com.fearmikey.garage.ui.components.EmptyState
 import com.fearmikey.garage.ui.components.TrendChart
 import com.fearmikey.garage.ui.components.OdometerConflictDialog
@@ -111,6 +123,7 @@ import com.fearmikey.garage.ui.theme.FuelWorstOnContainerDark
 import com.fearmikey.garage.ui.theme.FuelWorstOnContainerLight
 import com.fearmikey.garage.ui.theme.GarageTheme
 import com.fearmikey.garage.ui.util.SampleData
+import com.fearmikey.garage.ui.util.DecimalGroupingVisualTransformation
 import com.fearmikey.garage.ui.util.ThousandsSeparatorVisualTransformation
 import com.fearmikey.garage.ui.components.ChipLabel
 import com.fearmikey.garage.ui.util.UnitConverter
@@ -122,6 +135,7 @@ import com.fearmikey.garage.ui.util.fromUtcDatePickerMillis
 import com.fearmikey.garage.ui.util.parseToDoubleOrNull
 import com.fearmikey.garage.ui.util.toMoneyInputText
 import com.fearmikey.garage.ui.util.parseToIntOrNull
+import com.fearmikey.garage.ui.util.sanitizeDecimalInput
 import com.fearmikey.garage.ui.util.sanitizeMileageInput
 import com.fearmikey.garage.ui.util.toDisplayDate
 import com.fearmikey.garage.ui.util.toUtcDatePickerMillis
@@ -141,6 +155,15 @@ fun FuelScreen(
     var showAddChargingSheet by rememberSaveable { mutableStateOf(false) }
     var editingFuelRecord by remember { mutableStateOf<FuelRecord?>(null) }
     var editingChargingRecord by remember { mutableStateOf<ChargingRecord?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    // Deletes with Undo (A11): the row disappears at once and is deleted when the snackbar goes.
+    val undoFuelDelete = rememberUndoableDelete<FuelRecord>(snackbarHostState, viewModel::deleteRecord)
+    val undoChargingDelete = rememberUndoableDelete<ChargingRecord>(snackbarHostState, viewModel::deleteChargingRecord)
+    val pendingFuelId = undoFuelDelete.pending?.id
+    val pendingChargingId = undoChargingDelete.pending?.id
+    val fillUpDeleted = stringResource(R.string.fuel_fillup_deleted_snackbar)
+    val chargingDeleted = stringResource(R.string.fuel_charging_deleted_snackbar)
+    val undoLabel = stringResource(R.string.common_undo)
 
     // Wait for the real state: before it loads, isPureEv is always false and EVs would get the fuel sheet.
     LaunchedEffect(autoOpenAddSheet, uiState.isLoaded) {
@@ -154,12 +177,29 @@ fun FuelScreen(
         }
     }
 
+    // Issue #113 phase 2: a running GPS trip of this vehicle isn't saved yet, so it can't feed an estimate.
+    val tripState by TripTrackingService.tripState.collectAsStateWithLifecycle()
+    val tripRecording = (tripState as? TripTrackingService.TripState.Active)
+        ?.let { it.vehicleId == null || it.vehicleId == viewModel.vehicleId } == true
+
     FuelContent(
-        uiState = uiState,
+        uiState = if (pendingFuelId == null && pendingChargingId == null) {
+            uiState
+        } else {
+            uiState.copy(
+                records = uiState.records.filter { it.id != pendingFuelId },
+                chargingRecords = uiState.chargingRecords.filter { it.id != pendingChargingId },
+            )
+        },
+        snackbarHostState = snackbarHostState,
         onAddFuelClicked = { showAddFuelSheet = true },
         onAddChargingClicked = { showAddChargingSheet = true },
-        onDeleteRecord = viewModel::deleteRecord,
-        onDeleteChargingRecord = viewModel::deleteChargingRecord,
+        onDeleteRecord = { record ->
+            undoFuelDelete.request(record, fillUpDeleted.format(record.date.toDisplayDate()), undoLabel)
+        },
+        onDeleteChargingRecord = { record ->
+            undoChargingDelete.request(record, chargingDeleted.format(record.date.toDisplayDate()), undoLabel)
+        },
         onEditFuelRecord = { editingFuelRecord = it },
         onEditChargingRecord = { editingChargingRecord = it },
         onMarkMissed = viewModel::markMissedFuelUp,
@@ -175,6 +215,7 @@ fun FuelScreen(
                 initialMileage = uiState.initialMileage,
                 tripDistanceMode = uiState.fuelTripDistanceMode,
                 onTripDistanceModeChange = viewModel::setFuelTripDistanceMode,
+                gpsOdometer = { date -> viewModel.gpsOdometerState(uiState, date, record.id, tripRecording) },
                 onDismiss = { editingFuelRecord = null },
                 onSave = { updated ->
                     viewModel.saveRecord(updated)
@@ -211,6 +252,7 @@ fun FuelScreen(
             initialMileage = uiState.initialMileage,
             tripDistanceMode = uiState.fuelTripDistanceMode,
             onTripDistanceModeChange = viewModel::setFuelTripDistanceMode,
+            gpsOdometer = { date -> viewModel.gpsOdometerState(uiState, date, null, tripRecording) },
             onDismiss = { showAddFuelSheet = false },
             onSave = { record ->
                 viewModel.saveRecord(record)
@@ -247,6 +289,7 @@ private fun FuelContent(
     onEditFuelRecord: (FuelRecord) -> Unit = {},
     onEditChargingRecord: (ChargingRecord) -> Unit = {},
     onMarkMissed: (FuelRecord) -> Unit = {},
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     // 0 = Charging, 1 = Fuel
     var selectedEvTab by remember(uiState.isEvOrPhev, uiState.isPureEv) {
@@ -255,6 +298,7 @@ private fun FuelContent(
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
             if (uiState.isEvOrPhev && !uiState.isPureEv) {
                 // PHEV: can add either charging or fuel
@@ -315,7 +359,7 @@ private fun FuelContent(
                     LazyColumn(
                         state = listState,
                         modifier = Modifier.verticalScrollbar(listState),
-                        contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 88.dp),
+                        contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = FabListBottomPadding),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         item {
@@ -368,7 +412,7 @@ private fun FuelContent(
                     LazyColumn(
                         state = listState,
                         modifier = Modifier.verticalScrollbar(listState),
-                        contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 88.dp),
+                        contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = FabListBottomPadding),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         item {
@@ -398,6 +442,8 @@ private fun FuelContent(
                                 segmentMpg = uiState.mpgByRecordId[record.id],
                                 isLikelyMissed = record.id in uiState.likelyMissedIds,
                                 onMarkMissed = { onMarkMissed(record) },
+                                gpsInterval = uiState.gps.intervals[record.id],
+                                gpsEconomy = uiState.gps.economy[record.id],
                                 unitSystem = uiState.unitSystem,
                                 currencySymbol = uiState.currencySymbol,
                                 bestMpg = uiState.bestMpg,
@@ -602,7 +648,16 @@ private fun ChargingRecordRow(
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text(stringResource(R.string.fuel_delete_charging_title)) },
-            text = { Text(stringResource(R.string.fuel_delete_charging_msg)) },
+            // Names the entry, so the right one is deleted (A11).
+            text = {
+                Text(
+                    stringResource(
+                        R.string.fuel_delete_charging_named,
+                        record.date.toDisplayDate(),
+                        formatMoney(record.totalCost, currencySymbol),
+                    ),
+                )
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -699,7 +754,13 @@ internal fun AddEditChargingRecordSheet(
     /** The vehicle's initial mileage, checked only while nothing dated has been logged. */
     initialMileage: Double? = null,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var showDiscardDialog by remember { mutableStateOf(false) }
+    var isFormDirty: () -> Boolean = { false }
+    // Back, a scrim tap or a swipe down with unsaved edits asks first instead of discarding (A10).
+    val sheetState = rememberDiscardGuardedSheetState(
+        isDirty = { isFormDirty() },
+        onDismissBlocked = { showDiscardDialog = true },
+    )
     var mileage by remember {
         mutableStateOf(
             initial?.let { UnitConverter.displayDistanceValue(it.mileage, unitSystem).toString() }.orEmpty()
@@ -732,6 +793,19 @@ internal fun AddEditChargingRecordSheet(
     var date by remember { mutableLongStateOf(initial?.date ?: System.currentTimeMillis()) }
     var showDatePicker by remember { mutableStateOf(false) }
 
+    val formFields = listOf(mileage, kwhAdded, chargerSpeed, vendorType, vendorName, percentStart, percentEnd, totalCost, pricePerKwh, estRange100, rangeAtEnd, date)
+    val openedWith = remember { formFields }
+    isFormDirty = { formFields != openedWith }
+    if (showDiscardDialog) {
+        DiscardChangesDialog(
+            onKeepEditing = { showDiscardDialog = false },
+            onDiscard = {
+                showDiscardDialog = false
+                onDismiss()
+            },
+        )
+    }
+
     val kwhValue = kwhAdded.parseToDoubleOrNull()
     val totalCostValue = totalCost.parseToDoubleOrNull()
     val canSave = (mileage.parseToIntOrNull() != null) &&
@@ -758,7 +832,7 @@ internal fun AddEditChargingRecordSheet(
             initialSelectedDateMillis = date.toUtcDatePickerMillis()
         )
 
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -788,7 +862,9 @@ internal fun AddEditChargingRecordSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
+        properties = discardGuardSheetProperties(isFormDirty()),
     ) {
+        DiscardGuardBackHandler(isFormDirty()) { showDiscardDialog = true }
         val sheetScrollState = rememberScrollState()
         Column(
             modifier = Modifier
@@ -1196,6 +1272,8 @@ private fun FuelRecordRow(
     worstMpg: Double? = null,
     isLikelyMissed: Boolean = false,
     onMarkMissed: () -> Unit = {},
+    gpsInterval: GpsInterval? = null,
+    gpsEconomy: GpsEconomyEntry? = null,
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
 
@@ -1203,7 +1281,16 @@ private fun FuelRecordRow(
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text(stringResource(R.string.fuel_delete_fillup_title)) },
-            text = { Text(stringResource(R.string.fuel_delete_fillup_msg)) },
+            // Names the entry, so the right one is deleted (A11).
+            text = {
+                Text(
+                    stringResource(
+                        R.string.fuel_delete_fillup_named,
+                        record.date.toDisplayDate(),
+                        formatMoney(record.totalCost, currencySymbol),
+                    ),
+                )
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -1254,7 +1341,16 @@ private fun FuelRecordRow(
                     )
                 }
                 Text(
-                    "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)}",
+                    if (record.isOdometerEstimated) {
+                        // Issue #113 phase 2: a reading estimated from trips is marked wherever it's listed.
+                        stringResource(
+                            R.string.fuel_odometer_estimated_line,
+                            record.date.toDisplayDate(),
+                            UnitConverter.formatDistance(record.mileage, unitSystem),
+                        )
+                    } else {
+                        "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)}"
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -1303,6 +1399,7 @@ private fun FuelRecordRow(
                         )
                     }
                 }
+                GpsDistanceInfo(interval = gpsInterval, economy = gpsEconomy, unitSystem = unitSystem)
                 if (isLikelyMissed && !record.missedFuelUp) {
                     LikelyMissedHint(onMarkMissed = onMarkMissed)
                 }
@@ -1337,11 +1434,8 @@ private fun LikelyMissedHint(onMarkMissed: () -> Unit) {
  * total cost is optional (blank or 0 saves as 0), so free or unknown-cost fill-ups and imported
  * records with no cost can be logged and edited.
  */
-internal fun canSaveFuelRecord(mileage: String, volume: String, totalCost: String): Boolean {
-    val volumeValue = volume.parseToDoubleOrNull()
-    val costValid = totalCost.isBlank() || ((totalCost.parseToDoubleOrNull() ?: -1.0) >= 0.0)
-    return (mileage.parseToIntOrNull() != null) && (volumeValue != null) && (volumeValue > 0.0) && costValid
-}
+internal fun canSaveFuelRecord(mileage: String, volume: String, totalCost: String): Boolean =
+    fuelSaveBlock(mileage, volume, totalCost) == null
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -1360,8 +1454,18 @@ internal fun AddEditFuelRecordSheet(
     /** Distance entry mode to start in (true = trip distance), i.e. the last one chosen. */
     tripDistanceMode: Boolean = false,
     onTripDistanceModeChange: (Boolean) -> Unit = {},
+    /** Issue #113 phase 2: estimating a blank odometer from trips, for the sheet's date. */
+    gpsOdometer: (date: Long) -> GpsOdometerState = { GpsOdometerState() },
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var showDiscardDialog by remember { mutableStateOf(false) }
+    var isFormDirty: () -> Boolean = { false }
+    // Back, a scrim tap or a swipe down with unsaved edits asks first instead of discarding (A10).
+    val sheetState = rememberDiscardGuardedSheetState(
+        isDirty = { isFormDirty() },
+        onDismissBlocked = { showDiscardDialog = true },
+    )
+    // Decimal separator of the app language, for the trip distance field.
+    val locale = LocalConfiguration.current.locales[0]
     var mileage by remember {
         mutableStateOf(
             initial?.let { UnitConverter.displayDistanceValue(it.mileage, unitSystem).toString() }.orEmpty()
@@ -1370,16 +1474,13 @@ internal fun AddEditFuelRecordSheet(
     val editingReading = initial?.let { OdometerReading(it.date, it.mileage, fuelRecordId = it.id) }
     var isTripMode by remember { mutableStateOf(tripDistanceMode) }
     // Editing in trip mode starts from the distance this record already covers since its base reading.
-    var tripDistance by remember {
-        mutableStateOf(
-            initial?.let { record ->
-                val base = tripBaseMileage(odometerReadings, record.date, editingReading) ?: return@let null
-                val distance = UnitConverter.displayDistanceValue(record.mileage, unitSystem) -
-                    UnitConverter.displayDistanceValue(base, unitSystem)
-                distance.takeIf { it >= 0 }?.toString()
-            }.orEmpty()
-        )
+    val initialTripBase = remember {
+        initial?.let { tripBaseMileage(odometerReadings, it.date, editingReading, initialMileage = initialMileage) }
     }
+    val initialTripDistance = remember {
+        initial?.let { record -> initialTripBase?.let { tripDistanceInputText(record.mileage, it, unitSystem, locale) } }.orEmpty()
+    }
+    var tripDistance by remember { mutableStateOf(initialTripDistance) }
     var gallons by remember {
         mutableStateOf(
             initial?.let { UnitConverter.volumeInputText(it.gallons, unitSystem) }.orEmpty()
@@ -1396,20 +1497,54 @@ internal fun AddEditFuelRecordSheet(
     var date by remember { mutableLongStateOf(initial?.date ?: System.currentTimeMillis()) }
     var showDatePicker by remember { mutableStateOf(false) }
 
-    val tripBase = remember(odometerReadings, date) { tripBaseMileage(odometerReadings, date, editingReading) }
+    val formFields = listOf(mileage, tripDistance, gallons, totalCost, isFullTank, missedFuelUp, notes, selectedGrade, isCustomGrade, customGrade, date)
+    val openedWith = remember { formFields }
+    isFormDirty = { formFields != openedWith }
+    if (showDiscardDialog) {
+        DiscardChangesDialog(
+            onKeepEditing = { showDiscardDialog = false },
+            onDiscard = {
+                showDiscardDialog = false
+                onDismiss()
+            },
+        )
+    }
+
+    // The vehicle's initial mileage counts as a reading, so the first fill-up can use trip distance too.
+    val tripBase = remember(odometerReadings, date, initialMileage) {
+        tripBaseMileage(odometerReadings, date, editingReading, initialMileage = initialMileage)
+    }
     val tripBaseDisplay = tripBase?.let { UnitConverter.displayDistanceValue(it, unitSystem) }
     // Trip mode needs an earlier reading; without one the sheet falls back to the odometer field.
-    val useTripDistance = isTripMode && (tripBaseDisplay != null)
-    val tripResult = tripResultDisplayOdometer(tripBaseDisplay, tripDistance)
-    val effectiveMileage = if (useTripDistance) tripResult?.toString().orEmpty() else mileage
+    val useTripDistance = isTripMode && (tripBase != null)
+    // Decimals count ("395.2" / "395,2"). An untouched distance keeps the stored odometer exactly.
+    val tripResult = if ((initial != null) && initialTripDistance.isNotEmpty() &&
+        (tripDistance == initialTripDistance) && (tripBase == initialTripBase)
+    ) {
+        initial.mileage
+    } else {
+        tripResultMiles(tripBase, tripDistance, unitSystem)
+    }
+    val effectiveMileage = if (useTripDistance) {
+        tripResult?.let { UnitConverter.displayDistanceValue(it, unitSystem).toString() }.orEmpty()
+    } else {
+        mileage
+    }
 
     val gallonsValue = gallons.parseToDoubleOrNull()
     val totalCostValue = totalCost.parseToDoubleOrNull()
-    val canSave = canSaveFuelRecord(effectiveMileage, gallons, totalCost)
+    // Issue #113 phase 2: a blank odometer is filled in from trips when they cover the interval.
+    val gpsState = gpsOdometer(date)
+    val gpsEstimate = gpsState.estimate?.takeIf { effectiveMileage.isBlank() && gpsState.canEstimate }
+    val saveBlock = fuelSaveBlock(effectiveMileage, gallons, totalCost, gpsState)
+    val canSave = saveBlock == null
 
     // Out-of-order odometer check (issue #118): warn, but let the user save anyway.
-    val canonicalInput = effectiveMileage.parseToIntOrNull()
-        ?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, initial?.mileage) }
+    val canonicalInput = gpsEstimate?.miles
+        ?: (if (useTripDistance) tripResult else null)
+        ?: effectiveMileage.parseToIntOrNull()?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem, initial?.mileage) }
+    // An estimated reading the user didn't touch stays an estimate; any typed change makes it real.
+    val keepsStoredEstimate = (initial != null) && initial.isOdometerEstimated && (canonicalInput == initial.mileage)
     val odometerConflict = canonicalInput?.let { miles ->
         OdometerReadings.findConflict(
             newMiles = miles,
@@ -1417,6 +1552,9 @@ internal fun AddEditFuelRecordSheet(
             readings = odometerReadings,
             editing = editingReading?.takeIf { initial?.id != 0L },
             initialMileage = initialMileage,
+            // A GPS estimate stands for the odometer now: below any reading up to today, warn
+            // like the Update odometer dialog does.
+            currentReading = gpsEstimate != null,
         )
     }
     var showConflictConfirm by remember { mutableStateOf(false) }
@@ -1426,7 +1564,7 @@ internal fun AddEditFuelRecordSheet(
             initialSelectedDateMillis = date.toUtcDatePickerMillis()
         )
 
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -1456,7 +1594,9 @@ internal fun AddEditFuelRecordSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
+        properties = discardGuardSheetProperties(isFormDirty()),
     ) {
+        DiscardGuardBackHandler(isFormDirty()) { showDiscardDialog = true }
         val sheetScrollState = rememberScrollState()
         Column(
             modifier = Modifier
@@ -1532,7 +1672,7 @@ internal fun AddEditFuelRecordSheet(
                     onClick = {
                         if (useTripDistance) {
                             // Carry the computed reading over so switching modes doesn't lose it.
-                            tripResult?.let { mileage = it.toString() }
+                            tripResult?.let { mileage = UnitConverter.displayDistanceValue(it, unitSystem).toString() }
                             isTripMode = false
                             onTripDistanceModeChange(false)
                         }
@@ -1554,14 +1694,14 @@ internal fun AddEditFuelRecordSheet(
                             onTripDistanceModeChange(true)
                         }
                     },
-                    enabled = tripBaseDisplay != null,
+                    enabled = tripBase != null,
                     shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
                     icon = {},
                 ) {
                     Text(stringResource(R.string.fuel_entry_mode_trip), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            if (tripBaseDisplay == null) {
+            if (tripBase == null) {
                 Text(
                     stringResource(R.string.fuel_trip_needs_earlier_reading),
                     style = MaterialTheme.typography.bodySmall,
@@ -1572,28 +1712,31 @@ internal fun AddEditFuelRecordSheet(
             if (useTripDistance) {
                 OutlinedTextField(
                     value = tripDistance,
-                    onValueChange = { tripDistance = sanitizeMileageInput(it) },
+                    onValueChange = { tripDistance = sanitizeDecimalInput(it, locale) },
                     label = { Text(stringResource(R.string.fuel_trip_distance, unitSystem.distanceUnit)) },
                     singleLine = true,
-                    visualTransformation = ThousandsSeparatorVisualTransformation(),
+                    visualTransformation = DecimalGroupingVisualTransformation(locale),
                     keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Number,
+                        keyboardType = KeyboardType.Decimal,
                         imeAction = ImeAction.Done,
                     ),
                     keyboardActions = KeyboardActions(
                         onDone = { focusManager.clearFocus() },
                     ),
                     supportingText = {
-                        val baseText = UnitConverter.formatDistance(
-                            UnitConverter.canonicalMilesFromInput(tripBaseDisplay ?: 0, unitSystem),
-                            unitSystem,
-                        )
+                        val baseText = UnitConverter.formatDistance(tripBase ?: 0.0, unitSystem)
                         if (tripResult != null) {
-                            val resultText = UnitConverter.formatDistance(
-                                UnitConverter.canonicalMilesFromInput(tripResult, unitSystem),
-                                unitSystem,
-                            )
-                            Text(stringResource(R.string.fuel_trip_resulting_odometer, resultText, baseText))
+                            Column {
+                                val resultText = UnitConverter.formatDistance(tripResult, unitSystem)
+                                Text(stringResource(R.string.fuel_trip_resulting_odometer, resultText, baseText))
+                                odometerConflict?.let { OdometerConflictHint(it, unitSystem) }
+                            }
+                        } else if (gpsEstimate != null) {
+                            // The estimate and, below it, the reading it doesn't fit (issue: persona E7).
+                            Column {
+                                GpsEstimateHint(gpsEstimate, unitSystem)
+                                odometerConflict?.let { OdometerConflictHint(it, unitSystem) }
+                            }
                         } else {
                             Text(stringResource(R.string.fuel_trip_last_reading, baseText))
                         }
@@ -1614,8 +1757,23 @@ internal fun AddEditFuelRecordSheet(
                     keyboardActions = KeyboardActions(
                         onDone = { focusManager.clearFocus() },
                     ),
-                    supportingText = odometerConflict?.let { conflict ->
-                        { OdometerConflictHint(conflict, unitSystem) }
+                    supportingText = when {
+                        gpsEstimate != null -> {
+                            // The estimate and, below it, the reading it doesn't fit (persona E7).
+                            {
+                                Column {
+                                    GpsEstimateHint(gpsEstimate, unitSystem)
+                                    odometerConflict?.let { OdometerConflictHint(it, unitSystem) }
+                                }
+                            }
+                        }
+                        odometerConflict != null -> {
+                            { OdometerConflictHint(odometerConflict, unitSystem) }
+                        }
+                        keepsStoredEstimate -> {
+                            { Text(stringResource(R.string.fuel_odometer_estimated_edit_hint)) }
+                        }
+                        else -> null
                     },
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -1710,8 +1868,13 @@ internal fun AddEditFuelRecordSheet(
 
             val saveRecord = {
                 val inputMileage = effectiveMileage.parseToIntOrNull() ?: 0
-                // Unchanged fields keep their stored values (no unit-rounding drift).
-                val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, initial?.mileage)
+                // Unchanged fields keep their stored values (no unit-rounding drift). A blank
+                // odometer takes the GPS estimate (latest reading + trips since), flagged as such.
+                // Trip distance keeps its decimals (base reading + distance, not rounded).
+                val canonicalMileage = gpsEstimate?.miles
+                    ?: (if (useTripDistance) tripResult else null)
+                    ?: UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem, initial?.mileage)
+                val odometerSource = if ((gpsEstimate != null) || keepsStoredEstimate) OdometerSource.GPS_ESTIMATE else OdometerSource.MANUAL
                 val inputGallons = gallonsValue ?: 0.0
                 val canonicalGallons = UnitConverter.canonicalGallonsFromInput(inputGallons, unitSystem, initial?.gallons)
                 val finalTotalCost = totalCostValue ?: 0.0
@@ -1745,6 +1908,7 @@ internal fun AddEditFuelRecordSheet(
                             else -> selectedGrade?.name
                         },
                         notes = notes.trim(),
+                        odometerSource = odometerSource,
                     ),
                 )
             }
@@ -1768,6 +1932,15 @@ internal fun AddEditFuelRecordSheet(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.common_save))
+            }
+            // A disabled Save button says why (issue #113: it used to grey out silently).
+            saveBlock?.let { block ->
+                Text(
+                    stringResource(block.messageRes),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
     }

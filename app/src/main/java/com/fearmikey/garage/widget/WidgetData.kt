@@ -70,6 +70,8 @@ internal data class WidgetSnapshot(
     val counts: ReminderCounts,
     val dynamicColor: Boolean,
     val paletteId: String,
+    /** Distance unit for the Trip widget's live distance. */
+    val unitSystem: UnitSystem = UnitSystem.IMPERIAL,
 ) {
     val canSwitchVehicle: Boolean get() = vehicles.size > 1
     val hasVehicles: Boolean get() = vehicles.isNotEmpty()
@@ -123,6 +125,7 @@ internal class WidgetDataLoader(private val context: Context) {
             counts = countReminders(reminders.map { it.status }),
             dynamicColor = prefs.dynamicColor.first(),
             paletteId = prefs.appPalette.first(),
+            unitSystem = unitSystem,
         )
     }
 

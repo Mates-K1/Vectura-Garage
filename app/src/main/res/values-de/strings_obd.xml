@@ -76,4 +76,16 @@
     <string name="obd_pid_ambient_air_temp">Außentemperatur</string>
     <string name="obd_pid_hybrid_battery">Ladestand Hybridbatterie</string>
     <string name="obd_pid_oil_temp">Motoröltemperatur</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">Über OBD lesen</string>
+    <string name="obd_odo_reading">Kilometerstand wird gelesen…</string>
+    <string name="obd_odo_read_result">Vom Auto gelesen: %1$s. Prüfen Sie den Wert und tippen Sie dann auf Speichern.</string>
+    <string name="obd_odo_not_supported">Dieses Auto meldet seinen Kilometerstand nicht über OBD2 (die meisten vor 2019 gebauten Autos können das nicht). Geben Sie den Stand vom Tacho ein.</string>
+    <string name="obd_odo_no_data">Das Auto hat keinen Kilometerstand gesendet. Schalten Sie die Zündung ein und versuchen Sie es erneut, oder geben Sie den Stand vom Tacho ein.</string>
+    <string name="obd_odo_no_adapter">Richten Sie zuerst im OBD2-Scanner einen Adapter ein.</string>
+    <string name="obd_odo_busy">Der OBD2-Scanner verwendet den Adapter gerade. Schließen Sie ihn und versuchen Sie es erneut.</string>
+    <string name="obd_odo_permission_needed">Erlauben Sie „Geräte in der Nähe“, um den Kilometerstand über Ihren Bluetooth-Adapter zu lesen.</string>
+    <string name="obd_odo_vin_mismatch">Die FIN des Autos (%1$s) passt nicht zu diesem Fahrzeug. Prüfen Sie, ob Sie mit dem richtigen Auto verbunden sind.</string>
+    <string name="obd_odo_update_button">Kilometerstand übernehmen</string>
 </resources>

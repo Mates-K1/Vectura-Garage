@@ -1,5 +1,7 @@
 package com.fearmikey.garage.ui.settings
 
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.ui.util.formatMoneyPerUnit
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -16,6 +18,7 @@ import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Commute
 import androidx.compose.material.icons.filled.DirectionsCar
+import androidx.compose.material.icons.filled.GpsFixed
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material3.AlertDialog
@@ -28,6 +31,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -161,6 +165,23 @@ fun UserPreferencesSettingsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { showMileageRateDialog = true },
+                )
+            }
+            // Issue #113: opt-in trip (GPS) distance between fill-ups.
+            item {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.prefs_fuel_gps_title)) },
+                    supportingContent = { Text(stringResource(R.string.prefs_fuel_gps_summary)) },
+                    leadingContent = { Icon(Icons.Filled.GpsFixed, contentDescription = null) },
+                    trailingContent = {
+                        Switch(
+                            checked = uiState.fuelGpsDistance,
+                            onCheckedChange = { viewModel.setFuelGpsDistance(it) },
+                        )
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { viewModel.setFuelGpsDistance(!uiState.fuelGpsDistance) },
                 )
             }
             item {
@@ -320,8 +341,8 @@ internal fun MileageRateDialog(
                     value = text,
                     onValueChange = { text = it },
                     label = { Text(stringResource(R.string.prefs_rate_label, currencySymbol, distanceUnit)) },
-                    prefix = { Text(currencySymbol) },
-                    suffix = { Text("/$distanceUnit") },
+                    prefix = moneyPrefix(currencySymbol),
+                    suffix = moneySuffix(currencySymbol, perUnit = distanceUnit),
                     isError = parsed == null,
                     supportingText = if (parsed == null) {
                         { Text(stringResource(R.string.prefs_rate_invalid)) }

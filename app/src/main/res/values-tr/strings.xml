@@ -351,6 +351,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">Henüz harcama kaydı yok.\nMaliyet takibi yapmak için bakım veya yakıt kaydı ekleyin.</string>
+    <string name="cost_empty_period">“%1$s” döneminde harcama yok.\nTüm kayıtları görmek için Tüm Zamanlar\'ı seçin.</string>
     <string name="cost_category_breakdown">Kategoriye Göre Dağılım</string>
     <string name="cost_total_title">Toplam Sahiplik Maliyeti</string>
     <string name="cost_include_mods">Modifikasyonları dahil et</string>
@@ -368,7 +369,8 @@
     <string name="fuel_est_range_100" formatted="false">Mevcut Tahmini %100 Menzil</string>
     <string name="fuel_initial_range_100" formatted="false">İlk Tahmini %100 Menzil</string>
     <string name="fuel_delete_charging_title">Şarj Oturumunu Sil?</string>
-    <string name="fuel_delete_charging_msg">Bu şarj kaydını silmek istediğinizden emin misiniz?</string>
+    <string name="fuel_delete_charging_named">%1$s tarihli şarj (%2$s) silinsin mi?</string>
+    <string name="fuel_charging_deleted_snackbar">%1$s tarihli şarj silindi</string>
     <string name="fuel_log_charging">Şarj Kaydı Ekle</string>
     <string name="fuel_edit_charging">Şarj Kaydını Düzenle</string>
     <string name="fuel_kwh_added">Eklenen kWh</string>
@@ -385,7 +387,8 @@
     <string name="fuel_auto_calculate">Otomatik Hesapla</string>
     <string name="fuel_save_charging">Şarj Kaydını Kaydet</string>
     <string name="fuel_delete_fillup_title">Yakıt Kaydını Sil?</string>
-    <string name="fuel_delete_fillup_msg">Bu yakıt alım kaydını silmek istediğinizden emin misiniz?</string>
+    <string name="fuel_delete_fillup_named">%1$s tarihli yakıt alımı (%2$s) silinsin mi?</string>
+    <string name="fuel_fillup_deleted_snackbar">%1$s tarihli yakıt alımı silindi</string>
     <string name="fuel_log_fillup">Yakıt Alımını Kaydet</string>
     <string name="fuel_edit_fillup">Yakıt Alımını Düzenle</string>
     <string name="fuel_liters">Litre</string>
@@ -451,14 +454,13 @@
     <string name="vehicle_save_check_vin_length">Bu VIN %1$d karakter; standart VIN\'ler %2$d karakterdir. Bazı eski otomobil ve motosikletlerde bu normaldir.</string>
     <string name="vehicle_save_check_vin_duplicate">%1$s aracınızda bu VIN zaten var.</string>
     <string name="vehicle_save_anyway">Yine de kaydet</string>
-    <string name="odo_lower_hint">Son okumadan düşük (%1$s)</string>
-    <string name="odo_lower_title">Son okumadan düşük</string>
-    <string name="odo_lower_message">%1$s, son okuma olan %2$s değerinden düşük. Yine de kaydedilsin mi?</string>
-    <string name="odo_order_title">Kilometre sırası tutarsız</string>
-    <string name="odo_earlier_higher_hint">%2$s tarihli %1$s değerinden düşük</string>
-    <string name="odo_later_lower_hint">%2$s tarihli %1$s değerinden yüksek</string>
-    <string name="odo_earlier_higher_message">%1$s, daha önce %3$s tarihinde kaydedilen %2$s değerinden düşük. Yine de kaydedilsin mi?</string>
-    <string name="odo_later_lower_message">%1$s, daha sonra %3$s tarihinde kaydedilen %2$s değerinden yüksek. Yine de kaydedilsin mi?</string>
+    <string name="odo_check_title">Kilometreyi kontrol edin</string>
+    <string name="odo_check_earlier_hint">%1$s daha önce, %2$s tarihinde kaydedildi</string>
+    <string name="odo_check_later_hint">%1$s daha sonra, %2$s tarihinde kaydedildi</string>
+    <string name="odo_check_initial_hint">Başlangıç kilometresi: %1$s</string>
+    <string name="odo_check_earlier_message">%2$s daha önce, %3$s tarihinde kaydedildi. %1$s kaydedilsin mi?</string>
+    <string name="odo_check_later_message">%2$s daha sonra, %3$s tarihinde kaydedildi. %1$s kaydedilsin mi?</string>
+    <string name="odo_check_initial_message">%1$s, bu araç için girilen %2$s başlangıç kilometresinden düşük. Kaydedilsin mi?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
@@ -469,6 +471,7 @@
     <string name="specs_add_custom">Özellik ekle</string>
     <string name="specs_custom_label">Ad</string>
     <string name="specs_custom_value">Değer</string>
+    <string name="specs_custom_group">Grup: %1$s</string>
     <string name="specs_remove_custom">Özelliği kaldır</string>
     <string name="specs_plant_city">Fabrika şehri</string>
     <string name="specs_plant_state">Fabrika eyaleti/bölgesi</string>

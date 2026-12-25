@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Vectura Garage — Libretto di manutenzione e storico</string>
+    <string name="pdf_footer">Vectura Garage — Storico manutenzione</string>
     <string name="pdf_page_of">Pagina %1$d di %2$d</string>
-    <string name="pdf_header_continued_title">LIBRETTO DI MANUTENZIONE E STORICO — %1$s</string>
+    <string name="pdf_header_continued_title">STORICO MANUTENZIONE — %1$s</string>
     <string name="pdf_continued">Segue</string>
-    <string name="pdf_banner_title">LIBRETTO DI MANUTENZIONE E STORICO</string>
-    <string name="pdf_banner_subtitle">Rapporto ufficiale per la rivendita e la cura continua</string>
+    <string name="pdf_banner_title">STORICO MANUTENZIONE</string>
+    <string name="pdf_banner_subtitle">Registro di manutenzione, costi e richiami</string>
     <string name="pdf_generated">Generato il %1$s</string>
 
     <string name="pdf_not_recorded">Non registrato</string>
@@ -43,18 +43,8 @@
     <string name="pdf_logged_range">INTERVALLO REGISTRATO</string>
     <string name="pdf_range_to">fino a %1$s</string>
 
-    <string name="pdf_recalls_clear">STATO UFFICIALE DEI RICHIAMI: NESSUNO (0 RICHIAMI APERTI)</string>
-    <plurals name="pdf_recalls_verified_count">
-        <item quantity="one">Verificato nel database NHTSA per %1$s (%2$d campagna controllata — 0 richiami aperti).</item>
-        <item quantity="many">Verificato nel database NHTSA per %1$s (%2$d campagne controllate — 0 richiami aperti).</item>
-        <item quantity="other">Verificato nel database NHTSA per %1$s (%2$d campagne controllate — 0 richiami aperti).</item>
-    </plurals>
-    <string name="pdf_recalls_verified_none">Verificato nel database NHTSA per %1$s. Nessuna campagna di richiamo attiva.</string>
-    <plurals name="pdf_recalls_open">
-        <item quantity="one">STATO RICHIAMI: %d RICHIAMO APERTO</item>
-        <item quantity="many">STATO RICHIAMI: %d RICHIAMI APERTI</item>
-        <item quantity="other">STATO RICHIAMI: %d RICHIAMI APERTI</item>
-    </plurals>
+    <string name="pdf_recalls_clear">CAMPAGNE DI RICHIAMO: NESSUNA TROVATA</string>
+    <string name="pdf_recalls_verified_none">La NHTSA non elenca campagne di richiamo per %1$s.</string>
     <string name="pdf_recall_item">• Campagna n. %1$s — Componente: %2$s</string>
     <string name="pdf_no_summary">Nessun riepilogo disponibile.</string>
 
@@ -77,5 +67,25 @@
         <item quantity="one">%d allegato</item>
         <item quantity="many">%d allegati</item>
         <item quantity="other">%d allegati</item>
+    </plurals>
+    <string name="pdf_banner_subtitle_resale">Report per la vendita e la cura continua</string>
+    <string name="pdf_recalls_not_checked">CAMPAGNE DI RICHIAMO: NON VERIFICATE</string>
+    <string name="pdf_recalls_not_checked_detail">La NHTSA non era raggiungibile alla creazione del report. Verifica %1$s tramite VIN su nhtsa.gov/recalls.</string>
+    <string name="pdf_recalls_status_note">La NHTSA elenca queste campagne per %1$s. Stato confermato dal proprietario (tramite VIN o dal concessionario): %2$s.</string>
+    <string name="pdf_recall_status_unchecked">NON VERIFICATA TRAMITE VIN</string>
+    <string name="pdf_recall_status_open">APERTA</string>
+    <string name="pdf_recall_status_repaired">RIPARATA</string>
+    <string name="pdf_recall_status_not_affected">NON PERTINENTE</string>
+    <string name="pdf_registration_expires">Immatricolazione scade il %1$s</string>
+    <string name="pdf_insurance_expires">Assicurazione scade il %1$s</string>
+    <plurals name="pdf_recalls_found_title">
+        <item quantity="one">CAMPAGNE DI RICHIAMO: %d PER QUESTO MODELLO/ANNO</item>
+        <item quantity="many">CAMPAGNE DI RICHIAMO: %d PER QUESTO MODELLO/ANNO</item>
+        <item quantity="other">CAMPAGNE DI RICHIAMO: %d PER QUESTO MODELLO/ANNO</item>
+    </plurals>
+    <plurals name="pdf_recalls_check_note">
+        <item quantity="one">La NHTSA elenca %1$d campagna di richiamo per %2$s. Non è stata verificata con il VIN di questo veicolo: controlla dal concessionario o tramite VIN (nhtsa.gov/recalls) se lo riguarda.</item>
+        <item quantity="many">La NHTSA elenca %1$d campagne di richiamo per %2$s. Non sono state verificate con il VIN di questo veicolo: controlla dal concessionario o tramite VIN (nhtsa.gov/recalls) se lo riguardano.</item>
+        <item quantity="other">La NHTSA elenca %1$d campagne di richiamo per %2$s. Non sono state verificate con il VIN di questo veicolo: controlla dal concessionario o tramite VIN (nhtsa.gov/recalls) se lo riguardano.</item>
     </plurals>
 </resources>

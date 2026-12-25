@@ -354,6 +354,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">ابھی تک اخراجات کا کوئی ریکارڈ درج نہیں۔\nملکیت کی لاگت ٹریک کرنے کے لیے دیکھ بھال یا ایندھن کے اندراجات شامل کریں۔</string>
+    <string name="cost_empty_period">“%1$s” میں کوئی خرچ نہیں۔\nتمام اندراجات دیکھنے کے لیے تمام عرصہ منتخب کریں۔</string>
     <string name="cost_category_breakdown">زمرہ وار تفصیل</string>
     <string name="cost_total_title">ملکیت کی کل لاگت</string>
     <string name="cost_include_mods">موڈز شامل کریں</string>
@@ -371,7 +372,8 @@
     <string name="fuel_est_range_100" formatted="false">موجودہ تخمینی 100% رینج</string>
     <string name="fuel_initial_range_100" formatted="false">ابتدائی تخمینی 100% رینج</string>
     <string name="fuel_delete_charging_title">چارجنگ سیشن حذف کریں</string>
-    <string name="fuel_delete_charging_msg">کیا آپ واقعی یہ چارجنگ ریکارڈ حذف کرنا چاہتے ہیں؟</string>
+    <string name="fuel_delete_charging_named">%1$s کی چارجنگ (%2$s) حذف کریں؟</string>
+    <string name="fuel_charging_deleted_snackbar">%1$s کی چارجنگ حذف ہو گئی</string>
     <string name="fuel_log_charging">چارجنگ سیشن درج کریں</string>
     <string name="fuel_edit_charging">چارجنگ سیشن میں ترمیم کریں</string>
     <string name="fuel_kwh_added">شامل شدہ kWh</string>
@@ -388,7 +390,8 @@
     <string name="fuel_auto_calculate">خودکار حساب</string>
     <string name="fuel_save_charging">چارجنگ سیشن محفوظ کریں</string>
     <string name="fuel_delete_fillup_title">ایندھن کا اندراج حذف کریں</string>
-    <string name="fuel_delete_fillup_msg">کیا آپ واقعی یہ ایندھن ریکارڈ حذف کرنا چاہتے ہیں؟</string>
+    <string name="fuel_delete_fillup_named">%1$s کی ایندھن بھرائی (%2$s) حذف کریں؟</string>
+    <string name="fuel_fillup_deleted_snackbar">%1$s کی ایندھن بھرائی حذف ہو گئی</string>
     <string name="fuel_log_fillup">ایندھن بھروانا درج کریں</string>
     <string name="fuel_edit_fillup">ایندھن کے اندراج میں ترمیم کریں</string>
     <string name="fuel_liters">لیٹر</string>
@@ -454,14 +457,13 @@
     <string name="vehicle_save_check_vin_length">اس VIN میں %1$d حروف ہیں؛ معیاری VIN میں %2$d ہوتے ہیں۔ کچھ پرانی گاڑیوں اور موٹر سائیکلوں میں یہ عام ہے۔</string>
     <string name="vehicle_save_check_vin_duplicate">آپ کی %1$s میں یہ VIN پہلے سے موجود ہے۔</string>
     <string name="vehicle_save_anyway">پھر بھی محفوظ کریں</string>
-    <string name="odo_lower_hint">آخری ریڈنگ سے کم (%1$s)</string>
-    <string name="odo_lower_title">آخری ریڈنگ سے کم</string>
-    <string name="odo_lower_message">%1$s آخری ریڈنگ %2$s سے کم ہے۔ کیا پھر بھی محفوظ کریں؟</string>
-    <string name="odo_order_title">اوڈومیٹر ترتیب میں نہیں</string>
-    <string name="odo_earlier_higher_hint">%2$s کو درج %1$s سے کم</string>
-    <string name="odo_later_lower_hint">%2$s کو درج %1$s سے زیادہ</string>
-    <string name="odo_earlier_higher_message">%1$s، %3$s کو پہلے درج کیے گئے %2$s سے کم ہے۔ پھر بھی محفوظ کریں؟</string>
-    <string name="odo_later_lower_message">%1$s، %3$s کو بعد میں درج کیے گئے %2$s سے زیادہ ہے۔ پھر بھی محفوظ کریں؟</string>
+    <string name="odo_check_title">اوڈومیٹر چیک کریں</string>
+    <string name="odo_check_earlier_hint">%1$s پہلے، %2$s کو درج کیا گیا</string>
+    <string name="odo_check_later_hint">%1$s بعد میں، %2$s کو درج کیا گیا</string>
+    <string name="odo_check_initial_hint">ابتدائی مائلیج: %1$s</string>
+    <string name="odo_check_earlier_message">%2$s پہلے، %3$s کو درج کیا گیا۔ کیا %1$s محفوظ کریں؟</string>
+    <string name="odo_check_later_message">%2$s بعد میں، %3$s کو درج کیا گیا۔ کیا %1$s محفوظ کریں؟</string>
+    <string name="odo_check_initial_message">%1$s اس گاڑی کے لیے درج ابتدائی مائلیج %2$s سے کم ہے۔ کیا محفوظ کریں؟</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
@@ -472,6 +474,7 @@
     <string name="specs_add_custom">خصوصیت شامل کریں</string>
     <string name="specs_custom_label">نام</string>
     <string name="specs_custom_value">قدر</string>
+    <string name="specs_custom_group">گروپ: %1$s</string>
     <string name="specs_remove_custom">خصوصیت ہٹائیں</string>
     <string name="specs_plant_city">پلانٹ کا شہر</string>
     <string name="specs_plant_state">پلانٹ کا صوبہ/علاقہ</string>

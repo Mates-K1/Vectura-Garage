@@ -21,6 +21,8 @@ import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.ModificationRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.RecurringCostRepository
+import com.fearmikey.garage.data.cost.ExpenseType
+import com.fearmikey.garage.data.cost.OneOffExpenses
 import com.fearmikey.garage.data.cost.RecurringCostSchedule
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.ui.navigation.Destinations
@@ -64,6 +66,8 @@ data class CostEntry(
     val modCategory: ModificationCategory? = null,
     /** Shown (localized) when [detail] is blank, e.g. a recurring cost's interval. */
     @param:StringRes val detailRes: Int? = null,
+    /** Set for one-off expenses (D14): the row opens the expense for editing. */
+    val expenseType: ExpenseType? = null,
 )
 
 data class CategoryCostItem(
@@ -89,6 +93,9 @@ data class CostOfOwnershipUiState(
     /** Recurring cost payments (insurance, tax...) in the selected period, part of [totalCost]. */
     val recurringCost: Double = 0.0,
     val recurringPaymentCount: Int = 0,
+    /** One-off expenses (car wash, tolls...; D14) in the selected period, part of [totalCost], not of [maintenanceCost]. */
+    val expenseCost: Double = 0.0,
+    val expenseCount: Int = 0,
     val maintenanceRecordCount: Int = 0,
     val fuelRecordCount: Int = 0,
     /** Charging sessions within [fuelRecordCount] (EV wording on the energy card). */
@@ -104,6 +111,11 @@ data class CostOfOwnershipUiState(
     val selectedTimeFilter: TimeFilter = TimeFilter.ALL_TIME,
     val unitSystem: UnitSystem = UnitSystem.IMPERIAL,
     val currencySymbol: String = "$",
+    /**
+     * The vehicle has cost entries, just none in the selected period (not "All Time"): the empty
+     * screen then says "Nothing spent in <period>" instead of "No cost records logged yet".
+     */
+    val hasRecordsOutsidePeriod: Boolean = false,
 )
 
 @HiltViewModel
@@ -190,10 +202,13 @@ class CostOfOwnershipViewModel @Inject constructor(
         val purchaseCounted = includePurchase && (purchasePrice != null) && purchaseInRange
         val purchaseTotal = if (purchaseCounted) purchasePrice else 0.0
 
-        val filteredMaintenance = maintenanceRecords.filter { record ->
+        val inRangeMaintenance = maintenanceRecords.filter { record ->
             ((timeRange.start == null) || (record.date >= timeRange.start)) &&
             ((timeRange.end == null) || (record.date <= timeRange.end))
         }
+        // One-off expenses are maintenance records too (D14), shown as their own group.
+        val (filteredExpenses, filteredMaintenance) = inRangeMaintenance.partition(OneOffExpenses::isExpense)
+        val expenseTotal = filteredExpenses.sumOf { it.cost }
 
         val filteredFuel = fuelRecords.filter { record ->
             ((timeRange.start == null) || (record.date >= timeRange.start)) &&
@@ -214,7 +229,7 @@ class CostOfOwnershipViewModel @Inject constructor(
         val fuelTotal = filteredFuel.sumOf { it.totalCost } + filteredCharging.sumOf { it.totalCost }
         val modTotal = filteredMods.sumOf { it.cost }
 
-        val grandTotal = maintTotal + fuelTotal + (if (includeMods) modTotal else 0.0) + purchaseTotal + recurringTotal
+        val grandTotal = maintTotal + fuelTotal + (if (includeMods) modTotal else 0.0) + purchaseTotal + recurringTotal + expenseTotal
 
         val categoryItems = mutableListOf<CategoryCostItem>()
 
@@ -341,6 +356,34 @@ class CostOfOwnershipViewModel @Inject constructor(
             )
         }
 
+        if (filteredExpenses.isNotEmpty()) {
+            val pct = if (grandTotal > 0.0) ((expenseTotal / grandTotal) * 100).toFloat() else 0f
+            val entries = filteredExpenses.sortedByDescending { it.date }.map { record ->
+                val type = OneOffExpenses.typeOf(record) ?: ExpenseType.OTHER
+                CostEntry(
+                    id = record.id,
+                    date = record.date,
+                    title = type.taskName,
+                    titleRes = type.labelRes,
+                    cost = record.cost,
+                    mileage = record.mileage,
+                    detail = record.notes.takeIf { it.isNotBlank() },
+                    expenseType = type,
+                )
+            }
+            categoryItems.add(
+                CategoryCostItem(
+                    key = EXPENSES_KEY,
+                    title = "One-off expenses",
+                    titleRes = R.string.expense_group_title,
+                    totalCost = expenseTotal,
+                    percentage = pct,
+                    recordCount = filteredExpenses.size,
+                    entries = entries,
+                ),
+            )
+        }
+
         recurringPayments.groupBy { (cost, _) -> cost.category }.forEach { (category, payments) ->
             val categoryTotal = payments.sumOf { (cost, _) -> cost.amount }
             val pct = if (grandTotal > 0.0) ((categoryTotal / grandTotal) * 100).toFloat() else 0f
@@ -402,6 +445,8 @@ class CostOfOwnershipViewModel @Inject constructor(
             modCost = modTotal,
             recurringCost = recurringTotal,
             recurringPaymentCount = recurringPayments.size,
+            expenseCost = expenseTotal,
+            expenseCount = filteredExpenses.size,
             maintenanceRecordCount = filteredMaintenance.size,
             fuelRecordCount = filteredFuel.size + filteredCharging.size,
             chargingRecordCount = filteredCharging.size,
@@ -414,6 +459,10 @@ class CostOfOwnershipViewModel @Inject constructor(
             selectedTimeFilter = filter,
             unitSystem = unitSystem,
             currencySymbol = currency.symbol,
+            hasRecordsOutsidePeriod = (filter != TimeFilter.ALL_TIME) && (
+                maintenanceRecords.isNotEmpty() || fuelRecords.isNotEmpty() || chargingRecords.isNotEmpty() ||
+                    modRecords.isNotEmpty() || recurringCosts.isNotEmpty() || (purchasePrice != null)
+                ),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CostOfOwnershipUiState())
 
@@ -435,6 +484,9 @@ class CostOfOwnershipViewModel @Inject constructor(
 
     companion object {
         const val PURCHASE_KEY = "PURCHASE"
+
+        /** Category key of the one-off expenses group (D14). */
+        const val EXPENSES_KEY = "EXPENSES"
 
         /** Category keys of the recurring cost groups: this prefix + the RecurringCostCategory name. */
         const val RECURRING_KEY_PREFIX = "RECURRING_"

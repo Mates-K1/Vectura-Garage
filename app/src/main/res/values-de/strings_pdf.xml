@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Vectura Garage — Fahrzeug-Service- &amp; Historienbuch</string>
+    <string name="pdf_footer">Vectura Garage — Wartungshistorie</string>
     <string name="pdf_page_of">Seite %1$d von %2$d</string>
-    <string name="pdf_header_continued_title">SERVICE- &amp; HISTORIENBUCH — %1$s</string>
+    <string name="pdf_header_continued_title">WARTUNGSHISTORIE — %1$s</string>
     <string name="pdf_continued">Fortsetzung</string>
-    <string name="pdf_banner_title">FAHRZEUG-SERVICE- &amp; HISTORIENBUCH</string>
-    <string name="pdf_banner_subtitle">Offizieller Wiederverkaufs- &amp; Pflegebericht</string>
+    <string name="pdf_banner_title">WARTUNGSHISTORIE</string>
+    <string name="pdf_banner_subtitle">Wartungs-, Kosten- und Rückrufnachweis</string>
     <string name="pdf_generated">Erstellt am %1$s</string>
 
     <string name="pdf_not_recorded">Nicht erfasst</string>
@@ -41,16 +41,8 @@
     <string name="pdf_logged_range">ERFASSTER BEREICH</string>
     <string name="pdf_range_to">bis %1$s</string>
 
-    <string name="pdf_recalls_clear">OFFIZIELLER RÜCKRUFSTATUS: OHNE BEFUND (0 OFFENE RÜCKRUFE)</string>
-    <plurals name="pdf_recalls_verified_count">
-        <item quantity="one">Über die NHTSA-Datenbank geprüft für %1$s (%2$d Aktion geprüft — 0 offene Rückrufe).</item>
-        <item quantity="other">Über die NHTSA-Datenbank geprüft für %1$s (%2$d Aktionen geprüft — 0 offene Rückrufe).</item>
-    </plurals>
-    <string name="pdf_recalls_verified_none">Über die NHTSA-Datenbank geprüft für %1$s. Keine laufenden Sicherheitsrückrufe gefunden.</string>
-    <plurals name="pdf_recalls_open">
-        <item quantity="one">RÜCKRUFSTATUS: %d OFFENER RÜCKRUF</item>
-        <item quantity="other">RÜCKRUFSTATUS: %d OFFENE RÜCKRUFE</item>
-    </plurals>
+    <string name="pdf_recalls_clear">RÜCKRUFAKTIONEN: KEINE GEFUNDEN</string>
+    <string name="pdf_recalls_verified_none">Die NHTSA listet keine Rückrufaktionen für %1$s.</string>
     <string name="pdf_recall_item">• Aktion Nr. %1$s — Bauteil: %2$s</string>
     <string name="pdf_no_summary">Keine Zusammenfassung verfügbar.</string>
 
@@ -72,5 +64,23 @@
     <plurals name="pdf_attachments">
         <item quantity="one">%d Anhang</item>
         <item quantity="other">%d Anhänge</item>
+    </plurals>
+    <string name="pdf_banner_subtitle_resale">Bericht für Verkauf &amp; laufende Pflege</string>
+    <string name="pdf_recalls_not_checked">RÜCKRUFAKTIONEN: NICHT GEPRÜFT</string>
+    <string name="pdf_recalls_not_checked_detail">Die NHTSA war beim Erstellen nicht erreichbar. Prüfen Sie %1$s per FIN auf nhtsa.gov/recalls.</string>
+    <string name="pdf_recalls_status_note">Die NHTSA listet diese Aktionen für %1$s. Vom Halter bestätigter Status (per FIN oder beim Händler): %2$s.</string>
+    <string name="pdf_recall_status_unchecked">NICHT PER FIN GEPRÜFT</string>
+    <string name="pdf_recall_status_open">OFFEN</string>
+    <string name="pdf_recall_status_repaired">REPARIERT</string>
+    <string name="pdf_recall_status_not_affected">TRIFFT NICHT ZU</string>
+    <string name="pdf_registration_expires">Zulassung läuft ab: %1$s</string>
+    <string name="pdf_insurance_expires">Versicherung läuft ab: %1$s</string>
+    <plurals name="pdf_recalls_found_title">
+        <item quantity="one">RÜCKRUFAKTIONEN: %d FÜR DIESES MODELL/BAUJAHR</item>
+        <item quantity="other">RÜCKRUFAKTIONEN: %d FÜR DIESES MODELL/BAUJAHR</item>
+    </plurals>
+    <plurals name="pdf_recalls_check_note">
+        <item quantity="one">Die NHTSA listet %1$d Rückrufaktion für %2$s. Sie wurde nicht mit der FIN dieses Fahrzeugs abgeglichen: Prüfen Sie beim Händler oder per FIN (nhtsa.gov/recalls), ob sie zutrifft.</item>
+        <item quantity="other">Die NHTSA listet %1$d Rückrufaktionen für %2$s. Sie wurden nicht mit der FIN dieses Fahrzeugs abgeglichen: Prüfen Sie beim Händler oder per FIN (nhtsa.gov/recalls), ob sie zutreffen.</item>
     </plurals>
 </resources>

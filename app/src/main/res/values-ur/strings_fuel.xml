@@ -64,4 +64,28 @@
     <string name="fuel_missed_chip">چھوٹے ہوئے اندراج کے بعد</string>
     <string name="fuel_likely_missed">غیر معمولی طور پر زیادہ۔ کیا آپ اس سے پہلے کا اندراج بھول گئے؟</string>
     <string name="fuel_mark_missed">نشان لگائیں</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">ایندھن کے اندراجات پر GPS فاصلہ</string>
+    <string name="prefs_fuel_gps_summary">ایندھن بھروانے کے درمیان سفر ٹیب کے سفر جمع کرتا ہے، انہیں اوڈومیٹر سے ملاتا ہے اور GPS پر مبنی کھپت دکھاتا ہے۔ جب سفر پچھلے اندراج کے بعد کا وقت پورا کریں تو اندراج اوڈومیٹر کے بغیر محفوظ ہو سکتا ہے۔</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · اوڈومیٹر %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">پچھلی بار ایندھن بھروانے کے بعد سے GPS %1$s</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d سفر</item>
+        <item quantity="other">%d سفر</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">ایک ایسے سفر کا حصہ شامل ہے جس کے دوران ایندھن بھروایا گیا</string>
+    <string name="fuel_gps_large_difference">بڑا فرق: کیا تمام سفر ریکارڈ ہوئے؟</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">محفوظ کرنے کے لیے ایندھن کی مقدار درج کریں۔</string>
+    <string name="fuel_save_needs_cost">درست کل لاگت درج کریں، یا خالی چھوڑ دیں۔</string>
+    <string name="fuel_save_needs_odometer">محفوظ کرنے کے لیے اوڈومیٹر ریڈنگ درج کریں۔</string>
+    <string name="fuel_save_needs_odometer_trip_running">اوڈومیٹر درج کریں، یا ابھی ریکارڈ ہوتا GPS سفر روکیں تاکہ اس کا فاصلہ شمار ہو۔</string>
+    <string name="fuel_save_needs_odometer_no_reading">اوڈومیٹر درج کریں: کوئی پچھلی ریڈنگ نہیں جس میں سفر کا فاصلہ جوڑا جا سکے۔</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">اوڈومیٹر درج کریں: پچھلی ریڈنگ کے بعد کوئی سفر ریکارڈ نہیں ہوا۔</string>
+    <string name="fuel_gps_estimate_hint_reading">GPS سے اندازہ شدہ %1$s محفوظ کرنے کے لیے خالی چھوڑیں (پچھلی ریڈنگ %2$s + %3$s، %4$s)۔</string>
+    <string name="fuel_odometer_estimated_edit_hint">GPS سفروں سے اندازہ لگایا گیا۔ درست کرنے کے لیے اصل ریڈنگ لکھیں۔</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (GPS اندازہ)</string>
 </resources>

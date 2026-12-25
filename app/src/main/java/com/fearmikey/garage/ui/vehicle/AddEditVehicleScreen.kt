@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,8 +26,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.util.VinValidator
 import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
@@ -44,7 +54,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
@@ -542,9 +552,13 @@ private fun AddEditVehicleContent(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    TextButton(onClick = { showColorPicker = true }) {
-                        Text(stringResource(R.string.vehicle_color_customize))
-                    }
+                    // The whole card opens the picker; a chevron instead of a "Customize" button keeps
+                    // the label column wide enough at large font sizes ("Defaul/t app/theme").
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = stringResource(R.string.vehicle_color_customize),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
 
@@ -559,30 +573,10 @@ private fun AddEditVehicleContent(
                 )
             }
 
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                VehicleType.entries.forEachIndexed { index, type ->
-                    SegmentedButton(
-                        selected = uiState.vehicleType == type,
-                        onClick = { onVehicleTypeChanged(type) },
-                        shape = SegmentedButtonDefaults.itemShape(index = index, count = VehicleType.entries.size),
-                        icon = {
-                            SegmentedButtonDefaults.Icon(active = uiState.vehicleType == type) {
-                                Icon(
-                                    imageVector = if (type == VehicleType.MOTORCYCLE) {
-                                        Icons.Outlined.TwoWheeler
-                                    } else {
-                                        Icons.Outlined.DirectionsCar
-                                    },
-                                    contentDescription = null,
-                                    modifier = Modifier.size(SegmentedButtonDefaults.IconSize),
-                                )
-                            }
-                        },
-                    ) {
-                        Text(type.label())
-                    }
-                }
-            }
+            VehicleTypeSelector(
+                selected = uiState.vehicleType,
+                onSelected = onVehicleTypeChanged,
+            )
 
             OutlinedTextField(
                 value = uiState.vin,
@@ -779,7 +773,8 @@ private fun AddEditVehicleContent(
                 value = uiState.purchasePrice,
                 onValueChange = onPurchasePriceChanged,
                 label = { Text(stringResource(R.string.vehicle_purchase_price)) },
-                prefix = { Text(uiState.currencySymbol) },
+                prefix = moneyPrefix(uiState.currencySymbol),
+                suffix = moneySuffix(uiState.currencySymbol),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth(),
@@ -807,7 +802,7 @@ private fun AddEditVehicleContent(
                 val datePickerState = rememberDatePickerState(
                     initialSelectedDateMillis = uiState.purchaseDate?.toUtcDatePickerMillis(),
                 )
-                DatePickerDialog(
+                GarageDatePickerDialog(
                     onDismissRequest = { showPurchaseDatePicker = false },
                     confirmButton = {
                         TextButton(
@@ -915,6 +910,76 @@ private fun AddEditVehicleContent(
         )
     }
 }
+
+/**
+ * Car/Motorcycle picker: a segmented row when both labels fit on one line in their half, else a
+ * stacked list of full-width radio rows (at large font sizes the segments wrapped "Motorcycl/e").
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun VehicleTypeSelector(
+    selected: VehicleType,
+    onSelected: (VehicleType) -> Unit,
+) {
+    val labels = VehicleType.entries.map { it.label() }
+    val measurer = rememberTextMeasurer()
+    val labelStyle = MaterialTheme.typography.labelLarge
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val density = LocalDensity.current
+        val widestLabel = labels.maxOf { measurer.measure(it, labelStyle, maxLines = 1).size.width }
+        // Each segment: 12 dp padding per side + 18 dp icon + 8 dp gap around the label.
+        val segmentChrome = with(density) { (12.dp * 2 + SegmentedButtonDefaults.IconSize + 8.dp).roundToPx() }
+        val fitsSideBySide = widestLabel + segmentChrome <= constraints.maxWidth / VehicleType.entries.size
+        if (fitsSideBySide) {
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                VehicleType.entries.forEachIndexed { index, type ->
+                    SegmentedButton(
+                        selected = selected == type,
+                        onClick = { onSelected(type) },
+                        shape = SegmentedButtonDefaults.itemShape(index = index, count = VehicleType.entries.size),
+                        icon = {
+                            SegmentedButtonDefaults.Icon(active = selected == type) {
+                                Icon(
+                                    imageVector = vehicleTypeIcon(type),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(SegmentedButtonDefaults.IconSize),
+                                )
+                            }
+                        },
+                    ) {
+                        Text(labels[index], maxLines = 1)
+                    }
+                }
+            }
+        } else {
+            OutlinedCard(modifier = Modifier.fillMaxWidth().selectableGroup()) {
+                VehicleType.entries.forEachIndexed { index, type ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .selectable(
+                                selected = selected == type,
+                                onClick = { onSelected(type) },
+                                role = Role.RadioButton,
+                            )
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected == type, onClick = null)
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Icon(imageVector = vehicleTypeIcon(type), contentDescription = null)
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(labels[index], style = MaterialTheme.typography.bodyLarge)
+                    }
+                    if (index < VehicleType.entries.lastIndex) HorizontalDivider()
+                }
+            }
+        }
+    }
+}
+
+private fun vehicleTypeIcon(type: VehicleType) =
+    if (type == VehicleType.MOTORCYCLE) Icons.Outlined.TwoWheeler else Icons.Outlined.DirectionsCar
 
 @Composable
 private fun VehicleColorPickerDialog(

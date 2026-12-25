@@ -8,7 +8,8 @@
     <string name="maint_no_matches">Nessuna voce corrisponde ai filtri.</string>
     <string name="maint_clear_filters">Cancella filtri</string>
     <string name="maint_delete_title">Elimina voce</string>
-    <string name="maint_delete_message">Eliminare davvero questa voce?</string>
+    <string name="maint_delete_message_named">Eliminare «%1$s» del %2$s?</string>
+    <string name="maint_deleted_snackbar">«%1$s» eliminato</string>
     <string name="maint_receipt_invoice">Ricevuta / Fattura</string>
     <string name="maint_receipt_image">Immagine ricevuta</string>
     <string name="maint_pdf_receipt">Ricevuta PDF</string>
@@ -19,6 +20,7 @@
     <string name="maint_specific_task">Intervento specifico</string>
     <string name="maint_description">Descrizione</string>
     <string name="maint_mileage_unit">Chilometraggio (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Non lo sai? Lascia vuoto. I promemoria useranno la data per questa registrazione.</string>
     <string name="maint_cost_unit">Costo (%1$s)</string>
     <string name="maint_inspected_only">Solo controllato (sostituzione rinviata)</string>
     <string name="maint_remind_in_distance">Ricorda tra (%1$s) *</string>

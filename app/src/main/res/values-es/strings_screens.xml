@@ -76,4 +76,19 @@
         <item quantity="many">%d días de retraso</item>
         <item quantity="other">%d días de retraso</item>
     </plurals>
+    <string name="widget_label_trip">Viaje</string>
+    <string name="widget_trip_description">Inicia y detén la grabación de viajes por GPS de un vehículo</string>
+    <string name="widget_trip_start">Iniciar viaje</string>
+    <string name="widget_trip_stop">Detener viaje</string>
+    <string name="widget_trip_start_short">Iniciar</string>
+    <string name="widget_trip_stop_short">Detener</string>
+    <string name="widget_trip_ready">Listo para grabar</string>
+    <string name="widget_trip_needs_location">Se necesita la ubicación: toca Iniciar</string>
+    <string name="widget_trip_recording">Grabando · %1$s</string>
+    <string name="widget_trip_paused">En pausa · %1$s</string>
+    <string name="widget_action_fuel_short">Repostar</string>
+    <string name="widget_action_service_short">Servicio</string>
+    <string name="shortcut_start_trip_short">Iniciar viaje</string>
+    <string name="shortcut_start_trip_long">Iniciar un viaje con GPS</string>
+    <string name="widget_action_odometer_short">km</string>
 </resources>

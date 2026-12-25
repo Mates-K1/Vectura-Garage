@@ -9,12 +9,16 @@ import com.fearmikey.garage.data.local.entity.Vehicle
 import com.fearmikey.garage.data.repository.FuelRepository
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.ModificationRepository
+import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -56,7 +60,12 @@ class LubeLoggerDuplicatesViewModel @Inject constructor(
     private val fuelRepository: FuelRepository,
     private val maintenanceRepository: MaintenanceRepository,
     private val modificationRepository: ModificationRepository,
+    preferencesRepository: PreferencesRepository,
 ) : ViewModel() {
+
+    val currencySymbol: StateFlow<String> = preferencesRepository.appCurrency
+        .map { it.symbol }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "$")
 
     private val _uiState = MutableStateFlow(DuplicatesUiState())
     val uiState: StateFlow<DuplicatesUiState> = _uiState.asStateFlow()

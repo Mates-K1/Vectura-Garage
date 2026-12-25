@@ -17,4 +17,11 @@
         <item name="android:windowBackground">@android:color/black</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+
+    <!-- Stop-trip confirmation from the trip notification (#113 phase 3): only the dialog shows. -->
+    <style name="Theme.Garage.Translucent" parent="Theme.Garage">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
 </resources>

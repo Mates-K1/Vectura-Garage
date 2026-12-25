@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mileage report (DECISIONS D13). -->
+<resources>
+    <string name="mileage_report_title">Kilometerrapport</string>
+    <string name="mileage_report_settings_header">Rapporten</string>
+    <string name="mileage_report_settings_summary">Aftrekbare ritten en bedragen voor elke periode, als CSV of PDF</string>
+    <string name="mileage_report_period_week">Deze week</string>
+    <string name="mileage_report_period_month">Deze maand</string>
+    <string name="mileage_report_period_year">Dit jaar</string>
+    <string name="mileage_report_period_last_year">Vorig jaar</string>
+    <string name="mileage_report_period_custom">Aangepast…</string>
+    <string name="mileage_report_pick_range">Kies de datums</string>
+    <string name="mileage_report_range">%1$s – %2$s</string>
+    <string name="mileage_report_all_vehicles">Alle voertuigen</string>
+    <string name="mileage_report_vehicle">Voertuig</string>
+    <string name="mileage_report_deductible">Aftrekbaar</string>
+    <string name="mileage_report_non_deductible">Niet aftrekbaar</string>
+    <string name="mileage_report_total_deductible">Totaal aftrekbaar</string>
+    <string name="mileage_report_total_non_deductible">Totaal niet aftrekbaar</string>
+    <string name="mileage_report_non_deductible_note">Privéritten, woon-werkverkeer en overige ritten tellen nooit mee voor een aftrek.</string>
+    <plurals name="mileage_report_trips">
+        <item quantity="one">%d rit</item>
+        <item quantity="other">%d ritten</item>
+    </plurals>
+    <string name="mileage_report_tolls_parking">incl. %1$s tol en parkeren</string>
+    <string name="mileage_report_trip_list">Ritten</string>
+    <string name="mileage_report_empty">Geen ritten in deze periode.</string>
+    <string name="mileage_report_export_csv">CSV delen</string>
+    <string name="mileage_report_export_pdf">PDF delen</string>
+    <string name="mileage_report_print">Afdrukken</string>
+    <string name="mileage_report_share_chooser">Kilometerrapport delen</string>
+    <string name="mileage_report_export_failed">Het rapportbestand kon niet worden gemaakt.</string>
+    <string name="mileage_report_col_trips">Ritten</string>
+    <string name="mileage_report_col_tolls_parking">Tol en parkeren</string>
+    <string name="mileage_report_col_amount">Bedrag</string>
+    <string name="mileage_pdf_footer">Vectura Garage — Kilometerrapport</string>
+    <string name="mileage_csv_date">Datum</string>
+    <string name="mileage_csv_time">Tijd</string>
+    <string name="mileage_csv_vehicle">Voertuig</string>
+    <string name="mileage_csv_category">Categorie</string>
+    <string name="mileage_csv_notes">Doel / notities</string>
+    <string name="mileage_csv_start_odometer">Kilometerstand begin (%1$s)</string>
+    <string name="mileage_csv_end_odometer">Kilometerstand eind (%1$s)</string>
+    <string name="mileage_csv_distance">Afstand (%1$s)</string>
+    <string name="mileage_csv_rate">Tarief (%1$s per %2$s)</string>
+    <string name="mileage_csv_tolls">Tol (%1$s)</string>
+    <string name="mileage_csv_parking">Parkeren (%1$s)</string>
+    <string name="mileage_csv_amount">Bedrag (%1$s)</string>
+    <string name="mileage_csv_reimbursed">Vergoed</string>
+    <string name="mileage_csv_yes">Ja</string>
+    <string name="mileage_csv_no">Nee</string>
+    <string name="trip_business_summary_title">Zakelijke ritten</string>
+    <string name="trip_open_mileage_report">Kilometerrapport</string>
+</resources>

@@ -76,4 +76,16 @@
     <string name="obd_pid_ambient_air_temp">Buitentemp.</string>
     <string name="obd_pid_hybrid_battery">Lading hybride accu</string>
     <string name="obd_pid_oil_temp">Motorolietemp.</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">Uitlezen via OBD</string>
+    <string name="obd_odo_reading">Kilometerstand lezen…</string>
+    <string name="obd_odo_read_result">Uit de auto gelezen: %1$s. Controleer de waarde en tik dan op Opslaan.</string>
+    <string name="obd_odo_not_supported">Deze auto geeft zijn kilometerstand niet door via OBD2 (de meeste auto\'s van vóór 2019 doen dat niet). Vul de stand van het dashboard in.</string>
+    <string name="obd_odo_no_data">De auto heeft geen kilometerstand gestuurd. Zet het contact aan en probeer het opnieuw, of vul de stand van het dashboard in.</string>
+    <string name="obd_odo_no_adapter">Stel eerst een adapter in bij de OBD2-scanner.</string>
+    <string name="obd_odo_busy">De OBD2-scanner gebruikt de adapter op dit moment. Sluit hem en probeer het opnieuw.</string>
+    <string name="obd_odo_permission_needed">Sta \'Apparaten in de buurt\' toe om de kilometerstand via je bluetooth-adapter te lezen.</string>
+    <string name="obd_odo_vin_mismatch">Het VIN van de auto (%1$s) hoort niet bij dit voertuig. Controleer of je met de juiste auto verbonden bent.</string>
+    <string name="obd_odo_update_button">Kilometerstand bijwerken</string>
 </resources>

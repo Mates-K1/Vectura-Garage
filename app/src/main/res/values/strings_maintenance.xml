@@ -9,7 +9,8 @@
     <string name="maint_no_matches">No entries match your filters.</string>
     <string name="maint_clear_filters">Clear filters</string>
     <string name="maint_delete_title">Delete Record</string>
-    <string name="maint_delete_message">Are you sure you want to delete this entry?</string>
+    <string name="maint_delete_message_named">Delete “%1$s” from %2$s?</string>
+    <string name="maint_deleted_snackbar">Deleted “%1$s”</string>
     <string name="maint_receipt_invoice">Receipt / Invoice</string>
     <string name="maint_receipt_image">Receipt Image</string>
     <string name="maint_pdf_receipt">PDF Receipt</string>
@@ -20,6 +21,7 @@
     <string name="maint_specific_task">Specific task</string>
     <string name="maint_description">Description</string>
     <string name="maint_mileage_unit">Mileage (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Don\'t know it? Leave it blank. Reminders then go by date for this record.</string>
     <string name="maint_cost_unit">Cost (%1$s)</string>
     <string name="maint_inspected_only">Inspected only (defer replacement)</string>
     <string name="maint_remind_in_distance">Remind in (%1$s) *</string>

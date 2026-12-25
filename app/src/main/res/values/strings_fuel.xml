@@ -64,4 +64,28 @@
     <string name="fuel_missed_chip">After a missed fill-up</string>
     <string name="fuel_likely_missed">Unusually high. Did you forget to log a fill-up before this one?</string>
     <string name="fuel_mark_missed">Mark missed</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">GPS distance on fill-ups</string>
+    <string name="prefs_fuel_gps_summary">Adds up the trips on the Trips tab between fill-ups, compares them with the odometer and shows a GPS-based consumption. Fill-ups can then be saved without an odometer when trips cover the time since the last one.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · odometer %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s since the last fill-up</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d trip</item>
+        <item quantity="other">%d trips</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">includes part of a trip across a fill-up</string>
+    <string name="fuel_gps_large_difference">large difference: were all trips recorded?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">Enter the amount of fuel to save.</string>
+    <string name="fuel_save_needs_cost">Enter a valid total cost, or leave it blank.</string>
+    <string name="fuel_save_needs_odometer">Enter the odometer reading to save.</string>
+    <string name="fuel_save_needs_odometer_trip_running">Enter the odometer, or stop the GPS trip that\'s still recording so its distance counts.</string>
+    <string name="fuel_save_needs_odometer_no_reading">Enter the odometer: there\'s no earlier odometer reading to add trip distance to.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Enter the odometer: no trips were recorded since the last odometer reading.</string>
+    <string name="fuel_gps_estimate_hint_reading">Leave blank to save %1$s, estimated from GPS (last reading %2$s + %3$s, %4$s).</string>
+    <string name="fuel_odometer_estimated_edit_hint">Estimated from GPS trips. Type the real reading to correct it.</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (GPS estimate)</string>
 </resources>

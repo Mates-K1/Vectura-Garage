@@ -17,4 +17,8 @@ class RecallStateRepository @Inject constructor(
     suspend fun saveState(vehicleId: Long, campaignNumber: String, state: RecallState) {
         dao.saveState(RecallCampaignState(vehicleId, campaignNumber, state))
     }
+
+    suspend fun clearState(vehicleId: Long, campaignNumber: String) {
+        dao.clearState(vehicleId, campaignNumber)
+    }
 }

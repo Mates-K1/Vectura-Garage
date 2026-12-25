@@ -8,7 +8,7 @@
 
     <!-- Vehicle detail toolbar -->
     <string name="vehicle_cd_obd">OBD2 扫描仪</string>
-    <string name="vehicle_cd_export">导出保养记录</string>
+    <string name="vehicle_cd_export">保养记录报告</string>
     <string name="vehicle_unnamed">未命名车辆</string>
     <string name="tabs_cd_reorder">调整标签页顺序</string>
 

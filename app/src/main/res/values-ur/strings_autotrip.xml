@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">سفر خودکار طور پر شروع کریں</string>
+    <string name="autotrip_off_summary">جب بھی یہ فون آپ کی گاڑی کے بلوٹوتھ سے جڑے تو سفر ریکارڈ کریں، اور رابطہ ٹوٹنے پر روک دیں۔</string>
+    <string name="autotrip_car_device">گاڑی: %1$s</string>
+    <string name="autotrip_your_car">آپ کی گاڑی</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="one">%d منٹ</item>
+        <item quantity="other">%d منٹ</item>
+    </plurals>
+    <string name="autotrip_status_automatic">گاڑی جڑنے پر شروع ہوتا ہے اور رابطہ ٹوٹنے کے %1$s بعد رکتا ہے، تاکہ ایندھن کے لیے رکنا سفر کو دو حصوں میں نہ بانٹے۔</string>
+    <string name="autotrip_status_asks">گاڑی جڑنے پر ایک اطلاع پوچھتی ہے کہ سفر شروع کیا جائے یا نہیں۔ گاڑی کا رابطہ ٹوٹنے کے %1$s بعد یہ رک جاتا ہے۔ بغیر ٹیپ کیے شروع کرنے کے لیے مقام کی اجازت ہر وقت دیں۔</string>
+    <string name="autotrip_status_needs_bluetooth">گاڑی کب جڑتی ہے یہ جاننے کے لیے قریبی آلات کی اجازت درکار ہے۔ یہ کچھ تلاش نہیں کرتا اور نہ کسی سے جڑتا ہے۔</string>
+    <string name="autotrip_status_needs_location">سفر ریکارڈ کرنے کے لیے درست مقام درکار ہے۔</string>
+    <string name="autotrip_status_needs_notifications">سفر شروع کرنے کا پوچھنے کے لیے اطلاعات، یا خود شروع کرنے کے لیے ہر وقت مقام تک رسائی درکار ہے۔</string>
+    <string name="autotrip_action_allow">اجازت دیں</string>
+    <string name="autotrip_action_allow_all_the_time">ہر وقت اجازت دیں</string>
+    <string name="autotrip_action_change_device">آلہ تبدیل کریں</string>
+    <string name="autotrip_picker_title">آپ کی گاڑی کا بلوٹوتھ</string>
+    <string name="autotrip_picker_empty">کوئی جوڑا ہوا آلہ نہیں۔ Android کی بلوٹوتھ ترتیبات میں اپنی گاڑی جوڑیں، پھر یہاں واپس آئیں۔</string>
+    <string name="autotrip_picker_open_settings">بلوٹوتھ ترتیبات</string>
+    <string name="autotrip_picker_used_by">%1$s استعمال کر رہی ہے (اس گاڑی پر منتقل ہو جائے گا)</string>
+    <string name="autotrip_picker_car_audio">گاڑی کا آڈیو</string>
+    <string name="autotrip_bg_title">بغیر ٹیپ کیے سفر شروع کریں؟</string>
+    <string name="autotrip_bg_body">جب آپ کا فون %1$s سے جڑے تو خود ریکارڈنگ شروع کرنے کے لیے Vectura Garage کو مقام تک رسائی “%2$s” پر چاہیے۔ Android اسکرین پر نہ ہونے والی ایپ کو GPS صرف اسی طرح استعمال کرنے دیتا ہے۔\n\nمقام صرف سفر ریکارڈ ہوتے وقت استعمال ہوتا ہے، اس دوران سفر کی اطلاع ہمیشہ دکھائی دیتی ہے، اور کچھ بھی آپ کے فون سے باہر نہیں جاتا۔ اس اجازت کے بغیر، گاڑی جڑنے پر ایک اطلاع آپ سے شروع کریں پر ٹیپ کرنے کو کہتی ہے۔</string>
+    <string name="autotrip_bg_ask_each_time">ہر بار پوچھیں</string>
+    <string name="autotrip_channel_name">خودکار سفر</string>
+    <string name="autotrip_channel_description">گاڑی جڑنے پر سفر شروع کرنے کا پوچھتا ہے</string>
+    <string name="autotrip_ask_title">%1$s سے جڑ گیا</string>
+    <string name="autotrip_ask_text">%1$s کے لیے سفر ریکارڈ کریں؟</string>
+    <string name="autotrip_ask_hint">بغیر ٹیپ کیے شروع کرنے کے لیے سفر ٹیب میں مقام کی اجازت ہر وقت دیں۔</string>
+    <string name="autotrip_ask_start">سفر شروع کریں</string>
+    <string name="autotrip_notif_started_by">%1$s جڑنے پر خودکار طور پر شروع ہوا</string>
+    <string name="autotrip_notif_grace_title">گاڑی کا رابطہ ٹوٹ گیا</string>
+    <string name="autotrip_notif_grace_text">اگر %2$s دوبارہ نہ جڑا تو %1$s پر رک کر محفوظ ہو جائے گا</string>
+    <string name="autotrip_keep_recording">ریکارڈنگ جاری رکھیں</string>
+    <string name="autotrip_confirm_stop_title">یہ سفر روک کر محفوظ کریں؟</string>
+    <string name="autotrip_confirm_stop_body">یہ اب تک ریکارڈ شدہ فاصلے کے ساتھ محفوظ ہوگا۔</string>
+    <string name="autotrip_confirm_stop_body_auto">یہ %1$s جڑنے پر خودکار طور پر شروع ہوا تھا۔ یہ اب تک ریکارڈ شدہ فاصلے کے ساتھ محفوظ ہوگا۔</string>
+</resources>

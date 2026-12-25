@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">Техосмотр</string>
+    <string name="insp_done_button">Техосмотр пройден</string>
+    <string name="insp_done_title">Техосмотр пройден</string>
+    <string name="insp_past_title">Добавить прошлый техосмотр</string>
+    <string name="insp_past_hint">Добавляет его в историю вместе с документом. Текущие даты техосмотра не меняются.</string>
+    <string name="insp_add_past">Добавить прошлый техосмотр</string>
+    <string name="insp_date_label">Дата техосмотра</string>
+    <string name="insp_odometer_label">Пробег (%1$s)</string>
+    <string name="insp_odometer_hint">Заполнено последним показанием. Замените его на значение из документа.</string>
+    <string name="insp_outcome_passed">Пройден</string>
+    <string name="insp_outcome_failed">Не пройден</string>
+    <string name="insp_result_label">Результат</string>
+    <string name="insp_result_hint">Как в документе, например Пройден или мелкие замечания</string>
+    <string name="insp_failed_note">Непройденный техосмотр сохраняется в истории. Срок остаётся %1$s.</string>
+    <string name="insp_failed_note_no_date">Непройденный техосмотр сохраняется в истории. Срок не меняется.</string>
+    <string name="insp_next_title">Следующий техосмотр</string>
+    <string name="insp_next_due">Следующий срок: %1$s</string>
+    <string name="insp_source_records">По промежутку между двумя последними техосмотрами.</string>
+    <string name="insp_source_section">По датам последнего техосмотра и окончания срока.</string>
+    <string name="insp_source_default">Обычный интервал. Измените его, если у вас другой.</string>
+    <string name="insp_due_month_end">Считается от даты техосмотра, до конца месяца, как текущий срок.</string>
+    <string name="insp_due_from_date">Считается от даты техосмотра.</string>
+    <string name="insp_pick_due">Выбрать срок</string>
+    <string name="insp_current_dates">Сейчас: последний %1$s, срок до %2$s</string>
+    <string name="insp_certificate">Документ</string>
+    <string name="insp_no_certificate">Документ не прикреплён.</string>
+    <string name="insp_attach_certificate">Прикрепить документ</string>
+    <string name="insp_history">История</string>
+    <string name="insp_history_empty">Здесь появятся прошлые техосмотры. Каждый также есть в хронологии.</string>
+    <string name="insp_save">Сохранить техосмотр</string>
+    <string name="insp_task_locked">Записи техосмотра сохраняют эту задачу, чтобы оставаться в истории техосмотров в разделе Документы.</string>
+    <plurals name="insp_every_years">
+        <item quantity="one">Каждый %1$d год</item>
+        <item quantity="few">Каждые %1$d года</item>
+        <item quantity="many">Каждые %1$d лет</item>
+        <item quantity="other">Каждые %1$d года</item>
+    </plurals>
+</resources>

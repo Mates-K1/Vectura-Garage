@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Vectura Garage — Książka serwisowa i historia pojazdu</string>
+    <string name="pdf_footer">Vectura Garage — Historia serwisowa</string>
     <string name="pdf_page_of">Strona %1$d z %2$d</string>
-    <string name="pdf_header_continued_title">KSIĄŻKA SERWISOWA I HISTORIA POJAZDU — %1$s</string>
+    <string name="pdf_header_continued_title">HISTORIA SERWISOWA — %1$s</string>
     <string name="pdf_continued">Ciąg dalszy</string>
-    <string name="pdf_banner_title">KSIĄŻKA SERWISOWA I HISTORIA POJAZDU</string>
-    <string name="pdf_banner_subtitle">Oficjalny raport do sprzedaży i stałej opieki</string>
+    <string name="pdf_banner_title">HISTORIA SERWISOWA</string>
+    <string name="pdf_banner_subtitle">Zapis serwisu, kosztów i akcji przywoławczych</string>
     <string name="pdf_generated">Wygenerowano %1$s</string>
 
     <string name="pdf_not_recorded">Brak danych</string>
@@ -45,20 +45,8 @@
     <string name="pdf_logged_range">ZAKRES PRZEBIEGU</string>
     <string name="pdf_range_to">do %1$s</string>
 
-    <string name="pdf_recalls_clear">OFICJALNY STATUS AKCJI SERWISOWYCH: BRAK (0 OTWARTYCH)</string>
-    <plurals name="pdf_recalls_verified_count">
-        <item quantity="one">Sprawdzono w bazie NHTSA dla %1$s (%2$d akcja sprawdzona — 0 otwartych).</item>
-        <item quantity="few">Sprawdzono w bazie NHTSA dla %1$s (%2$d akcje sprawdzone — 0 otwartych).</item>
-        <item quantity="many">Sprawdzono w bazie NHTSA dla %1$s (%2$d akcji sprawdzonych — 0 otwartych).</item>
-        <item quantity="other">Sprawdzono w bazie NHTSA dla %1$s (%2$d akcji sprawdzonej — 0 otwartych).</item>
-    </plurals>
-    <string name="pdf_recalls_verified_none">Sprawdzono w bazie NHTSA dla %1$s. Brak aktywnych akcji serwisowych.</string>
-    <plurals name="pdf_recalls_open">
-        <item quantity="one">AKCJE SERWISOWE: %d OTWARTA</item>
-        <item quantity="few">AKCJE SERWISOWE: %d OTWARTE</item>
-        <item quantity="many">AKCJE SERWISOWE: %d OTWARTYCH</item>
-        <item quantity="other">AKCJE SERWISOWE: %d OTWARTEJ</item>
-    </plurals>
+    <string name="pdf_recalls_clear">AKCJE PRZYWOŁAWCZE: NIE ZNALEZIONO</string>
+    <string name="pdf_recalls_verified_none">NHTSA nie podaje akcji przywoławczych dla %1$s.</string>
     <string name="pdf_recall_item">• Akcja nr %1$s — Podzespół: %2$s</string>
     <string name="pdf_no_summary">Brak opisu.</string>
 
@@ -82,5 +70,27 @@
         <item quantity="few">%d załączniki</item>
         <item quantity="many">%d załączników</item>
         <item quantity="other">%d załącznika</item>
+    </plurals>
+    <string name="pdf_banner_subtitle_resale">Raport do sprzedaży i stałej obsługi</string>
+    <string name="pdf_recalls_not_checked">AKCJE PRZYWOŁAWCZE: NIE SPRAWDZONO</string>
+    <string name="pdf_recalls_not_checked_detail">NHTSA była niedostępna przy tworzeniu raportu. Sprawdź %1$s po VIN na nhtsa.gov/recalls.</string>
+    <string name="pdf_recalls_status_note">NHTSA podaje te akcje dla %1$s. Status potwierdzony przez właściciela (po VIN lub u dealera): %2$s.</string>
+    <string name="pdf_recall_status_unchecked">NIE SPRAWDZONO PO VIN</string>
+    <string name="pdf_recall_status_open">OTWARTA</string>
+    <string name="pdf_recall_status_repaired">NAPRAWIONA</string>
+    <string name="pdf_recall_status_not_affected">NIE DOTYCZY</string>
+    <string name="pdf_registration_expires">Rejestracja wygasa %1$s</string>
+    <string name="pdf_insurance_expires">Ubezpieczenie wygasa %1$s</string>
+    <plurals name="pdf_recalls_found_title">
+        <item quantity="one">AKCJE PRZYWOŁAWCZE: %d DLA TEGO MODELU/ROCZNIKA</item>
+        <item quantity="few">AKCJE PRZYWOŁAWCZE: %d DLA TEGO MODELU/ROCZNIKA</item>
+        <item quantity="many">AKCJE PRZYWOŁAWCZE: %d DLA TEGO MODELU/ROCZNIKA</item>
+        <item quantity="other">AKCJE PRZYWOŁAWCZE: %d DLA TEGO MODELU/ROCZNIKA</item>
+    </plurals>
+    <plurals name="pdf_recalls_check_note">
+        <item quantity="one">NHTSA podaje %1$d akcję przywoławczą dla %2$s. Nie sprawdzono jej po VIN tego pojazdu: sprawdź u dealera lub po VIN (nhtsa.gov/recalls), czy go dotyczy.</item>
+        <item quantity="few">NHTSA podaje %1$d akcje przywoławcze dla %2$s. Nie sprawdzono ich po VIN tego pojazdu: sprawdź u dealera lub po VIN (nhtsa.gov/recalls), czy go dotyczą.</item>
+        <item quantity="many">NHTSA podaje %1$d akcji przywoławczych dla %2$s. Nie sprawdzono ich po VIN tego pojazdu: sprawdź u dealera lub po VIN (nhtsa.gov/recalls), czy go dotyczą.</item>
+        <item quantity="other">NHTSA podaje %1$d akcji przywoławczej dla %2$s. Nie sprawdzono ich po VIN tego pojazdu: sprawdź u dealera lub po VIN (nhtsa.gov/recalls), czy go dotyczą.</item>
     </plurals>
 </resources>

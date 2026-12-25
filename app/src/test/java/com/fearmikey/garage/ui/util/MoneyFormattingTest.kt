@@ -45,6 +45,44 @@ class MoneyFormattingTest {
     }
 
     @Test
+    fun `koruna, zloty, forint and krone go after the amount in every language`() {
+        for (code in listOf("PLN", "CZK", "HUF", "SEK", "NOK", "DKK")) {
+            val symbol = AppCurrency.fromCode(code).symbol
+            // English UI (issue #150): was "zł138.00".
+            assertEquals("138.00\u00A0$symbol", formatMoney(138.0, symbol, locale = Locale.US))
+            assertEquals("2,299.00\u00A0$symbol", formatMoney(2299.0, symbol, locale = Locale.UK))
+            assertEquals("-5.00\u00A0$symbol", formatMoney(-5.0, symbol, locale = Locale.US))
+            // Languages that put the symbol first for their own currency.
+            for (tag in listOf("nl", "tr", "pt-BR", "zh-CN")) {
+                val text = formatMoney(138.0, symbol, locale = Locale.forLanguageTag(tag))
+                assertEquals("$code in $tag: $text", true, text.endsWith("\u00A0$symbol") && text.first() == '1')
+            }
+        }
+        assertEquals("138,00 zł", formatMoney(138.0, "zł", locale = Locale.forLanguageTag("pl")).plain())
+        assertEquals("2 299,00 Kč", formatMoney(2299.0, "Kč", locale = Locale.forLanguageTag("cs")).plain())
+        assertEquals("2.299,00 kr", formatMoney(2299.0, "kr", locale = Locale.GERMANY).plain())
+    }
+
+    @Test
+    fun `symbol after the amount also applies to unit prices`() {
+        assertEquals("6.500 zł/L", formatMoneyPerUnit(6.5, "zł", "L", locale = Locale.US).plain())
+        assertEquals("6,500 zł/L", formatMoneyPerUnit(6.5, "zł", "L", locale = Locale.forLanguageTag("pl")).plain())
+        assertEquals("0.89 zł/km", formatMoneyPerUnit(0.89, "zł", "km", 2, 4, Locale.US).plain())
+        assertEquals("0.8925 zł/km", formatMoneyPerUnit(0.8925, "zł", "km", 2, 4, Locale.US).plain())
+    }
+
+    @Test
+    fun `only those six currencies have the symbol after the amount`() {
+        // formatMoney only gets the symbol, so no other currency may share one of theirs.
+        val after = AppCurrency.SUPPORTED_CURRENCIES.filter { AppCurrency.isSymbolAfterAmount(it.symbol) }.map { it.code }
+        assertEquals(setOf("PLN", "CZK", "HUF", "SEK", "NOK", "DKK"), after.toSet())
+        for (currency in AppCurrency.SUPPORTED_CURRENCIES.filterNot { it.code in after }) {
+            val text = formatMoney(138.0, currency.symbol, locale = Locale.US)
+            assertEquals("${currency.code}: $text", true, text.startsWith(currency.symbol))
+        }
+    }
+
+    @Test
     fun `no symbol gives just the number`() {
         assertEquals("1,234.50", formatMoney(1234.5, "", locale = Locale.US))
         assertEquals("1.234,50", formatMoney(1234.5, " ", locale = Locale.GERMANY))

@@ -199,11 +199,76 @@ val MIGRATION_46_47: Migration = object : Migration(46, 47) {
     }
 }
 
+/** The v48 `custom_documents` table exactly as Room exports it (columns in entity order). */
+private const val CUSTOM_DOCUMENTS_V48_COLUMNS =
+    "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `vehicleId` INTEGER NOT NULL, `title` TEXT NOT NULL, " +
+        "`referenceNumber` TEXT, `expiration` INTEGER, `cost` REAL, `notes` TEXT, `uuid` TEXT NOT NULL DEFAULT '', " +
+        "`updatedAt` INTEGER NOT NULL DEFAULT 0, `category` TEXT NOT NULL DEFAULT 'OTHER', `date` INTEGER, " +
+        "`attachments` TEXT NOT NULL DEFAULT '[]', `lubeLoggerId` INTEGER DEFAULT NULL, `lubeLoggerSyncHash` TEXT DEFAULT NULL, " +
+        "`lubeLoggerFileLocations` TEXT NOT NULL DEFAULT '[]', " +
+        "FOREIGN KEY(`vehicleId`) REFERENCES `vehicles`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE "
+
+/**
+ * The v48 `attachments` JSON for a pre-v48 `imageUri` column value, in SQL: `[]` when there was no
+ * attachment, else one entry `{"filename": ...}` as Converters (Gson) writes it. Stored file names
+ * are generated UUIDs, but quotes and backslashes are escaped anyway.
+ */
+private const val LEGACY_IMAGE_TO_ATTACHMENTS_SQL =
+    "CASE WHEN `imageUri` IS NULL OR trim(`imageUri`) = '' THEN '[]' " +
+        "ELSE '[{\"filename\":\"' || replace(replace(trim(`imageUri`), '\\', '\\\\'), '\"', '\\\"') || '\"}]' END"
+
+/**
+ * Statements of [MIGRATION_47_48], kept separate so JVM tests can run them on desktop SQLite.
+ * The table is rebuilt (SQLite only drops columns from Android 14 on), which also drops its sync
+ * triggers, so they are re-created; then rows that had an attachment are touched once so the
+ * triggers stamp and queue them and Garage Server receives the new `attachments` value.
+ */
+internal val MIGRATION_47_48_STATEMENTS: List<String> = listOf(
+    "CREATE TABLE IF NOT EXISTS `_new_custom_documents` ($CUSTOM_DOCUMENTS_V48_COLUMNS)",
+    "INSERT INTO `_new_custom_documents` (`id`, `vehicleId`, `title`, `referenceNumber`, `expiration`, `cost`, `notes`, " +
+        "`uuid`, `updatedAt`, `attachments`) " +
+        "SELECT `id`, `vehicleId`, `title`, `referenceNumber`, `expiration`, `cost`, `notes`, `uuid`, `updatedAt`, " +
+        "$LEGACY_IMAGE_TO_ATTACHMENTS_SQL FROM `custom_documents`",
+    "DROP TABLE `custom_documents`",
+    "ALTER TABLE `_new_custom_documents` RENAME TO `custom_documents`",
+    "CREATE INDEX IF NOT EXISTS `index_custom_documents_uuid` ON `custom_documents` (`uuid`)",
+    "CREATE INDEX IF NOT EXISTS `index_custom_documents_vehicleId` ON `custom_documents` (`vehicleId`)",
+) + SyncSchema.triggers(SyncSchema.table("custom_documents")) + listOf(
+    "UPDATE `custom_documents` SET `attachments` = `attachments` WHERE `attachments` != '[]'",
+)
+
+/**
+ * Custom documents (issue #126): the single `imageUri` becomes the `attachments` list (an existing
+ * photo/PDF is kept as the first attachment), and `category`, `date` and the LubeLogger tax record
+ * link (`lubeLoggerId`, `lubeLoggerSyncHash`, `lubeLoggerFileLocations`) are added.
+ */
+val MIGRATION_47_48: Migration = object : Migration(47, 48) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        MIGRATION_47_48_STATEMENTS.forEach(db::execSQL)
+    }
+}
+
+/** Statements of [MIGRATION_48_49], kept separate so JVM tests can run them on desktop SQLite. */
+internal val MIGRATION_48_49_STATEMENTS: List<String> = listOf(
+    "ALTER TABLE `fuel_records` ADD COLUMN `odometerSource` TEXT NOT NULL DEFAULT 'MANUAL'",
+)
+
+/**
+ * fuel_records gets `odometerSource` (issue #113 phase 2): MANUAL for a typed reading, GPS_ESTIMATE
+ * for one estimated from trips when the fill-up was saved without an odometer. Existing rows (and
+ * old backups) are typed readings. The sync triggers are row-level, so they need no change.
+ */
+val MIGRATION_48_49: Migration = object : Migration(48, 49) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        MIGRATION_48_49_STATEMENTS.forEach(db::execSQL)
+    }
+}
+
 /** Register these on every [GarageDatabase] builder (app, tests). */
 val ALL_MANUAL_MIGRATIONS: Array<Migration> =
     arrayOf(
         MIGRATION_38_39, MIGRATION_39_40, MIGRATION_40_41, MIGRATION_41_42, MIGRATION_42_43, MIGRATION_43_44,
-        MIGRATION_44_45, MIGRATION_45_46, MIGRATION_46_47,
+        MIGRATION_44_45, MIGRATION_45_46, MIGRATION_46_47, MIGRATION_47_48, MIGRATION_48_49,
     )
 
 /**

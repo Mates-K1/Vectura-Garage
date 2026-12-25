@@ -28,6 +28,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import com.fearmikey.garage.ui.components.FabStackListBottomPadding
 import com.fearmikey.garage.ui.components.verticalScrollbar
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -40,7 +41,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
@@ -57,7 +58,19 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import android.content.res.Resources
+import androidx.compose.ui.platform.LocalResources
+import com.fearmikey.garage.ui.components.DiscardChangesDialog
+import com.fearmikey.garage.ui.components.DiscardGuardBackHandler
+import com.fearmikey.garage.ui.components.discardGuardSheetProperties
+import com.fearmikey.garage.ui.components.rememberDiscardGuardedSheetState
+import com.fearmikey.garage.ui.components.rememberUndoableDelete
+import com.fearmikey.garage.ui.util.formatMoney
+import com.fearmikey.garage.ui.util.labelRes
+import com.fearmikey.garage.ui.util.taskNameRes
+import com.fearmikey.garage.data.inspection.InspectionRecords
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -86,6 +99,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
+import com.fearmikey.garage.data.remote.lubelogger.odometerCheckInRecord
 import com.fearmikey.garage.data.local.entity.VehicleType
 import com.fearmikey.garage.data.schedule.MaintenanceScheduleRules
 import com.fearmikey.garage.ui.components.EmptyState
@@ -129,6 +143,13 @@ fun MaintenanceTimelineScreen(
     var showAddSheet by remember { mutableStateOf(value = false) }
     var showOdometerDialog by remember { mutableStateOf(value = false) }
     var editingRecord by remember { mutableStateOf<MaintenanceRecord?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    // Delete with Undo (A11): the record disappears at once and is deleted when the snackbar goes.
+    val undoableDelete = rememberUndoableDelete<MaintenanceRecord>(snackbarHostState, viewModel::deleteRecord)
+    val pendingDeleteId = undoableDelete.pending?.id
+    val deletedMessage = stringResource(R.string.maint_deleted_snackbar)
+    val undoLabel = stringResource(R.string.common_undo)
+    val resources = LocalResources.current
 
     LaunchedEffect(autoOpenAddSheet) {
         if (autoOpenAddSheet) {
@@ -138,15 +159,18 @@ fun MaintenanceTimelineScreen(
     }
 
     MaintenanceTimelineContent(
-        records = filteredRecords,
-        totalRecordCount = allRecords.size,
+        records = filteredRecords.filter { it.id != pendingDeleteId },
+        totalRecordCount = allRecords.count { it.id != pendingDeleteId },
+        snackbarHostState = snackbarHostState,
         unitSystem = unitSystem,
         currencySymbol = currencySymbol,
         receiptFileProvider = viewModel::receiptFileFor,
         onAddClicked = { editingRecord = null; showAddSheet = true },
         onAddOdometerClicked = { showOdometerDialog = true },
         onEditRecord = { record -> editingRecord = record; showAddSheet = true },
-        onDeleteRecord = viewModel::deleteRecord,
+        onDeleteRecord = { record ->
+            undoableDelete.request(record, deletedMessage.format(record.entryName(resources)), undoLabel)
+        },
         filterBar = {
             TimelineFilterBar(
                 filter = filter,
@@ -211,9 +235,11 @@ private fun MaintenanceTimelineContent(
     onDeleteRecord: (MaintenanceRecord) -> Unit,
     filterBar: @Composable () -> Unit = {},
     onClearFilters: () -> Unit = {},
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
             Column(horizontalAlignment = Alignment.End) {
                 SmallFloatingActionButton(
@@ -254,7 +280,7 @@ private fun MaintenanceTimelineContent(
                 LazyColumn(
                     state = listState,
                     modifier = Modifier.verticalScrollbar(listState),
-                    contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 88.dp),
+                    contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = FabStackListBottomPadding),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     items(records, key = { it.id }) { record ->
@@ -284,11 +310,15 @@ private fun MaintenanceRecordRow(
     onDelete: () -> Unit,
 ) {
     var showDeleteDialog by remember { mutableStateOf(value = false) }
+    val resources = LocalResources.current
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text(stringResource(R.string.maint_delete_title)) },
-            text = { Text(stringResource(R.string.maint_delete_message)) },
+            // Names the entry, so the right one is deleted (A11).
+            text = {
+                Text(stringResource(R.string.maint_delete_message_named, record.entryName(resources), record.date.toDisplayDate()))
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -309,25 +339,26 @@ private fun MaintenanceRecordRow(
         )
     }
 
-    Card(modifier = modifier.fillMaxWidth()) {
+    // The whole card opens the editor, like fuel rows (tapping a record did nothing before).
+    Card(modifier = modifier.fillMaxWidth(), onClick = onEdit) {
         Row(
             modifier = Modifier.padding(12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(record.category.label(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                // Descriptions auto-filled with a built-in task name were stored in English; show them translated.
-                val title = if (record.description == ODOMETER_UPDATE_DESCRIPTION) {
-                    stringResource(R.string.maint_odometer_update)
-                } else {
-                    formatTaskName(record.description).ifEmpty { record.description }
-                }
-                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(record.displayTitle(resources), style = MaterialTheme.typography.titleMedium)
+                // A blank Mileage is stored as 0 ("unknown"): leave it out instead of showing "0 mi".
+                val mileageText = record.mileage.takeIf { it > 0 }?.let { UnitConverter.formatDistance(it, unitSystem) }
                 Text(
                     if (record.isOdometerOnlyEntry) {
-                        "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)}"
+                        listOfNotNull(record.date.toDisplayDate(), mileageText).joinToString(" · ")
                     } else {
-                        "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)} · %s%s".format(currencySymbol, "%.2f".format(record.cost))
+                        listOfNotNull(
+                            record.date.toDisplayDate(),
+                            mileageText,
+                            formatMoney(record.cost, currencySymbol),
+                        ).joinToString(" · ")
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -375,7 +406,13 @@ internal fun AddEditMaintenanceRecordSheet(
     val context = LocalContext.current
     val customTasks by customTasksViewModel.tasks.collectAsStateWithLifecycle()
     var showAddTaskDialog by remember { mutableStateOf(value = false) }
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var showDiscardDialog by remember { mutableStateOf(value = false) }
+    var isFormDirty: () -> Boolean = { false }
+    // Back, a scrim tap or a swipe down with unsaved edits asks first instead of discarding (A10).
+    val sheetState = rememberDiscardGuardedSheetState(
+        isDirty = { isFormDirty() },
+        onDismissBlocked = { showDiscardDialog = true },
+    )
     var description by remember { mutableStateOf(initial?.description.orEmpty()) }
     var notes by remember { mutableStateOf(initial?.notes.orEmpty()) }
     var mileage by remember {
@@ -401,6 +438,8 @@ internal fun AddEditMaintenanceRecordSheet(
     var categoryMenuExpanded by remember { mutableStateOf(value = false) }
     var taskName by remember { mutableStateOf(initial?.taskName) }
     var taskMenuExpanded by remember { mutableStateOf(value = false) }
+    // Inspection records keep their category and task, so they stay in the Documents inspection history (Garage Server #53).
+    val inspectionLocked = initial?.let(InspectionRecords::isInspection) == true
     var date by remember { mutableLongStateOf(initial?.date ?: System.currentTimeMillis()) }
     var showDatePicker by remember { mutableStateOf(value = false) }
 
@@ -429,6 +468,19 @@ internal fun AddEditMaintenanceRecordSheet(
     var removedAttachments by remember { mutableStateOf(emptyList<MaintenanceAttachment>()) }
     var pickedFiles by remember { mutableStateOf(emptyList<Uri>()) }
 
+    val formFields = listOf(description, notes, mileage, cost, category, taskName, date, isDeferred, deferredMiles, deferredMonths)
+    val openedWith = remember { formFields }
+    isFormDirty = { (formFields != openedWith) || pickedFiles.isNotEmpty() || removedAttachments.isNotEmpty() }
+    if (showDiscardDialog) {
+        DiscardChangesDialog(
+            onKeepEditing = { showDiscardDialog = false },
+            onDiscard = {
+                showDiscardDialog = false
+                onDismiss()
+            },
+        )
+    }
+
     val documentPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenMultipleDocuments(),
     ) { uris ->
@@ -454,7 +506,7 @@ internal fun AddEditMaintenanceRecordSheet(
             initialSelectedDateMillis = date.toUtcDatePickerMillis(),
         )
 
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -504,7 +556,9 @@ internal fun AddEditMaintenanceRecordSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
+        properties = discardGuardSheetProperties(isFormDirty()),
     ) {
+        DiscardGuardBackHandler(isFormDirty()) { showDiscardDialog = true }
         val sheetScrollState = rememberScrollState()
         Column(
             modifier = Modifier
@@ -546,7 +600,7 @@ internal fun AddEditMaintenanceRecordSheet(
 
             ExposedDropdownMenuBox(
                 expanded = categoryMenuExpanded,
-                onExpandedChange = { categoryMenuExpanded = it },
+                onExpandedChange = { if (!inspectionLocked) categoryMenuExpanded = it },
             ) {
                 OutlinedTextField(
                     value = category?.label() ?: "",
@@ -581,7 +635,7 @@ internal fun AddEditMaintenanceRecordSheet(
             if (category != null) {
                 ExposedDropdownMenuBox(
                     expanded = taskMenuExpanded,
-                    onExpandedChange = { taskMenuExpanded = it },
+                    onExpandedChange = { if (!inspectionLocked) taskMenuExpanded = it },
                 ) {
                     OutlinedTextField(
                         value = taskName?.let { formatTaskName(it) } ?: stringResource(R.string.maint_task_other),
@@ -589,7 +643,12 @@ internal fun AddEditMaintenanceRecordSheet(
                         readOnly = true,
                         singleLine = true,
                         label = { Text(stringResource(R.string.maint_specific_task)) },
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = taskMenuExpanded) },
+                        supportingText = if (inspectionLocked) {
+                            { Text(stringResource(R.string.insp_task_locked)) }
+                        } else {
+                            null
+                        },
+                        trailingIcon = { if (!inspectionLocked) ExposedDropdownMenuDefaults.TrailingIcon(expanded = taskMenuExpanded) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
@@ -674,8 +733,15 @@ internal fun AddEditMaintenanceRecordSheet(
                 keyboardActions = KeyboardActions(
                     onNext = { focusManager.moveFocus(FocusDirection.Down) },
                 ),
-                supportingText = odometerConflict?.let { conflict ->
-                    { OdometerConflictHint(conflict, unitSystem) }
+                supportingText = when {
+                    odometerConflict != null -> {
+                        { OdometerConflictHint(odometerConflict, unitSystem) }
+                    }
+                    // Blank is allowed and means "unknown": say what that does, so nobody types 0.
+                    mileage.isBlank() -> {
+                        { Text(stringResource(R.string.maint_mileage_blank_hint)) }
+                    }
+                    else -> null
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -833,6 +899,24 @@ internal fun AddEditMaintenanceRecordSheet(
     }
 }
 
+/** The record's title as shown in the list: built-in task names translated, odometer check-ins named. */
+internal fun MaintenanceRecord.displayTitle(resources: Resources): String =
+    if (description == ODOMETER_UPDATE_DESCRIPTION) {
+        resources.getString(R.string.maint_odometer_update)
+    } else if (InspectionRecords.isInspection(this)) {
+        // "Vehicle inspection · Passed": the stored English task name, translated, with the result (Garage Server #53).
+        listOf(resources.getString(R.string.task_vehicle_inspection), description.trim()).filter { it.isNotEmpty() }.joinToString(" · ")
+    } else {
+        taskNameRes(description)?.let(resources::getString) ?: description
+    }
+
+/** How delete confirmations and Undo name the record: its title, else its task, else its category. */
+internal fun MaintenanceRecord.entryName(resources: Resources): String =
+    displayTitle(resources).ifBlank {
+        taskName?.takeIf { it.isNotBlank() }?.let { taskNameRes(it)?.let(resources::getString) ?: it }
+            ?: resources.getString(category.labelRes)
+    }
+
 internal fun openReceiptFile(context: Context, file: File) {
     try {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
@@ -869,9 +953,9 @@ private fun MaintenanceTimelineScreenPreview() {
 }
 
 /**
- * Lightweight dialog for logging a mileage-only reading on the timeline. Saved as a $0
- * [MaintenanceRecord] (category OTHER, no taskName) so it feeds latestMileage without
- * fulfilling any scheduled maintenance rule.
+ * Lightweight dialog for logging a mileage-only reading on the timeline. Saved as the same $0
+ * odometer check-in the widget/shortcut creates ([odometerCheckInRecord]: Inspection,
+ * "Odometer Check-in") so it feeds latestMileage without fulfilling any scheduled maintenance rule.
  */
 @Composable
 internal fun AddOdometerUpdateDialog(
@@ -899,13 +983,11 @@ internal fun AddOdometerUpdateDialog(
     val save = {
         val parsedDistance = mileage.parseToIntOrNull() ?: 0
         val baseMileage = UnitConverter.canonicalMilesFromInput(parsedDistance, unitSystem)
-        val record = MaintenanceRecord(
+        // Same record as the widget/shortcut check-in (issue #137).
+        val record = odometerCheckInRecord(
             vehicleId = 0L, // will be replaced in viewModel
             date = date,
             mileage = baseMileage,
-            description = ODOMETER_UPDATE_DESCRIPTION,
-            cost = 0.0,
-            category = MaintenanceCategory.OTHER,
         )
         onSave(record)
     }
@@ -925,7 +1007,7 @@ internal fun AddOdometerUpdateDialog(
 
     if (showDatePicker) {
         val datePickerState = rememberDatePickerState(initialSelectedDateMillis = date.toUtcDatePickerMillis())
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(

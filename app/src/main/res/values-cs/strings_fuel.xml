@@ -64,4 +64,30 @@
     <string name="fuel_missed_chip">Po nezapsaném tankování</string>
     <string name="fuel_likely_missed">Neobvykle vysoká hodnota. Nezapomněli jste předtím zapsat tankování?</string>
     <string name="fuel_mark_missed">Ano, chybí</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">Vzdálenost GPS u tankování</string>
+    <string name="prefs_fuel_gps_summary">Sečte jízdy z karty Jízdy mezi tankováními, porovná je s tachometrem a ukáže spotřebu podle GPS. Tankování pak můžete uložit bez stavu tachometru, když jízdy pokrývají dobu od předchozího.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · tachometr %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s od posledního tankování</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d jízda</item>
+        <item quantity="few">%d jízdy</item>
+        <item quantity="many">%d jízdy</item>
+        <item quantity="other">%d jízd</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">zahrnuje část jízdy, během níž jste tankovali</string>
+    <string name="fuel_gps_large_difference">velký rozdíl: zaznamenali jste všechny jízdy?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">Pro uložení zadejte množství paliva.</string>
+    <string name="fuel_save_needs_cost">Zadejte platnou celkovou cenu, nebo pole nechte prázdné.</string>
+    <string name="fuel_save_needs_odometer">Pro uložení zadejte stav tachometru.</string>
+    <string name="fuel_save_needs_odometer_trip_running">Zadejte stav tachometru, nebo zastavte jízdu GPS, která se stále nahrává, aby se její vzdálenost započítala.</string>
+    <string name="fuel_save_needs_odometer_no_reading">Zadejte stav tachometru: neexistuje dřívější stav, ke kterému by šlo přičíst vzdálenost jízd.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Zadejte stav tachometru: od posledního stavu nebyly zaznamenány žádné jízdy.</string>
+    <string name="fuel_gps_estimate_hint_reading">Nechte prázdné a uloží se %1$s odhadnuté z GPS (poslední stav %2$s + %3$s, %4$s).</string>
+    <string name="fuel_odometer_estimated_edit_hint">Odhadnuto z jízd GPS. Opravte ho zadáním skutečného stavu.</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (odhad GPS)</string>
 </resources>

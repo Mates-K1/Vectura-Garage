@@ -8,7 +8,8 @@
     <string name="maint_no_matches">Нет записей, подходящих под фильтры.</string>
     <string name="maint_clear_filters">Сбросить фильтры</string>
     <string name="maint_delete_title">Удалить запись</string>
-    <string name="maint_delete_message">Удалить эту запись?</string>
+    <string name="maint_delete_message_named">Удалить «%1$s» от %2$s?</string>
+    <string name="maint_deleted_snackbar">«%1$s» удалено</string>
     <string name="maint_receipt_invoice">Чек / Счёт</string>
     <string name="maint_receipt_image">Фото чека</string>
     <string name="maint_pdf_receipt">Чек в PDF</string>
@@ -19,6 +20,7 @@
     <string name="maint_specific_task">Конкретная работа</string>
     <string name="maint_description">Описание</string>
     <string name="maint_mileage_unit">Пробег (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Не знаете? Оставьте пустым. Тогда напоминания для этой записи будут по дате.</string>
     <string name="maint_cost_unit">Стоимость (%1$s)</string>
     <string name="maint_inspected_only">Только осмотр (замена позже)</string>
     <string name="maint_remind_in_distance">Напомнить через (%1$s) *</string>

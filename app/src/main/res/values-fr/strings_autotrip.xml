@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">Démarrer les trajets automatiquement</string>
+    <string name="autotrip_off_summary">Enregistrer un trajet chaque fois que ce téléphone se connecte au Bluetooth de votre voiture, et l\'arrêter à la déconnexion.</string>
+    <string name="autotrip_car_device">Voiture : %1$s</string>
+    <string name="autotrip_your_car">votre voiture</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="many">%d de minutes</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <string name="autotrip_status_automatic">Démarre quand la voiture se connecte et s\'arrête %1$s après la déconnexion, pour qu\'un arrêt à la pompe ne coupe pas le trajet.</string>
+    <string name="autotrip_status_asks">Quand la voiture se connecte, une notification vous propose de démarrer le trajet. Il s\'arrête %1$s après la déconnexion de la voiture. Pour démarrer sans toucher, autorisez la localisation tout le temps.</string>
+    <string name="autotrip_status_needs_bluetooth">Nécessite l\'autorisation Appareils à proximité pour savoir quand la voiture se connecte. Rien n\'est recherché ni connecté.</string>
+    <string name="autotrip_status_needs_location">Nécessite la position précise pour enregistrer les trajets.</string>
+    <string name="autotrip_status_needs_notifications">Nécessite les notifications pour vous proposer de démarrer un trajet, ou l\'accès à la position tout le temps pour démarrer tout seul.</string>
+    <string name="autotrip_action_allow">Autoriser</string>
+    <string name="autotrip_action_allow_all_the_time">Toujours autoriser</string>
+    <string name="autotrip_action_change_device">Changer d\'appareil</string>
+    <string name="autotrip_picker_title">Bluetooth de votre voiture</string>
+    <string name="autotrip_picker_empty">Aucun appareil associé. Associez votre voiture dans les paramètres Bluetooth d\'Android, puis revenez ici.</string>
+    <string name="autotrip_picker_open_settings">Paramètres Bluetooth</string>
+    <string name="autotrip_picker_used_by">Utilisé par %1$s (passe sur ce véhicule)</string>
+    <string name="autotrip_picker_car_audio">Audio de voiture</string>
+    <string name="autotrip_bg_title">Démarrer les trajets sans toucher ?</string>
+    <string name="autotrip_bg_body">Pour démarrer l\'enregistrement tout seul quand votre téléphone se connecte à %1$s, Vectura Garage a besoin de l\'accès à la position réglé sur « %2$s ». Android ne permet d\'utiliser le GPS ainsi qu\'à une application qui n\'est pas à l\'écran.\n\nLa position n\'est utilisée que pendant l\'enregistrement d\'un trajet, la notification du trajet est alors toujours affichée et rien ne quitte votre téléphone. Sans cette autorisation, une notification vous demande de toucher Démarrer quand la voiture se connecte.</string>
+    <string name="autotrip_bg_ask_each_time">Me demander à chaque fois</string>
+    <string name="autotrip_channel_name">Trajets automatiques</string>
+    <string name="autotrip_channel_description">Propose de démarrer un trajet quand votre voiture se connecte</string>
+    <string name="autotrip_ask_title">Connecté à %1$s</string>
+    <string name="autotrip_ask_text">Enregistrer un trajet pour %1$s ?</string>
+    <string name="autotrip_ask_hint">Autorisez la position tout le temps dans l\'onglet Trajets pour démarrer sans toucher.</string>
+    <string name="autotrip_ask_start">Démarrer le trajet</string>
+    <string name="autotrip_notif_started_by">Démarré automatiquement à la connexion de %1$s</string>
+    <string name="autotrip_notif_grace_title">Voiture déconnectée</string>
+    <string name="autotrip_notif_grace_text">S\'arrête et s\'enregistre à %1$s sauf si %2$s se reconnecte</string>
+    <string name="autotrip_keep_recording">Continuer l\'enregistrement</string>
+    <string name="autotrip_confirm_stop_title">Arrêter et enregistrer ce trajet ?</string>
+    <string name="autotrip_confirm_stop_body">Il est enregistré avec la distance parcourue jusqu\'ici.</string>
+    <string name="autotrip_confirm_stop_body_auto">Il a démarré automatiquement à la connexion de %1$s. Il est enregistré avec la distance parcourue jusqu\'ici.</string>
+</resources>

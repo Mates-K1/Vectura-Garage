@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mileage report (DECISIONS D13). -->
+<resources>
+    <string name="mileage_report_title">Отчёт о пробеге</string>
+    <string name="mileage_report_settings_header">Отчёты</string>
+    <string name="mileage_report_settings_summary">Поездки и суммы к вычету за любой период, в CSV или PDF</string>
+    <string name="mileage_report_period_week">Эта неделя</string>
+    <string name="mileage_report_period_month">Этот месяц</string>
+    <string name="mileage_report_period_year">Этот год</string>
+    <string name="mileage_report_period_last_year">Прошлый год</string>
+    <string name="mileage_report_period_custom">Свой период…</string>
+    <string name="mileage_report_pick_range">Выберите даты</string>
+    <string name="mileage_report_range">%1$s – %2$s</string>
+    <string name="mileage_report_all_vehicles">Все автомобили</string>
+    <string name="mileage_report_vehicle">Автомобиль</string>
+    <string name="mileage_report_deductible">К вычету</string>
+    <string name="mileage_report_non_deductible">Не к вычету</string>
+    <string name="mileage_report_total_deductible">Итого к вычету</string>
+    <string name="mileage_report_total_non_deductible">Итого не к вычету</string>
+    <string name="mileage_report_non_deductible_note">Личные поездки, поездки на работу и прочие никогда не учитываются в вычете.</string>
+    <plurals name="mileage_report_trips">
+        <item quantity="one">%d поездка</item>
+        <item quantity="few">%d поездки</item>
+        <item quantity="many">%d поездок</item>
+        <item quantity="other">%d поездки</item>
+    </plurals>
+    <string name="mileage_report_tolls_parking">вкл. %1$s за платные дороги и парковку</string>
+    <string name="mileage_report_trip_list">Поездки</string>
+    <string name="mileage_report_empty">За этот период поездок нет.</string>
+    <string name="mileage_report_export_csv">Поделиться CSV</string>
+    <string name="mileage_report_export_pdf">Поделиться PDF</string>
+    <string name="mileage_report_print">Печать</string>
+    <string name="mileage_report_share_chooser">Поделиться отчётом о пробеге</string>
+    <string name="mileage_report_export_failed">Не удалось создать файл отчёта.</string>
+    <string name="mileage_report_col_trips">Поездки</string>
+    <string name="mileage_report_col_tolls_parking">Платные дороги и парковка</string>
+    <string name="mileage_report_col_amount">Сумма</string>
+    <string name="mileage_pdf_footer">Vectura Garage — Отчёт о пробеге</string>
+    <string name="mileage_csv_date">Дата</string>
+    <string name="mileage_csv_time">Время</string>
+    <string name="mileage_csv_vehicle">Автомобиль</string>
+    <string name="mileage_csv_category">Категория</string>
+    <string name="mileage_csv_notes">Цель / заметки</string>
+    <string name="mileage_csv_start_odometer">Одометр в начале (%1$s)</string>
+    <string name="mileage_csv_end_odometer">Одометр в конце (%1$s)</string>
+    <string name="mileage_csv_distance">Расстояние (%1$s)</string>
+    <string name="mileage_csv_rate">Ставка (%1$s за %2$s)</string>
+    <string name="mileage_csv_tolls">Платные дороги (%1$s)</string>
+    <string name="mileage_csv_parking">Парковка (%1$s)</string>
+    <string name="mileage_csv_amount">Сумма (%1$s)</string>
+    <string name="mileage_csv_reimbursed">Возмещено</string>
+    <string name="mileage_csv_yes">Да</string>
+    <string name="mileage_csv_no">Нет</string>
+    <string name="trip_business_summary_title">Деловые поездки</string>
+    <string name="trip_open_mileage_report">Отчёт о пробеге</string>
+</resources>

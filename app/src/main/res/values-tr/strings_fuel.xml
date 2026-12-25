@@ -62,4 +62,28 @@
     <string name="fuel_missed_chip">Kaydedilmemiş dolumdan sonra</string>
     <string name="fuel_likely_missed">Alışılmadık derecede yüksek. Bundan önce bir dolumu kaydetmeyi unuttunuz mu?</string>
     <string name="fuel_mark_missed">İşaretle</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">Dolumlarda GPS mesafesi</string>
+    <string name="prefs_fuel_gps_summary">Seyahatler sekmesindeki seyahatleri dolumlar arasında toplar, kilometre sayacıyla karşılaştırır ve GPS\'e dayalı tüketimi gösterir. Seyahatler bir önceki dolumdan beri geçen süreyi kapsıyorsa dolumlar kilometre sayacı olmadan kaydedilebilir.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · kilometre sayacı %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">Son dolumdan beri GPS %1$s</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d seyahat</item>
+        <item quantity="other">%d seyahat</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">bir dolumu kapsayan seyahatin bir kısmını içerir</string>
+    <string name="fuel_gps_large_difference">büyük fark: tüm seyahatler kaydedildi mi?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">Kaydetmek için yakıt miktarını girin.</string>
+    <string name="fuel_save_needs_cost">Geçerli bir toplam tutar girin veya boş bırakın.</string>
+    <string name="fuel_save_needs_odometer">Kaydetmek için kilometre sayacı değerini girin.</string>
+    <string name="fuel_save_needs_odometer_trip_running">Kilometre sayacını girin veya mesafesinin sayılması için hâlâ kaydedilen GPS seyahatini durdurun.</string>
+    <string name="fuel_save_needs_odometer_no_reading">Kilometre sayacını girin: seyahat mesafesinin ekleneceği daha önceki bir okuma yok.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Kilometre sayacını girin: son okumadan bu yana hiç seyahat kaydedilmedi.</string>
+    <string name="fuel_gps_estimate_hint_reading">GPS ile tahmin edilen %1$s değerini kaydetmek için boş bırakın (son okuma %2$s + %3$s, %4$s).</string>
+    <string name="fuel_odometer_estimated_edit_hint">GPS seyahatlerinden tahmin edildi. Düzeltmek için gerçek değeri yazın.</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (GPS tahmini)</string>
 </resources>

@@ -1,6 +1,8 @@
 package com.fearmikey.garage.ui.maintenance
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -10,7 +12,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.ui.draw.clip
+import com.fearmikey.garage.ui.components.ChipLabel
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -18,6 +26,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import com.fearmikey.garage.ui.components.FabListBottomPadding
 import com.fearmikey.garage.ui.components.verticalScrollbar
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -40,6 +49,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalResources
+import com.fearmikey.garage.ui.util.taskNameRes
+import kotlinx.coroutines.launch
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -108,6 +125,10 @@ fun MaintenanceSuggestionsScreen(
     var showAddRuleSheet by remember { mutableStateOf(false) }
     var editingRule by remember { mutableStateOf<MaintenanceRule?>(null) }
     var showApplyTemplateSheet by remember { mutableStateOf(false) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val resources = LocalResources.current
+    val undoLabel = stringResource(R.string.common_undo)
 
     MaintenanceSuggestionsContent(
         suggestions = suggestions,
@@ -116,7 +137,22 @@ fun MaintenanceSuggestionsScreen(
         unitSystem = unitSystem,
         onLogNow = { logSheetRule = it.rule },
         onLogCustomRule = { logSheetRule = it.toMaintenanceRule() },
-        onIgnoreRule = { viewModel.ignoreRule(it.rule.taskName) },
+        onIgnoreRule = { suggestion ->
+            // Ignore takes effect at once (it can be restored from "Ignored tasks"); the snackbar
+            // names the task and offers Undo, since the row vanished with no confirmation (A11).
+            val taskName = suggestion.rule.taskName
+            viewModel.ignoreRule(taskName)
+            val shownName = taskNameRes(taskName)?.let(resources::getString) ?: taskName
+            scope.launch {
+                snackbarHostState.currentSnackbarData?.dismiss()
+                val result = snackbarHostState.showSnackbar(
+                    message = resources.getString(R.string.sugg_ignored_snackbar, shownName),
+                    actionLabel = undoLabel,
+                    duration = SnackbarDuration.Long,
+                )
+                if (result == SnackbarResult.ActionPerformed) viewModel.unignoreRule(taskName)
+            }
+        },
         onRestoreRule = { viewModel.unignoreRule(it.taskName) },
         onAddCustomRule = { showAddRuleSheet = true },
         onEditRule = {
@@ -124,6 +160,7 @@ fun MaintenanceSuggestionsScreen(
             showAddRuleSheet = true
         },
         onDeleteCustomRule = viewModel::deleteCustomRule,
+        snackbarHostState = snackbarHostState,
     )
 
     logSheetRule?.let { rule ->
@@ -196,9 +233,11 @@ private fun MaintenanceSuggestionsContent(
     onAddCustomRule: () -> Unit,
     onEditRule: (MaintenanceRule) -> Unit,
     onDeleteCustomRule: (CustomMaintenanceRule) -> Unit,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
             FloatingActionButton(onClick = onAddCustomRule) {
                 Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.sugg_cd_add_rule))
@@ -219,7 +258,7 @@ private fun MaintenanceSuggestionsContent(
                 modifier = Modifier
                     .padding(innerPadding)
                     .verticalScrollbar(listState),
-                contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 88.dp),
+                contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = FabListBottomPadding),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (split.standalone.isNotEmpty()) {
@@ -364,7 +403,7 @@ private fun MaintenanceSuggestionRow(
                         }
                     }
                     Text(formatTaskName(suggestion.rule.taskName), style = MaterialTheme.typography.titleMedium)
-                    if (isCustom) {
+                    if (isCustom || suggestion.neverLogged) {
                         Text(
                             ruleIntervalText(suggestion.rule.intervalMiles, suggestion.rule.intervalMonths, unitSystem),
                             style = MaterialTheme.typography.bodyMedium,
@@ -388,11 +427,18 @@ private fun MaintenanceSuggestionRow(
                 }
             }
 
-            val details = listOfNotNull(
-                suggestion.lastServiceMileage?.let { stringResource(R.string.sugg_last_done_at, UnitConverter.formatDistance(it, unitSystem)) },
-                suggestion.nextDueMileage?.let { stringResource(R.string.sugg_due_at, UnitConverter.formatDistance(it, unitSystem)) },
-                suggestion.nextDueDate?.let { stringResource(R.string.sugg_due_by, it.toDisplayDate()) },
-            ).joinToString(" · ")
+            val details = if (suggestion.neverLogged) {
+                // No history: no made-up due point, just the question (Log now answers it).
+                stringResource(R.string.sugg_never_logged)
+            } else {
+                listOfNotNull(
+                    suggestion.lastServiceMileage?.let { stringResource(R.string.sugg_last_done_at, UnitConverter.formatDistance(it, unitSystem)) },
+                    suggestion.lastServiceDate?.takeIf { suggestion.lastServiceMileageUnknown }
+                        ?.let { stringResource(R.string.sugg_last_done_mileage_unknown, it.toDisplayDate()) },
+                    suggestion.nextDueMileage?.let { stringResource(R.string.sugg_due_at, UnitConverter.formatDistance(it, unitSystem)) },
+                    suggestion.nextDueDate?.let { stringResource(R.string.sugg_due_by, it.toDisplayDate()) },
+                ).joinToString(" · ")
+            }
             Text(details, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
             suggestion.rule.notes?.let {
@@ -403,7 +449,9 @@ private fun MaintenanceSuggestionRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp),
-                status = { StatusChip(status = suggestion.status) },
+                status = {
+                    if (suggestion.neverLogged) NoRecordChip() else StatusChip(status = suggestion.status)
+                },
                 actions = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         TextButton(onClick = onIgnore) {
@@ -428,6 +476,32 @@ private fun ruleIntervalText(intervalMiles: Double?, intervalMonths: Int?, unitS
         intervalMonths?.let { stringResource(R.string.sugg_months_short, it) },
     ).joinToString(" / ")
     return stringResource(R.string.template_every, interval)
+}
+
+/**
+ * Status pill for a task that was never logged: neutral (outline color), so it reads neither as
+ * "On track" nor as a problem.
+ */
+@Composable
+private fun NoRecordChip() {
+    val color = MaterialTheme.colorScheme.outline
+    AssistChip(
+        onClick = {},
+        enabled = false,
+        label = { ChipLabel(stringResource(R.string.sugg_no_record_chip)) },
+        leadingIcon = {
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .border(1.5.dp, color, CircleShape),
+            )
+        },
+        colors = AssistChipDefaults.assistChipColors(
+            disabledLabelColor = MaterialTheme.colorScheme.onSurface,
+            disabledLeadingIconContentColor = color,
+        ),
+    )
 }
 
 /** Small "Custom" pill on a schedule card that comes from the user's own rule. */

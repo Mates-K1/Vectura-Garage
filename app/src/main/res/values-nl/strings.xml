@@ -351,6 +351,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">Nog geen kosten geregistreerd.\nVoeg onderhouds- of brandstofinvoer toe om de totale eigendomskosten bij te houden.</string>
+    <string name="cost_empty_period">Niets uitgegeven in ‘%1$s’.\nKies Gehele periode om alle invoer te zien.</string>
     <string name="cost_category_breakdown">Verdeling per categorie</string>
     <string name="cost_total_title">Totale eigendomskosten (Cost of Ownership)</string>
     <string name="cost_include_mods">Inclusief aanpassingen</string>
@@ -368,7 +369,8 @@
     <string name="fuel_est_range_100" formatted="false">Huidige geschatte 100% actieradius</string>
     <string name="fuel_initial_range_100" formatted="false">Oorspronkelijke geschatte 100% actieradius</string>
     <string name="fuel_delete_charging_title">Laadsessie verwijderen?</string>
-    <string name="fuel_delete_charging_msg">Weet je zeker dat je deze laadsessie wilt verwijderen?</string>
+    <string name="fuel_delete_charging_named">Laadsessie van %1$s (%2$s) verwijderen?</string>
+    <string name="fuel_charging_deleted_snackbar">Laadsessie van %1$s verwijderd</string>
     <string name="fuel_log_charging">Laadsessie registreren</string>
     <string name="fuel_edit_charging">Laadsessie bewerken</string>
     <string name="fuel_kwh_added">kWh geladen</string>
@@ -385,7 +387,8 @@
     <string name="fuel_auto_calculate">Automatisch berekenen</string>
     <string name="fuel_save_charging">Laadsessie opslaan</string>
     <string name="fuel_delete_fillup_title">Tankbeurt verwijderen?</string>
-    <string name="fuel_delete_fillup_msg">Weet je zeker dat je deze tankbeurt wilt verwijderen?</string>
+    <string name="fuel_delete_fillup_named">Tankbeurt van %1$s (%2$s) verwijderen?</string>
+    <string name="fuel_fillup_deleted_snackbar">Tankbeurt van %1$s verwijderd</string>
     <string name="fuel_log_fillup">Tankbeurt registreren</string>
     <string name="fuel_edit_fillup">Tankbeurt bewerken</string>
     <string name="fuel_liters">Liter</string>
@@ -451,14 +454,13 @@
     <string name="vehicle_save_check_vin_length">Dit VIN heeft %1$d tekens; standaard-VIN\'s hebben er %2$d. Dat is normaal bij sommige oudere auto\'s en motoren.</string>
     <string name="vehicle_save_check_vin_duplicate">Je %1$s heeft dit VIN al.</string>
     <string name="vehicle_save_anyway">Toch opslaan</string>
-    <string name="odo_lower_hint">Lager dan de laatste stand (%1$s)</string>
-    <string name="odo_lower_title">Lager dan de laatste stand</string>
-    <string name="odo_lower_message">%1$s is lager dan de laatste stand van %2$s. Toch opslaan?</string>
-    <string name="odo_order_title">Kilometerstand niet op volgorde</string>
-    <string name="odo_earlier_higher_hint">Lager dan %1$s op %2$s</string>
-    <string name="odo_later_lower_hint">Hoger dan %1$s op %2$s</string>
-    <string name="odo_earlier_higher_message">%1$s is lager dan de eerder ingevoerde %2$s op %3$s. Toch opslaan?</string>
-    <string name="odo_later_lower_message">%1$s is hoger dan de later ingevoerde %2$s op %3$s. Toch opslaan?</string>
+    <string name="odo_check_title">Controleer de kilometerstand</string>
+    <string name="odo_check_earlier_hint">%1$s eerder ingevoerd, op %2$s</string>
+    <string name="odo_check_later_hint">%1$s later ingevoerd, op %2$s</string>
+    <string name="odo_check_initial_hint">Beginkilometerstand: %1$s</string>
+    <string name="odo_check_earlier_message">%2$s eerder ingevoerd, op %3$s. %1$s opslaan?</string>
+    <string name="odo_check_later_message">%2$s later ingevoerd, op %3$s. %1$s opslaan?</string>
+    <string name="odo_check_initial_message">%1$s is lager dan de beginkilometerstand van %2$s die voor dit voertuig is ingevoerd. Opslaan?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
@@ -469,6 +471,7 @@
     <string name="specs_add_custom">Specificatie toevoegen</string>
     <string name="specs_custom_label">Naam</string>
     <string name="specs_custom_value">Waarde</string>
+    <string name="specs_custom_group">Groep: %1$s</string>
     <string name="specs_remove_custom">Specificatie verwijderen</string>
     <string name="specs_plant_city">Fabriek (stad)</string>
     <string name="specs_plant_state">Fabriek (provincie/regio)</string>

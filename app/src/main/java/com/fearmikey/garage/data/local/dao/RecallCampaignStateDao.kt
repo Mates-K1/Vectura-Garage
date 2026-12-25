@@ -14,4 +14,8 @@ interface RecallCampaignStateDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun saveState(state: RecallCampaignState)
+
+    /** Back to "not checked" (no row). The sync triggers record the delete like any other. */
+    @Query("DELETE FROM recall_campaign_states WHERE vehicleId = :vehicleId AND campaignNumber = :campaignNumber")
+    suspend fun clearState(vehicleId: Long, campaignNumber: String)
 }

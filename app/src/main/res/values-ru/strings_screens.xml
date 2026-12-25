@@ -80,4 +80,19 @@
         <item quantity="many">просрочено на %d дней</item>
         <item quantity="other">просрочено на %d дня</item>
     </plurals>
+    <string name="widget_label_trip">Поездка</string>
+    <string name="widget_trip_description">Запуск и остановка записи поездки по GPS для автомобиля</string>
+    <string name="widget_trip_start">Начать поездку</string>
+    <string name="widget_trip_stop">Остановить поездку</string>
+    <string name="widget_trip_start_short">Старт</string>
+    <string name="widget_trip_stop_short">Стоп</string>
+    <string name="widget_trip_ready">Готово к записи</string>
+    <string name="widget_trip_needs_location">Нужна геолокация: нажмите «Старт»</string>
+    <string name="widget_trip_recording">Запись · %1$s</string>
+    <string name="widget_trip_paused">Пауза · %1$s</string>
+    <string name="widget_action_fuel_short">Топливо</string>
+    <string name="widget_action_service_short">Сервис</string>
+    <string name="shortcut_start_trip_short">Начать поездку</string>
+    <string name="shortcut_start_trip_long">Начать поездку с GPS</string>
+    <string name="widget_action_odometer_short">Пробег</string>
 </resources>

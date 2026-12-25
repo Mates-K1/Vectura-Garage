@@ -31,25 +31,27 @@ object MaintenanceScheduleEngine {
         upcomingWindowDays: Int = DEFAULT_UPCOMING_WINDOW_DAYS,
     ): List<MaintenanceSuggestion> {
         val builtInMatching = MaintenanceScheduleRules.rules.filter { it.matches(vehicle, isPureEv) }
-        val ignoredLower = ignoredTaskNames.map { it.lowercase() }.toSet()
-        val builtInLower = builtInMatching.map { it.taskName.lowercase() }.toSet()
+        val ignoredKeys = ignoredTaskNames.map { CustomTaskNames.key(it) }.toSet()
+        val builtInKeys = builtInMatching.map { CustomTaskNames.key(it.taskName) }.toSet()
         val applicableRules = (builtInMatching + customRules)
             .mostSpecificPerTask()
-            .filter { rule -> rule.taskName.lowercase() !in ignoredLower }
+            .filter { rule -> CustomTaskNames.key(rule.taskName) !in ignoredKeys }
 
         return applicableRules
             .asSequence()
             .map { rule ->
                 toSuggestion(rule, latestMileage, records, now, upcomingWindowMiles, upcomingWindowDays)
-                    .copy(overridesBuiltIn = rule.isCustom && (rule.taskName.lowercase() in builtInLower))
+                    .copy(overridesBuiltIn = rule.isCustom && (CustomTaskNames.key(rule.taskName) in builtInKeys))
             }
             .sortedWith(
                 compareBy(
-                    { when (it.status) {
-                        ReminderStatus.OVERDUE -> 0
-                        ReminderStatus.UPCOMING -> 1
-                        ReminderStatus.OK -> 2
-                        ReminderStatus.COMPLETED -> 3
+                    { when {
+                        it.status == ReminderStatus.OVERDUE -> 0
+                        it.status == ReminderStatus.UPCOMING -> 1
+                        // Never logged: after the tracked items, which have real due points.
+                        it.neverLogged -> 3
+                        it.status == ReminderStatus.OK -> 2
+                        else -> 4
                     }},
                     // Same type as nextDueMileage: compareBy casts both sides to one Comparable,
                     // so a mixed Int/Double pair throws ClassCastException.
@@ -69,7 +71,7 @@ object MaintenanceScheduleEngine {
      * built-in rules, the more specific (make/model/drivetrain-matched) one wins.
      */
     private fun List<MaintenanceRule>.mostSpecificPerTask(): List<MaintenanceRule> =
-        groupBy { it.taskName.lowercase() }
+        groupBy { CustomTaskNames.key(it.taskName) }
             .values
             .map { rulesForTask -> rulesForTask.maxWith(compareBy({ it.isCustom }, { it.specificity })) }
 
@@ -81,19 +83,41 @@ object MaintenanceScheduleEngine {
         upcomingWindowMiles: Int,
         upcomingWindowDays: Int,
     ): MaintenanceSuggestion {
+        val matching = records.filter { it.satisfies(rule) }
+        if (matching.isEmpty()) {
+            // Never logged (persona testing: "On track, due at 120,000 mi" for a task with no history
+            // was false comfort). Nothing to project from, so no due point and no notification; the
+            // Schedule tab asks when it was last done instead.
+            return MaintenanceSuggestion(
+                rule = rule,
+                lastServiceMileage = null,
+                lastServiceDate = null,
+                nextDueMileage = null,
+                nextDueDate = null,
+                status = ReminderStatus.OK,
+                neverLogged = true,
+            )
+        }
         // Both the mileage- and date-based baselines come from the same "last
         // service" record so the two dimensions always agree on which real
         // event they're projecting forward from.
-        val lastService = records.asSequence().filter { it.satisfies(rule) }.maxByOrNull { it.mileage }
-        val lastServiceMileage = lastService?.mileage
-        val lastServiceDate = lastService?.date
+        val lastService = lastServiceFor(matching)
+        // A record saved with the mileage left blank stores 0 ("unknown"): it still dates the last
+        // service, but nothing can be projected by mileage from it.
+        val mileageKnown = lastService.hasKnownMileage
+        val lastServiceMileage = lastService.mileage.takeIf { mileageKnown }
+        val lastServiceDate = lastService.date
 
-        val (nextDueMileage, mileageStatus) = calculateMileageDueAndStatus(
-            rule = rule,
-            lastService = lastService,
-            latestMileage = latestMileage,
-            upcomingWindowMiles = upcomingWindowMiles,
-        )
+        val (nextDueMileage, mileageStatus) = if (mileageKnown) {
+            calculateMileageDueAndStatus(
+                rule = rule,
+                lastService = lastService,
+                latestMileage = latestMileage,
+                upcomingWindowMiles = upcomingWindowMiles,
+            )
+        } else {
+            Pair(null, null)
+        }
 
         val (nextDueDate, dateStatus) = calculateDateDueAndStatus(
             rule = rule,
@@ -115,31 +139,40 @@ object MaintenanceScheduleEngine {
             nextDueMileage = nextDueMileage,
             nextDueDate = nextDueDate,
             status = status,
+            lastServiceMileageUnknown = !mileageKnown,
         )
+    }
+
+    /** A mileage of 0 or less is how a record with a blank Mileage field is stored: unknown. */
+    private val MaintenanceRecord.hasKnownMileage: Boolean get() = mileage > 0.0
+
+    /**
+     * The record the schedule projects from: the one with the highest known mileage (as before),
+     * unless a record with unknown mileage is dated after it. That newer record is the real last
+     * service, so its date counts and the mileage half has nothing to project from.
+     */
+    private fun lastServiceFor(matching: List<MaintenanceRecord>): MaintenanceRecord {
+        val latestKnown = matching.filter { it.hasKnownMileage }.maxByOrNull { it.mileage }
+        val latestUnknown = matching.filter { !it.hasKnownMileage }.maxByOrNull { it.date }
+        return when {
+            latestKnown == null -> latestUnknown!!
+            latestUnknown != null && latestUnknown.date > latestKnown.date -> latestUnknown
+            else -> latestKnown
+        }
     }
 
     private fun calculateMileageDueAndStatus(
         rule: MaintenanceRule,
-        lastService: MaintenanceRecord?,
+        lastService: MaintenanceRecord,
         latestMileage: Double?,
         upcomingWindowMiles: Int,
     ): Pair<Double?, ReminderStatus?> {
         val interval = rule.intervalMiles ?: return Pair(null, null)
 
-        val nextDueMileage = if (lastService != null) {
-            if (lastService.isDeferred && (lastService.deferredMiles != null)) {
-                lastService.mileage + lastService.deferredMiles
-            } else {
-                lastService.mileage + interval
-            }
-        } else if (latestMileage == null) {
-            interval
+        val nextDueMileage = if (lastService.isDeferred && (lastService.deferredMiles != null)) {
+            lastService.mileage + lastService.deferredMiles
         } else {
-            var next = interval
-            while (next < latestMileage) {
-                next += interval
-            }
-            next
+            lastService.mileage + interval
         }
 
         val status = if (latestMileage == null) {
@@ -157,20 +190,16 @@ object MaintenanceScheduleEngine {
 
     private fun calculateDateDueAndStatus(
         rule: MaintenanceRule,
-        lastService: MaintenanceRecord?,
+        lastService: MaintenanceRecord,
         now: Long,
         upcomingWindowDays: Int,
     ): Pair<Long?, ReminderStatus?> {
         val months = rule.intervalMonths ?: return Pair(null, null)
 
-        val nextDueDate = if (lastService != null) {
-            if (lastService.isDeferred && lastService.deferredMonths != null) {
-                addMonths(lastService.date, lastService.deferredMonths)
-            } else {
-                addMonths(lastService.date, months)
-            }
+        val nextDueDate = if (lastService.isDeferred && lastService.deferredMonths != null) {
+            addMonths(lastService.date, lastService.deferredMonths)
         } else {
-            addMonths(now, months)
+            addMonths(lastService.date, months)
         }
 
         val upcomingWindowMillis = TimeUnit.DAYS.toMillis(upcomingWindowDays.toLong())
@@ -197,8 +226,9 @@ object MaintenanceScheduleEngine {
      *
      * When the record has a [taskName] (set by the "Add maintenance"
      * UI whenever the user picks one of the built-in tasks), it must match the rule's
-     * task name exactly -- this is what lets e.g. a "Brake fluid flush" record leave the
-     * separate "Coolant flush" rule alone, even though both share [MaintenanceCategory.FLUIDS].
+     * task name (ignoring case and spacing, see [CustomTaskNames.key]: rules saved by 1.7.0 and
+     * earlier can carry the stray space a phone keyboard adds, issue #151) -- this is what lets e.g.
+     * a "Brake fluid flush" record leave the separate "Coolant flush" rule alone, even though both share [MaintenanceCategory.FLUIDS].
      *
      * Records with no explicit task name (e.g. an "Other / custom" entry like "Daytime running lights")
      * fall back to matching by [category] AND checking if the record's description matches the rule's
@@ -207,7 +237,7 @@ object MaintenanceScheduleEngine {
      */
     private fun MaintenanceRecord.satisfies(rule: MaintenanceRule): Boolean {
         if (taskName != null) {
-            if (taskName.equals(rule.taskName, ignoreCase = true)) {
+            if (CustomTaskNames.key(taskName) == CustomTaskNames.key(rule.taskName)) {
                 return true
             }
             val ruleNameLower = rule.taskName.lowercase()

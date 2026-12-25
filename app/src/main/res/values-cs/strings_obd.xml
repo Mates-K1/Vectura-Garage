@@ -77,4 +77,16 @@
     <string name="obd_pid_ambient_air_temp">Venkovní teplota</string>
     <string name="obd_pid_hybrid_battery">Nabití hybridní baterie</string>
     <string name="obd_pid_oil_temp">Teplota motorového oleje</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">Načíst z OBD</string>
+    <string name="obd_odo_reading">Čtení stavu tachometru…</string>
+    <string name="obd_odo_read_result">Načteno z auta: %1$s. Zkontrolujte hodnotu a klepněte na Uložit.</string>
+    <string name="obd_odo_not_supported">Toto auto neposílá stav tachometru přes OBD2 (většina aut vyrobených před rokem 2019 to neumí). Zadejte stav z palubní desky.</string>
+    <string name="obd_odo_no_data">Auto neposlalo stav tachometru. Zapněte zapalování a zkuste to znovu, nebo zadejte stav z palubní desky.</string>
+    <string name="obd_odo_no_adapter">Nejdřív nastavte adaptér ve skeneru OBD2.</string>
+    <string name="obd_odo_busy">Skener OBD2 adaptér právě používá. Zavřete ho a zkuste to znovu.</string>
+    <string name="obd_odo_permission_needed">Povolte „Zařízení v okolí“, aby šlo načíst tachometr přes adaptér Bluetooth.</string>
+    <string name="obd_odo_vin_mismatch">VIN auta (%1$s) neodpovídá tomuto vozidlu. Zkontrolujte, že jste připojeni ke správnému autu.</string>
+    <string name="obd_odo_update_button">Aktualizovat tachometr</string>
 </resources>

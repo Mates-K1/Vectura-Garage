@@ -64,4 +64,27 @@
     <string name="fuel_missed_chip">漏记加油之后</string>
     <string name="fuel_likely_missed">数值异常偏高。是否在此之前漏记了一次加油？</string>
     <string name="fuel_mark_missed">标记为漏记</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">加油记录的 GPS 里程</string>
+    <string name="prefs_fuel_gps_summary">累加“行程”标签页中两次加油之间的行程，与里程表对比，并显示基于 GPS 的油耗。当行程覆盖自上次加油以来的时间时，加油记录可以不填里程表读数。</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · 里程表 %2$s（%3$s）</string>
+    <string name="fuel_gps_distance_only">距上次加油 GPS %1$s</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="other">%d 次行程</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">包含跨越一次加油的部分行程</string>
+    <string name="fuel_gps_large_difference">差异较大：所有行程都记录了吗？</string>
+    <string name="fuel_gps_economy">GPS：%1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">请输入加油量后再保存。</string>
+    <string name="fuel_save_needs_cost">请输入有效的总费用，或留空。</string>
+    <string name="fuel_save_needs_odometer">请输入里程表读数后再保存。</string>
+    <string name="fuel_save_needs_odometer_trip_running">请输入里程表读数，或停止仍在记录的 GPS 行程，以便计入其里程。</string>
+    <string name="fuel_save_needs_odometer_no_reading">请输入里程表读数：没有更早的里程读数可供累加行程里程。</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">请输入里程表读数：自上次里程读数以来没有记录任何行程。</string>
+    <string name="fuel_gps_estimate_hint_reading">留空则保存 GPS 估算值 %1$s（上次读数 %2$s + %3$s，%4$s）。</string>
+    <string name="fuel_odometer_estimated_edit_hint">根据 GPS 行程估算。输入真实读数即可更正。</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s（GPS 估算）</string>
 </resources>

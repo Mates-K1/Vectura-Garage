@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">Yolculukları otomatik başlat</string>
+    <string name="autotrip_off_summary">Bu telefon aracınızın Bluetooth\'una her bağlandığında bir yolculuk kaydedin ve bağlantı kesilince durdurun.</string>
+    <string name="autotrip_car_device">Araç: %1$s</string>
+    <string name="autotrip_your_car">aracınız</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="one">%d dakika</item>
+        <item quantity="other">%d dakika</item>
+    </plurals>
+    <string name="autotrip_status_automatic">Araç bağlanınca başlar ve bağlantı kesildikten %1$s sonra durur; böylece yakıt molası yolculuğu bölmez.</string>
+    <string name="autotrip_status_asks">Araç bağlandığında bir bildirim yolculuğu başlatmak isteyip istemediğinizi sorar. Araç bağlantısı kesildikten %1$s sonra durur. Dokunmadan başlatmak için konuma her zaman izin verin.</string>
+    <string name="autotrip_status_needs_bluetooth">Aracın ne zaman bağlandığını fark etmek için Yakındaki cihazlar izni gerekir. Hiçbir şey taranmaz veya bağlanmaz.</string>
+    <string name="autotrip_status_needs_location">Yolculukları kaydetmek için hassas konum gerekir.</string>
+    <string name="autotrip_status_needs_notifications">Yolculuk başlatmayı sormak için bildirimler ya da kendi kendine başlamak için her zaman konum erişimi gerekir.</string>
+    <string name="autotrip_action_allow">İzin ver</string>
+    <string name="autotrip_action_allow_all_the_time">Her zaman izin ver</string>
+    <string name="autotrip_action_change_device">Cihazı değiştir</string>
+    <string name="autotrip_picker_title">Aracınızın Bluetooth\'u</string>
+    <string name="autotrip_picker_empty">Eşlenmiş cihaz yok. Aracınızı Android\'in Bluetooth ayarlarında eşleyin, sonra buraya dönün.</string>
+    <string name="autotrip_picker_open_settings">Bluetooth ayarları</string>
+    <string name="autotrip_picker_used_by">%1$s tarafından kullanılıyor (bu araca taşınır)</string>
+    <string name="autotrip_picker_car_audio">Araç ses sistemi</string>
+    <string name="autotrip_bg_title">Yolculuklar dokunmadan başlasın mı?</string>
+    <string name="autotrip_bg_body">Telefonunuz %1$s cihazına bağlandığında kaydın kendiliğinden başlaması için Vectura Garage\'ın konum erişiminin “%2$s” olarak ayarlanması gerekir. Android, ekranda olmayan bir uygulamanın GPS\'i yalnızca bu şekilde kullanmasına izin verir.\n\nKonum yalnızca bir yolculuk kaydedilirken kullanılır, o sırada yolculuk bildirimi her zaman görünür ve hiçbir şey telefonunuzdan çıkmaz. Bu izin olmadan, araç bağlandığında bir bildirim Başlat\'a dokunmanızı ister.</string>
+    <string name="autotrip_bg_ask_each_time">Her seferinde sor</string>
+    <string name="autotrip_channel_name">Otomatik yolculuklar</string>
+    <string name="autotrip_channel_description">Aracınız bağlandığında yolculuk başlatmayı sorar</string>
+    <string name="autotrip_ask_title">%1$s cihazına bağlandı</string>
+    <string name="autotrip_ask_text">%1$s için yolculuk kaydedilsin mi?</string>
+    <string name="autotrip_ask_hint">Dokunmadan başlatmak için Yolculuklar sekmesinde konuma her zaman izin verin.</string>
+    <string name="autotrip_ask_start">Yolculuğu başlat</string>
+    <string name="autotrip_notif_started_by">%1$s bağlandığında otomatik başlatıldı</string>
+    <string name="autotrip_notif_grace_title">Araç bağlantısı kesildi</string>
+    <string name="autotrip_notif_grace_text">%2$s yeniden bağlanmazsa %1$s saatinde durur ve kaydedilir</string>
+    <string name="autotrip_keep_recording">Kaydetmeye devam et</string>
+    <string name="autotrip_confirm_stop_title">Bu yolculuk durdurulup kaydedilsin mi?</string>
+    <string name="autotrip_confirm_stop_body">Şimdiye kadar kaydedilen mesafeyle kaydedilir.</string>
+    <string name="autotrip_confirm_stop_body_auto">%1$s bağlandığında otomatik başlatıldı. Şimdiye kadar kaydedilen mesafeyle kaydedilir.</string>
+</resources>

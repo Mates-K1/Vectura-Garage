@@ -12,6 +12,8 @@ data class FuelEconomyEntry(
     val gallonsUsed: Double,
     /** Total spent on every fill-up in this segment (partials included), matching [gallonsUsed]. */
     val costUsed: Double = 0.0,
+    /** The full-tank fill-up the segment started from (null only in hand-built entries). */
+    val start: FuelRecord? = null,
 ) {
     val mpg: Double get() = milesDriven / gallonsUsed
 }
@@ -97,7 +99,7 @@ object FuelEconomyCalculator {
             if (record.isFullTank) {
                 val milesDriven = record.mileage - start.mileage
                 if ((milesDriven > 0) && (gallonsSinceLastFull > 0.0)) {
-                    entries.add(FuelEconomyEntry(record, milesDriven, gallonsSinceLastFull, costSinceLastFull))
+                    entries.add(FuelEconomyEntry(record, milesDriven, gallonsSinceLastFull, costSinceLastFull, start))
                 }
                 segmentStart = record
                 gallonsSinceLastFull = 0.0

@@ -20,8 +20,9 @@ import androidx.glance.layout.height
 import androidx.glance.layout.width
 
 /**
- * Quick actions widget: log fuel, update the odometer or log service. Icons only when narrow,
- * icon + label when there's room, stacked vertically on tall narrow placements.
+ * Quick actions widget: log fuel, update the odometer or log service. Icon + label side by side
+ * when there's room, icon over a one-word label on medium rows (3x1), icons only when tiny;
+ * stacked vertically on tall narrow placements.
  */
 class QuickActionsWidget : GlanceAppWidget() {
 
@@ -29,6 +30,8 @@ class QuickActionsWidget : GlanceAppWidget() {
         setOf(
             DpSize(57.dp, 180.dp),
             DpSize(110.dp, 50.dp),
+            // 3x1 on most phones: tall enough for icon-over-label buttons.
+            DpSize(180.dp, 70.dp),
             DpSize(380.dp, 50.dp),
             DpSize(110.dp, 110.dp),
             DpSize(380.dp, 110.dp),
@@ -59,7 +62,7 @@ private fun QuickActionsWidgetContent(snapshot: WidgetSnapshot) {
             ActionColumn(vehicleId, labeled = false)
         }
         tier == WidgetTier.ROW -> WidgetFrame(padding = 6.dp, verticalAlignment = Alignment.CenterVertically) {
-            ActionRow(vehicleId, labeled = size.width >= LABELED_ROW_WIDTH)
+            ActionRow(vehicleId, labeled = size.width >= LABELED_ROW_WIDTH, stacked = canStackLabels(size.width.value, size.height.value))
         }
         else -> WidgetFrame(padding = 8.dp) {
             val vehicle = snapshot.vehicle
@@ -70,14 +73,20 @@ private fun QuickActionsWidgetContent(snapshot: WidgetSnapshot) {
             if ((tier == WidgetTier.FULL) && (size.width < LABELED_ROW_WIDTH)) {
                 ActionColumn(vehicleId, labeled = size.width >= NARROW_WIDTH)
             } else {
-                ActionRow(vehicleId, labeled = size.width >= LABELED_ROW_WIDTH)
+                ActionRow(vehicleId, labeled = size.width >= LABELED_ROW_WIDTH, stacked = size.width >= STACKED_ROW_WIDTH)
             }
         }
     }
 }
 
+/** Narrowest row where three icon-over-label buttons still fit a one-word label. */
+private val STACKED_ROW_WIDTH = 160.dp
+
+/** Icon-over-label buttons need about 52 dp of button height (the frame pads 6 dp per side). */
+internal fun canStackLabels(widthDp: Float, heightDp: Float): Boolean = (widthDp >= 160f) && (heightDp >= 64f)
+
 @Composable
-private fun ActionRow(vehicleId: Long?, labeled: Boolean) {
+private fun ActionRow(vehicleId: Long?, labeled: Boolean, stacked: Boolean = false) {
     Row(modifier = GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
         WidgetAction.entries.forEachIndexed { index, action ->
             if (index > 0) Spacer(GlanceModifier.width(if (labeled) 6.dp else 4.dp))
@@ -86,6 +95,7 @@ private fun ActionRow(vehicleId: Long?, labeled: Boolean) {
                 vehicleId = vehicleId,
                 labeled = labeled,
                 primary = index == 0,
+                stacked = stacked,
                 modifier = GlanceModifier.defaultWeight().fillMaxHeight(),
             )
         }

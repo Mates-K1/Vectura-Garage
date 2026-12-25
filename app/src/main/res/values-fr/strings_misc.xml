@@ -5,7 +5,7 @@
     <string name="parts_autofill_msg">Les capacités de fluides et les références remplies automatiquement sont estimées à partir du VIN décodé et des données moteur.\n\nVérifiez toutes les valeurs dans le manuel du propriétaire avant d\'acheter des fluides ou d\'entretenir votre véhicule.</string>
     <string name="parts_apply_understand">J\'ai compris, appliquer</string>
     <string name="vehicle_cd_obd">Scanner OBD2</string>
-    <string name="vehicle_cd_export">Exporter le carnet d\'entretien</string>
+    <string name="vehicle_cd_export">Rapport d\'historique d\'entretien</string>
     <string name="vehicle_unnamed">Véhicule sans nom</string>
     <string name="tabs_cd_reorder">Réorganiser l\'onglet</string>
     <string name="currency_select_title">Choisir la devise</string>

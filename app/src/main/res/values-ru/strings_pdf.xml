@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Vectura Garage — Сервисная книжка и история автомобиля</string>
+    <string name="pdf_footer">Vectura Garage — История обслуживания</string>
     <string name="pdf_page_of">Страница %1$d из %2$d</string>
-    <string name="pdf_header_continued_title">СЕРВИСНАЯ КНИЖКА И ИСТОРИЯ — %1$s</string>
+    <string name="pdf_header_continued_title">ИСТОРИЯ ОБСЛУЖИВАНИЯ — %1$s</string>
     <string name="pdf_continued">Продолжение</string>
-    <string name="pdf_banner_title">СЕРВИСНАЯ КНИЖКА И ИСТОРИЯ АВТОМОБИЛЯ</string>
-    <string name="pdf_banner_subtitle">Официальный отчёт для продажи и постоянного ухода</string>
+    <string name="pdf_banner_title">ИСТОРИЯ ОБСЛУЖИВАНИЯ</string>
+    <string name="pdf_banner_subtitle">Записи об обслуживании, расходах и отзывах</string>
     <string name="pdf_generated">Создан %1$s</string>
 
     <string name="pdf_not_recorded">Не указано</string>
@@ -45,20 +45,8 @@
     <string name="pdf_logged_range">ДИАПАЗОН ПРОБЕГА</string>
     <string name="pdf_range_to">до %1$s</string>
 
-    <string name="pdf_recalls_clear">ОФИЦИАЛЬНЫЙ СТАТУС ОТЗЫВОВ: НЕТ (0 ОТКРЫТЫХ)</string>
-    <plurals name="pdf_recalls_verified_count">
-        <item quantity="one">Проверено по базе NHTSA для %1$s (проверена %2$d кампания — 0 открытых).</item>
-        <item quantity="few">Проверено по базе NHTSA для %1$s (проверены %2$d кампании — 0 открытых).</item>
-        <item quantity="many">Проверено по базе NHTSA для %1$s (проверено %2$d кампаний — 0 открытых).</item>
-        <item quantity="other">Проверено по базе NHTSA для %1$s (проверено %2$d кампании — 0 открытых).</item>
-    </plurals>
-    <string name="pdf_recalls_verified_none">Проверено по базе NHTSA для %1$s. Активных отзывных кампаний не найдено.</string>
-    <plurals name="pdf_recalls_open">
-        <item quantity="one">СТАТУС ОТЗЫВОВ: %d ОТКРЫТЫЙ</item>
-        <item quantity="few">СТАТУС ОТЗЫВОВ: %d ОТКРЫТЫХ</item>
-        <item quantity="many">СТАТУС ОТЗЫВОВ: %d ОТКРЫТЫХ</item>
-        <item quantity="other">СТАТУС ОТЗЫВОВ: %d ОТКРЫТЫХ</item>
-    </plurals>
+    <string name="pdf_recalls_clear">ОТЗЫВНЫЕ КАМПАНИИ: НЕ НАЙДЕНО</string>
+    <string name="pdf_recalls_verified_none">NHTSA не перечисляет отзывных кампаний для %1$s.</string>
     <string name="pdf_recall_item">• Кампания № %1$s — Узел: %2$s</string>
     <string name="pdf_no_summary">Описание отсутствует.</string>
 
@@ -82,5 +70,27 @@
         <item quantity="few">%d вложения</item>
         <item quantity="many">%d вложений</item>
         <item quantity="other">%d вложения</item>
+    </plurals>
+    <string name="pdf_banner_subtitle_resale">Отчёт для продажи и регулярного ухода</string>
+    <string name="pdf_recalls_not_checked">ОТЗЫВНЫЕ КАМПАНИИ: НЕ ПРОВЕРЕНО</string>
+    <string name="pdf_recalls_not_checked_detail">При создании отчёта NHTSA была недоступна. Проверьте %1$s по VIN на nhtsa.gov/recalls.</string>
+    <string name="pdf_recalls_status_note">NHTSA перечисляет эти кампании для %1$s. Статус, подтверждённый владельцем (по VIN или у дилера): %2$s.</string>
+    <string name="pdf_recall_status_unchecked">НЕ ПРОВЕРЕНО ПО VIN</string>
+    <string name="pdf_recall_status_open">ОТКРЫТА</string>
+    <string name="pdf_recall_status_repaired">УСТРАНЕНА</string>
+    <string name="pdf_recall_status_not_affected">НЕ КАСАЕТСЯ</string>
+    <string name="pdf_registration_expires">Регистрация истекает %1$s</string>
+    <string name="pdf_insurance_expires">Страховка истекает %1$s</string>
+    <plurals name="pdf_recalls_found_title">
+        <item quantity="one">ОТЗЫВНЫЕ КАМПАНИИ: %d ДЛЯ ЭТОЙ МОДЕЛИ/ГОДА</item>
+        <item quantity="few">ОТЗЫВНЫЕ КАМПАНИИ: %d ДЛЯ ЭТОЙ МОДЕЛИ/ГОДА</item>
+        <item quantity="many">ОТЗЫВНЫЕ КАМПАНИИ: %d ДЛЯ ЭТОЙ МОДЕЛИ/ГОДА</item>
+        <item quantity="other">ОТЗЫВНЫЕ КАМПАНИИ: %d ДЛЯ ЭТОЙ МОДЕЛИ/ГОДА</item>
+    </plurals>
+    <plurals name="pdf_recalls_check_note">
+        <item quantity="one">NHTSA перечисляет %1$d отзывную кампанию для %2$s. Она не проверена по VIN этого автомобиля: уточните у дилера или по VIN (nhtsa.gov/recalls), касается ли она его.</item>
+        <item quantity="few">NHTSA перечисляет %1$d отзывные кампании для %2$s. Они не проверены по VIN этого автомобиля: уточните у дилера или по VIN (nhtsa.gov/recalls), касаются ли они его.</item>
+        <item quantity="many">NHTSA перечисляет %1$d отзывных кампаний для %2$s. Они не проверены по VIN этого автомобиля: уточните у дилера или по VIN (nhtsa.gov/recalls), касаются ли они его.</item>
+        <item quantity="other">NHTSA перечисляет %1$d отзывной кампании для %2$s. Они не проверены по VIN этого автомобиля: уточните у дилера или по VIN (nhtsa.gov/recalls), касаются ли они его.</item>
     </plurals>
 </resources>

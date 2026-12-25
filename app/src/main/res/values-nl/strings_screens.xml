@@ -72,4 +72,19 @@
         <item quantity="one">%d dag te laat</item>
         <item quantity="other">%d dagen te laat</item>
     </plurals>
+    <string name="widget_label_trip">Rit</string>
+    <string name="widget_trip_description">GPS-ritregistratie voor een voertuig starten en stoppen</string>
+    <string name="widget_trip_start">Rit starten</string>
+    <string name="widget_trip_stop">Rit stoppen</string>
+    <string name="widget_trip_start_short">Start</string>
+    <string name="widget_trip_stop_short">Stop</string>
+    <string name="widget_trip_ready">Klaar om op te nemen</string>
+    <string name="widget_trip_needs_location">Locatie nodig: tik op Start</string>
+    <string name="widget_trip_recording">Opname · %1$s</string>
+    <string name="widget_trip_paused">Gepauzeerd · %1$s</string>
+    <string name="widget_action_fuel_short">Tanken</string>
+    <string name="widget_action_service_short">Onderhoud</string>
+    <string name="shortcut_start_trip_short">Rit starten</string>
+    <string name="shortcut_start_trip_long">Een GPS-rit starten</string>
+    <string name="widget_action_odometer_short">Km-stand</string>
 </resources>

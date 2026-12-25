@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">Start trips automatically</string>
+    <string name="autotrip_off_summary">Record a trip whenever this phone connects to your car\'s Bluetooth, and stop when it disconnects.</string>
+    <string name="autotrip_car_device">Car: %1$s</string>
+    <string name="autotrip_your_car">your car</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <string name="autotrip_status_automatic">Starts when the car connects and stops %1$s after it disconnects, so a fuel stop doesn\'t split the trip.</string>
+    <string name="autotrip_status_asks">When the car connects, a notification asks you to start the trip. It stops %1$s after the car disconnects. To start without a tap, allow location all the time.</string>
+    <string name="autotrip_status_needs_bluetooth">Needs the Nearby devices permission to notice when the car connects. It doesn\'t scan for or connect to anything.</string>
+    <string name="autotrip_status_needs_location">Needs precise location to record trips.</string>
+    <string name="autotrip_status_needs_notifications">Needs notifications to ask you to start a trip, or location access all the time to start on its own.</string>
+    <string name="autotrip_action_allow">Allow</string>
+    <string name="autotrip_action_allow_all_the_time">Allow all the time</string>
+    <string name="autotrip_action_change_device">Change device</string>
+    <string name="autotrip_picker_title">Your car\'s Bluetooth</string>
+    <string name="autotrip_picker_empty">No paired devices. Pair your car in Android\'s Bluetooth settings, then come back here.</string>
+    <string name="autotrip_picker_open_settings">Bluetooth settings</string>
+    <string name="autotrip_picker_used_by">Used by %1$s (moves to this vehicle)</string>
+    <string name="autotrip_picker_car_audio">Car audio</string>
+    <string name="autotrip_bg_title">Start trips without a tap?</string>
+    <string name="autotrip_bg_body">To start recording by itself when your phone connects to %1$s, Vectura Garage needs location access set to “%2$s”. Android only lets an app that isn\'t on screen use GPS that way.\n\nLocation is used only while a trip is recording, the trip notification is always shown then, and nothing leaves your phone. Without it, a notification asks you to tap Start trip when the car connects.</string>
+    <string name="autotrip_bg_ask_each_time">Ask me each time</string>
+    <string name="autotrip_channel_name">Automatic trips</string>
+    <string name="autotrip_channel_description">Asks to start a trip when your car connects</string>
+    <string name="autotrip_ask_title">Connected to %1$s</string>
+    <string name="autotrip_ask_text">Start recording a trip for %1$s?</string>
+    <string name="autotrip_ask_hint">Allow location all the time in the Trips tab to start without a tap.</string>
+    <string name="autotrip_ask_start">Start trip</string>
+    <string name="autotrip_notif_started_by">Started automatically when %1$s connected</string>
+    <string name="autotrip_notif_grace_title">Car disconnected</string>
+    <string name="autotrip_notif_grace_text">Stops and saves at %1$s unless %2$s reconnects</string>
+    <string name="autotrip_keep_recording">Keep recording</string>
+    <string name="autotrip_confirm_stop_title">Stop and save this trip?</string>
+    <string name="autotrip_confirm_stop_body">It\'s saved with the distance recorded so far.</string>
+    <string name="autotrip_confirm_stop_body_auto">It started automatically when %1$s connected. It\'s saved with the distance recorded so far.</string>
+</resources>

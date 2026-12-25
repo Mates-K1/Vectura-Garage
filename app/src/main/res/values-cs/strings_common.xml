@@ -7,6 +7,10 @@
     <string name="common_ok">OK</string>
     <string name="common_back">Zpět</string>
     <string name="common_discard">Zahodit</string>
+    <string name="common_discard_changes_title">Zahodit změny?</string>
+    <string name="common_discard_changes_message">To, co jste zde zadali, ještě není uloženo.</string>
+    <string name="common_keep_editing">Pokračovat v úpravách</string>
+    <string name="common_undo">Zpět</string>
     <string name="common_edit">Upravit</string>
     <string name="common_close">Zavřít</string>
     <string name="common_saving">Ukládání…</string>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">Inspeção do veículo</string>
+    <string name="insp_done_button">Inspeção feita</string>
+    <string name="insp_done_title">Inspeção feita</string>
+    <string name="insp_past_title">Adicionar uma inspeção anterior</string>
+    <string name="insp_past_hint">Adiciona-a ao histórico com o certificado. As datas da inspeção atual não mudam.</string>
+    <string name="insp_add_past">Adicionar inspeção anterior</string>
+    <string name="insp_date_label">Data da inspeção</string>
+    <string name="insp_odometer_label">Odómetro (%1$s)</string>
+    <string name="insp_odometer_hint">Preenchido com a última leitura. Altere-a para a do certificado.</string>
+    <string name="insp_outcome_passed">Aprovada</string>
+    <string name="insp_outcome_failed">Reprovada</string>
+    <string name="insp_result_label">Resultado</string>
+    <string name="insp_result_hint">Como no certificado, p. ex. Aprovada ou defeitos ligeiros</string>
+    <string name="insp_failed_note">Uma inspeção reprovada é guardada no histórico. O prazo continua a ser %1$s.</string>
+    <string name="insp_failed_note_no_date">Uma inspeção reprovada é guardada no histórico. O prazo não muda.</string>
+    <string name="insp_next_title">Próxima inspeção</string>
+    <string name="insp_next_due">Próximo prazo: %1$s</string>
+    <string name="insp_source_records">Pelo intervalo entre as suas duas últimas inspeções.</string>
+    <string name="insp_source_section">Pelas datas da última inspeção e do prazo.</string>
+    <string name="insp_source_default">O intervalo habitual. Altere-o se o seu for diferente.</string>
+    <string name="insp_due_month_end">Contado a partir da data da inspeção, até ao fim do mês como o prazo atual.</string>
+    <string name="insp_due_from_date">Contado a partir da data da inspeção.</string>
+    <string name="insp_pick_due">Escolher o prazo</string>
+    <string name="insp_current_dates">Agora: última %1$s, prazo %2$s</string>
+    <string name="insp_certificate">Certificado</string>
+    <string name="insp_no_certificate">Nenhum certificado anexado.</string>
+    <string name="insp_attach_certificate">Anexar certificado</string>
+    <string name="insp_history">Histórico</string>
+    <string name="insp_history_empty">As inspeções anteriores aparecem aqui. Cada uma também está na cronologia.</string>
+    <string name="insp_save">Guardar inspeção</string>
+    <string name="insp_task_locked">Os registos de inspeção mantêm esta tarefa para continuarem no histórico de inspeções em Documentos.</string>
+    <plurals name="insp_every_years">
+        <item quantity="one">A cada %1$d ano</item>
+        <item quantity="many">A cada %1$d anos</item>
+        <item quantity="other">A cada %1$d anos</item>
+    </plurals>
+</resources>

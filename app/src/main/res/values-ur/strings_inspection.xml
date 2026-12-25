@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">گاڑی کا معائنہ</string>
+    <string name="insp_done_button">معائنہ ہو گیا</string>
+    <string name="insp_done_title">معائنہ ہو گیا</string>
+    <string name="insp_past_title">پچھلا معائنہ شامل کریں</string>
+    <string name="insp_past_hint">اسے سرٹیفکیٹ کے ساتھ تاریخچے میں شامل کرتا ہے۔ موجودہ معائنے کی تاریخیں نہیں بدلتیں۔</string>
+    <string name="insp_add_past">پچھلا معائنہ شامل کریں</string>
+    <string name="insp_date_label">معائنے کی تاریخ</string>
+    <string name="insp_odometer_label">اوڈومیٹر (%1$s)</string>
+    <string name="insp_odometer_hint">آخری ریڈنگ سے بھرا گیا۔ اسے سرٹیفکیٹ والی ریڈنگ سے بدلیں۔</string>
+    <string name="insp_outcome_passed">پاس</string>
+    <string name="insp_outcome_failed">فیل</string>
+    <string name="insp_result_label">نتیجہ</string>
+    <string name="insp_result_hint">جیسا سرٹیفکیٹ پر ہے، مثلاً پاس یا معمولی نقائص</string>
+    <string name="insp_failed_note">فیل معائنہ تاریخچے میں محفوظ ہوتا ہے۔ آخری تاریخ %1$s ہی رہتی ہے۔</string>
+    <string name="insp_failed_note_no_date">فیل معائنہ تاریخچے میں محفوظ ہوتا ہے۔ آخری تاریخ نہیں بدلتی۔</string>
+    <string name="insp_next_title">اگلا معائنہ</string>
+    <string name="insp_next_due">اگلی آخری تاریخ: %1$s</string>
+    <string name="insp_source_records">آپ کے آخری دو معائنوں کے درمیانی وقفے سے۔</string>
+    <string name="insp_source_section">آخری معائنے اور میعاد ختم ہونے کی تاریخوں سے۔</string>
+    <string name="insp_source_default">معمول کا وقفہ۔ اگر آپ کا مختلف ہے تو اسے بدلیں۔</string>
+    <string name="insp_due_month_end">معائنے کی تاریخ سے گنا گیا، موجودہ آخری تاریخ کی طرح مہینے کے آخر تک۔</string>
+    <string name="insp_due_from_date">معائنے کی تاریخ سے گنا گیا۔</string>
+    <string name="insp_pick_due">آخری تاریخ چنیں</string>
+    <string name="insp_current_dates">اب: آخری %1$s، میعاد %2$s</string>
+    <string name="insp_certificate">سرٹیفکیٹ</string>
+    <string name="insp_no_certificate">کوئی سرٹیفکیٹ منسلک نہیں۔</string>
+    <string name="insp_attach_certificate">سرٹیفکیٹ منسلک کریں</string>
+    <string name="insp_history">تاریخچہ</string>
+    <string name="insp_history_empty">پچھلے معائنے یہاں نظر آتے ہیں۔ ہر ایک ٹائم لائن پر بھی ہے۔</string>
+    <string name="insp_save">معائنہ محفوظ کریں</string>
+    <string name="insp_task_locked">معائنے کے ریکارڈ یہی کام رکھتے ہیں تاکہ دستاویزات میں معائنے کے تاریخچے میں رہیں۔</string>
+    <plurals name="insp_every_years">
+        <item quantity="one">ہر %1$d سال</item>
+        <item quantity="other">ہر %1$d سال</item>
+    </plurals>
+</resources>

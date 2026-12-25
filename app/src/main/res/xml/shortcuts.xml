@@ -22,4 +22,15 @@
             android:targetPackage="com.fearmikey.garage"
             android:targetClass="com.fearmikey.garage.MainActivity" />
     </shortcut>
+    <shortcut
+        android:shortcutId="start_trip"
+        android:enabled="true"
+        android:icon="@drawable/ic_widget_trip"
+        android:shortcutShortLabel="@string/shortcut_start_trip_short"
+        android:shortcutLongLabel="@string/shortcut_start_trip_long">
+        <intent
+            android:action="com.fearmikey.garage.action.START_TRIP"
+            android:targetPackage="com.fearmikey.garage"
+            android:targetClass="com.fearmikey.garage.MainActivity" />
+    </shortcut>
 </shortcuts>

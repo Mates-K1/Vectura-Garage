@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.FileUpload
 import androidx.compose.material.icons.filled.FolderZip
 import androidx.compose.material.icons.filled.MoveToInbox
+import androidx.compose.material.icons.filled.Summarize
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -58,6 +59,7 @@ fun BackupSettingsScreen(
     onOpenDuplicates: () -> Unit = {},
     onOpenImport: () -> Unit = {},
     onOpenGarageSync: () -> Unit = {},
+    onOpenMileageReport: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -178,6 +180,22 @@ fun BackupSettingsScreen(
                 }
             }
 
+            item { HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp)) }
+
+            item {
+                SettingsCategoryHeader(stringResource(R.string.mileage_report_settings_header))
+            }
+            item {
+                // Mileage report for every vehicle (DECISIONS D13); also on each vehicle's Trips tab.
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.mileage_report_title)) },
+                    supportingContent = { Text(stringResource(R.string.mileage_report_settings_summary)) },
+                    leadingContent = { Icon(Icons.Filled.Summarize, contentDescription = null) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onOpenMileageReport() },
+                )
+            }
             item { HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp)) }
 
             item {

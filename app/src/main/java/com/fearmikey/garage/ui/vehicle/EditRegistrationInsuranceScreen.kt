@@ -28,7 +28,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -41,6 +41,8 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.activity.compose.BackHandler
+import com.fearmikey.garage.ui.components.DiscardChangesDialog
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -58,6 +60,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.R
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.ui.components.verticalScrollbar
 import com.fearmikey.garage.ui.util.fromUtcDatePickerMillis
 import com.fearmikey.garage.ui.util.toDisplayDate
@@ -219,12 +223,27 @@ fun EditRegistrationInsuranceScreenContent(
     var showDeleteTollParkingConfirmDialog by remember { mutableStateOf(false) }
     var showReorderDialog by remember { mutableStateOf(false) }
 
+    // Back with unsaved edits asks first instead of discarding them (A10).
+    var showDiscardDialog by remember { mutableStateOf(false) }
+    val handleBack = { if (uiState.hasUnsavedChanges) showDiscardDialog = true else onBack() }
+    BackHandler(onBack = handleBack)
+    if (showDiscardDialog) {
+        DiscardChangesDialog(
+            onKeepEditing = { showDiscardDialog = false },
+            onDiscard = {
+                showDiscardDialog = false
+                onBack()
+            },
+        )
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.doc_edit_title)) },
+                // "Add" until something is saved (A15).
+                title = { Text(stringResource(if (uiState.isNew) R.string.doc_add_title else R.string.doc_edit_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = handleBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
                     }
                 },
@@ -326,7 +345,8 @@ fun EditRegistrationInsuranceScreenContent(
                         value = uiState.registrationFee,
                         onValueChange = onRegistrationFeeChanged,
                         label = { Text(stringResource(R.string.doc_renewal_fee_label)) },
-                        prefix = { Text(uiState.currencySymbol) },
+                        prefix = moneyPrefix(uiState.currencySymbol),
+                        suffix = moneySuffix(uiState.currencySymbol),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth(),
@@ -367,7 +387,7 @@ fun EditRegistrationInsuranceScreenContent(
                         allowPdf = true,
                     )
 
-                    if (uiState.hasRegistrationData) {
+                    if (uiState.saved.hasRegistrationData) {
                         Spacer(modifier = Modifier.height(4.dp))
                         OutlinedButton(
                             onClick = { showDeleteRegConfirmDialog = true },
@@ -435,7 +455,7 @@ fun EditRegistrationInsuranceScreenContent(
                         modifier = Modifier.fillMaxWidth(),
                     )
 
-                    if (uiState.hasInspectionData) {
+                    if (uiState.saved.hasInspectionData) {
                         Spacer(modifier = Modifier.height(4.dp))
                         OutlinedButton(
                             onClick = { showDeleteInspConfirmDialog = true },
@@ -503,7 +523,7 @@ fun EditRegistrationInsuranceScreenContent(
                         modifier = Modifier.fillMaxWidth(),
                     )
 
-                    if (uiState.hasEmissionsData) {
+                    if (uiState.saved.hasEmissionsData) {
                         Spacer(modifier = Modifier.height(4.dp))
                         OutlinedButton(
                             onClick = { showDeleteEmissionsConfirmDialog = true },
@@ -555,7 +575,7 @@ fun EditRegistrationInsuranceScreenContent(
                         modifier = Modifier.fillMaxWidth(),
                     )
 
-                    if (uiState.hasInspectionStickerData) {
+                    if (uiState.saved.hasInspectionStickerData) {
                         Spacer(modifier = Modifier.height(4.dp))
                         OutlinedButton(
                             onClick = { showDeleteStickerConfirmDialog = true },
@@ -610,7 +630,8 @@ fun EditRegistrationInsuranceScreenContent(
                         value = uiState.insurancePremium,
                         onValueChange = onInsurancePremiumChanged,
                         label = { Text(stringResource(R.string.doc_insur_premium_label)) },
-                        prefix = { Text(uiState.currencySymbol) },
+                        prefix = moneyPrefix(uiState.currencySymbol),
+                        suffix = moneySuffix(uiState.currencySymbol),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth(),
@@ -649,7 +670,7 @@ fun EditRegistrationInsuranceScreenContent(
                         allowPdf = true,
                     )
 
-                    if (uiState.hasInsuranceData) {
+                    if (uiState.saved.hasInsuranceData) {
                         Spacer(modifier = Modifier.height(4.dp))
                         OutlinedButton(
                             onClick = { showDeleteInsConfirmDialog = true },
@@ -701,7 +722,7 @@ fun EditRegistrationInsuranceScreenContent(
                         modifier = Modifier.fillMaxWidth(),
                     )
 
-                    if (uiState.hasTollPassParkingData) {
+                    if (uiState.saved.hasTollPassParkingData) {
                         Spacer(modifier = Modifier.height(4.dp))
                         OutlinedButton(
                             onClick = { showDeleteTollParkingConfirmDialog = true },
@@ -720,7 +741,8 @@ fun EditRegistrationInsuranceScreenContent(
                         value = uiState.purchasePrice,
                         onValueChange = onPurchasePriceChanged,
                         label = { Text(stringResource(R.string.vehicle_purchase_price)) },
-                        prefix = { Text(uiState.currencySymbol) },
+                        prefix = moneyPrefix(uiState.currencySymbol),
+                        suffix = moneySuffix(uiState.currencySymbol),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth(),
@@ -775,7 +797,7 @@ fun EditRegistrationInsuranceScreenContent(
                         allowPdf = true,
                     )
 
-                    if (uiState.hasPurchaseData) {
+                    if (uiState.saved.hasPurchaseData) {
                         Spacer(modifier = Modifier.height(4.dp))
                         OutlinedButton(
                             onClick = { showDeletePurchaseConfirmDialog = true },
@@ -808,7 +830,7 @@ fun EditRegistrationInsuranceScreenContent(
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = uiState.registrationExpiration?.toUtcDatePickerMillis(),
         )
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showRegDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -836,7 +858,7 @@ fun EditRegistrationInsuranceScreenContent(
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = uiState.inspectionExpiration?.toUtcDatePickerMillis(),
         )
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showInspExpDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -864,7 +886,7 @@ fun EditRegistrationInsuranceScreenContent(
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = uiState.inspectionDate?.toUtcDatePickerMillis(),
         )
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showInspDateDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -892,7 +914,7 @@ fun EditRegistrationInsuranceScreenContent(
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = uiState.emissionsExpiration?.toUtcDatePickerMillis(),
         )
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showEmissionsExpDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -920,7 +942,7 @@ fun EditRegistrationInsuranceScreenContent(
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = uiState.emissionsDate?.toUtcDatePickerMillis(),
         )
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showEmissionsDateDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -948,7 +970,7 @@ fun EditRegistrationInsuranceScreenContent(
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = uiState.inspectionStickerExpiration?.toUtcDatePickerMillis(),
         )
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showStickerExpDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -976,7 +998,7 @@ fun EditRegistrationInsuranceScreenContent(
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = uiState.insuranceExpiration?.toUtcDatePickerMillis(),
         )
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showInsDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -1004,7 +1026,7 @@ fun EditRegistrationInsuranceScreenContent(
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = uiState.tollPassParkingExpiration?.toUtcDatePickerMillis(),
         )
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showTollParkingExpDatePicker = false },
             confirmButton = {
                 TextButton(
@@ -1152,7 +1174,7 @@ fun EditRegistrationInsuranceScreenContent(
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = uiState.purchaseDate?.toUtcDatePickerMillis(),
         )
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { showPurchaseDatePicker = false },
             confirmButton = {
                 TextButton(

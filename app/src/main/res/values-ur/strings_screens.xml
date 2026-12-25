@@ -79,4 +79,19 @@
         <item quantity="one">%d دن تاخیر</item>
         <item quantity="other">%d دن تاخیر</item>
     </plurals>
+    <string name="widget_label_trip">سفر</string>
+    <string name="widget_trip_description">کسی گاڑی کے لیے GPS سفر کی ریکارڈنگ شروع اور بند کریں</string>
+    <string name="widget_trip_start">سفر شروع کریں</string>
+    <string name="widget_trip_stop">سفر بند کریں</string>
+    <string name="widget_trip_start_short">شروع</string>
+    <string name="widget_trip_stop_short">بند</string>
+    <string name="widget_trip_ready">ریکارڈنگ کے لیے تیار</string>
+    <string name="widget_trip_needs_location">مقام درکار ہے: شروع پر ٹیپ کریں</string>
+    <string name="widget_trip_recording">ریکارڈنگ · %1$s</string>
+    <string name="widget_trip_paused">رکا ہوا · %1$s</string>
+    <string name="widget_action_fuel_short">ایندھن</string>
+    <string name="widget_action_service_short">سروس</string>
+    <string name="shortcut_start_trip_short">سفر شروع کریں</string>
+    <string name="shortcut_start_trip_long">GPS سفر شروع کریں</string>
+    <string name="widget_action_odometer_short">اوڈومیٹر</string>
 </resources>

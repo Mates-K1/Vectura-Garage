@@ -62,4 +62,28 @@
     <string name="fuel_missed_chip">Nach vergessenem Tankvorgang</string>
     <string name="fuel_likely_missed">Ungewöhnlich hoch. Haben Sie davor einen Tankvorgang vergessen?</string>
     <string name="fuel_mark_missed">Als vergessen markieren</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">GPS-Strecke bei Tankvorgängen</string>
+    <string name="prefs_fuel_gps_summary">Addiert die Fahrten im Tab Fahrten zwischen zwei Tankvorgängen, vergleicht sie mit dem Kilometerstand und zeigt einen GPS-basierten Verbrauch. Tankvorgänge lassen sich dann ohne Kilometerstand speichern, wenn Fahrten die Zeit ab dem letzten Tankvorgang abdecken.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · Kilometerstand %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s nach dem letzten Tankvorgang</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d Fahrt</item>
+        <item quantity="other">%d Fahrten</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">enthält einen Teil einer Fahrt über einen Tankvorgang hinweg</string>
+    <string name="fuel_gps_large_difference">große Abweichung: Wurden alle Fahrten aufgezeichnet?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">Geben Sie die getankte Menge ein, um zu speichern.</string>
+    <string name="fuel_save_needs_cost">Geben Sie gültige Gesamtkosten ein oder lassen Sie das Feld leer.</string>
+    <string name="fuel_save_needs_odometer">Geben Sie den Kilometerstand ein, um zu speichern.</string>
+    <string name="fuel_save_needs_odometer_trip_running">Geben Sie den Kilometerstand ein oder beenden Sie die noch laufende GPS-Fahrt, damit ihre Strecke zählt.</string>
+    <string name="fuel_save_needs_odometer_no_reading">Geben Sie den Kilometerstand ein: Es gibt keinen früheren Kilometerstand, zu dem die Fahrtstrecke addiert werden kann.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Geben Sie den Kilometerstand ein: Seit dem letzten Kilometerstand wurden keine Fahrten aufgezeichnet.</string>
+    <string name="fuel_gps_estimate_hint_reading">Leer lassen, um %1$s zu speichern, per GPS geschätzt (letzter Stand %2$s + %3$s, %4$s).</string>
+    <string name="fuel_odometer_estimated_edit_hint">Per GPS-Fahrten geschätzt. Geben Sie den echten Stand ein, um ihn zu korrigieren.</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (GPS-Schätzung)</string>
 </resources>

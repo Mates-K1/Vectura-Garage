@@ -7,6 +7,10 @@
     <string name="common_ok">确定</string>
     <string name="common_back">返回</string>
     <string name="common_discard">放弃</string>
+    <string name="common_discard_changes_title">放弃更改？</string>
+    <string name="common_discard_changes_message">您在此处输入的内容尚未保存。</string>
+    <string name="common_keep_editing">继续编辑</string>
+    <string name="common_undo">撤销</string>
     <string name="common_edit">编辑</string>
     <string name="common_close">关闭</string>
     <string name="common_saving">正在保存…</string>

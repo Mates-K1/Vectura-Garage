@@ -76,4 +76,16 @@
     <string name="obd_pid_ambient_air_temp">Temp. otoczenia</string>
     <string name="obd_pid_hybrid_battery">Naładowanie baterii hybrydowej</string>
     <string name="obd_pid_oil_temp">Temp. oleju silnikowego</string>
+
+    <!-- #113 phase 4: read the odometer over OBD2 -->
+    <string name="obd_odo_read_button">Odczytaj z OBD</string>
+    <string name="obd_odo_reading">Odczyt licznika przebiegu…</string>
+    <string name="obd_odo_read_result">Odczytano z auta: %1$s. Sprawdź wartość i dotknij Zapisz.</string>
+    <string name="obd_odo_not_supported">To auto nie podaje przebiegu przez OBD2 (większość aut wyprodukowanych przed 2019 rokiem tego nie robi). Wpisz stan licznika z deski rozdzielczej.</string>
+    <string name="obd_odo_no_data">Auto nie przesłało stanu licznika. Włącz zapłon i spróbuj ponownie albo wpisz stan z deski rozdzielczej.</string>
+    <string name="obd_odo_no_adapter">Najpierw skonfiguruj adapter w skanerze OBD2.</string>
+    <string name="obd_odo_busy">Skaner OBD2 używa teraz adaptera. Zamknij go i spróbuj ponownie.</string>
+    <string name="obd_odo_permission_needed">Zezwól na dostęp do „Urządzeń w pobliżu”, aby odczytać licznik przez adapter Bluetooth.</string>
+    <string name="obd_odo_vin_mismatch">Numer VIN auta (%1$s) nie pasuje do tego pojazdu. Upewnij się, że łączysz się z właściwym autem.</string>
+    <string name="obd_odo_update_button">Aktualizuj stan licznika</string>
 </resources>

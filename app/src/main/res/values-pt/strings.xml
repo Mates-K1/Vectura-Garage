@@ -353,6 +353,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">Nenhum custo registrado ainda.\nAdicione registros de manutenção ou combustível para acompanhar o custo de propriedade.</string>
+    <string name="cost_empty_period">Nenhum gasto em “%1$s”.\nEscolha Todo o período para ver todos os registros.</string>
     <string name="cost_category_breakdown">Detalhamento por categoria</string>
     <string name="cost_total_title">Custo total de propriedade</string>
     <string name="cost_include_mods">Incluir modificações</string>
@@ -370,7 +371,8 @@
     <string name="fuel_est_range_100" formatted="false">Autonomia est. atual a 100%</string>
     <string name="fuel_initial_range_100" formatted="false">Autonomia est. inicial a 100%</string>
     <string name="fuel_delete_charging_title">Excluir sessão de recarga?</string>
-    <string name="fuel_delete_charging_msg">Tem certeza de que deseja excluir este registro de recarga?</string>
+    <string name="fuel_delete_charging_named">Excluir a recarga de %1$s (%2$s)?</string>
+    <string name="fuel_charging_deleted_snackbar">Recarga de %1$s excluída</string>
     <string name="fuel_log_charging">Registrar recarga</string>
     <string name="fuel_edit_charging">Editar recarga</string>
     <string name="fuel_kwh_added">kWh adicionados</string>
@@ -387,7 +389,8 @@
     <string name="fuel_auto_calculate">Cálculo automático</string>
     <string name="fuel_save_charging">Salvar sessão de recarga</string>
     <string name="fuel_delete_fillup_title">Excluir abastecimento?</string>
-    <string name="fuel_delete_fillup_msg">Tem certeza de que deseja excluir este registro de combustível?</string>
+    <string name="fuel_delete_fillup_named">Excluir o abastecimento de %1$s (%2$s)?</string>
+    <string name="fuel_fillup_deleted_snackbar">Abastecimento de %1$s excluído</string>
     <string name="fuel_log_fillup">Registrar abastecimento</string>
     <string name="fuel_edit_fillup">Editar abastecimento</string>
     <string name="fuel_liters">Litros</string>
@@ -454,14 +457,13 @@
     <string name="vehicle_save_check_vin_length">Este VIN tem %1$d caracteres; VINs padrão têm %2$d. Isso é normal em alguns carros e motos antigos.</string>
     <string name="vehicle_save_check_vin_duplicate">Seu %1$s já tem este VIN.</string>
     <string name="vehicle_save_anyway">Salvar mesmo assim</string>
-    <string name="odo_lower_hint">Menor que a última leitura (%1$s)</string>
-    <string name="odo_lower_title">Menor que a última leitura</string>
-    <string name="odo_lower_message">%1$s é menor que a última leitura de %2$s. Salvar mesmo assim?</string>
-    <string name="odo_order_title">Odômetro fora de ordem</string>
-    <string name="odo_earlier_higher_hint">Menor que %1$s registrado em %2$s</string>
-    <string name="odo_later_lower_hint">Maior que %1$s registrado em %2$s</string>
-    <string name="odo_earlier_higher_message">%1$s é menor que os %2$s registrados antes, em %3$s. Salvar mesmo assim?</string>
-    <string name="odo_later_lower_message">%1$s é maior que os %2$s registrados depois, em %3$s. Salvar mesmo assim?</string>
+    <string name="odo_check_title">Confira o odômetro</string>
+    <string name="odo_check_earlier_hint">%1$s registrados antes, em %2$s</string>
+    <string name="odo_check_later_hint">%1$s registrados depois, em %2$s</string>
+    <string name="odo_check_initial_hint">Quilometragem inicial: %1$s</string>
+    <string name="odo_check_earlier_message">%2$s registrados antes, em %3$s. Salvar %1$s?</string>
+    <string name="odo_check_later_message">%2$s registrados depois, em %3$s. Salvar %1$s?</string>
+    <string name="odo_check_initial_message">%1$s é menor que a quilometragem inicial de %2$s informada para este veículo. Salvar?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
@@ -472,6 +474,7 @@
     <string name="specs_add_custom">Adicionar especificação</string>
     <string name="specs_custom_label">Nome</string>
     <string name="specs_custom_value">Valor</string>
+    <string name="specs_custom_group">Grupo: %1$s</string>
     <string name="specs_remove_custom">Remover especificação</string>
     <string name="specs_plant_city">Cidade da fábrica</string>
     <string name="specs_plant_state">Estado/região da fábrica</string>

@@ -4,6 +4,7 @@ import com.fearmikey.garage.data.local.entity.ChargerSpeed
 import com.fearmikey.garage.data.local.entity.ChargerVendorType
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelRecord
+import com.fearmikey.garage.data.local.entity.OdometerSource
 import com.fearmikey.garage.data.local.entity.LubeLoggerRecordType
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
@@ -25,6 +26,26 @@ import kotlin.math.roundToInt
 /** taskName Garage uses for plain odometer readings (see MainViewModel.insertOdometerRecord). */
 const val ODOMETER_CHECK_IN_TASK = "Odometer Check-in"
 private const val ODOMETER_CHECK_IN_DESCRIPTION = "Odometer check-in"
+
+/**
+ * The record every odometer check-in saves: the widget/shortcut dialog and the Timeline's
+ * speedometer button both use it, so readings logged either way are identical (issue #137).
+ * Blank [notes] fall back to the default check-in description.
+ */
+fun odometerCheckInRecord(
+    vehicleId: Long,
+    date: Long,
+    mileage: Double,
+    notes: String = "",
+): MaintenanceRecord = MaintenanceRecord(
+    vehicleId = vehicleId,
+    date = date,
+    mileage = mileage,
+    description = notes.ifBlank { ODOMETER_CHECK_IN_DESCRIPTION },
+    cost = 0.0,
+    category = MaintenanceCategory.INSPECTION,
+    taskName = ODOMETER_CHECK_IN_TASK,
+)
 
 /**
  * Odometer check-ins live in the maintenance table but sync to LubeLogger's *odometer* records,
@@ -78,7 +99,13 @@ private const val FIELD_PRODUCT_URL = "Garage Product URL"
 private const val FIELD_PART_NUMBER = "Garage Part Number"
 
 private val MAINTENANCE_FIELDS = listOf(FIELD_CATEGORY, FIELD_TASK, FIELD_DEFERRED, FIELD_DEFER_DISTANCE, FIELD_DEFER_MONTHS)
-private val FUEL_FIELDS = listOf(FIELD_FUEL_GRADE)
+/**
+ * Issue #113 phase 2: set to [ODOMETER_SOURCE_GPS] on fill-ups whose odometer Garage estimated from
+ * GPS trips (LubeLogger requires an odometer, so the estimate is sent as the reading). Absent = typed.
+ */
+private const val FIELD_ODOMETER_SOURCE = "Garage Odometer Source"
+internal const val ODOMETER_SOURCE_GPS = "GPS estimate"
+private val FUEL_FIELDS = listOf(FIELD_FUEL_GRADE, FIELD_ODOMETER_SOURCE)
 private val CHARGING_FIELDS = listOf(FIELD_CHARGER, FIELD_CHARGING_LOCATION, FIELD_RANGE_AT_FULL)
 private val UPGRADE_FIELDS = listOf(FIELD_CATEGORY, FIELD_PRODUCT_URL, FIELD_PART_NUMBER)
 
@@ -95,11 +122,11 @@ internal fun mergeExtraFields(
 }
 
 /** Non-blank value of the extra field called [name] (case-insensitive), or null. */
-private fun List<LubeLoggerExtraFieldDto>?.fieldValue(name: String): String? = orEmpty()
+internal fun List<LubeLoggerExtraFieldDto>?.fieldValue(name: String): String? = orEmpty()
     .firstOrNull { it.name?.trim().equals(name, ignoreCase = true) }
     ?.value?.trim()?.takeIf { it.isNotEmpty() }
 
-private fun List<LubeLoggerExtraFieldDto>?.hasField(name: String): Boolean =
+internal fun List<LubeLoggerExtraFieldDto>?.hasField(name: String): Boolean =
     orEmpty().any { it.name?.trim().equals(name, ignoreCase = true) }
 
 // ---------------------------------------------------------------------------------------------
@@ -172,7 +199,10 @@ fun FuelRecord.toLubeLoggerDto(
     val isMetric = lubeLoggerUnitSystem.equals("metric", ignoreCase = true)
     val convertedOdometer = toLubeLoggerOdometer(this.mileage, isMetric)
     val convertedGallons = if (isMetric) UnitConverter.gallonsToLiters(this.gallons) else this.gallons
-    val garageFields = listOfNotNull(fuelGrade?.trim()?.takeIf { it.isNotEmpty() }?.let { garageField(FIELD_FUEL_GRADE, it) })
+    val garageFields = listOfNotNull(
+        fuelGrade?.trim()?.takeIf { it.isNotEmpty() }?.let { garageField(FIELD_FUEL_GRADE, it) },
+        garageField(FIELD_ODOMETER_SOURCE, ODOMETER_SOURCE_GPS).takeIf { isOdometerEstimated },
+    )
 
     return LubeLoggerGasRecordDto(
         vehicleId = lubeLoggerVehicleId,
@@ -225,7 +255,20 @@ fun LubeLoggerGasRecordDto.toFuelRecord(localVehicleId: Long, lubeLoggerUnitSyst
         // A fill-up that was never synced keeps its own notes when the server has none; the next
         // sync pushes them.
         notes = normalizeNotes(notes).ifBlank { existing?.notes?.takeIf { existing.lubeLoggerId == null }.orEmpty() },
+        odometerSource = pulledOdometerSource(rawMileage, isMetric, existing),
     )
+}
+
+/**
+ * The source of a pulled reading: an estimate only while the record says so in its Garage extra
+ * field AND the server's odometer is still the one Garage estimated. A reading changed on the
+ * server (someone typed the real odometer in LubeLogger) counts as typed in, even if the field is left.
+ */
+private fun LubeLoggerGasRecordDto.pulledOdometerSource(rawMileage: Int, isMetric: Boolean, existing: FuelRecord?): OdometerSource {
+    if (extraFields.fieldValue(FIELD_ODOMETER_SOURCE) != ODOMETER_SOURCE_GPS) return OdometerSource.MANUAL
+    val correctedOnServer = (existing != null) && existing.isOdometerEstimated &&
+        (toLubeLoggerOdometer(existing.mileage, isMetric) != rawMileage)
+    return if (correctedOnServer) OdometerSource.MANUAL else OdometerSource.GPS_ESTIMATE
 }
 
 /**
@@ -816,7 +859,9 @@ fun FuelRecord.syncFingerprint(lubeLoggerUnitSystem: String = "imperial"): Strin
     val withMissed = if (missedFuelUp) "$withGrade|missed" else withGrade
     // Notes synced later (issue #103): only appended when present, so older hashes stay valid.
     val note = normalizeNotes(notes).trim()
-    return if (note.isEmpty()) withMissed else "$withMissed|notes:$note"
+    val withNotes = if (note.isEmpty()) withMissed else "$withMissed|notes:$note"
+    // Issue #113 phase 2: appended only for estimated readings, so stored hashes stay valid.
+    return if (isOdometerEstimated) "$withNotes|odo:gps" else withNotes
 }
 
 fun MaintenanceRecord.syncFingerprint(lubeLoggerUnitSystem: String = "imperial"): String {

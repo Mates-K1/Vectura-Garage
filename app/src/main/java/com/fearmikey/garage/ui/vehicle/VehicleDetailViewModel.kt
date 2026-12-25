@@ -37,6 +37,7 @@ class VehicleDetailViewModel @Inject constructor(
     maintenanceRepository: MaintenanceRepository,
     customMaintenanceRuleRepository: CustomMaintenanceRuleRepository,
     customDocumentRepository: CustomDocumentRepository? = null,
+    private val lastTabStore: VehicleLastTabStore? = null,
 ) : ViewModel() {
 
     val vehicleId: Long = checkNotNull(savedStateHandle[Destinations.VEHICLE_ID_ARG])
@@ -44,6 +45,14 @@ class VehicleDetailViewModel @Inject constructor(
     /** Initial tab/openAdd come from a deep link (e.g. the home screen widget's "Log
      * Service"/"Log Fuel" buttons); see [Destinations.vehicleDetailRoute]. */
     val initialTab: Int = savedStateHandle[Destinations.VEHICLE_DETAIL_TAB_ARG] ?: 0
+
+    /** The tab to show first: the deep link's tab, or the one this vehicle showed last (E9). */
+    val startTab: Int = VehicleLastTabStore.resolveStartTab(initialTab, lastTabStore?.get(vehicleId))
+
+    /** Remembers [tab] as this vehicle's last-opened tab. */
+    fun onTabSelected(tab: VehicleTab) {
+        lastTabStore?.set(vehicleId, tab.ordinal)
+    }
 
     private val _shouldOpenAddSheet = MutableStateFlow(
         savedStateHandle.get<Boolean>(Destinations.VEHICLE_DETAIL_OPEN_ADD_ARG) ?: false

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inspection records, "Inspection done" and inspection history (Garage Server #53). -->
+<resources>
+    <string name="task_vehicle_inspection">Przegląd techniczny</string>
+    <string name="insp_done_button">Przegląd zrobiony</string>
+    <string name="insp_done_title">Przegląd zrobiony</string>
+    <string name="insp_past_title">Dodaj wcześniejszy przegląd</string>
+    <string name="insp_past_hint">Dodaje go do historii razem z zaświadczeniem. Obecne daty przeglądu się nie zmieniają.</string>
+    <string name="insp_add_past">Dodaj wcześniejszy przegląd</string>
+    <string name="insp_date_label">Data przeglądu</string>
+    <string name="insp_odometer_label">Przebieg (%1$s)</string>
+    <string name="insp_odometer_hint">Wypełnione ostatnim odczytem. Zmień go na ten z zaświadczenia.</string>
+    <string name="insp_outcome_passed">Pozytywny</string>
+    <string name="insp_outcome_failed">Negatywny</string>
+    <string name="insp_result_label">Wynik</string>
+    <string name="insp_result_hint">Jak na zaświadczeniu, np. Pozytywny lub drobne usterki</string>
+    <string name="insp_failed_note">Negatywny przegląd zostanie zapisany w historii. Termin pozostaje %1$s.</string>
+    <string name="insp_failed_note_no_date">Negatywny przegląd zostanie zapisany w historii. Termin się nie zmienia.</string>
+    <string name="insp_next_title">Następny przegląd</string>
+    <string name="insp_next_due">Następny termin: %1$s</string>
+    <string name="insp_source_records">Na podstawie odstępu między dwoma ostatnimi przeglądami.</string>
+    <string name="insp_source_section">Na podstawie dat ostatniego przeglądu i ważności.</string>
+    <string name="insp_source_default">Typowy odstęp. Zmień go, jeśli twój jest inny.</string>
+    <string name="insp_due_month_end">Liczone od daty przeglądu, do końca miesiąca jak obecny termin.</string>
+    <string name="insp_due_from_date">Liczone od daty przeglądu.</string>
+    <string name="insp_pick_due">Wybierz termin</string>
+    <string name="insp_current_dates">Teraz: ostatni %1$s, ważny do %2$s</string>
+    <string name="insp_certificate">Zaświadczenie</string>
+    <string name="insp_no_certificate">Brak załączonego zaświadczenia.</string>
+    <string name="insp_attach_certificate">Załącz zaświadczenie</string>
+    <string name="insp_history">Historia</string>
+    <string name="insp_history_empty">Tu pojawią się wcześniejsze przeglądy. Każdy jest też na osi czasu.</string>
+    <string name="insp_save">Zapisz przegląd</string>
+    <string name="insp_task_locked">Wpisy przeglądów zachowują to zadanie, aby zostały w historii przeglądów w Dokumentach.</string>
+    <plurals name="insp_every_years">
+        <item quantity="one">Co %1$d rok</item>
+        <item quantity="few">Co %1$d lata</item>
+        <item quantity="many">Co %1$d lat</item>
+        <item quantity="other">Co %1$d roku</item>
+    </plurals>
+</resources>

@@ -248,24 +248,164 @@ class MaintenanceScheduleEngineTest {
     }
 
     @Test
-    fun `next due mileage rolls forward past multiple missed intervals for a never-serviced task`() {
-        val suggestions = MaintenanceScheduleEngine.suggestionsFor(fwdCivic, latestMileage = 47_000.0, records = emptyList())
+    fun `never-logged task has no due point and is marked as never logged, not on track`() {
+        // Persona testing (A4/E19): a task with no history showed "due at 50,000 mi · On track",
+        // projected from a round multiple of the interval. Nothing was ever logged, so there is no
+        // due point to show and nothing to alert on.
+        val suggestions = MaintenanceScheduleEngine.suggestionsFor(fwdCivic, latestMileage = 47_800.0, records = emptyList())
         val oilChange = suggestions.first { it.rule.taskName == "Engine oil change" }
 
+        assertTrue(oilChange.neverLogged)
         assertNull(oilChange.lastServiceMileage)
-        // Interval is 5,000mi: 5k, 10k, ..., 45k are all <= 47k, so the next unpassed multiple is 50k.
-        assertEquals(50_000.0, oilChange.nextDueMileage)
+        assertNull(oilChange.lastServiceDate)
+        assertNull(oilChange.nextDueMileage)
+        assertNull(oilChange.nextDueDate)
+        // 200 mi from the old "next multiple" (48,000) used to make it UPCOMING and send an alert.
         assertEquals(ReminderStatus.OK, oilChange.status)
+        assertTrue(suggestions.none { it.neverLogged && it.status != ReminderStatus.OK })
+    }
+
+    @Test
+    fun `never-logged tasks sort after tracked ones`() {
+        val oil = record(date = daysAgo(30), mileage = 40_000.0, taskName = "Engine oil change")
+        val suggestions = MaintenanceScheduleEngine.suggestionsFor(fwdCivic, latestMileage = 41_000.0, records = listOf(oil))
+        val firstNever = suggestions.indexOfFirst { it.neverLogged }
+        assertTrue(firstNever > 0)
+        assertTrue(suggestions.drop(firstNever).all { it.neverLogged })
+        assertEquals(false, suggestions.first { it.rule.taskName == "Engine oil change" }.neverLogged)
     }
 
     @Test
     fun `status is OK when latest mileage is unknown`() {
-        val suggestions = MaintenanceScheduleEngine.suggestionsFor(fwdCivic, latestMileage = null, records = emptyList())
+        val oil = record(date = daysAgo(10), mileage = 1_000.0, taskName = "Engine oil change")
+        val suggestions = MaintenanceScheduleEngine.suggestionsFor(fwdCivic, latestMileage = null, records = listOf(oil))
         val oilChange = suggestions.first { it.rule.taskName == "Engine oil change" }
 
-        assertEquals(5_000.0, oilChange.nextDueMileage)
+        assertEquals(6_000.0, oilChange.nextDueMileage)
         assertEquals(ReminderStatus.OK, oilChange.status)
     }
+
+    @Test
+    fun `record saved with blank mileage counts by date only (no false overdue)`() {
+        // Persona testing (D1): a wiper record saved with the Mileage field blank was stored as 0 and
+        // showed "last done at 0 mi · due at 10,000 mi · Overdue" at 61,200 mi.
+        val wipers = record(date = daysAgo(130), mileage = 0.0, taskName = "Wiper blade replacement")
+        val suggestions = MaintenanceScheduleEngine.suggestionsFor(fwdCivic, latestMileage = 61_200.0, records = listOf(wipers))
+        val wiper = suggestions.first { it.rule.taskName == "Wiper blade replacement" }
+
+        assertEquals(false, wiper.neverLogged)
+        assertTrue(wiper.lastServiceMileageUnknown)
+        assertNull(wiper.lastServiceMileage)
+        assertNull(wiper.nextDueMileage)
+        assertEquals(wipers.date, wiper.lastServiceDate)
+        assertTrue(wiper.nextDueDate != null)
+        assertEquals(ReminderStatus.OK, wiper.status)
+    }
+
+    @Test
+    fun `newer record with unknown mileage replaces an older known one as the last service`() {
+        val old = record(date = daysAgo(400), mileage = 50_000.0, taskName = "Engine oil change")
+        val newer = record(date = daysAgo(20), mileage = 0.0, taskName = "Engine oil change")
+        val oil = MaintenanceScheduleEngine.suggestionsFor(fwdCivic, latestMileage = 61_000.0, records = listOf(old, newer))
+            .first { it.rule.taskName == "Engine oil change" }
+        // Projecting 5,000 mi from the old 50,000 would say overdue; the real last change is newer.
+        assertEquals(newer.date, oil.lastServiceDate)
+        assertTrue(oil.lastServiceMileageUnknown)
+        assertNull(oil.nextDueMileage)
+        assertEquals(ReminderStatus.OK, oil.status)
+    }
+
+    @Test
+    fun `older record with unknown mileage does not hide a newer known one`() {
+        val unknown = record(date = daysAgo(400), mileage = 0.0, taskName = "Engine oil change")
+        val known = record(date = daysAgo(20), mileage = 58_000.0, taskName = "Engine oil change")
+        val oil = MaintenanceScheduleEngine.suggestionsFor(fwdCivic, latestMileage = 61_000.0, records = listOf(unknown, known))
+            .first { it.rule.taskName == "Engine oil change" }
+        assertEquals(58_000.0, oil.lastServiceMileage)
+        assertEquals(63_000.0, oil.nextDueMileage)
+        assertEquals(false, oil.lastServiceMileageUnknown)
+    }
+
+    @Test
+    fun `custom rule with a logged last service is tracked normally`() {
+        val rule = MaintenanceRule(
+            taskName = "Winch service",
+            category = MaintenanceCategory.OTHER,
+            intervalMiles = 3_000.0,
+            intervalMonths = 6,
+            isCustom = true,
+        )
+        val done = record(date = daysAgo(30), mileage = 40_000.0, taskName = "Winch service", category = MaintenanceCategory.OTHER)
+        val winch = MaintenanceScheduleEngine.suggestionsFor(
+            fwdCivic, latestMileage = 42_800.0, records = listOf(done), customRules = listOf(rule),
+        ).single { it.rule.taskName == "Winch service" }
+        assertEquals(false, winch.neverLogged)
+        assertEquals(43_000.0, winch.nextDueMileage)
+        assertEquals(ReminderStatus.UPCOMING, winch.status)
+    }
+
+    @Test
+    fun `custom rule saved with stray spaces still finds its records`() {
+        // Issue #151: 1.7.0 stored the rule name as typed, with the space a phone keyboard adds after a
+        // word, while Timeline trims task names, so the record never counted for the rule.
+        val rule = MaintenanceRule(
+            taskName = "Wymiana oleju  silnikowego z filtrem ",
+            category = MaintenanceCategory.FLUIDS,
+            intervalMiles = 6_214.0,
+            intervalMonths = 12,
+            isCustom = true,
+        )
+        val done = record(
+            date = daysAgo(5 * 365),
+            mileage = 68_351.0,
+            taskName = "Wymiana oleju silnikowego z filtrem",
+            category = MaintenanceCategory.FLUIDS,
+        )
+        val oil = MaintenanceScheduleEngine.suggestionsFor(
+            fwdCivic, latestMileage = 109_361.0, records = listOf(done), customRules = listOf(rule),
+        ).single { it.rule.isCustom }
+        assertEquals(false, oil.neverLogged)
+        assertEquals(74_565.0, oil.nextDueMileage)
+        assertEquals(ReminderStatus.OVERDUE, oil.status)
+    }
+
+    @Test
+    fun `stray spaces do not split a task into two cards or undo an ignore`() {
+        fun rule(name: String) = MaintenanceRule(
+            taskName = name, category = MaintenanceCategory.FLUIDS, intervalMiles = 5_000.0, isCustom = true,
+        )
+        val rules = listOf(rule("Engine oil change "), rule("Winch service"), rule("Winch service "))
+        val shown = MaintenanceScheduleEngine.suggestionsFor(
+            fwdCivic, latestMileage = 10_000.0, records = emptyList(), customRules = rules,
+        )
+        val oil = shown.single { it.rule.taskName.trim() == "Engine oil change" }
+        assertTrue(oil.rule.isCustom)
+        assertTrue(oil.overridesBuiltIn)
+        assertEquals(1, shown.count { it.rule.taskName.trim() == "Winch service" })
+
+        val afterIgnore = MaintenanceScheduleEngine.suggestionsFor(
+            fwdCivic, latestMileage = 10_000.0, records = emptyList(), customRules = rules,
+            ignoredTaskNames = setOf("Winch service "),
+        )
+        assertTrue(afterIgnore.none { it.rule.taskName.trim() == "Winch service" })
+    }
+
+    private fun daysAgo(days: Long): Long = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(days)
+
+    private fun record(
+        date: Long,
+        mileage: Double,
+        taskName: String,
+        category: MaintenanceCategory = MaintenanceScheduleRules.categoryForTask(taskName) ?: MaintenanceCategory.OTHER,
+    ) = MaintenanceRecord(
+        vehicleId = fwdCivic.id,
+        date = date,
+        mileage = mileage,
+        description = taskName,
+        cost = 0.0,
+        category = category,
+        taskName = taskName,
+    )
 
     @Test
     fun `logging one task-tagged fluids record does not satisfy a different fluids task`() {
@@ -553,14 +693,16 @@ class MaintenanceScheduleEngineTest {
             )
         }
 
+        val records = timeOnlyRules.map { record(date = daysAgo(1), mileage = 900.0, taskName = it.taskName) } +
+            record(date = daysAgo(1), mileage = 900.0, taskName = "Engine oil change")
         val suggestions = MaintenanceScheduleEngine.suggestionsFor(
             vehicle = fwdCivic,
             latestMileage = 1_000.0,
-            records = emptyList(),
+            records = records,
             customRules = timeOnlyRules,
         )
 
-        val ok = suggestions.filter { it.status == ReminderStatus.OK }
+        val ok = suggestions.filter { it.status == ReminderStatus.OK && !it.neverLogged }
         assertEquals(12, ok.count { it.nextDueMileage == null })
         assertTrue(ok.any { it.nextDueMileage != null })
         val firstTimeOnly = ok.indexOfFirst { it.nextDueMileage == null }

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="export_title">Отчёт для продажи</string>
-    <string name="export_book_title">Сервисная книжка и история</string>
-    <string name="export_book_desc">Создайте полный, аккуратно оформленный отчёт о затратах на уход, журнале обслуживания, заменённых деталях и состоянии безопасности автомобиля, чтобы повысить его стоимость при продаже.</string>
+    <string name="export_title">История обслуживания</string>
+    <string name="export_book_title">Отчёт об истории обслуживания</string>
+    <string name="export_book_desc">PDF с журналом обслуживания, расходами, деталями и отзывными кампаниями этого автомобиля. Поделитесь им с механиком или покупателем, распечатайте или сохраните.</string>
     <string name="export_summary_preview">ПРЕДПРОСМОТР СВОДКИ</string>
     <string name="export_vin">VIN: %1$s</string>
     <string name="export_total_investment">Всего вложено в уход:</string>
@@ -10,23 +10,72 @@
     <string name="export_upgrades_colon">Улучшения и доработки:</string>
     <string name="export_recall_status">Отзывные кампании:</string>
     <string name="export_checking">Проверка…</string>
-    <string name="export_clear_serviced">Открытых нет (0 открыто / %1$d выполнено)</string>
-    <string name="export_clear">Открытых нет</string>
-    <string name="export_open_total">Открыто: %1$d / всего: %2$d</string>
     <string name="export_included_sections">ВКЛЮЧЁННЫЕ РАЗДЕЛЫ</string>
     <string name="export_upgrades">Улучшения и доработки</string>
     <string name="export_upgrades_desc">Включить список деталей, улучшений и аксессуаров</string>
     <string name="export_parts">Запчасти и жидкости</string>
     <string name="export_parts_desc">Включить вязкость масла, свечи, размер шин и щётки</string>
     <string name="export_recalls">Отзывные кампании</string>
-    <string name="export_recalls_desc">Включить официальную проверку отзывов NHTSA</string>
-    <string name="export_select_open">Выберите открытые кампании (всего: %1$d):</string>
-    <string name="export_all_serviced">Все выполнены</string>
-    <string name="export_all_open">Все открыты</string>
-    <string name="export_open_unaddressed">ОТКРЫТ / НЕ ВЫПОЛНЕН</string>
-    <string name="export_serviced_clear">ВЫПОЛНЕН</string>
+    <string name="export_recalls_desc">Кампании NHTSA для этого года, марки и модели и то, что вы проверили для этого автомобиля</string>
     <string name="export_component">Деталь: %1$s</string>
     <string name="export_fuel">Заправки и зарядки</string>
     <string name="export_fuel_desc">Включить заправки и зарядки</string>
-    <string name="export_generate">Создать сервисную книжку (PDF)</string>
+    <string name="export_generate">Создать отчёт (PDF)</string>
+    <string name="export_recalls_none">Не найдено</string>
+    <string name="export_recalls_failed">Не удалось проверить</string>
+    <string name="export_recall_mark_hint">NHTSA перечисляет их для модели и года, а не для вашего VIN. Проверили какую-то по VIN или у дилера? Укажите здесь её статус; экран отзывов показывает то же самое.</string>
+    <string name="export_recall_state_unchecked">Не проверено</string>
+    <string name="export_recall_change_status">Изменить статус</string>
+    <string name="export_resale">Добавить сводку для продажи</string>
+    <string name="export_resale_desc">Добавляет карточку общих затрат на уход для покупателя</string>
+    <string name="export_ready_title">Отчёт готов</string>
+    <string name="export_ready_snackbar">Отчёт готов. Ниже его можно отправить, распечатать, открыть или сохранить.</string>
+    <string name="export_generate_failed">Не удалось создать отчёт</string>
+    <string name="export_share">Поделиться</string>
+    <string name="export_print">Печать</string>
+    <string name="export_open">Открыть</string>
+    <string name="export_save_downloads">Сохранить в Загрузки</string>
+    <string name="export_saved_downloads">Сохранено в Загрузки: %1$s</string>
+    <string name="export_save_failed">Не удалось сохранить в Загрузки</string>
+    <string name="export_no_pdf_app">Нет приложения для открытия PDF. Используйте «Поделиться» или «Сохранить в Загрузки».</string>
+    <string name="export_no_share_app">Нет приложения, которое может принять PDF</string>
+    <string name="export_print_unavailable">Печать недоступна на этом устройстве</string>
+    <string name="export_share_chooser">Поделиться историей обслуживания</string>
+    <string name="export_print_job">%1$s – история обслуживания</string>
+    <plurals name="export_recalls_found">
+        <item quantity="one">%d для этой модели/года</item>
+        <item quantity="few">%d для этой модели/года</item>
+        <item quantity="many">%d для этой модели/года</item>
+        <item quantity="other">%d для этой модели/года</item>
+    </plurals>
+    <plurals name="export_recalls_check_hint">
+        <item quantity="one">Для этой модели/года найдена %d отзывная кампания – уточните у дилера или по VIN, касается ли она вас.</item>
+        <item quantity="few">Для этой модели/года найдено %d отзывные кампании – уточните у дилера или по VIN, касаются ли они вас.</item>
+        <item quantity="many">Для этой модели/года найдено %d отзывных кампаний – уточните у дилера или по VIN, касаются ли они вас.</item>
+        <item quantity="other">Для этой модели/года найдено %d отзывной кампании – уточните у дилера или по VIN, касаются ли они вас.</item>
+    </plurals>
+    <plurals name="export_recall_count_open">
+        <item quantity="one">%d открыта</item>
+        <item quantity="few">%d открыты</item>
+        <item quantity="many">%d открыто</item>
+        <item quantity="other">%d открыто</item>
+    </plurals>
+    <plurals name="export_recall_count_unchecked">
+        <item quantity="one">%d не проверена</item>
+        <item quantity="few">%d не проверены</item>
+        <item quantity="many">%d не проверено</item>
+        <item quantity="other">%d не проверено</item>
+    </plurals>
+    <plurals name="export_recall_count_repaired">
+        <item quantity="one">%d устранена</item>
+        <item quantity="few">%d устранены</item>
+        <item quantity="many">%d устранено</item>
+        <item quantity="other">%d устранено</item>
+    </plurals>
+    <plurals name="export_recall_count_not_affected">
+        <item quantity="one">%d не касается</item>
+        <item quantity="few">%d не касаются</item>
+        <item quantity="many">%d не касаются</item>
+        <item quantity="other">%d не касается</item>
+    </plurals>
 </resources>

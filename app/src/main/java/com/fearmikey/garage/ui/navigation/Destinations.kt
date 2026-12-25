@@ -40,6 +40,9 @@ object Destinations {
     )
 
     const val VEHICLE_DETAIL_TAB_ARG = "tab"
+
+    /** Tab argument meaning "the tab this vehicle showed last" (a plain open from the dashboard). */
+    const val VEHICLE_DETAIL_LAST_TAB = -1
     const val VEHICLE_DETAIL_OPEN_ADD_ARG = "openAdd"
     const val VEHICLE_DETAIL_ROUTE =
         "vehicle/{$VEHICLE_ID_ARG}?$VEHICLE_DETAIL_TAB_ARG={$VEHICLE_DETAIL_TAB_ARG}&$VEHICLE_DETAIL_OPEN_ADD_ARG={$VEHICLE_DETAIL_OPEN_ADD_ARG}"
@@ -73,6 +76,16 @@ object Destinations {
     fun exportMaintenanceRoute(vehicleId: Long) = "vehicle/export?$VEHICLE_ID_ARG=$vehicleId"
     val exportMaintenanceArgs = listOf(
         navArgument(VEHICLE_ID_ARG) { type = NavType.LongType },
+    )
+
+    /** Mileage report (DECISIONS D13); [NO_VEHICLE_ID] opens it for every vehicle. */
+    const val MILEAGE_REPORT_ROUTE = "trips/report?$VEHICLE_ID_ARG={$VEHICLE_ID_ARG}"
+    fun mileageReportRoute(vehicleId: Long = NO_VEHICLE_ID) = "trips/report?$VEHICLE_ID_ARG=$vehicleId"
+    val mileageReportArgs = listOf(
+        navArgument(VEHICLE_ID_ARG) {
+            type = NavType.LongType
+            defaultValue = NO_VEHICLE_ID
+        },
     )
 
     const val KNOWLEDGE_BASE_ROUTE = "vehicle/knowledge?$VEHICLE_ID_ARG={$VEHICLE_ID_ARG}"

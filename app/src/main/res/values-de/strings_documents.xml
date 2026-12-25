@@ -9,6 +9,7 @@
     <string name="common_copied_to_clipboard">%1$s in die Zwischenablage kopiert</string>
 
     <string name="doc_edit_title">Dokumente bearbeiten</string>
+    <string name="doc_add_title">Dokumente hinzufügen</string>
     <string name="doc_tab_registration">Kennz. &amp; Zulassung</string>
     <string name="doc_tab_insurance">Versicherung</string>
     <string name="doc_tab_inspection">Hauptuntersuchung</string>
@@ -139,4 +140,18 @@
     <string name="recurring_interval_monthly">Monatlich</string>
     <string name="recurring_interval_quarterly">Vierteljährl.</string>
     <string name="recurring_interval_annual">Jährlich</string>
+
+    <!-- Custom document category, date and attachments (issue #126) -->
+    <string name="custom_doc_category_label">Kategorie</string>
+    <string name="custom_doc_category_registration">Zulassung</string>
+    <string name="custom_doc_category_insurance">Versicherung</string>
+    <string name="custom_doc_category_tax">Steuer</string>
+    <string name="custom_doc_category_fine">Bußgeld / Strafzettel</string>
+    <string name="custom_doc_category_roadside">Pannenhilfe</string>
+    <string name="custom_doc_category_other">Sonstiges</string>
+    <string name="custom_doc_date">Datum</string>
+    <string name="custom_doc_date_optional">Datum (optional)</string>
+    <string name="custom_doc_clear_date">Datum entfernen</string>
+    <string name="custom_doc_select_date">Datum auswählen</string>
+    <string name="custom_doc_attachments">Anhänge</string>
 </resources>

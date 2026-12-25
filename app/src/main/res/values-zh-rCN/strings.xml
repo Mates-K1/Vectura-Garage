@@ -352,6 +352,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">尚未记录任何费用。\n添加保养或加油记录以统计用车成本。</string>
+    <string name="cost_empty_period">“%1$s”期间没有支出。\n选择“全部时间”可查看所有记录。</string>
     <string name="cost_category_breakdown">分类明细</string>
     <string name="cost_total_title">总用车成本</string>
     <string name="cost_include_mods">包含改装</string>
@@ -369,7 +370,8 @@
     <string name="fuel_est_range_100" formatted="false">当前预估 100% 续航</string>
     <string name="fuel_initial_range_100" formatted="false">初始预估 100% 续航</string>
     <string name="fuel_delete_charging_title">删除充电记录</string>
-    <string name="fuel_delete_charging_msg">确定要删除这条充电记录吗？</string>
+    <string name="fuel_delete_charging_named">删除 %1$s 的充电记录（%2$s）？</string>
+    <string name="fuel_charging_deleted_snackbar">已删除 %1$s 的充电记录</string>
     <string name="fuel_log_charging">记录充电</string>
     <string name="fuel_edit_charging">编辑充电记录</string>
     <string name="fuel_kwh_added">充入电量 (kWh)</string>
@@ -386,7 +388,8 @@
     <string name="fuel_auto_calculate">自动计算</string>
     <string name="fuel_save_charging">保存充电记录</string>
     <string name="fuel_delete_fillup_title">删除加油记录</string>
-    <string name="fuel_delete_fillup_msg">确定要删除这条加油记录吗？</string>
+    <string name="fuel_delete_fillup_named">删除 %1$s 的加油记录（%2$s）？</string>
+    <string name="fuel_fillup_deleted_snackbar">已删除 %1$s 的加油记录</string>
     <string name="fuel_log_fillup">记录加油</string>
     <string name="fuel_edit_fillup">编辑加油记录</string>
     <string name="fuel_liters">升</string>
@@ -451,14 +454,13 @@
     <string name="vehicle_save_check_vin_length">此 VIN 为 %1$d 位，标准 VIN 为 %2$d 位。部分老旧汽车和摩托车属正常情况。</string>
     <string name="vehicle_save_check_vin_duplicate">您的 %1$s 已使用此 VIN。</string>
     <string name="vehicle_save_anyway">仍然保存</string>
-    <string name="odo_lower_hint">低于最新读数（%1$s）</string>
-    <string name="odo_lower_title">低于最新读数</string>
-    <string name="odo_lower_message">%1$s 低于最新读数 %2$s。仍要保存吗？</string>
-    <string name="odo_order_title">里程顺序不一致</string>
-    <string name="odo_earlier_higher_hint">低于 %2$s 记录的 %1$s</string>
-    <string name="odo_later_lower_hint">高于 %2$s 记录的 %1$s</string>
-    <string name="odo_earlier_higher_message">%1$s 低于较早日期 %3$s 记录的 %2$s。仍要保存吗？</string>
-    <string name="odo_later_lower_message">%1$s 高于较晚日期 %3$s 记录的 %2$s。仍要保存吗？</string>
+    <string name="odo_check_title">请核对里程</string>
+    <string name="odo_check_earlier_hint">较早于 %2$s 记录了 %1$s</string>
+    <string name="odo_check_later_hint">较晚于 %2$s 记录了 %1$s</string>
+    <string name="odo_check_initial_hint">初始里程为 %1$s</string>
+    <string name="odo_check_earlier_message">较早于 %3$s 记录了 %2$s。要保存 %1$s 吗？</string>
+    <string name="odo_check_later_message">较晚于 %3$s 记录了 %2$s。要保存 %1$s 吗？</string>
+    <string name="odo_check_initial_message">%1$s 低于您为此车辆填写的初始里程 %2$s。要保存吗？</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
@@ -469,6 +471,7 @@
     <string name="specs_add_custom">添加规格</string>
     <string name="specs_custom_label">名称</string>
     <string name="specs_custom_value">值</string>
+    <string name="specs_custom_group">分组：%1$s</string>
     <string name="specs_remove_custom">移除规格</string>
     <string name="specs_plant_city">工厂所在城市</string>
     <string name="specs_plant_state">工厂所在州/地区</string>

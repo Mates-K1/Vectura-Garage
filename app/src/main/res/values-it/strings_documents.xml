@@ -9,6 +9,7 @@
     <string name="common_copied_to_clipboard">%1$s copiato negli appunti</string>
 
     <string name="doc_edit_title">Modifica documenti</string>
+    <string name="doc_add_title">Aggiungi documenti</string>
     <string name="doc_tab_registration">Targa e libretto</string>
     <string name="doc_tab_insurance">Assicurazione</string>
     <string name="doc_tab_inspection">Revisione</string>
@@ -139,4 +140,18 @@
     <string name="recurring_interval_monthly">Mensile</string>
     <string name="recurring_interval_quarterly">Trimestrale</string>
     <string name="recurring_interval_annual">Annuale</string>
+
+    <!-- Custom document category, date and attachments (issue #126) -->
+    <string name="custom_doc_category_label">Categoria</string>
+    <string name="custom_doc_category_registration">Immatricolazione</string>
+    <string name="custom_doc_category_insurance">Assicurazione</string>
+    <string name="custom_doc_category_tax">Tassa</string>
+    <string name="custom_doc_category_fine">Multa</string>
+    <string name="custom_doc_category_roadside">Soccorso stradale</string>
+    <string name="custom_doc_category_other">Altro</string>
+    <string name="custom_doc_date">Data</string>
+    <string name="custom_doc_date_optional">Data (facoltativa)</string>
+    <string name="custom_doc_clear_date">Cancella data</string>
+    <string name="custom_doc_select_date">Seleziona data</string>
+    <string name="custom_doc_attachments">Allegati</string>
 </resources>

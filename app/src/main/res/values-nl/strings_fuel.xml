@@ -62,4 +62,28 @@
     <string name="fuel_missed_chip">Na een vergeten tankbeurt</string>
     <string name="fuel_likely_missed">Ongewoon hoog. Ben je een tankbeurt hiervoor vergeten in te voeren?</string>
     <string name="fuel_mark_missed">Markeren</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">GPS-afstand bij tankbeurten</string>
+    <string name="prefs_fuel_gps_summary">Telt de ritten op het tabblad Ritten tussen tankbeurten op, vergelijkt ze met de kilometerstand en toont een verbruik op basis van GPS. Je kunt een tankbeurt dan zonder kilometerstand opslaan als ritten de tijd sinds de vorige dekken.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · kilometerstand %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s sinds de laatste tankbeurt</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d rit</item>
+        <item quantity="other">%d ritten</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">bevat een deel van een rit over een tankbeurt heen</string>
+    <string name="fuel_gps_large_difference">groot verschil: zijn alle ritten vastgelegd?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">Vul de hoeveelheid brandstof in om op te slaan.</string>
+    <string name="fuel_save_needs_cost">Vul geldige totale kosten in of laat het veld leeg.</string>
+    <string name="fuel_save_needs_odometer">Vul de kilometerstand in om op te slaan.</string>
+    <string name="fuel_save_needs_odometer_trip_running">Vul de kilometerstand in, of stop de GPS-rit die nog wordt opgenomen zodat de afstand meetelt.</string>
+    <string name="fuel_save_needs_odometer_no_reading">Vul de kilometerstand in: er is geen eerdere kilometerstand om de ritafstand bij op te tellen.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Vul de kilometerstand in: sinds de laatste kilometerstand zijn geen ritten vastgelegd.</string>
+    <string name="fuel_gps_estimate_hint_reading">Laat leeg om %1$s op te slaan, geschat via GPS (laatste stand %2$s + %3$s, %4$s).</string>
+    <string name="fuel_odometer_estimated_edit_hint">Geschat uit GPS-ritten. Typ de echte stand om die te corrigeren.</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (GPS-schatting)</string>
 </resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">Iniciar viagens automaticamente</string>
+    <string name="autotrip_off_summary">Registra uma viagem sempre que este celular se conecta ao Bluetooth do seu carro e para quando ele desconecta.</string>
+    <string name="autotrip_car_device">Carro: %1$s</string>
+    <string name="autotrip_your_car">seu carro</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="many">%d de minutos</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
+    <string name="autotrip_status_automatic">Começa quando o carro se conecta e para %1$s depois que ele desconecta, para que uma parada para abastecer não divida a viagem.</string>
+    <string name="autotrip_status_asks">Quando o carro se conecta, uma notificação pergunta se você quer iniciar a viagem. Ela para %1$s depois que o carro desconecta. Para iniciar sem tocar, permita a localização o tempo todo.</string>
+    <string name="autotrip_status_needs_bluetooth">Precisa da permissão Dispositivos por perto para saber quando o carro se conecta. Não procura nem se conecta a nada.</string>
+    <string name="autotrip_status_needs_location">Precisa da localização exata para registrar viagens.</string>
+    <string name="autotrip_status_needs_notifications">Precisa de notificações para perguntar se deve iniciar uma viagem, ou do acesso à localização o tempo todo para iniciar sozinho.</string>
+    <string name="autotrip_action_allow">Permitir</string>
+    <string name="autotrip_action_allow_all_the_time">Permitir o tempo todo</string>
+    <string name="autotrip_action_change_device">Trocar dispositivo</string>
+    <string name="autotrip_picker_title">Bluetooth do seu carro</string>
+    <string name="autotrip_picker_empty">Nenhum dispositivo pareado. Pareie seu carro nas configurações de Bluetooth do Android e volte aqui.</string>
+    <string name="autotrip_picker_open_settings">Configurações de Bluetooth</string>
+    <string name="autotrip_picker_used_by">Usado por %1$s (passa para este veículo)</string>
+    <string name="autotrip_picker_car_audio">Som do carro</string>
+    <string name="autotrip_bg_title">Iniciar viagens sem tocar?</string>
+    <string name="autotrip_bg_body">Para começar a registrar sozinho quando seu celular se conectar a %1$s, o Vectura Garage precisa do acesso à localização em “%2$s”. O Android só deixa um app que não está na tela usar o GPS assim.\n\nA localização só é usada enquanto uma viagem está sendo registrada, a notificação da viagem sempre aparece nesse momento e nada sai do seu celular. Sem essa permissão, uma notificação pede que você toque em Iniciar quando o carro se conectar.</string>
+    <string name="autotrip_bg_ask_each_time">Perguntar sempre</string>
+    <string name="autotrip_channel_name">Viagens automáticas</string>
+    <string name="autotrip_channel_description">Pergunta se deve iniciar uma viagem quando seu carro se conecta</string>
+    <string name="autotrip_ask_title">Conectado a %1$s</string>
+    <string name="autotrip_ask_text">Registrar uma viagem para %1$s?</string>
+    <string name="autotrip_ask_hint">Permita a localização o tempo todo na aba Viagens para iniciar sem tocar.</string>
+    <string name="autotrip_ask_start">Iniciar viagem</string>
+    <string name="autotrip_notif_started_by">Iniciada automaticamente quando %1$s se conectou</string>
+    <string name="autotrip_notif_grace_title">Carro desconectado</string>
+    <string name="autotrip_notif_grace_text">Para e salva às %1$s, a menos que %2$s se conecte de novo</string>
+    <string name="autotrip_keep_recording">Continuar registrando</string>
+    <string name="autotrip_confirm_stop_title">Parar e salvar esta viagem?</string>
+    <string name="autotrip_confirm_stop_body">Ela é salva com a distância registrada até agora.</string>
+    <string name="autotrip_confirm_stop_body_auto">Ela foi iniciada automaticamente quando %1$s se conectou. Ela é salva com a distância registrada até agora.</string>
+</resources>

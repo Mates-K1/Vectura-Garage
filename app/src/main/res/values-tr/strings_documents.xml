@@ -9,6 +9,7 @@
     <string name="common_copied_to_clipboard">Panoya kopyalandı: %1$s</string>
 
     <string name="doc_edit_title">Belgeleri düzenle</string>
+    <string name="doc_add_title">Belge ekle</string>
     <string name="doc_tab_registration">Plaka ve ruhsat</string>
     <string name="doc_tab_insurance">Sigorta</string>
     <string name="doc_tab_inspection">Muayene</string>
@@ -139,4 +140,18 @@
     <string name="recurring_interval_monthly">Aylık</string>
     <string name="recurring_interval_quarterly">3 aylık</string>
     <string name="recurring_interval_annual">Yıllık</string>
+
+    <!-- Custom document category, date and attachments (issue #126) -->
+    <string name="custom_doc_category_label">Kategori</string>
+    <string name="custom_doc_category_registration">Tescil</string>
+    <string name="custom_doc_category_insurance">Sigorta</string>
+    <string name="custom_doc_category_tax">Vergi</string>
+    <string name="custom_doc_category_fine">Ceza</string>
+    <string name="custom_doc_category_roadside">Yol yardımı</string>
+    <string name="custom_doc_category_other">Diğer</string>
+    <string name="custom_doc_date">Tarih</string>
+    <string name="custom_doc_date_optional">Tarih (isteğe bağlı)</string>
+    <string name="custom_doc_clear_date">Tarihi temizle</string>
+    <string name="custom_doc_select_date">Tarih seçin</string>
+    <string name="custom_doc_attachments">Ekler</string>
 </resources>

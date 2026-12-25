@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">Добавить расход</string>
+    <string name="expense_add_title">Добавить расход</string>
+    <string name="expense_edit_title">Изменить расход</string>
+    <string name="expense_type_label">На что это было?</string>
+    <string name="expense_type_car_wash">Мойка</string>
+    <string name="expense_type_tolls">Платные дороги</string>
+    <string name="expense_type_parking">Парковка</string>
+    <string name="expense_type_event_fee">Трек или мероприятие</string>
+    <string name="expense_type_fees">Регистрация и сборы</string>
+    <string name="expense_type_other">Другое</string>
+    <string name="expense_amount">Сумма (%1$s)</string>
+    <string name="expense_note">Заметка (необязательно)</string>
+    <string name="expense_pick_type_hint">Выберите, на что был расход.</string>
+    <string name="expense_amount_hint">Введите сумму.</string>
+    <string name="expense_counts_hint">Учитывается в расходах. Разовые расходы не попадают в хронологию и историю обслуживания.</string>
+    <string name="expense_group_title">Разовые расходы</string>
+    <string name="expense_delete_title">Удалить этот расход?</string>
+    <string name="expense_delete_message">Расход «%1$s» от %2$s будет удалён.</string>
+</resources>

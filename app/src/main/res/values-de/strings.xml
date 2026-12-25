@@ -351,6 +351,7 @@
 
     <!-- Cost of Ownership -->
     <string name="cost_empty_message">Noch keine Kosten erfasst.\nFügen Sie Wartungen oder Tankvorgänge hinzu, um die Gesamtkosten zu verfolgen.</string>
+    <string name="cost_empty_period">Keine Kosten im Zeitraum „%1$s“.\nWählen Sie „Gesamt“, um alle Einträge zu sehen.</string>
     <string name="cost_category_breakdown">Kosten nach Kategorie</string>
     <string name="cost_total_title">Gesamtkosten (Cost of Ownership)</string>
     <string name="cost_include_mods">Umbauten einbeziehen</string>
@@ -368,7 +369,8 @@
     <string name="fuel_est_range_100" formatted="false">Aktuell geschätzte 100% Reichweite</string>
     <string name="fuel_initial_range_100" formatted="false">Ursprünglich geschätzte 100% Reichweite</string>
     <string name="fuel_delete_charging_title">Ladevorgang löschen?</string>
-    <string name="fuel_delete_charging_msg">Möchten Sie diesen Ladeeintrag wirklich löschen?</string>
+    <string name="fuel_delete_charging_named">Ladevorgang vom %1$s (%2$s) löschen?</string>
+    <string name="fuel_charging_deleted_snackbar">Ladevorgang vom %1$s gelöscht</string>
     <string name="fuel_log_charging">Ladevorgang erfassen</string>
     <string name="fuel_edit_charging">Ladevorgang bearbeiten</string>
     <string name="fuel_kwh_added">Geladene kWh</string>
@@ -385,7 +387,8 @@
     <string name="fuel_auto_calculate">Automatisch berechnen</string>
     <string name="fuel_save_charging">Ladevorgang speichern</string>
     <string name="fuel_delete_fillup_title">Tankbeurt löschen?</string>
-    <string name="fuel_delete_fillup_msg">Möchten Sie diesen Tankeintrag wirklich löschen?</string>
+    <string name="fuel_delete_fillup_named">Tankvorgang vom %1$s (%2$s) löschen?</string>
+    <string name="fuel_fillup_deleted_snackbar">Tankvorgang vom %1$s gelöscht</string>
     <string name="fuel_log_fillup">Tankvorgang erfassen</string>
     <string name="fuel_edit_fillup">Tankvorgang bearbeiten</string>
     <string name="fuel_liters">Liter</string>
@@ -451,14 +454,13 @@
     <string name="vehicle_save_check_vin_length">Diese FIN hat %1$d Zeichen, Standard-FINs haben %2$d. Bei manchen älteren Autos und Motorrädern ist das normal.</string>
     <string name="vehicle_save_check_vin_duplicate">Ihr Fahrzeug %1$s hat bereits diese FIN.</string>
     <string name="vehicle_save_anyway">Trotzdem speichern</string>
-    <string name="odo_lower_hint">Niedriger als der letzte Stand (%1$s)</string>
-    <string name="odo_lower_title">Niedriger als der letzte Stand</string>
-    <string name="odo_lower_message">%1$s ist niedriger als der letzte Stand von %2$s. Trotzdem speichern?</string>
-    <string name="odo_order_title">Kilometerstand nicht in Reihenfolge</string>
-    <string name="odo_earlier_higher_hint">Niedriger als %1$s vom %2$s</string>
-    <string name="odo_later_lower_hint">Höher als %1$s vom %2$s</string>
-    <string name="odo_earlier_higher_message">%1$s ist niedriger als der früher eingetragene Stand von %2$s (%3$s). Trotzdem speichern?</string>
-    <string name="odo_later_lower_message">%1$s ist höher als der später eingetragene Stand von %2$s (%3$s). Trotzdem speichern?</string>
+    <string name="odo_check_title">Kilometerstand prüfen</string>
+    <string name="odo_check_earlier_hint">%1$s wurde früher eingetragen, am %2$s</string>
+    <string name="odo_check_later_hint">%1$s wurde später eingetragen, am %2$s</string>
+    <string name="odo_check_initial_hint">Anfangskilometerstand ist %1$s</string>
+    <string name="odo_check_earlier_message">%2$s wurde früher eingetragen, am %3$s. %1$s speichern?</string>
+    <string name="odo_check_later_message">%2$s wurde später eingetragen, am %3$s. %1$s speichern?</string>
+    <string name="odo_check_initial_message">%1$s liegt unter dem für dieses Fahrzeug eingetragenen Anfangskilometerstand von %2$s. Speichern?</string>
     <!-- /vehicle-fixes -->
 
     <!-- Vehicle Specs -->
@@ -469,6 +471,7 @@
     <string name="specs_add_custom">Eintrag hinzufügen</string>
     <string name="specs_custom_label">Bezeichnung</string>
     <string name="specs_custom_value">Wert</string>
+    <string name="specs_custom_group">Gruppe: %1$s</string>
     <string name="specs_remove_custom">Eintrag entfernen</string>
     <string name="specs_plant_city">Werk (Stadt)</string>
     <string name="specs_plant_state">Werk (Bundesland/Region)</string>

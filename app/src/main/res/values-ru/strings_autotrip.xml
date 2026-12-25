@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">Начинать поездки автоматически</string>
+    <string name="autotrip_off_summary">Записывать поездку каждый раз, когда телефон подключается к Bluetooth автомобиля, и завершать её при отключении.</string>
+    <string name="autotrip_car_device">Автомобиль: %1$s</string>
+    <string name="autotrip_your_car">ваш автомобиль</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="one">%d минуту</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минуты</item>
+    </plurals>
+    <string name="autotrip_status_automatic">Начинается при подключении автомобиля и завершается через %1$s после отключения, чтобы заправка не разделяла поездку.</string>
+    <string name="autotrip_status_asks">При подключении автомобиля уведомление спросит, начать ли поездку. Она завершается через %1$s после отключения автомобиля. Чтобы начинать без нажатия, разрешите доступ к местоположению всегда.</string>
+    <string name="autotrip_status_needs_bluetooth">Нужно разрешение «Устройства поблизости», чтобы заметить подключение автомобиля. Приложение ничего не ищет и ни к чему не подключается.</string>
+    <string name="autotrip_status_needs_location">Для записи поездок нужно точное местоположение.</string>
+    <string name="autotrip_status_needs_notifications">Нужны уведомления, чтобы спросить о начале поездки, или доступ к местоположению всегда, чтобы начинать самостоятельно.</string>
+    <string name="autotrip_action_allow">Разрешить</string>
+    <string name="autotrip_action_allow_all_the_time">Разрешить всегда</string>
+    <string name="autotrip_action_change_device">Сменить устройство</string>
+    <string name="autotrip_picker_title">Bluetooth вашего автомобиля</string>
+    <string name="autotrip_picker_empty">Нет сопряжённых устройств. Выполните сопряжение с автомобилем в настройках Bluetooth Android и вернитесь сюда.</string>
+    <string name="autotrip_picker_open_settings">Настройки Bluetooth</string>
+    <string name="autotrip_picker_used_by">Используется: %1$s (будет перенесено на этот автомобиль)</string>
+    <string name="autotrip_picker_car_audio">Автомагнитола</string>
+    <string name="autotrip_bg_title">Начинать поездки без нажатия?</string>
+    <string name="autotrip_bg_body">Чтобы запись начиналась сама, когда телефон подключается к %1$s, Vectura Garage нужен доступ к местоположению в режиме «%2$s». Android позволяет использовать GPS так только приложению, которого нет на экране.\n\nМестоположение используется только во время записи поездки, уведомление о поездке в это время всегда видно, и ничего не покидает ваш телефон. Без этого разрешения при подключении автомобиля уведомление попросит нажать «Начать».</string>
+    <string name="autotrip_bg_ask_each_time">Спрашивать каждый раз</string>
+    <string name="autotrip_channel_name">Автоматические поездки</string>
+    <string name="autotrip_channel_description">Спрашивает о начале поездки при подключении автомобиля</string>
+    <string name="autotrip_ask_title">Подключено к %1$s</string>
+    <string name="autotrip_ask_text">Записать поездку для %1$s?</string>
+    <string name="autotrip_ask_hint">Разрешите доступ к местоположению всегда на вкладке «Поездки», чтобы начинать без нажатия.</string>
+    <string name="autotrip_ask_start">Начать поездку</string>
+    <string name="autotrip_notif_started_by">Начата автоматически при подключении %1$s</string>
+    <string name="autotrip_notif_grace_title">Автомобиль отключён</string>
+    <string name="autotrip_notif_grace_text">Остановится и сохранится в %1$s, если %2$s не подключится снова</string>
+    <string name="autotrip_keep_recording">Продолжить запись</string>
+    <string name="autotrip_confirm_stop_title">Остановить и сохранить эту поездку?</string>
+    <string name="autotrip_confirm_stop_body">Она сохранится с расстоянием, записанным до этого момента.</string>
+    <string name="autotrip_confirm_stop_body_auto">Она началась автоматически при подключении %1$s. Она сохранится с расстоянием, записанным до этого момента.</string>
+</resources>

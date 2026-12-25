@@ -3,10 +3,14 @@ package com.fearmikey.garage.ui.fuel
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelRecord
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
-import com.fearmikey.garage.ui.util.parseToIntOrNull
+import com.fearmikey.garage.ui.util.UnitConverter
+import com.fearmikey.garage.ui.util.UnitSystem
+import com.fearmikey.garage.ui.util.decimalInputText
+import com.fearmikey.garage.ui.util.parseToDoubleOrNull
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Locale
 
 /**
  * One odometer reading the app knows about for a vehicle: the same maintenance, fuel, and charging
@@ -51,16 +55,18 @@ data class OdometerReading(
  *   that are lower than the record's own odometer (same-day readings carry no time of day, so the
  *   odometer decides their order). The record itself is never its own base.
  *
- * Returns null when there is no earlier reading: the first fill-up needs a real odometer reading.
+ * With no earlier reading, the vehicle's [initialMileage] (the odometer when it was added) is the
+ * base, so the first fill-up can be logged by distance too. Null when neither exists.
  */
 internal fun tripBaseMileage(
     readings: List<OdometerReading>,
     date: Long,
     editing: OdometerReading? = null,
     zone: ZoneId = ZoneId.systemDefault(),
+    initialMileage: Double? = null,
 ): Double? {
     val day = date.toLocalDate(zone)
-    return readings
+    val earlier = readings
         .asSequence()
         .filter { (editing == null) || (editing.fuelRecordId == null) || (it.fuelRecordId != editing.fuelRecordId) }
         .filter { reading ->
@@ -72,17 +78,35 @@ internal fun tripBaseMileage(
                 else -> reading.mileage < editing.mileage
             }
         }
+        .filter { it.mileage > 0 }
         .maxOfOrNull { it.mileage }
+    return earlier ?: initialMileage?.takeIf { it > 0 }
 }
 
 /**
- * The odometer value (in the display unit) a trip distance produces: the base reading shown in the
- * display unit plus the distance typed. Null when either part is missing.
+ * The odometer (canonical miles) a trip distance produces: [baseMiles] plus the distance typed in the
+ * user's unit, decimals included ("395.2", "395,2"). Null when either part is missing.
  */
-internal fun tripResultDisplayOdometer(baseDisplayOdometer: Int?, tripDistance: String): Int? {
-    val distance = tripDistance.parseToIntOrNull() ?: return null
-    if (baseDisplayOdometer == null) return null
-    return baseDisplayOdometer + distance
+internal fun tripResultMiles(baseMiles: Double?, tripDistance: String, unitSystem: UnitSystem): Double? {
+    val distance = tripDistance.parseToDoubleOrNull()?.takeIf { it >= 0.0 } ?: return null
+    if (baseMiles == null) return null
+    return baseMiles + UnitConverter.canonicalMilesFromInput(distance, unitSystem)
+}
+
+/**
+ * The distance field's text for a stored fill-up edited in trip mode: its odometer minus the base
+ * reading in the user's unit, up to two decimals. Null when the record is below its base.
+ */
+internal fun tripDistanceInputText(
+    recordMiles: Double,
+    baseMiles: Double,
+    unitSystem: UnitSystem,
+    locale: Locale = Locale.getDefault(),
+): String? {
+    val miles = recordMiles - baseMiles
+    if (miles < 0.0) return null
+    val display = if (unitSystem == UnitSystem.METRIC) UnitConverter.milesToKm(miles) else miles
+    return decimalInputText(Math.round(display * 100.0) / 100.0, locale)
 }
 
 private fun Long.toLocalDate(zone: ZoneId): LocalDate = Instant.ofEpochMilli(this).atZone(zone).toLocalDate()

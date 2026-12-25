@@ -8,6 +8,10 @@
 
 **Vectura Garage** is a modern, privacy-focused, comprehensive vehicle management application for Android. Built using Clean Architecture and Jetpack Compose, Vectura Garage enables vehicle owners to track maintenance schedules, monitor fuel efficiency, analyze cost of ownership, check safety recalls, and maintain detailed service records for all their vehicles in one centralized hub.
 
+> **Companion server:** [Vectura Garage Server](https://github.com/fearmikey/Vectura-Garage-Server) is an optional,
+> self-hosted web dashboard and two-way sync server for this app. Run it with Docker on your homelab or NAS to see
+> and edit your vehicles in a browser and keep several phones in sync. The app works fully offline without it.
+
 ---
 
 ## Table of Contents
@@ -83,10 +87,10 @@ Vectura Garage is strictly **Free and Open Source Software (FOSS)** built for di
 * **Registration, Insurance & Bill of Sale:** Store photos or PDFs of your documents, with renewal dates and expiration reminders.
 
 ### PDF Report Export
-* **Exportable Maintenance Histories:** Generate professional, formatted PDF service records ready for personal archiving, insurance, or vehicle resale value verification.
+* **Service History Report:** Create a formatted PDF of a vehicle's service log, costs, parts and recall campaigns, then share, print, open or save it to Downloads; an optional resale summary adds the care investment card for a buyer.
 
 ### Home Screen Widgets, Tiles & Launcher Shortcuts
-* **Android Glance Widgets:** Four resizable widgets (Maintenance, Log Fuel, Odometer, Quick Actions) that follow the app's colors. Each can show a different vehicle; the Maintenance widget lists every overdue and upcoming task.
+* **Android Glance Widgets:** Five resizable widgets (Maintenance, Log Fuel, Odometer, Quick Actions, Trip) that follow the app's colors. Each can show a different vehicle; the Maintenance widget lists every overdue and upcoming task, and Trip starts and stops GPS trip recording with the live distance.
 * **Quick Settings Tiles:** Log a fill-up or update the odometer from the Quick Settings panel.
 * **Quick Launcher Shortcuts:** Fast action shortcuts on the app icon for quick access to fuel logging and odometer updates.
 
@@ -95,7 +99,7 @@ Vectura Garage is strictly **Free and Open Source Software (FOSS)** built for di
 
 ### Privacy & Data Backup
 * **Local-First Storage:** Fully functional offline data storage backed by **Room Persistence Library**.
-* **Vectura Garage Server Sync:** Two-way sync of vehicles, logs, photos, attachments, and shared settings with a self-hosted Vectura Garage Server. Set it up by scanning the QR code the server shows. Syncs shortly after each edit and in the background, merges without duplicates on the first sync, and keeps a conflict log.
+* **Vectura Garage Server Sync:** Two-way sync of vehicles, logs, photos, attachments, and shared settings with a self-hosted [Vectura Garage Server](https://github.com/fearmikey/Vectura-Garage-Server). Set it up by scanning the QR code the server shows. Syncs shortly after each edit and in the background, merges without duplicates on the first sync, and keeps a conflict log.
 * **Self-Hosted LubeLogger Sync:** Sync vehicles, service and repair records (with notes and attachments), fuel and charging logs, mods, supplies, and notes with your personal LubeLogger server.
 * **Import from Other Apps:** Bring in fuel logs and service costs from Spritmonitor, Fuelly, Fuelio, or any CSV fuel log.
 * **Full ZIP Backup & Restore:** Export your entire garage as a single `.zip` containing the Room SQLite database and your vehicle photo library, and restore it on any device. Restores are validated (schema version check, Zip Slip protection) before any live data is replaced.

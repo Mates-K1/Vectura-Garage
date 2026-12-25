@@ -62,4 +62,29 @@
     <string name="fuel_missed_chip">Dopo un rifornimento non registrato</string>
     <string name="fuel_likely_missed">Valore insolitamente alto. Hai dimenticato di registrare un rifornimento prima di questo?</string>
     <string name="fuel_mark_missed">Segna</string>
+
+    <!-- #113 phase 1 -->
+    <string name="prefs_fuel_gps_title">Distanza GPS nei rifornimenti</string>
+    <string name="prefs_fuel_gps_summary">Somma i viaggi della scheda Viaggi tra un rifornimento e l\'altro, li confronta con il contachilometri e mostra un consumo basato sul GPS. Puoi poi salvare rifornimenti senza contachilometri quando i viaggi coprono il tempo dal precedente.</string>
+    <string name="fuel_gps_vs_odometer">GPS %1$s · contachilometri %2$s (%3$s)</string>
+    <string name="fuel_gps_distance_only">GPS %1$s dall\'ultimo rifornimento</string>
+    <plurals name="fuel_gps_trip_count">
+        <item quantity="one">%d viaggio</item>
+        <item quantity="many">%d viaggi</item>
+        <item quantity="other">%d viaggi</item>
+    </plurals>
+    <string name="fuel_gps_split_trip">include parte di un viaggio a cavallo di un rifornimento</string>
+    <string name="fuel_gps_large_difference">differenza grande: hai registrato tutti i viaggi?</string>
+    <string name="fuel_gps_economy">GPS: %1$s</string>
+
+    <!-- #113 phase 2 -->
+    <string name="fuel_save_needs_volume">Inserisci la quantità di carburante per salvare.</string>
+    <string name="fuel_save_needs_cost">Inserisci un costo totale valido o lascia il campo vuoto.</string>
+    <string name="fuel_save_needs_odometer">Inserisci la lettura del contachilometri per salvare.</string>
+    <string name="fuel_save_needs_odometer_trip_running">Inserisci il contachilometri, oppure ferma il viaggio GPS ancora in registrazione perché la sua distanza conti.</string>
+    <string name="fuel_save_needs_odometer_no_reading">Inserisci il contachilometri: non c\'è una lettura precedente a cui sommare la distanza dei viaggi.</string>
+    <string name="fuel_save_needs_odometer_no_trips_since_reading">Inserisci il contachilometri: nessun viaggio registrato dall\'ultima lettura.</string>
+    <string name="fuel_gps_estimate_hint_reading">Lascia vuoto per salvare %1$s, stimato dal GPS (ultima lettura %2$s + %3$s, %4$s).</string>
+    <string name="fuel_odometer_estimated_edit_hint">Stimato dai viaggi GPS. Inserisci la lettura reale per correggerlo.</string>
+    <string name="fuel_odometer_estimated_line">%1$s · ≈ %2$s (stima GPS)</string>
 </resources>

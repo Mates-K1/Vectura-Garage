@@ -9,15 +9,21 @@ import com.fearmikey.garage.data.fuel.ChargingCalculator
 import com.fearmikey.garage.data.fuel.ChargingEfficiencyEntry
 import com.fearmikey.garage.data.fuel.FuelEconomyCalculator
 import com.fearmikey.garage.data.fuel.FuelEconomyEntry
+import com.fearmikey.garage.data.fuel.GpsDistanceCalculator
+import com.fearmikey.garage.data.fuel.OdometerBase
+import com.fearmikey.garage.data.fuel.GpsFuelSummary
+import com.fearmikey.garage.data.fuel.TripSpan
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelRecord
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
+import com.fearmikey.garage.data.local.entity.TripRecord
 import com.fearmikey.garage.data.local.entity.Vehicle
 import com.fearmikey.garage.data.local.entity.VehicleSpecs
 import com.fearmikey.garage.data.repository.ChargingRepository
 import com.fearmikey.garage.data.repository.FuelRepository
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
+import com.fearmikey.garage.data.repository.TripRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.notification.WorkScheduler
 import com.fearmikey.garage.ui.navigation.Destinations
@@ -30,7 +36,10 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import com.fearmikey.garage.di.ApplicationScope
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import java.time.ZoneId
 import javax.inject.Inject
 
 data class FuelUiState(
@@ -64,6 +73,12 @@ data class FuelUiState(
     val initialMileage: Double? = null,
     /** Last distance entry mode chosen in the fill-up sheet (true = trip distance). */
     val fuelTripDistanceMode: Boolean = false,
+    /** Issue #113: trip (GPS) distance between fill-ups is turned on in Settings (off by default). */
+    val gpsDistanceEnabled: Boolean = false,
+    /** Trip distance per fill-up interval and GPS consumption per segment; empty while [gpsDistanceEnabled] is off. */
+    val gps: GpsFuelSummary = GpsFuelSummary(),
+    /** The vehicle's trips in canonical miles (empty while [gpsDistanceEnabled] is off); phase 2 odometer estimates. */
+    val tripSpans: List<TripSpan> = emptyList(),
     /** False only for the placeholder state shown before the database has emitted. */
     val isLoaded: Boolean = false,
 )
@@ -75,8 +90,11 @@ class FuelViewModel @Inject constructor(
     private val chargingRepository: ChargingRepository,
     vehicleRepository: VehicleRepository,
     maintenanceRepository: MaintenanceRepository,
+    tripRepository: TripRepository,
     private val preferencesRepository: PreferencesRepository,
     @ApplicationContext private val context: Context,
+    /** Deletes run after an Undo window and may land as the screen closes, so they outlive the ViewModel. */
+    @ApplicationScope private val appScope: CoroutineScope,
 ) : ViewModel() {
 
     val vehicleId: Long = checkNotNull(savedStateHandle[Destinations.VEHICLE_ID_ARG])
@@ -90,6 +108,8 @@ class FuelViewModel @Inject constructor(
         preferencesRepository.appCurrency,
         maintenanceRepository.getRecordsForVehicle(vehicleId),
         preferencesRepository.fuelTripDistanceMode,
+        tripRepository.getTripsForVehicle(vehicleId),
+        preferencesRepository.fuelGpsDistance,
     ) { array ->
         @Suppress("UNCHECKED_CAST")
         val fuelRecords = array[0] as List<FuelRecord>
@@ -102,6 +122,10 @@ class FuelViewModel @Inject constructor(
         @Suppress("UNCHECKED_CAST")
         val maintenanceRecords = array[6] as List<MaintenanceRecord>
         val fuelTripDistanceMode = array[7] as Boolean
+        @Suppress("UNCHECKED_CAST")
+        val trips = array[8] as List<TripRecord>
+        val gpsDistanceEnabled = array[9] as Boolean
+        val tripSpans = if (gpsDistanceEnabled) GpsDistanceCalculator.tripSpans(trips, unitSystem) else emptyList()
 
         val isEvOrPhev = (specs?.isEvOrPhev() == true) || isVehicleEvByDetails(vehicle, specs)
         val isPureEv = vehicle?.isPureEv(specs) == true
@@ -133,9 +157,36 @@ class FuelViewModel @Inject constructor(
             odometerReadings = OdometerReading.fromRecords(maintenanceRecords, fuelRecords, chargingRecords),
             initialMileage = vehicle?.initialMileage,
             fuelTripDistanceMode = fuelTripDistanceMode,
+            gpsDistanceEnabled = gpsDistanceEnabled,
+            gps = if (gpsDistanceEnabled) {
+                GpsDistanceCalculator.summarize(fuelRecords, tripSpans, ZoneId.systemDefault())
+            } else {
+                GpsFuelSummary()
+            },
+            tripSpans = tripSpans,
             isLoaded = true,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FuelUiState())
+
+    /**
+     * Issue #113 phase 2: what the fill-up sheet can do with a blank odometer at [date]. [editingId]
+     * is the fill-up being edited (left out as its own predecessor); [tripRecording] = a GPS trip of
+     * this vehicle is running.
+     */
+    fun gpsOdometerState(state: FuelUiState, date: Long, editingId: Long?, tripRecording: Boolean): GpsOdometerState {
+        if (!state.gpsDistanceEnabled) return GpsOdometerState()
+        val zone = ZoneId.systemDefault()
+        // Every reading (fill-ups, charges, maintenance, check-ins) except the fill-up being edited.
+        val readings = state.odometerReadings
+            .filter { (editingId == null) || (it.fuelRecordId != editingId) }
+            .map { OdometerBase(it.date, it.mileage) }
+        return GpsOdometerState(
+            enabled = true,
+            estimate = GpsDistanceCalculator.estimateOdometer(readings, state.tripSpans, date, zone),
+            hasEarlierReading = GpsDistanceCalculator.latestReadingBefore(readings, date, zone) != null,
+            tripRecording = tripRecording,
+        )
+    }
 
     fun saveRecord(record: FuelRecord) {
         viewModelScope.launch {
@@ -154,7 +205,7 @@ class FuelViewModel @Inject constructor(
     }
 
     fun deleteRecord(record: FuelRecord) {
-        viewModelScope.launch {
+        appScope.launch {
             fuelRepository.deleteRecord(record)
             WidgetRefresher.refresh(context)
             WorkScheduler.triggerImmediateReminderCheck(context)
@@ -172,7 +223,7 @@ class FuelViewModel @Inject constructor(
     }
 
     fun deleteChargingRecord(record: ChargingRecord) {
-        viewModelScope.launch {
+        appScope.launch {
             chargingRepository.deleteRecord(record)
             WidgetRefresher.refresh(context)
             WorkScheduler.triggerImmediateReminderCheck(context)

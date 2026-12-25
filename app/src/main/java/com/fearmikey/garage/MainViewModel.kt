@@ -3,13 +3,15 @@ package com.fearmikey.garage
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fearmikey.garage.data.local.entity.MaintenanceCategory
-import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.Vehicle
+import com.fearmikey.garage.data.remote.lubelogger.odometerCheckInRecord
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.notification.WorkScheduler
+import com.fearmikey.garage.service.TripLaunch
+import com.fearmikey.garage.ui.components.SupportPromptFacts
+import com.fearmikey.garage.ui.components.SupportPromptPolicy
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.vehicle.VehicleTab
 import com.fearmikey.garage.ui.whatsnew.WhatsNewUpdate
@@ -41,6 +43,10 @@ data class PendingDeepLink(
     val openOdometerDialog: Boolean = false,
     /** Scan to connect link: open Settings > Data, Backup & Sync > Vectura Garage Server sync. */
     val openGarageSync: Boolean = false,
+    /** "Start trip" shortcut / Trip widget: start GPS recording, asking for the vehicle or location first if needed. */
+    val startTrip: Boolean = false,
+    /** With [startTrip]: several vehicles and none chosen, so ask ([vehicleId] is preselected). */
+    val chooseVehicle: Boolean = false,
 )
 
 @HiltViewModel
@@ -48,9 +54,17 @@ class MainViewModel @Inject constructor(
     private val preferencesRepository: PreferencesRepository,
     private val vehicleRepository: VehicleRepository,
     private val maintenanceRepository: MaintenanceRepository,
+    private val supportPromptFacts: SupportPromptFacts? = null,
 ) : ViewModel() {
 
     private val _dismissedBuyMeACoffeeForSession = MutableStateFlow(value = false)
+
+    /** Whether this launch qualifies for the support prompt ([SupportPromptPolicy]); null until known. */
+    private val _supportPromptEligible = MutableStateFlow<Boolean?>(null)
+
+    /** Set once per launch by [onSupportPromptCheckpoint]: eligible and on the dashboard at that moment. */
+    private val _supportPromptArmed = MutableStateFlow(value = false)
+    private var supportPromptDecided = false
 
     val allVehicles: StateFlow<List<Vehicle>> = vehicleRepository.getAllVehicles().stateIn(
         scope = viewModelScope,
@@ -96,14 +110,16 @@ class MainViewModel @Inject constructor(
         initialValue = "default"
     )
 
+    /**
+     * The support prompt: decided once when the app starts (never as a reaction to a save or in the
+     * middle of a flow) and only shown if the dashboard was on screen at that moment.
+     */
     val showBuyMeACoffeePrompt: StateFlow<Boolean> = combine(
-        preferencesRepository.appOpenCount,
+        _supportPromptArmed,
         preferencesRepository.buyMeACoffeeDontAskAgain,
-        preferencesRepository.buyMeACoffeeNextPromptOpenCount,
-        preferencesRepository.onboardingCompleted,
         _dismissedBuyMeACoffeeForSession,
-    ) { openCount, dontAskAgain, nextPromptOpenCount, onboardingCompleted, dismissedForSession ->
-        (openCount >= nextPromptOpenCount) && !dontAskAgain && onboardingCompleted && !dismissedForSession
+    ) { armed, dontAskAgain, dismissedForSession ->
+        armed && !dontAskAgain && !dismissedForSession
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -120,7 +136,17 @@ class MainViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            preferencesRepository.incrementAppOpenCount()
+            val openCount = preferencesRepository.incrementAppOpenCount()
+            val facts = supportPromptFacts
+            _supportPromptEligible.value = (facts != null) && SupportPromptPolicy.isEligible(
+                openCount = openCount,
+                nextPromptOpenCount = preferencesRepository.buyMeACoffeeNextPromptOpenCount.first(),
+                dontAskAgain = preferencesRepository.buyMeACoffeeDontAskAgain.first(),
+                onboardingCompleted = preferencesRepository.onboardingCompleted.first(),
+                installedAtMillis = facts.installedAtMillis(),
+                nowMillis = System.currentTimeMillis(),
+                savedEntries = facts.savedEntryCount(),
+            )
         }
         viewModelScope.launch {
             _whatsNew.value = WhatsNewPolicy.resolve(
@@ -141,6 +167,21 @@ class MainViewModel @Inject constructor(
             WhatsNewPolicy.record(preferencesRepository, BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME)
         }
     }
+
+    /**
+     * Called with whether the dashboard is the current screen, whenever that or the eligibility
+     * changes. The first call after eligibility is known decides the prompt for this launch: shown
+     * only if the user is on the dashboard right then, never later (e.g. after saving an entry).
+     */
+    fun onSupportPromptCheckpoint(onDashboard: Boolean) {
+        val eligible = _supportPromptEligible.value ?: return
+        if (supportPromptDecided) return
+        supportPromptDecided = true
+        _supportPromptArmed.value = eligible && onDashboard
+    }
+
+    /** Eligibility for this launch, null while it is being worked out. */
+    val supportPromptEligible: StateFlow<Boolean?> = _supportPromptEligible.asStateFlow()
 
     fun getLatestMileageForVehicle(vehicleId: Long): Flow<Double?> =
         maintenanceRepository.getLatestMileageForVehicle(vehicleId)
@@ -177,6 +218,25 @@ class MainViewModel @Inject constructor(
     }
 
     fun handleDeepLinkIntent(action: String?, vehicleIdExtra: Long) {
+        if (action == MainActivity.ACTION_START_TRIP) {
+            viewModelScope.launch {
+                val ids = vehicleRepository.getAllVehicles().first().map { it.id }
+                val requested = vehicleIdExtra.takeIf { it != MainActivity.NO_VEHICLE_ID_EXTRA }
+                // Several vehicles and none requested: StartTripFlow asks, preselecting the default.
+                val chosen = TripLaunch.vehicleFor(requested, ids)
+                val preselected = chosen
+                    ?: preferencesRepository.defaultVehicleId.first()?.takeIf { it in ids }
+                    ?: ids.firstOrNull()
+                _pendingDeepLink.value = PendingDeepLink(
+                    vehicleId = preselected ?: MainActivity.NO_VEHICLE_ID_EXTRA,
+                    tab = VehicleTab.TRIPS.ordinal,
+                    startTrip = true,
+                    chooseVehicle = (chosen == null) && (ids.size > 1),
+                )
+            }
+            return
+        }
+
         if (action == MainActivity.ACTION_OPEN_DRIVERS_LICENSE) {
             _pendingDeepLink.value = PendingDeepLink(
                 vehicleId = MainActivity.NO_VEHICLE_ID_EXTRA,
@@ -232,14 +292,11 @@ class MainViewModel @Inject constructor(
     ) {
         viewModelScope.launch {
             maintenanceRepository.saveRecord(
-                MaintenanceRecord(
+                odometerCheckInRecord(
                     vehicleId = vehicleId,
                     date = date,
                     mileage = canonicalMileage,
-                    description = notes.ifBlank { "Odometer check-in" },
-                    cost = 0.0,
-                    category = MaintenanceCategory.INSPECTION,
-                    taskName = "Odometer Check-in",
+                    notes = notes,
                 )
             )
             WidgetRefresher.refresh(context)

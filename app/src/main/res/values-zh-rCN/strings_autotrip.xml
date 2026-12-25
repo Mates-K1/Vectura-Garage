@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- #113 phase 3: Start trips automatically (car Bluetooth). -->
+    <string name="autotrip_title">自动开始行程</string>
+    <string name="autotrip_off_summary">每当这部手机连接到您汽车的蓝牙时记录行程，断开连接时停止。</string>
+    <string name="autotrip_car_device">汽车：%1$s</string>
+    <string name="autotrip_your_car">您的汽车</string>
+    <plurals name="autotrip_grace_minutes">
+        <item quantity="other">%d 分钟</item>
+    </plurals>
+    <string name="autotrip_status_automatic">汽车连接时开始，断开 %1$s后停止，因此中途加油不会把行程拆开。</string>
+    <string name="autotrip_status_asks">汽车连接时，通知会询问是否开始行程。汽车断开 %1$s后停止。若要无需点按即可开始，请将位置权限设为始终允许。</string>
+    <string name="autotrip_status_needs_bluetooth">需要“附近的设备”权限才能知道汽车何时连接。它不会扫描或连接任何设备。</string>
+    <string name="autotrip_status_needs_location">记录行程需要精确位置。</string>
+    <string name="autotrip_status_needs_notifications">需要通知权限来询问是否开始行程，或需要始终允许位置访问才能自动开始。</string>
+    <string name="autotrip_action_allow">允许</string>
+    <string name="autotrip_action_allow_all_the_time">始终允许</string>
+    <string name="autotrip_action_change_device">更换设备</string>
+    <string name="autotrip_picker_title">您汽车的蓝牙</string>
+    <string name="autotrip_picker_empty">没有已配对的设备。请在 Android 的蓝牙设置中配对您的汽车，然后回到这里。</string>
+    <string name="autotrip_picker_open_settings">蓝牙设置</string>
+    <string name="autotrip_picker_used_by">%1$s 正在使用（将移到此车辆）</string>
+    <string name="autotrip_picker_car_audio">车载音响</string>
+    <string name="autotrip_bg_title">无需点按即可开始行程？</string>
+    <string name="autotrip_bg_body">要在手机连接到 %1$s 时自动开始记录，Vectura Garage 需要将位置权限设为“%2$s”。Android 只允许不在屏幕上的应用以这种方式使用 GPS。\n\n位置信息仅在记录行程时使用，此时始终显示行程通知，且任何数据都不会离开您的手机。没有此权限时，汽车连接后会有通知请您点按“开始”。</string>
+    <string name="autotrip_bg_ask_each_time">每次询问</string>
+    <string name="autotrip_channel_name">自动行程</string>
+    <string name="autotrip_channel_description">汽车连接时询问是否开始行程</string>
+    <string name="autotrip_ask_title">已连接到 %1$s</string>
+    <string name="autotrip_ask_text">为 %1$s 记录行程？</string>
+    <string name="autotrip_ask_hint">在“行程”标签页中将位置权限设为始终允许，即可无需点按自动开始。</string>
+    <string name="autotrip_ask_start">开始行程</string>
+    <string name="autotrip_notif_started_by">%1$s 连接时自动开始</string>
+    <string name="autotrip_notif_grace_title">汽车已断开</string>
+    <string name="autotrip_notif_grace_text">除非 %2$s 重新连接，否则将在 %1$s 停止并保存</string>
+    <string name="autotrip_keep_recording">继续记录</string>
+    <string name="autotrip_confirm_stop_title">停止并保存此行程？</string>
+    <string name="autotrip_confirm_stop_body">将按目前已记录的距离保存。</string>
+    <string name="autotrip_confirm_stop_body_auto">此行程在 %1$s 连接时自动开始。将按目前已记录的距离保存。</string>
+</resources>

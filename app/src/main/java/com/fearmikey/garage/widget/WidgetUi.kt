@@ -208,10 +208,17 @@ internal fun WidgetHeader(
 }
 
 /** The three one-tap logging actions shared by the widgets, app shortcuts and tiles. */
-internal enum class WidgetAction(val intentAction: String, @DrawableRes val icon: Int, @StringRes val label: Int) {
-    FUEL(MainActivity.ACTION_LOG_FUEL, R.drawable.ic_shortcut_fuel, R.string.widget_log_fuel),
-    ODOMETER(MainActivity.ACTION_UPDATE_ODOMETER, R.drawable.ic_shortcut_odometer, R.string.widget_odometer),
-    SERVICE(MainActivity.ACTION_LOG_SERVICE, R.drawable.ic_widget_service, R.string.widget_log_service),
+internal enum class WidgetAction(
+    val intentAction: String,
+    @DrawableRes val icon: Int,
+    @StringRes val label: Int,
+    /** One word for the stacked icon-over-label buttons. */
+    @StringRes val shortLabel: Int,
+) {
+    FUEL(MainActivity.ACTION_LOG_FUEL, R.drawable.ic_shortcut_fuel, R.string.widget_log_fuel, R.string.widget_action_fuel_short),
+    // A gauge, not a dial with a dot: the old icon read as a record button (persona round 2).
+    ODOMETER(MainActivity.ACTION_UPDATE_ODOMETER, R.drawable.ic_shortcut_odometer, R.string.widget_odometer, R.string.widget_action_odometer_short),
+    SERVICE(MainActivity.ACTION_LOG_SERVICE, R.drawable.ic_widget_service, R.string.widget_log_service, R.string.widget_action_service_short),
 }
 
 internal fun appIntent(context: Context, action: String?, vehicleId: Long?): Intent =
@@ -235,12 +242,14 @@ internal fun PillButton(
     onClick: Action,
     modifier: GlanceModifier = GlanceModifier,
     primary: Boolean = false,
+    background: ColorProvider? = null,
+    foreground: ColorProvider? = null,
 ) {
-    val background = if (primary) GlanceTheme.colors.primary else GlanceTheme.colors.secondaryContainer
-    val foreground = if (primary) GlanceTheme.colors.onPrimary else GlanceTheme.colors.onSecondaryContainer
+    val bg = background ?: if (primary) GlanceTheme.colors.primary else GlanceTheme.colors.secondaryContainer
+    val fg = foreground ?: if (primary) GlanceTheme.colors.onPrimary else GlanceTheme.colors.onSecondaryContainer
     Row(
         modifier = modifier
-            .roundedSurface(background, WidgetShape.PILL)
+            .roundedSurface(bg, WidgetShape.PILL)
             .clickable(onClick)
             .padding(horizontal = if (label != null) 8.dp else 0.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -249,7 +258,7 @@ internal fun PillButton(
         Image(
             provider = ImageProvider(icon),
             contentDescription = if (label == null) contentDescription else null,
-            colorFilter = ColorFilter.tint(foreground),
+            colorFilter = ColorFilter.tint(fg),
             modifier = GlanceModifier.size(20.dp),
         )
         if (label != null) {
@@ -257,9 +266,45 @@ internal fun PillButton(
             Text(
                 text = label,
                 maxLines = 1,
-                style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Medium, color = foreground),
+                style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Medium, color = fg),
             )
         }
+    }
+}
+
+/**
+ * Icon over a short label, for rows of buttons too narrow for icon + label side by side
+ * (Quick actions at 3x1): every button still says what it does.
+ */
+@Composable
+internal fun StackedActionButton(
+    @DrawableRes icon: Int,
+    label: String,
+    onClick: Action,
+    modifier: GlanceModifier = GlanceModifier,
+    primary: Boolean = false,
+) {
+    val bg = if (primary) GlanceTheme.colors.primary else GlanceTheme.colors.secondaryContainer
+    val fg = if (primary) GlanceTheme.colors.onPrimary else GlanceTheme.colors.onSecondaryContainer
+    Column(
+        modifier = modifier
+            .roundedSurface(bg, WidgetShape.PILL)
+            .clickable(onClick)
+            .padding(horizontal = 2.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Image(
+            provider = ImageProvider(icon),
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(fg),
+            modifier = GlanceModifier.size(20.dp),
+        )
+        Text(
+            text = label,
+            maxLines = 1,
+            style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Medium, color = fg, textAlign = TextAlign.Center),
+        )
     }
 }
 
@@ -270,9 +315,20 @@ internal fun WidgetActionButton(
     labeled: Boolean,
     modifier: GlanceModifier = GlanceModifier,
     primary: Boolean = false,
+    stacked: Boolean = false,
 ) {
     val context = LocalContext.current
     val label = context.getString(action.label)
+    if (stacked && !labeled) {
+        StackedActionButton(
+            icon = action.icon,
+            label = context.getString(action.shortLabel),
+            onClick = openAction(context, action.intentAction, vehicleId),
+            modifier = modifier,
+            primary = primary,
+        )
+        return
+    }
     PillButton(
         icon = action.icon,
         label = label.takeIf { labeled },

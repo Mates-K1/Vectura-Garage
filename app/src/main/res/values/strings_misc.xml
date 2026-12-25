@@ -8,7 +8,7 @@
 
     <!-- Vehicle detail toolbar -->
     <string name="vehicle_cd_obd">OBD2 Scanner</string>
-    <string name="vehicle_cd_export">Export Maintenance Log</string>
+    <string name="vehicle_cd_export">Service history report</string>
     <string name="vehicle_unnamed">Unnamed vehicle</string>
     <string name="tabs_cd_reorder">Reorder tab</string>
 

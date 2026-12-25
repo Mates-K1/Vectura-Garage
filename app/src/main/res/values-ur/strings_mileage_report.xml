@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mileage report (DECISIONS D13). -->
+<resources>
+    <string name="mileage_report_title">مائلیج رپورٹ</string>
+    <string name="mileage_report_settings_header">رپورٹس</string>
+    <string name="mileage_report_settings_summary">کسی بھی مدت کے قابلِ کٹوتی سفر اور رقوم، CSV یا PDF میں</string>
+    <string name="mileage_report_period_week">یہ ہفتہ</string>
+    <string name="mileage_report_period_month">یہ مہینہ</string>
+    <string name="mileage_report_period_year">یہ سال</string>
+    <string name="mileage_report_period_last_year">پچھلا سال</string>
+    <string name="mileage_report_period_custom">اپنی مرضی…</string>
+    <string name="mileage_report_pick_range">تاریخیں منتخب کریں</string>
+    <string name="mileage_report_range">%1$s – %2$s</string>
+    <string name="mileage_report_all_vehicles">تمام گاڑیاں</string>
+    <string name="mileage_report_vehicle">گاڑی</string>
+    <string name="mileage_report_deductible">قابلِ کٹوتی</string>
+    <string name="mileage_report_non_deductible">ناقابلِ کٹوتی</string>
+    <string name="mileage_report_total_deductible">کل قابلِ کٹوتی</string>
+    <string name="mileage_report_total_non_deductible">کل ناقابلِ کٹوتی</string>
+    <string name="mileage_report_non_deductible_note">ذاتی، دفتر آنے جانے اور دیگر سفر کبھی کٹوتی میں شمار نہیں ہوتے۔</string>
+    <plurals name="mileage_report_trips">
+        <item quantity="one">%d سفر</item>
+        <item quantity="other">%d سفر</item>
+    </plurals>
+    <string name="mileage_report_tolls_parking">بشمول %1$s ٹول اور پارکنگ</string>
+    <string name="mileage_report_trip_list">سفر</string>
+    <string name="mileage_report_empty">اس مدت میں کوئی سفر نہیں۔</string>
+    <string name="mileage_report_export_csv">CSV شیئر کریں</string>
+    <string name="mileage_report_export_pdf">PDF شیئر کریں</string>
+    <string name="mileage_report_print">پرنٹ کریں</string>
+    <string name="mileage_report_share_chooser">مائلیج رپورٹ شیئر کریں</string>
+    <string name="mileage_report_export_failed">رپورٹ فائل نہیں بن سکی۔</string>
+    <string name="mileage_report_col_trips">سفر</string>
+    <string name="mileage_report_col_tolls_parking">ٹول اور پارکنگ</string>
+    <string name="mileage_report_col_amount">رقم</string>
+    <string name="mileage_pdf_footer">Vectura Garage — مائلیج رپورٹ</string>
+    <string name="mileage_csv_date">تاریخ</string>
+    <string name="mileage_csv_time">وقت</string>
+    <string name="mileage_csv_vehicle">گاڑی</string>
+    <string name="mileage_csv_category">زمرہ</string>
+    <string name="mileage_csv_notes">مقصد / نوٹس</string>
+    <string name="mileage_csv_start_odometer">ابتدائی اوڈومیٹر (%1$s)</string>
+    <string name="mileage_csv_end_odometer">آخری اوڈومیٹر (%1$s)</string>
+    <string name="mileage_csv_distance">فاصلہ (%1$s)</string>
+    <string name="mileage_csv_rate">شرح (%1$s فی %2$s)</string>
+    <string name="mileage_csv_tolls">ٹول (%1$s)</string>
+    <string name="mileage_csv_parking">پارکنگ (%1$s)</string>
+    <string name="mileage_csv_amount">رقم (%1$s)</string>
+    <string name="mileage_csv_reimbursed">ادا شدہ</string>
+    <string name="mileage_csv_yes">ہاں</string>
+    <string name="mileage_csv_no">نہیں</string>
+    <string name="trip_business_summary_title">کاروباری سفر</string>
+    <string name="trip_open_mileage_report">مائلیج رپورٹ</string>
+</resources>

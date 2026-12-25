@@ -7,6 +7,7 @@ import com.fearmikey.garage.data.local.GarageDatabase
 import com.fearmikey.garage.data.local.SyncSchema
 import com.fearmikey.garage.data.repository.AppearanceRepository
 import com.fearmikey.garage.data.repository.ImageStorageManager
+import com.fearmikey.garage.data.trip.TripUnitNormalizer
 import com.fearmikey.garage.ui.theme.AppearanceExport
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -63,6 +64,7 @@ class GarageSyncRepository @Inject constructor(
     private val baseClient: OkHttpClient,
     private val appearanceRepository: AppearanceRepository,
     private val settingsSync: GarageSettingsSync,
+    private val tripUnitNormalizer: TripUnitNormalizer,
 ) {
     private val mutex = Mutex()
     private val _running = MutableStateFlow(false)
@@ -150,6 +152,9 @@ class GarageSyncRepository @Inject constructor(
     }
 
     private suspend fun cycle(s: GarageSyncSettings, api: GarageSyncApi, choice: FirstSyncChoice?): GarageSyncResult {
+        // Trips pulled from a phone on an older version are converted to miles before anything is
+        // pushed or merged (DECISIONS.md D7); a no-op once every row is canonical.
+        tripUnitNormalizer.normalizeLegacyTrips()
         val info = api.info()
         compatibilityProblem(info)?.let { return GarageSyncResult.Failure(it, retryable = false) }
         val skew = info.serverTime - System.currentTimeMillis()

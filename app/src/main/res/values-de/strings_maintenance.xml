@@ -8,7 +8,8 @@
     <string name="maint_no_matches">Keine Einträge entsprechen Ihren Filtern.</string>
     <string name="maint_clear_filters">Filter zurücksetzen</string>
     <string name="maint_delete_title">Eintrag löschen</string>
-    <string name="maint_delete_message">Möchten Sie diesen Eintrag wirklich löschen?</string>
+    <string name="maint_delete_message_named">„%1$s“ vom %2$s löschen?</string>
+    <string name="maint_deleted_snackbar">„%1$s“ gelöscht</string>
     <string name="maint_receipt_invoice">Beleg / Rechnung</string>
     <string name="maint_receipt_image">Belegbild</string>
     <string name="maint_pdf_receipt">PDF-Beleg</string>
@@ -19,6 +20,7 @@
     <string name="maint_specific_task">Konkrete Arbeit</string>
     <string name="maint_description">Beschreibung</string>
     <string name="maint_mileage_unit">Kilometerstand (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Unbekannt? Leer lassen. Erinnerungen richten sich dann für diesen Eintrag nach dem Datum.</string>
     <string name="maint_cost_unit">Kosten (%1$s)</string>
     <string name="maint_inspected_only">Nur geprüft (Austausch verschieben)</string>
     <string name="maint_remind_in_distance">Erinnern in (%1$s) *</string>

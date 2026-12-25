@@ -1,5 +1,7 @@
 package com.fearmikey.garage.ui.vehicle
 
+import com.fearmikey.garage.ui.components.moneyPrefix
+import com.fearmikey.garage.ui.components.moneySuffix
 import com.fearmikey.garage.ui.util.formatMoney
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -38,7 +40,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -261,7 +263,8 @@ internal fun AddEditRecurringCostSheet(
                 value = amount,
                 onValueChange = { value -> amount = value.filter { it.isDigit() || it == '.' || it == ',' } },
                 label = { Text(stringResource(R.string.recurring_cost_amount_label)) },
-                prefix = { Text(currencySymbol) },
+                prefix = moneyPrefix(currencySymbol),
+                suffix = moneySuffix(currencySymbol),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth(),
@@ -343,7 +346,7 @@ internal fun AddEditRecurringCostSheet(
     datePickerFor?.let { field ->
         val current = if (field == PickerTarget.START) startDate else endDate
         val datePickerState = rememberDatePickerState(initialSelectedDateMillis = (current ?: startDate)?.toUtcDatePickerMillis())
-        DatePickerDialog(
+        GarageDatePickerDialog(
             onDismissRequest = { datePickerFor = null },
             confirmButton = {
                 TextButton(onClick = {

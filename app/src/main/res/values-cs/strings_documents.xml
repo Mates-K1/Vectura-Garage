@@ -11,6 +11,7 @@
 
     <!-- Vehicle documents: edit screen -->
     <string name="doc_edit_title">Upravit dokumenty</string>
+    <string name="doc_add_title">Přidat dokumenty</string>
     <string name="doc_tab_registration">SPZ a registrace</string>
     <string name="doc_tab_insurance">Pojištění</string>
     <string name="doc_tab_inspection">Technická kontrola</string>
@@ -143,4 +144,18 @@
     <string name="recurring_interval_monthly">Měsíčně</string>
     <string name="recurring_interval_quarterly">Čtvrtletně</string>
     <string name="recurring_interval_annual">Ročně</string>
+
+    <!-- Custom document category, date and attachments (issue #126) -->
+    <string name="custom_doc_category_label">Kategorie</string>
+    <string name="custom_doc_category_registration">Registrace</string>
+    <string name="custom_doc_category_insurance">Pojištění</string>
+    <string name="custom_doc_category_tax">Daň</string>
+    <string name="custom_doc_category_fine">Pokuta</string>
+    <string name="custom_doc_category_roadside">Asistenční služba</string>
+    <string name="custom_doc_category_other">Ostatní</string>
+    <string name="custom_doc_date">Datum</string>
+    <string name="custom_doc_date_optional">Datum (volitelné)</string>
+    <string name="custom_doc_clear_date">Vymazat datum</string>
+    <string name="custom_doc_select_date">Vybrat datum</string>
+    <string name="custom_doc_attachments">Přílohy</string>
 </resources>

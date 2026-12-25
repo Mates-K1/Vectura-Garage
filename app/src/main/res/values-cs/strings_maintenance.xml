@@ -9,7 +9,8 @@
     <string name="maint_no_matches">Filtrům neodpovídají žádné položky.</string>
     <string name="maint_clear_filters">Zrušit filtry</string>
     <string name="maint_delete_title">Smazat záznam</string>
-    <string name="maint_delete_message">Opravdu chcete tuto položku smazat?</string>
+    <string name="maint_delete_message_named">Smazat „%1$s“ ze dne %2$s?</string>
+    <string name="maint_deleted_snackbar">Smazáno: „%1$s“</string>
     <string name="maint_receipt_invoice">Účtenka / faktura</string>
     <string name="maint_receipt_image">Obrázek účtenky</string>
     <string name="maint_pdf_receipt">Účtenka v PDF</string>
@@ -20,6 +21,7 @@
     <string name="maint_specific_task">Konkrétní úkon</string>
     <string name="maint_description">Popis</string>
     <string name="maint_mileage_unit">Najeto (%1$s)</string>
+    <string name="maint_mileage_blank_hint">Nevíte? Nechte prázdné. Připomínky se pak u tohoto záznamu řídí datem.</string>
     <string name="maint_cost_unit">Cena (%1$s)</string>
     <string name="maint_inspected_only">Pouze zkontrolováno (výměna odložena)</string>
     <string name="maint_remind_in_distance">Připomenout za (%1$s) *</string>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mileage report (DECISIONS D13). -->
+<resources>
+    <string name="mileage_report_title">Raport przebiegu</string>
+    <string name="mileage_report_settings_header">Raporty</string>
+    <string name="mileage_report_settings_summary">Jazdy i kwoty do odliczenia za dowolny okres, jako CSV lub PDF</string>
+    <string name="mileage_report_period_week">Ten tydzień</string>
+    <string name="mileage_report_period_month">Ten miesiąc</string>
+    <string name="mileage_report_period_year">Ten rok</string>
+    <string name="mileage_report_period_last_year">Zeszły rok</string>
+    <string name="mileage_report_period_custom">Własny…</string>
+    <string name="mileage_report_pick_range">Wybierz daty</string>
+    <string name="mileage_report_range">%1$s – %2$s</string>
+    <string name="mileage_report_all_vehicles">Wszystkie pojazdy</string>
+    <string name="mileage_report_vehicle">Pojazd</string>
+    <string name="mileage_report_deductible">Do odliczenia</string>
+    <string name="mileage_report_non_deductible">Bez odliczenia</string>
+    <string name="mileage_report_total_deductible">Razem do odliczenia</string>
+    <string name="mileage_report_total_non_deductible">Razem bez odliczenia</string>
+    <string name="mileage_report_non_deductible_note">Jazdy prywatne, dojazdy do pracy i inne nigdy nie wliczają się do odliczenia.</string>
+    <plurals name="mileage_report_trips">
+        <item quantity="one">%d jazda</item>
+        <item quantity="few">%d jazdy</item>
+        <item quantity="many">%d jazd</item>
+        <item quantity="other">%d jazdy</item>
+    </plurals>
+    <string name="mileage_report_tolls_parking">w tym %1$s za opłaty drogowe i parkowanie</string>
+    <string name="mileage_report_trip_list">Jazdy</string>
+    <string name="mileage_report_empty">Brak jazd w tym okresie.</string>
+    <string name="mileage_report_export_csv">Udostępnij CSV</string>
+    <string name="mileage_report_export_pdf">Udostępnij PDF</string>
+    <string name="mileage_report_print">Drukuj</string>
+    <string name="mileage_report_share_chooser">Udostępnij raport przebiegu</string>
+    <string name="mileage_report_export_failed">Nie udało się utworzyć pliku raportu.</string>
+    <string name="mileage_report_col_trips">Jazdy</string>
+    <string name="mileage_report_col_tolls_parking">Opłaty i parkowanie</string>
+    <string name="mileage_report_col_amount">Kwota</string>
+    <string name="mileage_pdf_footer">Vectura Garage — Raport przebiegu</string>
+    <string name="mileage_csv_date">Data</string>
+    <string name="mileage_csv_time">Godzina</string>
+    <string name="mileage_csv_vehicle">Pojazd</string>
+    <string name="mileage_csv_category">Kategoria</string>
+    <string name="mileage_csv_notes">Cel / notatki</string>
+    <string name="mileage_csv_start_odometer">Licznik na początku (%1$s)</string>
+    <string name="mileage_csv_end_odometer">Licznik na końcu (%1$s)</string>
+    <string name="mileage_csv_distance">Dystans (%1$s)</string>
+    <string name="mileage_csv_rate">Stawka (%1$s za %2$s)</string>
+    <string name="mileage_csv_tolls">Opłaty drogowe (%1$s)</string>
+    <string name="mileage_csv_parking">Parkowanie (%1$s)</string>
+    <string name="mileage_csv_amount">Kwota (%1$s)</string>
+    <string name="mileage_csv_reimbursed">Zwrócono</string>
+    <string name="mileage_csv_yes">Tak</string>
+    <string name="mileage_csv_no">Nie</string>
+    <string name="trip_business_summary_title">Jazdy służbowe</string>
+    <string name="trip_open_mileage_report">Raport przebiegu</string>
+</resources>
