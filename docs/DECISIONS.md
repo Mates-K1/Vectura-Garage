@@ -290,7 +290,6 @@ who fitted those lamps learns nothing about the car from it.
 
 **Mileage.** 0 means not recorded (D11): the logged-range card prints "Not recorded" and fuel rows
 a dash. No schema change, no new permission or dependency.
-## D15. Trip widget and the "Start trip" shortcut (persona round 2)
 ## D16. Trip widget and the "Start trip" shortcut (persona round 2)
 
 D-number taken at PR time; renumber at merge if taken (D14 is #155, D15 the Service history PR #156). Owner-approved
