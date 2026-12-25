@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -58,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.R
+import com.fearmikey.garage.ui.components.GarageDatePickerDialog
 import com.fearmikey.garage.data.local.entity.TripRecord
 import com.fearmikey.garage.data.trip.CategoryTotal
 import com.fearmikey.garage.data.trip.MileageReportCsv
@@ -148,7 +148,8 @@ fun MileageReportScreen(
             initialSelectedStartDateMillis = state.range.start.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(),
             initialSelectedEndDateMillis = state.range.endInclusive.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(),
         )
-        DatePickerDialog(
+        // The app's picker dialog: scales down instead of clipping at large display sizes.
+        GarageDatePickerDialog(
             onDismissRequest = { showRangePicker = false },
             confirmButton = {
                 TextButton(
@@ -174,7 +175,7 @@ fun MileageReportScreen(
                         modifier = Modifier.padding(start = 24.dp, end = 12.dp, top = 16.dp),
                     )
                 },
-                modifier = Modifier.height(520.dp),
+                modifier = Modifier.height(480.dp),
             )
         }
     }
