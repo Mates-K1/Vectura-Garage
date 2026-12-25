@@ -76,4 +76,19 @@
         <item quantity="many">%d jours de retard</item>
         <item quantity="other">%d jours de retard</item>
     </plurals>
+    <string name="widget_label_trip">Trajet</string>
+    <string name="widget_trip_description">Démarrer et arrêter l\'enregistrement GPS d\'un trajet pour un véhicule</string>
+    <string name="widget_trip_start">Démarrer le trajet</string>
+    <string name="widget_trip_stop">Arrêter le trajet</string>
+    <string name="widget_trip_start_short">Démarrer</string>
+    <string name="widget_trip_stop_short">Arrêter</string>
+    <string name="widget_trip_ready">Prêt à enregistrer</string>
+    <string name="widget_trip_needs_location">Position requise : touchez Démarrer</string>
+    <string name="widget_trip_recording">Enregistrement · %1$s</string>
+    <string name="widget_trip_paused">En pause · %1$s</string>
+    <string name="widget_action_fuel_short">Plein</string>
+    <string name="widget_action_service_short">Entretien</string>
+    <string name="shortcut_start_trip_short">Démarrer trajet</string>
+    <string name="shortcut_start_trip_long">Démarrer un trajet GPS</string>
+    <string name="widget_action_odometer_short">Compteur</string>
 </resources>

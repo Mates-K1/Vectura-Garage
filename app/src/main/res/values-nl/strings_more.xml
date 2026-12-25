@@ -87,4 +87,17 @@
     <string name="trip_discard_confirm_text">De rit van %1$s op %2$s wordt verwijderd.</string>
     <string name="trip_deleted">Rit verwijderd (%1$s)</string>
     <string name="trip_undo">Ongedaan maken</string>
+    <string name="trip_start_choose_title">Rit starten voor</string>
+    <string name="trip_start_action">Starten</string>
+    <string name="trip_start_started">Ritregistratie gestart</string>
+    <string name="trip_start_already_recording">Er wordt al een rit opgenomen</string>
+    <string name="trip_start_no_vehicle">Voeg eerst een voertuig toe om ritten op te nemen</string>
+    <string name="trip_start_not_started">Rit niet gestart: locatietoestemming is nodig</string>
+    <string name="trip_location_title">Locatie toestaan voor ritten</string>
+    <string name="trip_location_text">Een rit opnemen meet met gps de gereden afstand, alleen tijdens de opname. Android heeft daarvoor je precieze locatie nodig. Alleen de afstand wordt bewaard, niet de route.</string>
+    <string name="trip_location_allow">Toestaan</string>
+    <string name="trip_location_not_now">Niet nu</string>
+    <string name="trip_location_off_title">Locatie staat uit voor Vectura Garage</string>
+    <string name="trip_location_off_text">Android vraagt het niet nog eens. Open in App-info Rechten &gt; Locatie, kies \'Alleen toestaan als de app wordt gebruikt\' en zet \'Precieze locatie gebruiken\' aan.</string>
+    <string name="trip_location_open_settings">App-info openen</string>
 </resources>

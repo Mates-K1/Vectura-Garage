@@ -75,4 +75,19 @@
     <plurals name="widget_days_overdue">
         <item quantity="other">已逾期 %d 天</item>
     </plurals>
+    <string name="widget_label_trip">行程</string>
+    <string name="widget_trip_description">为车辆开始和停止 GPS 行程记录</string>
+    <string name="widget_trip_start">开始行程</string>
+    <string name="widget_trip_stop">停止行程</string>
+    <string name="widget_trip_start_short">开始</string>
+    <string name="widget_trip_stop_short">停止</string>
+    <string name="widget_trip_ready">可以开始记录</string>
+    <string name="widget_trip_needs_location">需要位置权限：点按开始</string>
+    <string name="widget_trip_recording">记录中 · %1$s</string>
+    <string name="widget_trip_paused">已暂停 · %1$s</string>
+    <string name="widget_action_fuel_short">加油</string>
+    <string name="widget_action_service_short">保养</string>
+    <string name="shortcut_start_trip_short">开始行程</string>
+    <string name="shortcut_start_trip_long">开始 GPS 行程</string>
+    <string name="widget_action_odometer_short">里程</string>
 </resources>

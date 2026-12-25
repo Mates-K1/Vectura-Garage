@@ -131,6 +131,8 @@ class MainActivity : ComponentActivity() {
         const val ACTION_OPEN_REMINDERS = "com.fearmikey.garage.action.OPEN_REMINDERS"
         const val ACTION_OPEN_DOCUMENTS = "com.fearmikey.garage.action.OPEN_DOCUMENTS"
         const val ACTION_OPEN_DRIVERS_LICENSE = "com.fearmikey.garage.action.OPEN_DRIVERS_LICENSE"
+        /** "Start trip" launcher shortcut, and the Trip widget when it can't start by itself. */
+        const val ACTION_START_TRIP = "com.fearmikey.garage.action.START_TRIP"
         const val EXTRA_VEHICLE_ID = "vehicleId"
         const val NO_VEHICLE_ID_EXTRA = -1L
     }

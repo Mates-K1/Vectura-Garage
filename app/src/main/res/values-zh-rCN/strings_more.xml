@@ -88,4 +88,17 @@
     <string name="trip_discard_confirm_text">%2$s 的 %1$s 行程将被删除。</string>
     <string name="trip_deleted">已删除行程（%1$s）</string>
     <string name="trip_undo">撤销</string>
+    <string name="trip_start_choose_title">为以下车辆开始行程</string>
+    <string name="trip_start_action">开始</string>
+    <string name="trip_start_started">已开始记录行程</string>
+    <string name="trip_start_already_recording">已有行程正在记录</string>
+    <string name="trip_start_no_vehicle">请先添加车辆再记录行程</string>
+    <string name="trip_start_not_started">行程未开始：需要位置权限</string>
+    <string name="trip_location_title">允许行程使用位置信息</string>
+    <string name="trip_location_text">记录行程时会使用 GPS 测量行驶距离，仅在记录期间使用。Android 需要精确位置才能做到这一点。只保存距离，不保存路线。</string>
+    <string name="trip_location_allow">允许</string>
+    <string name="trip_location_not_now">暂不</string>
+    <string name="trip_location_off_title">Vectura Garage 的位置权限已关闭</string>
+    <string name="trip_location_off_text">Android 不会再次询问。请在应用信息中打开“权限”&gt;“位置信息”，选择“仅在使用该应用时允许”，并开启“使用确切位置”。</string>
+    <string name="trip_location_open_settings">打开应用信息</string>
 </resources>

@@ -87,4 +87,17 @@
     <string name="trip_discard_confirm_text">%2$s tarihli %1$s yolculuk silinecek.</string>
     <string name="trip_deleted">Yolculuk silindi (%1$s)</string>
     <string name="trip_undo">Geri al</string>
+    <string name="trip_start_choose_title">Yolculuk başlatılacak araç</string>
+    <string name="trip_start_action">Başlat</string>
+    <string name="trip_start_started">Yolculuk kaydı başladı</string>
+    <string name="trip_start_already_recording">Zaten bir yolculuk kaydediliyor</string>
+    <string name="trip_start_no_vehicle">Yolculuk kaydetmek için önce bir araç ekleyin</string>
+    <string name="trip_start_not_started">Yolculuk başlatılmadı: konum izni gerekli</string>
+    <string name="trip_location_title">Yolculuklar için konuma izin verin</string>
+    <string name="trip_location_text">Yolculuk kaydı, sürdüğünüz mesafeyi yalnızca kayıt sırasında GPS ile ölçer. Android bunun için hassas konum ister. Rota değil, yalnızca mesafe kaydedilir.</string>
+    <string name="trip_location_allow">İzin ver</string>
+    <string name="trip_location_not_now">Şimdi değil</string>
+    <string name="trip_location_off_title">Vectura Garage için konum kapalı</string>
+    <string name="trip_location_off_text">Android bir daha sormayacak. Uygulama bilgilerinde İzinler &gt; Konum\'u açın, \"Yalnızca uygulama kullanılırken izin ver\"i seçin ve \"Hassas konumu kullan\"ı açın.</string>
+    <string name="trip_location_open_settings">Uygulama bilgilerini aç</string>
 </resources>

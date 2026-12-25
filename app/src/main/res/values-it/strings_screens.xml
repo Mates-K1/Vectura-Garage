@@ -76,4 +76,19 @@
         <item quantity="many">%d giorni di ritardo</item>
         <item quantity="other">%d giorni di ritardo</item>
     </plurals>
+    <string name="widget_label_trip">Viaggio</string>
+    <string name="widget_trip_description">Avvia e ferma la registrazione GPS dei viaggi di un veicolo</string>
+    <string name="widget_trip_start">Avvia viaggio</string>
+    <string name="widget_trip_stop">Ferma viaggio</string>
+    <string name="widget_trip_start_short">Avvia</string>
+    <string name="widget_trip_stop_short">Ferma</string>
+    <string name="widget_trip_ready">Pronto a registrare</string>
+    <string name="widget_trip_needs_location">Serve la posizione: tocca Avvia</string>
+    <string name="widget_trip_recording">Registrazione · %1$s</string>
+    <string name="widget_trip_paused">In pausa · %1$s</string>
+    <string name="widget_action_fuel_short">Pieno</string>
+    <string name="widget_action_service_short">Intervento</string>
+    <string name="shortcut_start_trip_short">Avvia viaggio</string>
+    <string name="shortcut_start_trip_long">Avvia un viaggio GPS</string>
+    <string name="widget_action_odometer_short">km</string>
 </resources>

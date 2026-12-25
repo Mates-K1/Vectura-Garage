@@ -79,4 +79,19 @@
         <item quantity="one">%d day overdue</item>
         <item quantity="other">%d days overdue</item>
     </plurals>
+    <string name="widget_label_trip">Trip</string>
+    <string name="widget_trip_description">Start and stop GPS trip recording for a vehicle</string>
+    <string name="widget_trip_start">Start trip</string>
+    <string name="widget_trip_stop">Stop trip</string>
+    <string name="widget_trip_start_short">Start</string>
+    <string name="widget_trip_stop_short">Stop</string>
+    <string name="widget_trip_ready">Ready to record</string>
+    <string name="widget_trip_needs_location">Location needed: tap Start</string>
+    <string name="widget_trip_recording">Recording · %1$s</string>
+    <string name="widget_trip_paused">Paused · %1$s</string>
+    <string name="widget_action_fuel_short">Fuel</string>
+    <string name="widget_action_service_short">Service</string>
+    <string name="shortcut_start_trip_short">Start trip</string>
+    <string name="shortcut_start_trip_long">Start a GPS trip</string>
+    <string name="widget_action_odometer_short">Odometer</string>
 </resources>

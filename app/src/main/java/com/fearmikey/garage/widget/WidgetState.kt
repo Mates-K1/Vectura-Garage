@@ -25,12 +25,13 @@ internal object WidgetState {
         getAppWidgetState(context, PreferencesGlanceStateDefinition, id)
 }
 
-/** The four widget types, so one action callback can switch vehicles on any of them. */
+/** The widget types, so one action callback can switch vehicles on any of them. */
 internal enum class WidgetKind(val allowAllVehicles: Boolean) {
     MAINTENANCE(allowAllVehicles = true),
     FUEL(allowAllVehicles = false),
     ODOMETER(allowAllVehicles = false),
     QUICK_ACTIONS(allowAllVehicles = false),
+    TRIP(allowAllVehicles = false),
     ;
 
     fun widget(): GlanceAppWidget = when (this) {
@@ -38,6 +39,7 @@ internal enum class WidgetKind(val allowAllVehicles: Boolean) {
         FUEL -> LogFuelWidget()
         ODOMETER -> UpdateOdometerWidget()
         QUICK_ACTIONS -> QuickActionsWidget()
+        TRIP -> TripWidget()
     }
 
     companion object {

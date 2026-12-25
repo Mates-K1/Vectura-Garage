@@ -91,4 +91,17 @@
     <string name="trip_discard_confirm_text">Le trajet de %1$s du %2$s sera supprimé.</string>
     <string name="trip_deleted">Trajet supprimé (%1$s)</string>
     <string name="trip_undo">Annuler</string>
+    <string name="trip_start_choose_title">Démarrer un trajet pour</string>
+    <string name="trip_start_action">Démarrer</string>
+    <string name="trip_start_started">Enregistrement du trajet démarré</string>
+    <string name="trip_start_already_recording">Un trajet est déjà en cours d\'enregistrement</string>
+    <string name="trip_start_no_vehicle">Ajoutez d\'abord un véhicule pour enregistrer des trajets</string>
+    <string name="trip_start_not_started">Trajet non démarré : l\'autorisation de localisation est requise</string>
+    <string name="trip_location_title">Autoriser la localisation pour les trajets</string>
+    <string name="trip_location_text">L\'enregistrement d\'un trajet utilise le GPS pour mesurer la distance parcourue, uniquement pendant l\'enregistrement. Android a besoin de la position précise pour cela. Seule la distance est enregistrée, pas l\'itinéraire.</string>
+    <string name="trip_location_allow">Autoriser</string>
+    <string name="trip_location_not_now">Pas maintenant</string>
+    <string name="trip_location_off_title">La localisation est désactivée pour Vectura Garage</string>
+    <string name="trip_location_off_text">Android ne demandera plus. Dans Infos sur l\'appli, ouvrez Autorisations &gt; Position, choisissez « Autoriser seulement si l\'appli est en cours d\'utilisation » et activez « Utiliser la position exacte ».</string>
+    <string name="trip_location_open_settings">Ouvrir Infos sur l\'appli</string>
 </resources>

@@ -92,4 +92,17 @@
     <string name="trip_discard_confirm_text">The %1$s trip from %2$s will be deleted.</string>
     <string name="trip_deleted">Trip deleted (%1$s)</string>
     <string name="trip_undo">Undo</string>
+    <string name="trip_start_choose_title">Start a trip for</string>
+    <string name="trip_start_action">Start</string>
+    <string name="trip_start_started">Trip recording started</string>
+    <string name="trip_start_already_recording">A trip is already recording</string>
+    <string name="trip_start_no_vehicle">Add a vehicle first to record trips</string>
+    <string name="trip_start_not_started">Trip not started: location permission is needed</string>
+    <string name="trip_location_title">Allow location for trips</string>
+    <string name="trip_location_text">Recording a trip uses GPS to measure the distance you drive, only while the trip records. Android needs precise location for that. Only the distance is saved, not the route.</string>
+    <string name="trip_location_allow">Allow</string>
+    <string name="trip_location_not_now">Not now</string>
+    <string name="trip_location_off_title">Location is off for Vectura Garage</string>
+    <string name="trip_location_off_text">Android won\'t ask again. In App info, open Permissions &gt; Location, choose \"Allow only while using the app\" and turn on \"Use precise location\".</string>
+    <string name="trip_location_open_settings">Open App info</string>
 </resources>
