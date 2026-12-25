@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">Gider ekle</string>
+    <string name="expense_add_title">Gider ekle</string>
+    <string name="expense_edit_title">Gideri düzenle</string>
+    <string name="expense_type_label">Ne içindi?</string>
+    <string name="expense_type_car_wash">Araç yıkama</string>
+    <string name="expense_type_tolls">Otoyol</string>
+    <string name="expense_type_parking">Otopark</string>
+    <string name="expense_type_event_fee">Pist veya etkinlik</string>
+    <string name="expense_type_fees">Tescil ve harçlar</string>
+    <string name="expense_type_other">Diğer</string>
+    <string name="expense_amount">Tutar (%1$s)</string>
+    <string name="expense_note">Not (isteğe bağlı)</string>
+    <string name="expense_pick_type_hint">Giderin ne için olduğunu seçin.</string>
+    <string name="expense_amount_hint">Tutarı girin.</string>
+    <string name="expense_counts_hint">Giderlere dahil edilir. Tek seferlik giderler zaman çizelgesinde ve servis geçmişinde görünmez.</string>
+    <string name="expense_group_title">Tek seferlik giderler</string>
+    <string name="expense_delete_title">Bu gider silinsin mi?</string>
+    <string name="expense_delete_message">%2$s tarihli \"%1$s\" gideri silinecek.</string>
+</resources>

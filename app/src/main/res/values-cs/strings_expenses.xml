@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">Přidat výdaj</string>
+    <string name="expense_add_title">Přidat výdaj</string>
+    <string name="expense_edit_title">Upravit výdaj</string>
+    <string name="expense_type_label">Za co to bylo?</string>
+    <string name="expense_type_car_wash">Mytí auta</string>
+    <string name="expense_type_tolls">Mýtné</string>
+    <string name="expense_type_parking">Parkování</string>
+    <string name="expense_type_event_fee">Okruh nebo akce</string>
+    <string name="expense_type_fees">Registrace a poplatky</string>
+    <string name="expense_type_other">Jiné</string>
+    <string name="expense_amount">Částka (%1$s)</string>
+    <string name="expense_note">Poznámka (volitelné)</string>
+    <string name="expense_pick_type_hint">Vyberte, za co výdaj byl.</string>
+    <string name="expense_amount_hint">Zadejte částku.</string>
+    <string name="expense_counts_hint">Započítá se do Výdajů. Jednorázové výdaje se nezobrazují na časové ose ani v servisní historii.</string>
+    <string name="expense_group_title">Jednorázové výdaje</string>
+    <string name="expense_delete_title">Smazat tento výdaj?</string>
+    <string name="expense_delete_message">Výdaj „%1$s“ ze dne %2$s bude smazán.</string>
+</resources>

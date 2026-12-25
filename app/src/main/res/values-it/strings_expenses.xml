@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">Aggiungi spesa</string>
+    <string name="expense_add_title">Aggiungi spesa</string>
+    <string name="expense_edit_title">Modifica spesa</string>
+    <string name="expense_type_label">Per cosa era?</string>
+    <string name="expense_type_car_wash">Autolavaggio</string>
+    <string name="expense_type_tolls">Pedaggi</string>
+    <string name="expense_type_parking">Parcheggio</string>
+    <string name="expense_type_event_fee">Pista o evento</string>
+    <string name="expense_type_fees">Immatricolazione e tasse</string>
+    <string name="expense_type_other">Altro</string>
+    <string name="expense_amount">Importo (%1$s)</string>
+    <string name="expense_note">Nota (facoltativa)</string>
+    <string name="expense_pick_type_hint">Scegli per cosa era la spesa.</string>
+    <string name="expense_amount_hint">Inserisci l\'importo.</string>
+    <string name="expense_counts_hint">Conta nelle Spese. Le spese una tantum non compaiono nella cronologia né nello storico manutenzione.</string>
+    <string name="expense_group_title">Spese una tantum</string>
+    <string name="expense_delete_title">Eliminare questa spesa?</string>
+    <string name="expense_delete_message">La spesa «%1$s» del %2$s verrà eliminata.</string>
+</resources>

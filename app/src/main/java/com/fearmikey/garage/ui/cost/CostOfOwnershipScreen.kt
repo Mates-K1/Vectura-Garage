@@ -33,7 +33,9 @@ import com.fearmikey.garage.ui.vehicle.EvWording
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.AcUnit
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Air
 import androidx.compose.material.icons.filled.AirlineSeatReclineNormal
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -61,6 +63,7 @@ import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -72,6 +75,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -92,6 +96,7 @@ import com.fearmikey.garage.R
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.ModificationCategory
 import com.fearmikey.garage.ui.components.EmptyState
+import com.fearmikey.garage.ui.components.FabListBottomPadding
 import com.fearmikey.garage.ui.components.SectionHeader
 import com.fearmikey.garage.ui.theme.GarageTheme
 import com.fearmikey.garage.ui.vehicle.icon
@@ -102,17 +107,59 @@ import com.fearmikey.garage.ui.util.toDisplayDate
 @Composable
 fun CostOfOwnershipScreen(
     viewModel: CostOfOwnershipViewModel = hiltViewModel(),
+    expenseViewModel: ExpenseViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val isPureEv by viewModel.isPureEv.collectAsStateWithLifecycle()
-    CostOfOwnershipContent(
-        uiState = uiState,
-        isPureEv = isPureEv,
-        onTimeFilterSelected = viewModel::setTimeFilter,
-        onIncludeModsToggled = viewModel::toggleIncludeMods,
-        onIncludePurchaseToggled = viewModel::toggleIncludePurchase,
-    )
+    val records by expenseViewModel.records.collectAsStateWithLifecycle()
+    val currency by expenseViewModel.currency.collectAsStateWithLifecycle()
+    // One-off expenses (D14): NEW_EXPENSE opens an empty sheet, a record id opens that expense.
+    var expenseSheet by rememberSaveable { mutableStateOf<Long?>(null) }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        CostOfOwnershipContent(
+            uiState = uiState,
+            isPureEv = isPureEv,
+            onTimeFilterSelected = viewModel::setTimeFilter,
+            onIncludeModsToggled = viewModel::toggleIncludeMods,
+            onIncludePurchaseToggled = viewModel::toggleIncludePurchase,
+            onExpenseClick = { expenseSheet = it.id },
+        )
+        ExtendedFloatingActionButton(
+            onClick = { expenseSheet = NEW_EXPENSE },
+            icon = { Icon(Icons.Default.Add, contentDescription = null) },
+            text = { Text(stringResource(R.string.expense_add_button)) },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(16.dp),
+        )
+    }
+
+    val sheetFor = expenseSheet
+    if (sheetFor != null) {
+        val editing = if (sheetFor == NEW_EXPENSE) null else records.firstOrNull { it.id == sheetFor }
+        if ((sheetFor == NEW_EXPENSE) || (editing != null)) {
+            AddExpenseSheet(
+                vehicleId = expenseViewModel.vehicleId,
+                initial = editing,
+                currencySymbol = currency.symbol,
+                receiptFileProvider = expenseViewModel::receiptFileFor,
+                onDismiss = { expenseSheet = null },
+                onSave = { record, picked, removed ->
+                    expenseViewModel.save(record, picked, removed)
+                    expenseSheet = null
+                },
+                onDelete = { record ->
+                    expenseViewModel.delete(record)
+                    expenseSheet = null
+                },
+            )
+        }
+    }
 }
+
+/** [CostOfOwnershipScreen]'s expense sheet key for a new expense. */
+private const val NEW_EXPENSE = -1L
 
 @Composable
 private fun CostOfOwnershipContent(
@@ -121,6 +168,7 @@ private fun CostOfOwnershipContent(
     onTimeFilterSelected: (TimeFilter) -> Unit,
     onIncludeModsToggled: (Boolean) -> Unit,
     onIncludePurchaseToggled: (Boolean) -> Unit = {},
+    onExpenseClick: (CostEntry) -> Unit = {},
 ) {
     if (uiState.categories.isEmpty()) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -144,7 +192,7 @@ private fun CostOfOwnershipContent(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScrollbar(listState),
-            contentPadding = PaddingValues(bottom = 24.dp),
+            contentPadding = PaddingValues(bottom = FabListBottomPadding),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
@@ -172,6 +220,7 @@ private fun CostOfOwnershipContent(
                     category = category,
                     unitSystem = uiState.unitSystem,
                     currencySymbol = uiState.currencySymbol,
+                    onExpenseClick = onExpenseClick,
                 )
             }
         }
@@ -333,6 +382,18 @@ private fun TotalCostCard(
                 }
             }
 
+            if (uiState.expenseCount > 0) {
+                Spacer(modifier = Modifier.height(8.dp))
+                CostSubStat(
+                    title = stringResource(R.string.expense_group_title),
+                    amount = uiState.expenseCost,
+                    countText = pluralStringResource(R.plurals.cost_records, uiState.expenseCount, uiState.expenseCount),
+                    icon = Icons.AutoMirrored.Filled.ReceiptLong,
+                    currencySymbol = uiState.currencySymbol,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
             if (uiState.recurringPaymentCount > 0) {
                 Spacer(modifier = Modifier.height(8.dp))
                 CostSubStat(
@@ -454,6 +515,7 @@ private fun CategoryCostCard(
     category: CategoryCostItem,
     unitSystem: UnitSystem,
     currencySymbol: String = "$",
+    onExpenseClick: (CostEntry) -> Unit = {},
 ) {
     var isExpanded by remember { mutableStateOf(false) }
     val icon = category.recurringCategory?.icon() ?: getCategoryIcon(category.key, category.category, category.modificationCategory)
@@ -548,7 +610,12 @@ private fun CategoryCostCard(
                 ) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     category.entries.forEach { entry ->
-                        CostEntryRow(entry = entry, unitSystem = unitSystem, currencySymbol = currencySymbol)
+                        CostEntryRow(
+                            entry = entry,
+                            unitSystem = unitSystem,
+                            currencySymbol = currencySymbol,
+                            onClick = if (entry.expenseType != null) ({ onExpenseClick(entry) }) else null,
+                        )
                     }
                 }
             }
@@ -561,9 +628,13 @@ private fun CostEntryRow(
     entry: CostEntry,
     unitSystem: UnitSystem,
     currencySymbol: String = "$",
+    /** One-off expenses open for editing (D14); other rows aren't clickable. */
+    onClick: (() -> Unit)? = null,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick) else Modifier),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -617,6 +688,7 @@ private fun getCategoryIcon(
     if (key == "FUEL") return Icons.Default.LocalGasStation
     if (key == "MODIFICATIONS") return Icons.Default.Build
     if (key == CostOfOwnershipViewModel.PURCHASE_KEY) return Icons.Default.Sell
+    if (key == CostOfOwnershipViewModel.EXPENSES_KEY) return Icons.AutoMirrored.Filled.ReceiptLong
     if (modificationCategory != null) {
         return when (modificationCategory) {
             ModificationCategory.PERFORMANCE -> Icons.Default.Speed

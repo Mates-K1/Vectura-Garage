@@ -526,4 +526,52 @@ class CostOfOwnershipViewModelTest {
         assertFalse(viewModel.uiState.value.hasRecordsOutsidePeriod)
         collectJob.cancel()
     }
+
+    @Test
+    fun `one-off expenses count in the total as their own group, not as maintenance`() = runTest {
+        val vehicleId = 1L
+        val maintDao = FakeMaintenanceDao()
+        val now = System.currentTimeMillis()
+        val wash = com.fearmikey.garage.data.cost.OneOffExpenses.record(
+            vehicleId, com.fearmikey.garage.data.cost.ExpenseType.CAR_WASH, now, 15.0, "Hand wash",
+        ).copy(id = 3)
+        val fee = com.fearmikey.garage.data.cost.OneOffExpenses.record(
+            vehicleId, com.fearmikey.garage.data.cost.ExpenseType.EVENT_FEE, now - 1000, 250.0, "",
+        ).copy(id = 4)
+        maintDao.recordsFlow.value = listOf(
+            MaintenanceRecord(id = 1, vehicleId = vehicleId, date = now, mileage = 10000.0, description = "Oil Change", cost = 100.0, category = MaintenanceCategory.FLUIDS),
+            // A plain "Other" maintenance record stays maintenance.
+            MaintenanceRecord(id = 2, vehicleId = vehicleId, date = now, mileage = 0.0, description = "Wiper fluid", cost = 5.0, category = MaintenanceCategory.OTHER),
+            wash,
+            fee,
+        )
+        val viewModel = CostOfOwnershipViewModel(
+            savedStateHandle = SavedStateHandle(mapOf("vehicleId" to vehicleId)),
+            maintenanceRepository = MaintenanceRepository(maintDao),
+            fuelRepository = FuelRepository(FakeFuelDao()),
+            chargingRepository = ChargingRepository(FakeChargingDao()),
+            modificationRepository = ModificationRepository(FakeModificationDao(), FakeImageStorageManager()),
+            preferencesRepository = FakePreferencesRepository(),
+        )
+        val collectJob = backgroundScope.launch { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+        val state = viewModel.uiState.value
+
+        assertEquals(370.0, state.totalCost, 0.001)
+        assertEquals(105.0, state.maintenanceCost, 0.001)
+        assertEquals(2, state.maintenanceRecordCount)
+        assertEquals(265.0, state.expenseCost, 0.001)
+        assertEquals(2, state.expenseCount)
+        val group = state.categories.single { it.key == CostOfOwnershipViewModel.EXPENSES_KEY }
+        assertEquals(265.0, group.totalCost, 0.001)
+        assertEquals(listOf(3L, 4L), group.entries.map { it.id })
+        assertEquals(
+            listOf(com.fearmikey.garage.data.cost.ExpenseType.CAR_WASH, com.fearmikey.garage.data.cost.ExpenseType.EVENT_FEE),
+            group.entries.map { it.expenseType },
+        )
+        assertEquals("Hand wash", group.entries.first().detail)
+        // The maintenance "Other" group holds only the real maintenance record.
+        assertEquals(1, state.categories.single { it.category == MaintenanceCategory.OTHER }.recordCount)
+        collectJob.cancel()
+    }
 }

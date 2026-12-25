@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">Ajouter une dépense</string>
+    <string name="expense_add_title">Ajouter une dépense</string>
+    <string name="expense_edit_title">Modifier la dépense</string>
+    <string name="expense_type_label">C\'était pour quoi ?</string>
+    <string name="expense_type_car_wash">Lavage</string>
+    <string name="expense_type_tolls">Péages</string>
+    <string name="expense_type_parking">Stationnement</string>
+    <string name="expense_type_event_fee">Circuit ou événement</string>
+    <string name="expense_type_fees">Immatriculation et frais</string>
+    <string name="expense_type_other">Autre</string>
+    <string name="expense_amount">Montant (%1$s)</string>
+    <string name="expense_note">Note (facultative)</string>
+    <string name="expense_pick_type_hint">Choisissez à quoi correspond la dépense.</string>
+    <string name="expense_amount_hint">Saisissez le montant.</string>
+    <string name="expense_counts_hint">Compte dans les Dépenses. Les dépenses ponctuelles n\'apparaissent ni dans la chronologie ni dans l\'historique d\'entretien.</string>
+    <string name="expense_group_title">Dépenses ponctuelles</string>
+    <string name="expense_delete_title">Supprimer cette dépense ?</string>
+    <string name="expense_delete_message">La dépense « %1$s » du %2$s sera supprimée.</string>
+</resources>

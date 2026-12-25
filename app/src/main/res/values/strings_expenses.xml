@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">Add expense</string>
+    <string name="expense_add_title">Add expense</string>
+    <string name="expense_edit_title">Edit expense</string>
+    <string name="expense_type_label">What was it for?</string>
+    <string name="expense_type_car_wash">Car wash</string>
+    <string name="expense_type_tolls">Tolls</string>
+    <string name="expense_type_parking">Parking</string>
+    <string name="expense_type_event_fee">Track or event fee</string>
+    <string name="expense_type_fees">Registration &amp; fees</string>
+    <string name="expense_type_other">Other</string>
+    <string name="expense_amount">Amount (%1$s)</string>
+    <string name="expense_note">Note (optional)</string>
+    <string name="expense_pick_type_hint">Pick what the expense was for.</string>
+    <string name="expense_amount_hint">Enter the amount.</string>
+    <string name="expense_counts_hint">Counts in Expenses. One-off expenses stay off the Timeline and the service history.</string>
+    <string name="expense_group_title">One-off expenses</string>
+    <string name="expense_delete_title">Delete this expense?</string>
+    <string name="expense_delete_message">The %1$s expense from %2$s will be deleted.</string>
+</resources>

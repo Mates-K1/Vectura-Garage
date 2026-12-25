@@ -328,4 +328,40 @@ label buttons; shorter rows keep icons only.
 
 **Not done.** The widget doesn't re-read the permission when it is granted in system settings; it
 says "Location needed: tap Start" until the next widget update, and Start works anyway.
+## D14. One-off expenses are maintenance records (owner-approved feature 4)
+
+Approved by the owner in chat (feature batch from persona testing, "All"). D-number taken at PR time; renumber at
+merge if taken (the mileage report PR uses D13).
+
+**Checked first: which table.** Expenses (`CostOfOwnershipViewModel`) adds maintenance, fuel, charging, mods
+(optional), recurring cost payments and the purchase price. Candidates already in the schema:
+
+* `custom_documents` (DB v48: category, date, cost, attachments; LubeLogger tax records): not counted in the app's
+  Expenses, and every car wash would become a "document" on the Documents tab with renewal fields around it.
+* `recurring_costs`: no attachments, not synced with LubeLogger, built around an interval.
+* `maintenance_records` with category Other: already counted in Expenses on the phone and as "Service" on Vectura
+  Garage Server, already has date, cost, notes and receipt attachments, syncs with the server and LubeLogger (service
+  record with the "Garage Category"/"Garage Task" extra fields and the receipt as a document), and is in backups.
+
+**Decision: maintenance records, no schema change.** An expense is a record with category Other, a fixed English task
+name per type ("Car Wash", "Tolls", "Parking", "Track or Event Fee", "Registration & Fees", "Other Expense"; translated
+only for display, like "Odometer Check-in" and "Vehicle Inspection" in D12), the type as description, the amount as cost,
+the note as notes, receipts as attachments and mileage 0 (unknown, D11; the odometer reading logic already skips it).
+`OneOffExpenses` recognizes them by category + task name. No DB bump, no server change and no lockstep release: older
+apps and the server show them as plain "Other" records with that title.
+
+* **Where they show.** The Expenses tab counts them in the total but not in "Maintenance & Repairs", and lists them as a
+  "One-off expenses" group (a sub-stat when there are any); tapping a row opens the expense sheet (edit, delete with a
+  confirmation). The Timeline and the service book leave them out: they aren't service work, and a weekly car wash or
+  daily tolls would bury the history a buyer reads. The schedule engine is unaffected (a record with a task name only
+  matches a rule of the same name, so a custom "Car Wash" task would be satisfied, which is right).
+* **Cost.** A record a user saved earlier as Other with one of these exact task names (e.g. a custom task "Car Wash")
+  now shows as an expense instead of on the Timeline. Older app versions show expenses on their Timeline, and the
+  server lists them with its service records; a server follow-up can label or filter them.
+* **Trip tolls and parking** (D10) stay on the trip and in the mileage deduction, not in Expenses; a Tolls expense is a
+  separate cost, so nothing is counted twice in the app. (Vectura Garage Server's Expenses tab already adds trip tolls
+  and parking, custom document costs and supplies, which the app's Expenses doesn't: an existing parity gap, not
+  changed here.)
+* Rejected: a new `expenses` table or an expense-type column (DB v50 + a server schema PR + sync for older phones) for
+  what the existing table already carries.
 

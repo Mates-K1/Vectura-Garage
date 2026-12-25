@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-off expenses on the Expenses tab (DECISIONS D14). -->
+<resources>
+    <string name="expense_add_button">Añadir gasto</string>
+    <string name="expense_add_title">Añadir gasto</string>
+    <string name="expense_edit_title">Editar gasto</string>
+    <string name="expense_type_label">¿Para qué fue?</string>
+    <string name="expense_type_car_wash">Lavado</string>
+    <string name="expense_type_tolls">Peajes</string>
+    <string name="expense_type_parking">Estacionamiento</string>
+    <string name="expense_type_event_fee">Circuito o evento</string>
+    <string name="expense_type_fees">Matrícula y tasas</string>
+    <string name="expense_type_other">Otro</string>
+    <string name="expense_amount">Monto (%1$s)</string>
+    <string name="expense_note">Nota (opcional)</string>
+    <string name="expense_pick_type_hint">Elige para qué fue el gasto.</string>
+    <string name="expense_amount_hint">Introduce el monto.</string>
+    <string name="expense_counts_hint">Cuenta en Gastos. Los gastos puntuales no aparecen en el historial ni en el historial de servicio.</string>
+    <string name="expense_group_title">Gastos puntuales</string>
+    <string name="expense_delete_title">¿Eliminar este gasto?</string>
+    <string name="expense_delete_message">Se eliminará el gasto «%1$s» del %2$s.</string>
+</resources>

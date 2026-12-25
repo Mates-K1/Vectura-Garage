@@ -14,6 +14,7 @@ import com.fearmikey.garage.data.local.entity.ModificationCategory
 import com.fearmikey.garage.data.local.entity.RecurringCostCategory
 import com.fearmikey.garage.data.local.entity.RecurringCostInterval
 import com.fearmikey.garage.data.local.entity.TripCategory
+import com.fearmikey.garage.data.cost.ExpenseType
 import com.fearmikey.garage.data.local.entity.VehicleType
 import com.fearmikey.garage.ui.cost.TimeFilter
 import com.fearmikey.garage.ui.maintenance.TimelineDateRange
@@ -173,6 +174,18 @@ val TripCategory.labelRes: Int
 
 @Composable
 fun TripCategory.label(): String = stringResource(labelRes)
+
+/** One-off expense types (DECISIONS D14); the stored task name stays English. */
+@get:StringRes
+val ExpenseType.labelRes: Int
+    get() = when (this) {
+        ExpenseType.CAR_WASH -> R.string.expense_type_car_wash
+        ExpenseType.TOLLS -> R.string.expense_type_tolls
+        ExpenseType.PARKING -> R.string.expense_type_parking
+        ExpenseType.EVENT_FEE -> R.string.expense_type_event_fee
+        ExpenseType.FEES -> R.string.expense_type_fees
+        ExpenseType.OTHER -> R.string.expense_type_other
+    }
 
 @get:StringRes
 val RecurringCostCategory.labelRes: Int
