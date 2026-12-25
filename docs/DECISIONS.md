@@ -246,9 +246,9 @@ record, or by "Add past inspection" for a saved date with no record (back-fill);
 registration. The timeline editor keeps category and task read-only on inspection records, so they can't drop
 out of the history by accident.
 
-## D14. Service history report: name, actions and recall wording (persona round 2)
+## D15. Service history report: name, actions and recall wording (persona round 2)
 
-D-number taken at PR time; renumber at merge if taken. Owner-approved in chat (Dec 25, 2026, feature 6).
+D-number taken at PR time (D14 is #155); renumber at merge if taken. Owner-approved in chat (Dec 25, 2026, feature 6).
 
 **Name.** The vehicle's PDF button opened "Seller Report Generator", which told people who wanted a
 record for a mechanic, an insurer or themselves that the screen wasn't for them. It is "Service
