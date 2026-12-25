@@ -1,32 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="export_title">Satış raporu oluşturucu</string>
-    <string name="export_book_title">Araç servis ve geçmiş defteri</string>
-    <string name="export_book_desc">Aracınızın bakım yatırımını, bakım kaydını, değiştirilen parçaları ve güvenlik durumunu öne çıkaran, ikinci el değerini artırmaya yönelik kapsamlı ve düzenli bir rapor oluşturun.</string>
+    <string name="export_title">Servis geçmişi</string>
+    <string name="export_book_title">Servis geçmişi raporu</string>
+    <string name="export_book_desc">Bu aracın servis kaydı, masrafları, parçaları ve geri çağırma kampanyalarını içeren bir PDF. Bir ustayla ya da alıcıyla paylaşın, yazdırın veya saklayın.</string>
     <string name="export_summary_preview">RAPOR ÖZETİ ÖNİZLEMESİ</string>
     <string name="export_vin">VIN: %1$s</string>
     <string name="export_total_investment">Toplam bakım yatırımı:</string>
     <string name="export_service_records">Servis kayıtları:</string>
     <string name="export_upgrades_colon">Yükseltmeler ve modifikasyonlar:</string>
-    <string name="export_recall_status">Güvenlik geri çağırma durumu:</string>
+    <string name="export_recall_status">Geri çağırma kampanyaları:</string>
     <string name="export_checking">Kontrol ediliyor…</string>
-    <string name="export_clear_serviced">Açık yok (0 açık / %1$d yapıldı)</string>
-    <string name="export_clear">Açık yok</string>
-    <string name="export_open_total">%1$d açık / toplam %2$d</string>
     <string name="export_included_sections">DAHİL EDİLEN BÖLÜMLER</string>
     <string name="export_upgrades">Yükseltmeler ve modifikasyonlar</string>
     <string name="export_upgrades_desc">Özel parça, yükseltme ve aksesuar listesini ekle</string>
     <string name="export_parts">Parça ve sıvı bilgileri</string>
     <string name="export_parts_desc">Yağ viskozitesi, buji, lastik ölçüsü ve silecek bilgilerini ekle</string>
-    <string name="export_recalls">Güvenlik geri çağırma durumu</string>
-    <string name="export_recalls_desc">Resmi NHTSA geri çağırma doğrulamasını ekle</string>
-    <string name="export_select_open">Açık kampanyaları seçin (toplam %1$d):</string>
-    <string name="export_all_serviced">Tümü yapıldı</string>
-    <string name="export_all_open">Tümü açık</string>
-    <string name="export_open_unaddressed">AÇIK / YAPILMADI</string>
-    <string name="export_serviced_clear">YAPILDI</string>
+    <string name="export_recalls">Geri çağırma kampanyaları</string>
+    <string name="export_recalls_desc">Bu yıl, marka ve model için NHTSA kampanyaları ve bu araç için doğruladıklarınız</string>
     <string name="export_component">Parça: %1$s</string>
     <string name="export_fuel">Yakıt ve şarj kayıtları</string>
     <string name="export_fuel_desc">Yakıt alımlarını ve şarj oturumlarını ekle</string>
-    <string name="export_generate">Servis defterini oluştur (PDF)</string>
+    <string name="export_generate">Rapor oluştur (PDF)</string>
+    <string name="export_recalls_none">Bulunamadı</string>
+    <string name="export_recalls_failed">Kontrol edilemedi</string>
+    <string name="export_recall_mark_hint">NHTSA bunları VIN\'iniz için değil, model ve yıl için listeler. Birini VIN ile ya da bayide kontrol ettiniz mi? Durumunu burada ayarlayın; Geri çağırmalar ekranı da aynısını gösterir.</string>
+    <string name="export_recall_state_unchecked">Kontrol edilmedi</string>
+    <string name="export_recall_change_status">Durumu değiştir</string>
+    <string name="export_resale">Satış özetini ekle</string>
+    <string name="export_resale_desc">Alıcı için toplam bakım yatırımı kartını ekler</string>
+    <string name="export_ready_title">Rapor hazır</string>
+    <string name="export_ready_snackbar">Rapor hazır. Aşağıdan paylaşabilir, yazdırabilir, açabilir veya kaydedebilirsiniz.</string>
+    <string name="export_generate_failed">Rapor oluşturulamadı</string>
+    <string name="export_share">Paylaş</string>
+    <string name="export_print">Yazdır</string>
+    <string name="export_open">Aç</string>
+    <string name="export_save_downloads">İndirilenler\'e kaydet</string>
+    <string name="export_saved_downloads">İndirilenler\'e kaydedildi: %1$s</string>
+    <string name="export_save_failed">İndirilenler\'e kaydedilemedi</string>
+    <string name="export_no_pdf_app">PDF açacak bir uygulama yüklü değil. Paylaş\'ı veya İndirilenler\'e kaydet\'i kullanın.</string>
+    <string name="export_no_share_app">PDF\'i alabilecek bir uygulama yok</string>
+    <string name="export_print_unavailable">Bu cihazda yazdırma kullanılamıyor</string>
+    <string name="export_share_chooser">Servis geçmişini paylaş</string>
+    <string name="export_print_job">%1$s – servis geçmişi</string>
+    <plurals name="export_recalls_found">
+        <item quantity="one">bu model/yıl için %d</item>
+        <item quantity="other">bu model/yıl için %d</item>
+    </plurals>
+    <plurals name="export_recalls_check_hint">
+        <item quantity="one">Bu model/yıl için %d geri çağırma kampanyası bulundu – geçerli olup olmadığını bayiden veya VIN ile kontrol edin.</item>
+        <item quantity="other">Bu model/yıl için %d geri çağırma kampanyası bulundu – geçerli olup olmadıklarını bayiden veya VIN ile kontrol edin.</item>
+    </plurals>
+    <plurals name="export_recall_count_open">
+        <item quantity="one">%d açık</item>
+        <item quantity="other">%d açık</item>
+    </plurals>
+    <plurals name="export_recall_count_unchecked">
+        <item quantity="one">%d kontrol edilmedi</item>
+        <item quantity="other">%d kontrol edilmedi</item>
+    </plurals>
+    <plurals name="export_recall_count_repaired">
+        <item quantity="one">%d onarıldı</item>
+        <item quantity="other">%d onarıldı</item>
+    </plurals>
+    <plurals name="export_recall_count_not_affected">
+        <item quantity="one">%d geçerli değil</item>
+        <item quantity="other">%d geçerli değil</item>
+    </plurals>
 </resources>

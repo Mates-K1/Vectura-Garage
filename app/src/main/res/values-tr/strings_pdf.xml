@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Vectura Garage — Araç bakım ve geçmiş kitapçığı</string>
+    <string name="pdf_footer">Vectura Garage — Servis geçmişi</string>
     <string name="pdf_page_of">Sayfa %1$d / %2$d</string>
-    <string name="pdf_header_continued_title">ARAÇ BAKIM VE GEÇMİŞ KİTAPÇIĞI — %1$s</string>
+    <string name="pdf_header_continued_title">SERVİS GEÇMİŞİ — %1$s</string>
     <string name="pdf_continued">Devamı</string>
-    <string name="pdf_banner_title">ARAÇ BAKIM VE GEÇMİŞ KİTAPÇIĞI</string>
-    <string name="pdf_banner_subtitle">Resmi satış ve sürekli bakım raporu</string>
+    <string name="pdf_banner_title">SERVİS GEÇMİŞİ</string>
+    <string name="pdf_banner_subtitle">Servis, masraf ve geri çağırma kaydı</string>
     <string name="pdf_generated">Oluşturulma: %1$s</string>
 
     <string name="pdf_not_recorded">Kaydedilmedi</string>
@@ -41,16 +41,8 @@
     <string name="pdf_logged_range">KAYITLI ARALIK</string>
     <string name="pdf_range_to">%1$s\'e kadar</string>
 
-    <string name="pdf_recalls_clear">RESMİ GERİ ÇAĞIRMA DURUMU: TEMİZ (0 AÇIK GERİ ÇAĞIRMA)</string>
-    <plurals name="pdf_recalls_verified_count">
-        <item quantity="one">%1$s için NHTSA veritabanında doğrulandı (%2$d kampanya kontrol edildi — 0 açık).</item>
-        <item quantity="other">%1$s için NHTSA veritabanında doğrulandı (%2$d kampanya kontrol edildi — 0 açık).</item>
-    </plurals>
-    <string name="pdf_recalls_verified_none">%1$s için NHTSA veritabanında doğrulandı. Aktif güvenlik geri çağırma kampanyası yok.</string>
-    <plurals name="pdf_recalls_open">
-        <item quantity="one">GERİ ÇAĞIRMA DURUMU: %d AÇIK</item>
-        <item quantity="other">GERİ ÇAĞIRMA DURUMU: %d AÇIK</item>
-    </plurals>
+    <string name="pdf_recalls_clear">GERİ ÇAĞIRMA KAMPANYALARI: BULUNAMADI</string>
+    <string name="pdf_recalls_verified_none">NHTSA, %1$s için geri çağırma kampanyası listelemiyor.</string>
     <string name="pdf_recall_item">• Kampanya no. %1$s — Parça: %2$s</string>
     <string name="pdf_no_summary">Özet bilgisi yok.</string>
 
@@ -72,5 +64,23 @@
     <plurals name="pdf_attachments">
         <item quantity="one">%d ek</item>
         <item quantity="other">%d ek</item>
+    </plurals>
+    <string name="pdf_banner_subtitle_resale">Satış ve sürekli bakım raporu</string>
+    <string name="pdf_recalls_not_checked">GERİ ÇAĞIRMA KAMPANYALARI: KONTROL EDİLMEDİ</string>
+    <string name="pdf_recalls_not_checked_detail">Rapor oluşturulurken NHTSA\'ya ulaşılamadı. %1$s aracını nhtsa.gov/recalls üzerinden VIN ile kontrol edin.</string>
+    <string name="pdf_recalls_status_note">NHTSA bu kampanyaları %1$s için listeler. Sahibinin doğruladığı durum (VIN ile veya bayide): %2$s.</string>
+    <string name="pdf_recall_status_unchecked">VIN İLE KONTROL EDİLMEDİ</string>
+    <string name="pdf_recall_status_open">AÇIK</string>
+    <string name="pdf_recall_status_repaired">ONARILDI</string>
+    <string name="pdf_recall_status_not_affected">GEÇERLİ DEĞİL</string>
+    <string name="pdf_registration_expires">Ruhsat bitişi: %1$s</string>
+    <string name="pdf_insurance_expires">Sigorta bitişi: %1$s</string>
+    <plurals name="pdf_recalls_found_title">
+        <item quantity="one">GERİ ÇAĞIRMA KAMPANYALARI: BU MODEL/YIL İÇİN %d</item>
+        <item quantity="other">GERİ ÇAĞIRMA KAMPANYALARI: BU MODEL/YIL İÇİN %d</item>
+    </plurals>
+    <plurals name="pdf_recalls_check_note">
+        <item quantity="one">NHTSA, %2$s için %1$d geri çağırma kampanyası listeliyor. Bu aracın VIN\'i ile kontrol edilmedi: geçerli olup olmadığını bayiden veya VIN ile (nhtsa.gov/recalls) kontrol edin.</item>
+        <item quantity="other">NHTSA, %2$s için %1$d geri çağırma kampanyası listeliyor. Bu aracın VIN\'i ile kontrol edilmediler: geçerli olup olmadıklarını bayiden veya VIN ile (nhtsa.gov/recalls) kontrol edin.</item>
     </plurals>
 </resources>

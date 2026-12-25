@@ -246,3 +246,48 @@ record, or by "Add past inspection" for a saved date with no record (back-fill);
 registration. The timeline editor keeps category and task read-only on inspection records, so they can't drop
 out of the history by accident.
 
+## D14. Service history report: name, actions and recall wording (persona round 2)
+
+D-number taken at PR time; renumber at merge if taken. Owner-approved in chat (Dec 25, 2026, feature 6).
+
+**Name.** The vehicle's PDF button opened "Seller Report Generator", which told people who wanted a
+record for a mechanic, an insurer or themselves that the screen wasn't for them. It is "Service
+history" now, and the resale extras (the total care investment card and the "Resale & continuous
+care" subtitle) moved behind **Include resale summary**, off by default, so a seller still gets the
+old report with one switch. Recommended default: off; turning it on by default would bring back a
+sales pitch for everyone else.
+
+**Actions.** The PDF is written to `cache/reports/` (only the newest report is kept) and exposed
+through the existing `${applicationId}.fileprovider` with a new `cache-path` entry limited to that
+directory. Share = `ACTION_SEND` + `ClipData` + read grant; Print = `PrintManager` with an adapter
+that copies the finished file (no new dependency or permission; the system print service gives
+preview, printers and Save as PDF); Open = `ACTION_VIEW`; Save to Downloads = MediaStore
+`Downloads` insert with `IS_PENDING` (no storage permission on Android 10+), replacing the SAF
+picker, and the existing "PDF exported" notification still fires. Each action confirms with a
+snackbar. The report is Letter-sized as before; printing on A4 scales it.
+
+**Recalls.** NHTSA's `recallsByVehicle` is keyed by year/make/model, so a campaign there says the
+model was recalled, not that this car still needs the repair. The report therefore never counts a
+campaign as open on its own: with nothing confirmed it says "N recall campaigns found for this
+model/year - check with a dealer or by VIN whether they apply". What the owner confirmed is the
+existing per-campaign state (`recall_campaign_states`, shared with the Recalls tab and synced):
+no row = not checked, Open = confirmed to apply, Serviced = repaired, Does not affect = a VIN or
+dealer check said no. The export screen edits that state instead of its old throwaway checklist
+(and "Not checked" clears the row), and the "All serviced / All open" shortcuts are gone because
+one tap could mark every campaign repaired. A failed lookup is shown as "couldn't check", never as
+"Clear (0 Open)" (round 2 saw that on a slow connection).
+
+**The Forester-on-a-WRX report.** NHTSA's answer for a 2006 WRX was correct: 20V001000 is a
+multi-model Takata campaign whose summary starts with "2009-2013 Forester" but also lists
+"2004-2014 WRX". What was wrong: the list also held 06E060000, an *equipment* campaign for
+aftermarket replacement lamps, and nothing checked the rows against the vehicle. `RecallMatching`
+now keeps only vehicle campaigns (the third character of the campaign number: `E` equipment, `T`
+tires and `C` child seats are dropped) whose `Make`/`Model`/`ModelYear` equal the vehicle's
+(letters and digits only, so F-150 = F150; rows without those fields are kept).
+`RecallRepositoryTest` replays the real 2006 WRX answer plus rows for another model and year. This
+also changes the Recalls tab (same repository). Recommended: keep the equipment filter; someone
+who fitted those lamps learns nothing about the car from it.
+
+**Mileage.** 0 means not recorded (D11): the logged-range card prints "Not recorded" and fuel rows
+a dash. No schema change, no new permission or dependency.
+

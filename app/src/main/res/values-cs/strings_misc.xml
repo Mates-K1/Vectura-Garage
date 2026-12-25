@@ -8,7 +8,7 @@
 
     <!-- Vehicle detail toolbar -->
     <string name="vehicle_cd_obd">Skener OBD2</string>
-    <string name="vehicle_cd_export">Exportovat záznamy údržby</string>
+    <string name="vehicle_cd_export">Zpráva o servisní historii</string>
     <string name="vehicle_unnamed">Vozidlo bez názvu</string>
     <string name="tabs_cd_reorder">Změnit pořadí karty</string>
 

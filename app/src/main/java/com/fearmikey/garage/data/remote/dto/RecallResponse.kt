@@ -17,6 +17,10 @@ data class RecallResponse(
 
 data class RecallDto(
     @SerializedName("Manufacturer") val manufacturer: String? = null,
+    /** The year/make/model this row was listed for (NHTSA echoes the query, upper-cased). */
+    @SerializedName("Make") val make: String? = null,
+    @SerializedName("Model") val model: String? = null,
+    @SerializedName("ModelYear") val modelYear: String? = null,
     @SerializedName("NHTSACampaignNumber") val campaignNumber: String? = null,
     @SerializedName("parkIt") val parkIt: Boolean = false,
     @SerializedName("parkOutSide") val parkOutside: Boolean = false,

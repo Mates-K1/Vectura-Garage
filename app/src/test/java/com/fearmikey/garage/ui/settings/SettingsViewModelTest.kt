@@ -170,6 +170,7 @@ class SettingsViewModelTest {
     private class FakeRecallCampaignStateDao : RecallCampaignStateDao {
         override fun getStatesForVehicle(vehicleId: Long) = MutableStateFlow(emptyList<RecallCampaignState>())
         override suspend fun saveState(state: RecallCampaignState) {}
+        override suspend fun clearState(vehicleId: Long, campaignNumber: String) {}
     }
 
     private class TestCloudBackupPreferencesManager(context: Context) : CloudBackupPreferencesManager(context) {

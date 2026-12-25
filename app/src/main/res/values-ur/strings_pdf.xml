@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Vectura Garage — گاڑی کی سروس اور تاریخ کی کتاب</string>
+    <string name="pdf_footer">Vectura Garage — سروس کی تاریخ</string>
     <string name="pdf_page_of">صفحہ %1$d از %2$d</string>
-    <string name="pdf_header_continued_title">گاڑی کی سروس اور تاریخ کی کتاب — %1$s</string>
+    <string name="pdf_header_continued_title">سروس کی تاریخ — %1$s</string>
     <string name="pdf_continued">جاری</string>
-    <string name="pdf_banner_title">گاڑی کی سروس اور تاریخ کی کتاب</string>
-    <string name="pdf_banner_subtitle">دوبارہ فروخت اور مسلسل دیکھ بھال کی رپورٹ</string>
+    <string name="pdf_banner_title">سروس کی تاریخ</string>
+    <string name="pdf_banner_subtitle">سروس، اخراجات اور ریکال کا ریکارڈ</string>
     <string name="pdf_generated">تیار کردہ %1$s</string>
 
     <!-- Vehicle overview -->
@@ -44,16 +44,8 @@
     <string name="pdf_range_to">تا %1$s</string>
 
     <!-- Safety recalls -->
-    <string name="pdf_recalls_clear">سرکاری حفاظتی ریکال کی حالت: صاف (0 کھلے ریکالز)</string>
-    <plurals name="pdf_recalls_verified_count">
-        <item quantity="one">%1$s کے لیے NHTSA ڈیٹا بیس سے تصدیق شدہ (%2$d مہم چیک کی گئی — 0 فعال کھلے ریکالز)۔</item>
-        <item quantity="other">%1$s کے لیے NHTSA ڈیٹا بیس سے تصدیق شدہ (%2$d مہمات چیک کی گئیں — 0 فعال کھلے ریکالز)۔</item>
-    </plurals>
-    <string name="pdf_recalls_verified_none">%1$s کے لیے NHTSA ڈیٹا بیس سے تصدیق شدہ۔ کوئی فعال حفاظتی ریکال مہم نہیں ملی۔</string>
-    <plurals name="pdf_recalls_open">
-        <item quantity="one">حفاظتی ریکال کی حالت: %d کھلا ریکال</item>
-        <item quantity="other">حفاظتی ریکال کی حالت: %d کھلے ریکالز</item>
-    </plurals>
+    <string name="pdf_recalls_clear">ریکال مہمات: کوئی نہیں ملی</string>
+    <string name="pdf_recalls_verified_none">NHTSA میں %1$s کے لیے کوئی ریکال مہم درج نہیں۔</string>
     <string name="pdf_recall_item">• مہم #%1$s — پرزہ: %2$s</string>
     <string name="pdf_no_summary">کوئی خلاصہ فراہم نہیں کیا گیا۔</string>
 
@@ -76,5 +68,23 @@
     <plurals name="pdf_attachments">
         <item quantity="one">%d منسلکہ</item>
         <item quantity="other">%d منسلکات</item>
+    </plurals>
+    <string name="pdf_banner_subtitle_resale">فروخت اور مسلسل دیکھ بھال کی رپورٹ</string>
+    <string name="pdf_recalls_not_checked">ریکال مہمات: چیک نہیں ہوئیں</string>
+    <string name="pdf_recalls_not_checked_detail">رپورٹ بناتے وقت NHTSA سے رابطہ نہیں ہو سکا۔ %1$s کو nhtsa.gov/recalls پر VIN سے چیک کریں۔</string>
+    <string name="pdf_recalls_status_note">NHTSA یہ مہمات %1$s کے لیے دکھاتا ہے۔ مالک کی تصدیق شدہ حالت (VIN سے یا ڈیلر سے): %2$s۔</string>
+    <string name="pdf_recall_status_unchecked">VIN سے چیک نہیں ہوئی</string>
+    <string name="pdf_recall_status_open">کھلی</string>
+    <string name="pdf_recall_status_repaired">مرمت شدہ</string>
+    <string name="pdf_recall_status_not_affected">لاگو نہیں</string>
+    <string name="pdf_registration_expires">رجسٹریشن کی میعاد %1$s</string>
+    <string name="pdf_insurance_expires">انشورنس کی میعاد %1$s</string>
+    <plurals name="pdf_recalls_found_title">
+        <item quantity="one">ریکال مہمات: اس ماڈل/سال کے لیے %d</item>
+        <item quantity="other">ریکال مہمات: اس ماڈل/سال کے لیے %d</item>
+    </plurals>
+    <plurals name="pdf_recalls_check_note">
+        <item quantity="one">NHTSA میں %2$s کے لیے %1$d ریکال مہم درج ہے۔ اسے اس گاڑی کے VIN سے چیک نہیں کیا گیا: ڈیلر سے یا VIN سے (nhtsa.gov/recalls) چیک کریں کہ آیا یہ لاگو ہوتی ہے۔</item>
+        <item quantity="other">NHTSA میں %2$s کے لیے %1$d ریکال مہمات درج ہیں۔ انہیں اس گاڑی کے VIN سے چیک نہیں کیا گیا: ڈیلر سے یا VIN سے (nhtsa.gov/recalls) چیک کریں کہ آیا یہ لاگو ہوتی ہیں۔</item>
     </plurals>
 </resources>

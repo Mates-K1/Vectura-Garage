@@ -1,32 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="export_title">Raport do sprzedaży</string>
-    <string name="export_book_title">Książka serwisowa i historia</string>
-    <string name="export_book_desc">Utwórz kompletny, estetyczny raport pokazujący nakłady na utrzymanie, dziennik serwisowy, wymienione części i stan bezpieczeństwa pojazdu, aby zwiększyć jego wartość przy sprzedaży.</string>
+    <string name="export_title">Historia serwisowa</string>
+    <string name="export_book_title">Raport historii serwisowej</string>
+    <string name="export_book_desc">PDF z dziennikiem serwisowym, kosztami, częściami i akcjami przywoławczymi tego pojazdu. Udostępnij go mechanikowi lub kupującemu, wydrukuj albo zachowaj.</string>
     <string name="export_summary_preview">PODGLĄD PODSUMOWANIA</string>
     <string name="export_vin">VIN: %1$s</string>
     <string name="export_total_investment">Łączne nakłady:</string>
     <string name="export_service_records">Wpisy serwisowe:</string>
     <string name="export_upgrades_colon">Ulepszenia i modyfikacje:</string>
-    <string name="export_recall_status">Akcje bezpieczeństwa:</string>
+    <string name="export_recall_status">Akcje przywoławcze:</string>
     <string name="export_checking">Sprawdzanie…</string>
-    <string name="export_clear_serviced">Brak otwartych (0 otwartych / %1$d wykonanych)</string>
-    <string name="export_clear">Brak otwartych</string>
-    <string name="export_open_total">Otwarte: %1$d / łącznie: %2$d</string>
     <string name="export_included_sections">UWZGLĘDNIONE SEKCJE</string>
     <string name="export_upgrades">Ulepszenia i modyfikacje</string>
     <string name="export_upgrades_desc">Dołącz listę własnych części, ulepszeń i akcesoriów</string>
     <string name="export_parts">Części i płyny</string>
     <string name="export_parts_desc">Dołącz lepkość oleju, świece, rozmiar opon i wycieraczki</string>
-    <string name="export_recalls">Akcje bezpieczeństwa</string>
-    <string name="export_recalls_desc">Dołącz oficjalną weryfikację akcji NHTSA</string>
-    <string name="export_select_open">Wybierz otwarte akcje (łącznie: %1$d):</string>
-    <string name="export_all_serviced">Wszystkie wykonane</string>
-    <string name="export_all_open">Wszystkie otwarte</string>
-    <string name="export_open_unaddressed">OTWARTA / NIEWYKONANA</string>
-    <string name="export_serviced_clear">WYKONANA</string>
+    <string name="export_recalls">Akcje przywoławcze</string>
+    <string name="export_recalls_desc">Akcje NHTSA dla tego rocznika, marki i modelu oraz to, co sprawdziłeś dla tego pojazdu</string>
     <string name="export_component">Element: %1$s</string>
     <string name="export_fuel">Tankowania i ładowania</string>
     <string name="export_fuel_desc">Dołącz tankowania i sesje ładowania</string>
-    <string name="export_generate">Utwórz książkę serwisową (PDF)</string>
+    <string name="export_generate">Utwórz raport (PDF)</string>
+    <string name="export_recalls_none">Nie znaleziono</string>
+    <string name="export_recalls_failed">Nie udało się sprawdzić</string>
+    <string name="export_recall_mark_hint">NHTSA podaje je dla modelu i rocznika, nie dla Twojego VIN. Sprawdziłeś którąś po VIN lub u dealera? Ustaw tu jej status; ekran akcji przywoławczych pokazuje to samo.</string>
+    <string name="export_recall_state_unchecked">Nie sprawdzono</string>
+    <string name="export_recall_change_status">Zmień status</string>
+    <string name="export_resale">Dołącz podsumowanie do sprzedaży</string>
+    <string name="export_resale_desc">Dodaje kartę łącznych wydatków na utrzymanie dla kupującego</string>
+    <string name="export_ready_title">Raport gotowy</string>
+    <string name="export_ready_snackbar">Raport gotowy. Udostępnij, wydrukuj, otwórz lub zapisz go poniżej.</string>
+    <string name="export_generate_failed">Nie udało się utworzyć raportu</string>
+    <string name="export_share">Udostępnij</string>
+    <string name="export_print">Drukuj</string>
+    <string name="export_open">Otwórz</string>
+    <string name="export_save_downloads">Zapisz w Pobranych</string>
+    <string name="export_saved_downloads">Zapisano w Pobranych: %1$s</string>
+    <string name="export_save_failed">Nie udało się zapisać w Pobranych</string>
+    <string name="export_no_pdf_app">Brak aplikacji do otwierania PDF. Użyj Udostępnij lub Zapisz w Pobranych.</string>
+    <string name="export_no_share_app">Żadna aplikacja nie może odebrać PDF</string>
+    <string name="export_print_unavailable">Drukowanie nie jest dostępne na tym urządzeniu</string>
+    <string name="export_share_chooser">Udostępnij historię serwisową</string>
+    <string name="export_print_job">%1$s – historia serwisowa</string>
+    <plurals name="export_recalls_found">
+        <item quantity="one">%d dla tego modelu/rocznika</item>
+        <item quantity="few">%d dla tego modelu/rocznika</item>
+        <item quantity="many">%d dla tego modelu/rocznika</item>
+        <item quantity="other">%d dla tego modelu/rocznika</item>
+    </plurals>
+    <plurals name="export_recalls_check_hint">
+        <item quantity="one">Znaleziono %d akcję przywoławczą dla tego modelu/rocznika – sprawdź u dealera lub po VIN, czy Cię dotyczy.</item>
+        <item quantity="few">Znaleziono %d akcje przywoławcze dla tego modelu/rocznika – sprawdź u dealera lub po VIN, czy Cię dotyczą.</item>
+        <item quantity="many">Znaleziono %d akcji przywoławczych dla tego modelu/rocznika – sprawdź u dealera lub po VIN, czy Cię dotyczą.</item>
+        <item quantity="other">Znaleziono %d akcji przywoławczej dla tego modelu/rocznika – sprawdź u dealera lub po VIN, czy Cię dotyczą.</item>
+    </plurals>
+    <plurals name="export_recall_count_open">
+        <item quantity="one">%d otwarta</item>
+        <item quantity="few">%d otwarte</item>
+        <item quantity="many">%d otwartych</item>
+        <item quantity="other">%d otwartej</item>
+    </plurals>
+    <plurals name="export_recall_count_unchecked">
+        <item quantity="one">%d niesprawdzona</item>
+        <item quantity="few">%d niesprawdzone</item>
+        <item quantity="many">%d niesprawdzonych</item>
+        <item quantity="other">%d niesprawdzonej</item>
+    </plurals>
+    <plurals name="export_recall_count_repaired">
+        <item quantity="one">%d naprawiona</item>
+        <item quantity="few">%d naprawione</item>
+        <item quantity="many">%d naprawionych</item>
+        <item quantity="other">%d naprawionej</item>
+    </plurals>
+    <plurals name="export_recall_count_not_affected">
+        <item quantity="one">%d nie dotyczy</item>
+        <item quantity="few">%d nie dotyczą</item>
+        <item quantity="many">%d nie dotyczy</item>
+        <item quantity="other">%d nie dotyczy</item>
+    </plurals>
 </resources>

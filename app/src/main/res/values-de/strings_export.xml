@@ -1,32 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="export_title">Verkaufsbericht erstellen</string>
-    <string name="export_book_title">Service- &amp; Fahrzeughistorie</string>
-    <string name="export_book_desc">Erstellen Sie einen umfassenden, ansprechend gestalteten Bericht, der Pflegeaufwand, Wartungsprotokoll, getauschte Teile und Sicherheitsstatus Ihres Fahrzeugs zeigt – für einen besseren Wiederverkaufswert.</string>
+    <string name="export_title">Wartungshistorie</string>
+    <string name="export_book_title">Bericht zur Wartungshistorie</string>
+    <string name="export_book_desc">Ein PDF mit Wartungsprotokoll, Kosten, Teilen und Rückrufaktionen dieses Fahrzeugs. Teilen Sie es mit Ihrer Werkstatt oder einem Käufer, drucken Sie es aus oder bewahren Sie es auf.</string>
     <string name="export_summary_preview">VORSCHAU DER ZUSAMMENFASSUNG</string>
     <string name="export_vin">FIN: %1$s</string>
     <string name="export_total_investment">Gesamter Pflegeaufwand:</string>
     <string name="export_service_records">Serviceeinträge:</string>
     <string name="export_upgrades_colon">Upgrades &amp; Umbauten:</string>
-    <string name="export_recall_status">Rückrufstatus:</string>
+    <string name="export_recall_status">Rückrufaktionen:</string>
     <string name="export_checking">Wird geprüft…</string>
-    <string name="export_clear_serviced">Keine offenen (0 offen / %1$d erledigt)</string>
-    <string name="export_clear">Keine offenen (0 offen)</string>
-    <string name="export_open_total">%1$d offen / %2$d gesamt</string>
     <string name="export_included_sections">ENTHALTENE ABSCHNITTE</string>
     <string name="export_upgrades">Upgrades &amp; Umbauten</string>
     <string name="export_upgrades_desc">Liste mit eigenen Teilen, Upgrades und Zubehör einfügen</string>
     <string name="export_parts">Teile- &amp; Flüssigkeitsangaben</string>
     <string name="export_parts_desc">Übersicht zu Ölviskosität, Zündkerzen, Reifengröße &amp; Wischern einfügen</string>
-    <string name="export_recalls">Rückrufstatus</string>
-    <string name="export_recalls_desc">Offiziellen NHTSA-Rückrufstatus einfügen</string>
-    <string name="export_select_open">Offene / aktive Aktionen wählen (%1$d gesamt):</string>
-    <string name="export_all_serviced">Alle erledigt</string>
-    <string name="export_all_open">Alle offen</string>
-    <string name="export_open_unaddressed">OFFEN / UNBEARBEITET</string>
-    <string name="export_serviced_clear">ERLEDIGT</string>
+    <string name="export_recalls">Rückrufaktionen</string>
+    <string name="export_recalls_desc">NHTSA-Aktionen für dieses Baujahr, diese Marke und dieses Modell, mit dem, was Sie für dieses Fahrzeug geprüft haben</string>
     <string name="export_component">Bauteil: %1$s</string>
     <string name="export_fuel">Tank- &amp; Ladeprotokolle</string>
     <string name="export_fuel_desc">Tank- und Ladevorgänge einfügen</string>
-    <string name="export_generate">Servicebuch erstellen (PDF)</string>
+    <string name="export_generate">Bericht erstellen (PDF)</string>
+    <string name="export_recalls_none">Keine gefunden</string>
+    <string name="export_recalls_failed">Prüfung nicht möglich</string>
+    <string name="export_recall_mark_hint">NHTSA listet diese für Modell und Baujahr, nicht für Ihre FIN. Haben Sie eine per FIN oder beim Händler geprüft? Legen Sie hier ihren Status fest; der Bildschirm Rückrufe zeigt dasselbe.</string>
+    <string name="export_recall_state_unchecked">Nicht geprüft</string>
+    <string name="export_recall_change_status">Status ändern</string>
+    <string name="export_resale">Verkaufsübersicht einfügen</string>
+    <string name="export_resale_desc">Fügt die Übersicht der gesamten Pflegekosten für Käufer hinzu</string>
+    <string name="export_ready_title">Bericht fertig</string>
+    <string name="export_ready_snackbar">Bericht fertig. Unten können Sie ihn teilen, drucken, öffnen oder speichern.</string>
+    <string name="export_generate_failed">Bericht konnte nicht erstellt werden</string>
+    <string name="export_share">Teilen</string>
+    <string name="export_print">Drucken</string>
+    <string name="export_open">Öffnen</string>
+    <string name="export_save_downloads">In Downloads speichern</string>
+    <string name="export_saved_downloads">In Downloads gespeichert: %1$s</string>
+    <string name="export_save_failed">Speichern in Downloads fehlgeschlagen</string>
+    <string name="export_no_pdf_app">Keine App zum Öffnen von PDFs installiert. Nutzen Sie Teilen oder In Downloads speichern.</string>
+    <string name="export_no_share_app">Keine App kann das PDF empfangen</string>
+    <string name="export_print_unavailable">Drucken ist auf diesem Gerät nicht verfügbar</string>
+    <string name="export_share_chooser">Wartungshistorie teilen</string>
+    <string name="export_print_job">%1$s – Wartungshistorie</string>
+    <plurals name="export_recalls_found">
+        <item quantity="one">%d für dieses Modell/Baujahr</item>
+        <item quantity="other">%d für dieses Modell/Baujahr</item>
+    </plurals>
+    <plurals name="export_recalls_check_hint">
+        <item quantity="one">%d Rückrufaktion für dieses Modell/Baujahr gefunden – prüfen Sie beim Händler oder per FIN, ob sie zutrifft.</item>
+        <item quantity="other">%d Rückrufaktionen für dieses Modell/Baujahr gefunden – prüfen Sie beim Händler oder per FIN, ob sie zutreffen.</item>
+    </plurals>
+    <plurals name="export_recall_count_open">
+        <item quantity="one">%d offen</item>
+        <item quantity="other">%d offen</item>
+    </plurals>
+    <plurals name="export_recall_count_unchecked">
+        <item quantity="one">%d nicht geprüft</item>
+        <item quantity="other">%d nicht geprüft</item>
+    </plurals>
+    <plurals name="export_recall_count_repaired">
+        <item quantity="one">%d repariert</item>
+        <item quantity="other">%d repariert</item>
+    </plurals>
+    <plurals name="export_recall_count_not_affected">
+        <item quantity="one">%d trifft nicht zu</item>
+        <item quantity="other">%d treffen nicht zu</item>
+    </plurals>
 </resources>

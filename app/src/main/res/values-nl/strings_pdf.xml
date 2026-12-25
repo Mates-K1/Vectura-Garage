@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Vectura Garage — Onderhouds- en historieboekje</string>
+    <string name="pdf_footer">Vectura Garage — Onderhoudshistorie</string>
     <string name="pdf_page_of">Pagina %1$d van %2$d</string>
-    <string name="pdf_header_continued_title">ONDERHOUDS- EN HISTORIEBOEKJE — %1$s</string>
+    <string name="pdf_header_continued_title">ONDERHOUDSHISTORIE — %1$s</string>
     <string name="pdf_continued">Vervolg</string>
-    <string name="pdf_banner_title">ONDERHOUDS- EN HISTORIEBOEKJE</string>
-    <string name="pdf_banner_subtitle">Officieel verkoop- en onderhoudsrapport</string>
+    <string name="pdf_banner_title">ONDERHOUDSHISTORIE</string>
+    <string name="pdf_banner_subtitle">Overzicht van onderhoud, kosten en terugroepacties</string>
     <string name="pdf_generated">Gemaakt op %1$s</string>
 
     <string name="pdf_not_recorded">Niet vastgelegd</string>
@@ -41,16 +41,8 @@
     <string name="pdf_logged_range">VASTGELEGD BEREIK</string>
     <string name="pdf_range_to">tot %1$s</string>
 
-    <string name="pdf_recalls_clear">OFFICIËLE TERUGROEPSTATUS: GEEN (0 OPENSTAANDE TERUGROEPACTIES)</string>
-    <plurals name="pdf_recalls_verified_count">
-        <item quantity="one">Gecontroleerd in de NHTSA-database voor %1$s (%2$d actie gecontroleerd — 0 openstaand).</item>
-        <item quantity="other">Gecontroleerd in de NHTSA-database voor %1$s (%2$d acties gecontroleerd — 0 openstaand).</item>
-    </plurals>
-    <string name="pdf_recalls_verified_none">Gecontroleerd in de NHTSA-database voor %1$s. Geen lopende terugroepacties gevonden.</string>
-    <plurals name="pdf_recalls_open">
-        <item quantity="one">TERUGROEPSTATUS: %d OPENSTAANDE ACTIE</item>
-        <item quantity="other">TERUGROEPSTATUS: %d OPENSTAANDE ACTIES</item>
-    </plurals>
+    <string name="pdf_recalls_clear">TERUGROEPACTIES: GEEN GEVONDEN</string>
+    <string name="pdf_recalls_verified_none">NHTSA vermeldt geen terugroepacties voor %1$s.</string>
     <string name="pdf_recall_item">• Actie nr. %1$s — Onderdeel: %2$s</string>
     <string name="pdf_no_summary">Geen samenvatting beschikbaar.</string>
 
@@ -72,5 +64,23 @@
     <plurals name="pdf_attachments">
         <item quantity="one">%d bijlage</item>
         <item quantity="other">%d bijlagen</item>
+    </plurals>
+    <string name="pdf_banner_subtitle_resale">Rapport voor verkoop en doorlopend onderhoud</string>
+    <string name="pdf_recalls_not_checked">TERUGROEPACTIES: NIET GECONTROLEERD</string>
+    <string name="pdf_recalls_not_checked_detail">NHTSA was niet bereikbaar bij het maken van dit rapport. Controleer %1$s via het VIN op nhtsa.gov/recalls.</string>
+    <string name="pdf_recalls_status_note">NHTSA vermeldt deze acties voor %1$s. Status bevestigd door de eigenaar (via VIN of bij de dealer): %2$s.</string>
+    <string name="pdf_recall_status_unchecked">NIET GECONTROLEERD VIA VIN</string>
+    <string name="pdf_recall_status_open">OPEN</string>
+    <string name="pdf_recall_status_repaired">GEREPAREERD</string>
+    <string name="pdf_recall_status_not_affected">NIET VAN TOEPASSING</string>
+    <string name="pdf_registration_expires">Registratie verloopt op %1$s</string>
+    <string name="pdf_insurance_expires">Verzekering verloopt op %1$s</string>
+    <plurals name="pdf_recalls_found_title">
+        <item quantity="one">TERUGROEPACTIES: %d VOOR DIT MODEL/BOUWJAAR</item>
+        <item quantity="other">TERUGROEPACTIES: %d VOOR DIT MODEL/BOUWJAAR</item>
+    </plurals>
+    <plurals name="pdf_recalls_check_note">
+        <item quantity="one">NHTSA vermeldt %1$d terugroepactie voor %2$s. Die is niet gecontroleerd met het VIN van dit voertuig: vraag de dealer of controleer via het VIN (nhtsa.gov/recalls) of die van toepassing is.</item>
+        <item quantity="other">NHTSA vermeldt %1$d terugroepacties voor %2$s. Ze zijn niet gecontroleerd met het VIN van dit voertuig: vraag de dealer of controleer via het VIN (nhtsa.gov/recalls) of ze van toepassing zijn.</item>
     </plurals>
 </resources>

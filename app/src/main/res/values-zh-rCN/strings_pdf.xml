@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Vectura Garage — 车辆保养与历史手册</string>
+    <string name="pdf_footer">Vectura Garage — 保养记录</string>
     <string name="pdf_page_of">第 %1$d 页，共 %2$d 页</string>
-    <string name="pdf_header_continued_title">车辆保养与历史手册 — %1$s</string>
+    <string name="pdf_header_continued_title">保养记录 — %1$s</string>
     <string name="pdf_continued">续</string>
-    <string name="pdf_banner_title">车辆保养与历史手册</string>
-    <string name="pdf_banner_subtitle">官方转售与持续养护报告</string>
+    <string name="pdf_banner_title">保养记录</string>
+    <string name="pdf_banner_subtitle">保养、费用与召回记录</string>
     <string name="pdf_generated">生成于 %1$s</string>
 
     <string name="pdf_not_recorded">未记录</string>
@@ -39,14 +39,8 @@
     <string name="pdf_logged_range">记录范围</string>
     <string name="pdf_range_to">至 %1$s</string>
 
-    <string name="pdf_recalls_clear">官方安全召回状态：无问题（0 项未处理召回）</string>
-    <plurals name="pdf_recalls_verified_count">
-        <item quantity="other">已通过 NHTSA 数据库核实 %1$s（共查询 %2$d 项召回活动 — 0 项未处理）。</item>
-    </plurals>
-    <string name="pdf_recalls_verified_none">已通过 NHTSA 数据库核实 %1$s。未发现进行中的安全召回活动。</string>
-    <plurals name="pdf_recalls_open">
-        <item quantity="other">安全召回状态：%d 项未处理召回</item>
-    </plurals>
+    <string name="pdf_recalls_clear">召回活动：未发现</string>
+    <string name="pdf_recalls_verified_none">NHTSA 未列出 %1$s 的召回活动。</string>
     <string name="pdf_recall_item">• 召回活动编号 %1$s — 部件：%2$s</string>
     <string name="pdf_no_summary">未提供摘要详情。</string>
 
@@ -67,5 +61,21 @@
     <string name="pdf_no_maintenance">此车辆尚未记录任何保养。</string>
     <plurals name="pdf_attachments">
         <item quantity="other">%d 个附件</item>
+    </plurals>
+    <string name="pdf_banner_subtitle_resale">转售与持续养护报告</string>
+    <string name="pdf_recalls_not_checked">召回活动：未检查</string>
+    <string name="pdf_recalls_not_checked_detail">生成报告时无法连接 NHTSA。请在 nhtsa.gov/recalls 通过 VIN 查询 %1$s。</string>
+    <string name="pdf_recalls_status_note">NHTSA 为 %1$s 列出了这些活动。车主确认的状态（通过 VIN 或经销商）：%2$s。</string>
+    <string name="pdf_recall_status_unchecked">未通过 VIN 核实</string>
+    <string name="pdf_recall_status_open">未处理</string>
+    <string name="pdf_recall_status_repaired">已维修</string>
+    <string name="pdf_recall_status_not_affected">不适用</string>
+    <string name="pdf_registration_expires">注册到期：%1$s</string>
+    <string name="pdf_insurance_expires">保险到期：%1$s</string>
+    <plurals name="pdf_recalls_found_title">
+        <item quantity="other">召回活动：该车型/年份共 %d 项</item>
+    </plurals>
+    <plurals name="pdf_recalls_check_note">
+        <item quantity="other">NHTSA 为 %2$s 列出了 %1$d 项召回活动，尚未按本车 VIN 核实：请向经销商咨询或通过 VIN（nhtsa.gov/recalls）确认是否适用。</item>
     </plurals>
 </resources>

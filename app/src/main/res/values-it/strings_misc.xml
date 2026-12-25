@@ -5,7 +5,7 @@
     <string name="parts_autofill_msg">Le capacità dei fluidi e i dati dei ricambi compilati automaticamente sono stimati dal VIN decodificato e dai dati del motore.\n\nVerifica tutti i valori sul libretto di uso e manutenzione prima di acquistare fluidi o eseguire interventi.</string>
     <string name="parts_apply_understand">Ho capito, applica</string>
     <string name="vehicle_cd_obd">Scanner OBD2</string>
-    <string name="vehicle_cd_export">Esporta registro manutenzione</string>
+    <string name="vehicle_cd_export">Report storico manutenzione</string>
     <string name="vehicle_unnamed">Veicolo senza nome</string>
     <string name="tabs_cd_reorder">Riordina scheda</string>
     <string name="currency_select_title">Scegli valuta</string>

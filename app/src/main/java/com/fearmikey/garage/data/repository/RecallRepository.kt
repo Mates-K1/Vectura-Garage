@@ -38,6 +38,38 @@ sealed interface RecallLookupResult {
     ) : RecallLookupResult
 }
 
+/**
+ * Which NHTSA rows belong to the vehicle that was asked about.
+ *
+ * A multi-model campaign's summary names every model it covers (20V001000's starts "certain
+ * 2009-2013 Forester, 2003-2006 Baja, 2004-2011 Impreza, 2004-2014 WRX ..."), so a 2006 WRX
+ * listing that opens with "Forester" is still a WRX row. What doesn't belong:
+ * * rows NHTSA lists for another year, make or model (compared on letters and digits only, so
+ *   "F-150" equals "F150"); a row without those fields is kept;
+ * * equipment, tire and child-seat campaigns (`06E060000`, `..T..`, `..C..`: the third character
+ *   of NHTSA's campaign number). They cover aftermarket parts sold for the model (replacement
+ *   lamps, tires), not the vehicle as built, so they aren't vehicle recalls.
+ */
+object RecallMatching {
+    private fun norm(s: String?): String = s.orEmpty().filter { it.isLetterOrDigit() }.lowercase()
+
+    /** NHTSA campaign numbers look like `20V001000`: year, type letter, sequence. */
+    fun isVehicleCampaign(campaignNumber: String?): Boolean {
+        val type = campaignNumber?.trim()?.getOrNull(2)?.uppercaseChar() ?: return true
+        return type !in NON_VEHICLE_TYPES
+    }
+
+    fun forVehicle(rows: List<RecallDto>, year: Int, make: String, model: String): List<RecallDto> =
+        rows.filter { row ->
+            isVehicleCampaign(row.campaignNumber) &&
+                (row.modelYear.isNullOrBlank() || (row.modelYear.trim() == year.toString())) &&
+                (row.make.isNullOrBlank() || (norm(row.make) == norm(make))) &&
+                (row.model.isNullOrBlank() || (norm(row.model) == norm(model)))
+        }
+
+    private val NON_VEHICLE_TYPES = setOf('E', 'T', 'C')
+}
+
 /** Looks up open NHTSA safety recalls for a vehicle's year/make/model. */
 @Singleton
 class RecallRepository @Inject constructor(
@@ -46,7 +78,9 @@ class RecallRepository @Inject constructor(
     suspend fun getRecalls(year: Int, make: String, model: String): RecallLookupResult {
         return try {
             val response = recallApi.getRecalls(make = make, model = model, modelYear = year)
-            RecallLookupResult.Success(response.results.mapNotNull { it.toVehicleRecallOrNull() })
+            RecallLookupResult.Success(
+                RecallMatching.forVehicle(response.results, year, make, model).mapNotNull { it.toVehicleRecallOrNull() },
+            )
         } catch (e: HttpException) {
             if (e.code() == HTTP_BAD_REQUEST) {
                 // NHTSA answers "no campaigns for this year/make/model" with HTTP 400 and a normal
