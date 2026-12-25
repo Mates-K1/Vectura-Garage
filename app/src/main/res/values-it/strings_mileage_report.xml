@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mileage report (DECISIONS D13). -->
+<resources>
+    <string name="mileage_report_title">Report chilometrico</string>
+    <string name="mileage_report_settings_header">Report</string>
+    <string name="mileage_report_settings_summary">Viaggi e importi deducibili per qualsiasi periodo, in CSV o PDF</string>
+    <string name="mileage_report_period_week">Questa settimana</string>
+    <string name="mileage_report_period_month">Questo mese</string>
+    <string name="mileage_report_period_year">Quest\'anno</string>
+    <string name="mileage_report_period_last_year">L\'anno scorso</string>
+    <string name="mileage_report_period_custom">Personalizzato…</string>
+    <string name="mileage_report_pick_range">Scegli le date</string>
+    <string name="mileage_report_range">%1$s – %2$s</string>
+    <string name="mileage_report_all_vehicles">Tutti i veicoli</string>
+    <string name="mileage_report_vehicle">Veicolo</string>
+    <string name="mileage_report_deductible">Deducibile</string>
+    <string name="mileage_report_non_deductible">Non deducibile</string>
+    <string name="mileage_report_total_deductible">Totale deducibile</string>
+    <string name="mileage_report_total_non_deductible">Totale non deducibile</string>
+    <string name="mileage_report_non_deductible_note">I viaggi personali, casa-lavoro e altri non contano mai per una deduzione.</string>
+    <plurals name="mileage_report_trips">
+        <item quantity="one">%d viaggio</item>
+        <item quantity="many">%d viaggi</item>
+        <item quantity="other">%d viaggi</item>
+    </plurals>
+    <string name="mileage_report_tolls_parking">incl. %1$s di pedaggi e parcheggio</string>
+    <string name="mileage_report_trip_list">Viaggi</string>
+    <string name="mileage_report_empty">Nessun viaggio in questo periodo.</string>
+    <string name="mileage_report_export_csv">Condividi CSV</string>
+    <string name="mileage_report_export_pdf">Condividi PDF</string>
+    <string name="mileage_report_print">Stampa</string>
+    <string name="mileage_report_share_chooser">Condividi report chilometrico</string>
+    <string name="mileage_report_export_failed">Impossibile creare il file del report.</string>
+    <string name="mileage_report_col_trips">Viaggi</string>
+    <string name="mileage_report_col_tolls_parking">Pedaggi e parcheggio</string>
+    <string name="mileage_report_col_amount">Importo</string>
+    <string name="mileage_pdf_footer">Vectura Garage — Report chilometrico</string>
+    <string name="mileage_csv_date">Data</string>
+    <string name="mileage_csv_time">Ora</string>
+    <string name="mileage_csv_vehicle">Veicolo</string>
+    <string name="mileage_csv_category">Categoria</string>
+    <string name="mileage_csv_notes">Motivo / note</string>
+    <string name="mileage_csv_start_odometer">Contachilometri iniziale (%1$s)</string>
+    <string name="mileage_csv_end_odometer">Contachilometri finale (%1$s)</string>
+    <string name="mileage_csv_distance">Distanza (%1$s)</string>
+    <string name="mileage_csv_rate">Tariffa (%1$s per %2$s)</string>
+    <string name="mileage_csv_tolls">Pedaggi (%1$s)</string>
+    <string name="mileage_csv_parking">Parcheggio (%1$s)</string>
+    <string name="mileage_csv_amount">Importo (%1$s)</string>
+    <string name="mileage_csv_reimbursed">Rimborsato</string>
+    <string name="mileage_csv_yes">Sì</string>
+    <string name="mileage_csv_no">No</string>
+    <string name="trip_business_summary_title">Viaggi di lavoro</string>
+    <string name="trip_open_mileage_report">Report chilometrico</string>
+</resources>

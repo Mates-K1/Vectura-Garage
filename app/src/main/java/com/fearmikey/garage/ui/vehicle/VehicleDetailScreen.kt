@@ -103,6 +103,7 @@ fun VehicleDetailScreen(
     onEditDocuments: (Long) -> Unit = {},
     onExportMaintenance: (Long) -> Unit = {},
     onOpenObd: (Long) -> Unit = {},
+    onOpenMileageReport: (Long) -> Unit = {},
     sharedTransitionScope: SharedTransitionScope,
     animatedVisibilityScope: AnimatedContentScope,
     viewModel: VehicleDetailViewModel = hiltViewModel(),
@@ -348,7 +349,7 @@ fun VehicleDetailScreen(
                 VehicleTab.DOCUMENTS -> RegistrationInsuranceScreen(onEditDocuments = { onEditDocuments(viewModel.vehicleId) })
                 VehicleTab.RECALLS -> RecallsScreen()
                 VehicleTab.KNOWLEDGE -> VehicleKnowledgeScreen()
-                VehicleTab.TRIPS -> TripLoggerScreen()
+                VehicleTab.TRIPS -> TripLoggerScreen(onOpenReport = { onOpenMileageReport(viewModel.vehicleId) })
             }
         }
     }

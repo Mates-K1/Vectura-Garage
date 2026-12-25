@@ -15,6 +15,10 @@ interface TripDao {
     @Query("SELECT * FROM trip_records WHERE vehicleId = :vehicleId ORDER BY startDate DESC")
     fun getTripsForVehicle(vehicleId: Long): Flow<List<TripRecord>>
 
+    /** Every vehicle's trips, for the mileage report's "All vehicles" choice. */
+    @Query("SELECT * FROM trip_records ORDER BY startDate DESC")
+    fun getAllTrips(): Flow<List<TripRecord>>
+
     /** The vehicle's most recent trip (by start), for the default category of the next one. */
     @Query("SELECT * FROM trip_records WHERE vehicleId = :vehicleId ORDER BY startDate DESC LIMIT 1")
     suspend fun getLatestTripForVehicle(vehicleId: Long): TripRecord?

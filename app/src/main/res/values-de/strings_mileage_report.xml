@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mileage report (DECISIONS D13). -->
+<resources>
+    <string name="mileage_report_title">Fahrtenbericht</string>
+    <string name="mileage_report_settings_header">Berichte</string>
+    <string name="mileage_report_settings_summary">Absetzbare Fahrten und Beträge für jeden Zeitraum, als CSV oder PDF</string>
+    <string name="mileage_report_period_week">Diese Woche</string>
+    <string name="mileage_report_period_month">Dieser Monat</string>
+    <string name="mileage_report_period_year">Dieses Jahr</string>
+    <string name="mileage_report_period_last_year">Letztes Jahr</string>
+    <string name="mileage_report_period_custom">Eigener Zeitraum…</string>
+    <string name="mileage_report_pick_range">Zeitraum wählen</string>
+    <string name="mileage_report_range">%1$s – %2$s</string>
+    <string name="mileage_report_all_vehicles">Alle Fahrzeuge</string>
+    <string name="mileage_report_vehicle">Fahrzeug</string>
+    <string name="mileage_report_deductible">Absetzbar</string>
+    <string name="mileage_report_non_deductible">Nicht absetzbar</string>
+    <string name="mileage_report_total_deductible">Absetzbar gesamt</string>
+    <string name="mileage_report_total_non_deductible">Nicht absetzbar gesamt</string>
+    <string name="mileage_report_non_deductible_note">Private Fahrten, Arbeitswege und Sonstiges zählen nie zu einem Abzug.</string>
+    <plurals name="mileage_report_trips">
+        <item quantity="one">%d Fahrt</item>
+        <item quantity="other">%d Fahrten</item>
+    </plurals>
+    <string name="mileage_report_tolls_parking">inkl. %1$s Maut &amp; Parken</string>
+    <string name="mileage_report_trip_list">Fahrten</string>
+    <string name="mileage_report_empty">Keine Fahrten in diesem Zeitraum.</string>
+    <string name="mileage_report_export_csv">CSV teilen</string>
+    <string name="mileage_report_export_pdf">PDF teilen</string>
+    <string name="mileage_report_print">Drucken</string>
+    <string name="mileage_report_share_chooser">Fahrtenbericht teilen</string>
+    <string name="mileage_report_export_failed">Die Berichtsdatei konnte nicht erstellt werden.</string>
+    <string name="mileage_report_col_trips">Fahrten</string>
+    <string name="mileage_report_col_tolls_parking">Maut &amp; Parken</string>
+    <string name="mileage_report_col_amount">Betrag</string>
+    <string name="mileage_pdf_footer">Vectura Garage — Fahrtenbericht</string>
+    <string name="mileage_csv_date">Datum</string>
+    <string name="mileage_csv_time">Uhrzeit</string>
+    <string name="mileage_csv_vehicle">Fahrzeug</string>
+    <string name="mileage_csv_category">Kategorie</string>
+    <string name="mileage_csv_notes">Zweck / Notizen</string>
+    <string name="mileage_csv_start_odometer">Kilometerstand Start (%1$s)</string>
+    <string name="mileage_csv_end_odometer">Kilometerstand Ende (%1$s)</string>
+    <string name="mileage_csv_distance">Strecke (%1$s)</string>
+    <string name="mileage_csv_rate">Satz (%1$s pro %2$s)</string>
+    <string name="mileage_csv_tolls">Maut (%1$s)</string>
+    <string name="mileage_csv_parking">Parken (%1$s)</string>
+    <string name="mileage_csv_amount">Betrag (%1$s)</string>
+    <string name="mileage_csv_reimbursed">Erstattet</string>
+    <string name="mileage_csv_yes">Ja</string>
+    <string name="mileage_csv_no">Nein</string>
+    <string name="trip_business_summary_title">Geschäftsfahrten</string>
+    <string name="trip_open_mileage_report">Fahrtenbericht</string>
+</resources>

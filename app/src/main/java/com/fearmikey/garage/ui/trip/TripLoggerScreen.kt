@@ -14,6 +14,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Summarize
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -70,6 +72,7 @@ import com.fearmikey.garage.ui.components.EmptyState
 
 @Composable
 fun TripLoggerScreen(
+    onOpenReport: () -> Unit = {},
     viewModel: TripViewModel = hiltViewModel(),
 ) {
     val trips by viewModel.trips.collectAsStateWithLifecycle()
@@ -78,6 +81,7 @@ fun TripLoggerScreen(
     val unitSystem by viewModel.unitSystem.collectAsStateWithLifecycle()
     
     val defaultCategory by viewModel.defaultCategory.collectAsStateWithLifecycle()
+    val businessSummary by viewModel.businessSummary.collectAsStateWithLifecycle()
 
     var showAddDialog by remember { mutableStateOf(value = false) }
     var editingTrip by remember { mutableStateOf<TripRecord?>(null) }
@@ -183,6 +187,17 @@ fun TripLoggerScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            if (trips.isNotEmpty()) {
+                item {
+                    BusinessSummaryCard(
+                        summary = businessSummary,
+                        unitSystem = unitSystem,
+                        currencySymbol = currency.symbol,
+                        onOpenReport = onOpenReport,
+                    )
+                }
+            }
+
             item {
                 ActiveTripCard(viewModel = viewModel, distanceUnit = unitSystem.distanceUnit)
             }
@@ -241,6 +256,63 @@ fun TripLoggerScreen(
         }
     }
 }
+
+/** Business distance and deduction this week / this month, opening the mileage report (D13). */
+@Composable
+private fun BusinessSummaryCard(
+    summary: BusinessSummary,
+    unitSystem: UnitSystem,
+    currencySymbol: String,
+    onOpenReport: () -> Unit,
+) {
+    Card(
+        onClick = onOpenReport,
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = stringResource(R.string.trip_business_summary_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+            BusinessSummaryRow(
+                label = stringResource(R.string.mileage_report_period_week),
+                value = businessValue(summary.weekMiles, summary.weekAmount, unitSystem, currencySymbol),
+            )
+            BusinessSummaryRow(
+                label = stringResource(R.string.mileage_report_period_month),
+                value = businessValue(summary.monthMiles, summary.monthAmount, unitSystem, currencySymbol),
+            )
+            TextButton(onClick = onOpenReport, modifier = Modifier.align(Alignment.End)) {
+                Icon(Icons.Filled.Summarize, contentDescription = null)
+                Text(stringResource(R.string.trip_open_mileage_report), modifier = Modifier.padding(start = 8.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun BusinessSummaryRow(label: String, value: String) {
+    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            textAlign = androidx.compose.ui.text.style.TextAlign.End,
+            modifier = Modifier.padding(start = 8.dp),
+        )
+    }
+}
+
+private fun businessValue(miles: Double, amount: Double, unitSystem: UnitSystem, currencySymbol: String): String =
+    "${TripUnits.formatDistance(miles, unitSystem)} · ${formatMoney(amount, currencySymbol)}"
 
 @Composable
 private fun TripRecordCard(

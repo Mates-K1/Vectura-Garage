@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mileage report (DECISIONS D13). -->
+<resources>
+    <string name="mileage_report_title">Přehled jízd</string>
+    <string name="mileage_report_settings_header">Přehledy</string>
+    <string name="mileage_report_settings_summary">Odečitatelné jízdy a částky za libovolné období, jako CSV nebo PDF</string>
+    <string name="mileage_report_period_week">Tento týden</string>
+    <string name="mileage_report_period_month">Tento měsíc</string>
+    <string name="mileage_report_period_year">Tento rok</string>
+    <string name="mileage_report_period_last_year">Minulý rok</string>
+    <string name="mileage_report_period_custom">Vlastní…</string>
+    <string name="mileage_report_pick_range">Vyberte data</string>
+    <string name="mileage_report_range">%1$s – %2$s</string>
+    <string name="mileage_report_all_vehicles">Všechna vozidla</string>
+    <string name="mileage_report_vehicle">Vozidlo</string>
+    <string name="mileage_report_deductible">Odečitatelné</string>
+    <string name="mileage_report_non_deductible">Neodečitatelné</string>
+    <string name="mileage_report_total_deductible">Odečitatelné celkem</string>
+    <string name="mileage_report_total_non_deductible">Neodečitatelné celkem</string>
+    <string name="mileage_report_non_deductible_note">Soukromé jízdy, cesty do práce a ostatní se do odpočtu nikdy nezapočítávají.</string>
+    <plurals name="mileage_report_trips">
+        <item quantity="one">%d jízda</item>
+        <item quantity="few">%d jízdy</item>
+        <item quantity="many">%d jízdy</item>
+        <item quantity="other">%d jízd</item>
+    </plurals>
+    <string name="mileage_report_tolls_parking">vč. %1$s za mýtné a parkování</string>
+    <string name="mileage_report_trip_list">Jízdy</string>
+    <string name="mileage_report_empty">V tomto období nejsou žádné jízdy.</string>
+    <string name="mileage_report_export_csv">Sdílet CSV</string>
+    <string name="mileage_report_export_pdf">Sdílet PDF</string>
+    <string name="mileage_report_print">Tisk</string>
+    <string name="mileage_report_share_chooser">Sdílet přehled jízd</string>
+    <string name="mileage_report_export_failed">Soubor přehledu se nepodařilo vytvořit.</string>
+    <string name="mileage_report_col_trips">Jízdy</string>
+    <string name="mileage_report_col_tolls_parking">Mýtné a parkování</string>
+    <string name="mileage_report_col_amount">Částka</string>
+    <string name="mileage_pdf_footer">Vectura Garage — Přehled jízd</string>
+    <string name="mileage_csv_date">Datum</string>
+    <string name="mileage_csv_time">Čas</string>
+    <string name="mileage_csv_vehicle">Vozidlo</string>
+    <string name="mileage_csv_category">Kategorie</string>
+    <string name="mileage_csv_notes">Účel / poznámky</string>
+    <string name="mileage_csv_start_odometer">Počáteční stav tachometru (%1$s)</string>
+    <string name="mileage_csv_end_odometer">Konečný stav tachometru (%1$s)</string>
+    <string name="mileage_csv_distance">Vzdálenost (%1$s)</string>
+    <string name="mileage_csv_rate">Sazba (%1$s za %2$s)</string>
+    <string name="mileage_csv_tolls">Mýtné (%1$s)</string>
+    <string name="mileage_csv_parking">Parkování (%1$s)</string>
+    <string name="mileage_csv_amount">Částka (%1$s)</string>
+    <string name="mileage_csv_reimbursed">Proplaceno</string>
+    <string name="mileage_csv_yes">Ano</string>
+    <string name="mileage_csv_no">Ne</string>
+    <string name="trip_business_summary_title">Služební jízdy</string>
+    <string name="trip_open_mileage_report">Přehled jízd</string>
+</resources>

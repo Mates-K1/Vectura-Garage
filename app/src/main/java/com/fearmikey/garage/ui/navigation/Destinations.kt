@@ -78,6 +78,16 @@ object Destinations {
         navArgument(VEHICLE_ID_ARG) { type = NavType.LongType },
     )
 
+    /** Mileage report (DECISIONS D13); [NO_VEHICLE_ID] opens it for every vehicle. */
+    const val MILEAGE_REPORT_ROUTE = "trips/report?$VEHICLE_ID_ARG={$VEHICLE_ID_ARG}"
+    fun mileageReportRoute(vehicleId: Long = NO_VEHICLE_ID) = "trips/report?$VEHICLE_ID_ARG=$vehicleId"
+    val mileageReportArgs = listOf(
+        navArgument(VEHICLE_ID_ARG) {
+            type = NavType.LongType
+            defaultValue = NO_VEHICLE_ID
+        },
+    )
+
     const val KNOWLEDGE_BASE_ROUTE = "vehicle/knowledge?$VEHICLE_ID_ARG={$VEHICLE_ID_ARG}"
     fun knowledgeBaseRoute(vehicleId: Long) = "vehicle/knowledge?$VEHICLE_ID_ARG=$vehicleId"
     val knowledgeBaseArgs = listOf(

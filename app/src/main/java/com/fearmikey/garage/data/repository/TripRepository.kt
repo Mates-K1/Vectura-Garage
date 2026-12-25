@@ -11,6 +11,8 @@ class TripRepository @Inject constructor(
     private val dao: TripDao
 ) {
     fun getTripsForVehicle(vehicleId: Long): Flow<List<TripRecord>> = dao.getTripsForVehicle(vehicleId)
+
+    fun getAllTrips(): Flow<List<TripRecord>> = dao.getAllTrips()
     
     suspend fun getLatestTripForVehicle(vehicleId: Long): TripRecord? = dao.getLatestTripForVehicle(vehicleId)
 
