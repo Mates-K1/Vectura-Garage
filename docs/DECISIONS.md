@@ -291,8 +291,9 @@ who fitted those lamps learns nothing about the car from it.
 **Mileage.** 0 means not recorded (D11): the logged-range card prints "Not recorded" and fuel rows
 a dash. No schema change, no new permission or dependency.
 ## D15. Trip widget and the "Start trip" shortcut (persona round 2)
+## D16. Trip widget and the "Start trip" shortcut (persona round 2)
 
-D-number taken at PR time; renumber at merge if taken (D14 is the Service history PR). Owner-approved
+D-number taken at PR time; renumber at merge if taken (D14 is #155, D15 the Service history PR #156). Owner-approved
 in chat (Dec 25, 2026, feature 5). Glance, like the other four widgets; no new permission or dependency.
 
 **Start goes through an invisible activity.** The widget's Start opens `TripStartActivity`
